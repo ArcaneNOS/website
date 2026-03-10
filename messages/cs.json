@@ -1,0 +1,8 @@
+{
+  "nav": { "home": "Domů", "shop": "Obchod", "wheel": "Kolo Štěstí", "buyCoins": "Koupit Mince", "account": "Účet", "download": "Stáhnout", "logIn": "Přihlásit se", "accountSettings": "Nastavení Účtu", "signUp": "Zaregistrovat se", "support": "Podpora", "buyCoinsMenu": "Koupit Mince" },
+  "hero": { "pcDownload": "STÁHNOUT PRO PC" },
+  "server": { "title": "O Serveru", "serverTime": "Čas Serveru", "serverStatus": "Stav Serveru", "online": "Online", "offline": "Offline", "login": "Přihlásit se" },
+  "news": { "title": "Nejnovější Zprávy", "readMore": "Číst Dále", "viewAll": "Zobrazit Všechny Zprávy" },
+  "ranking": { "title": "Žebříček", "pos": "Poz", "nameFamily": "Jméno / Rodina", "level": "Úroveň", "heroicLevel": "Hrdinská Úroveň" },
+  "footer": { "rights": "- Všechna práva vyhrazena.", "joinDiscord": "PŘIDEJTE SE NA DISCORD", "clickLink": "Otevřít Odkaz" }
+}

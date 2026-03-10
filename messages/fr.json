@@ -1,0 +1,43 @@
+{
+  "nav": {
+    "home": "Accueil",
+    "shop": "Boutique",
+    "wheel": "Roue",
+    "buyCoins": "Acheter des pièces",
+    "account": "Compte",
+    "download": "Télécharger",
+    "logIn": "Connexion",
+    "accountSettings": "Paramètres du compte",
+    "signUp": "S'inscrire",
+    "support": "Support",
+    "buyCoinsMenu": "Acheter des pièces"
+  },
+  "hero": {
+    "pcDownload": "TÉLÉCHARGER POUR PC"
+  },
+  "server": {
+    "title": "À propos du serveur",
+    "serverTime": "Heure du serveur",
+    "serverStatus": "Statut du serveur",
+    "online": "En ligne",
+    "offline": "Hors ligne",
+    "login": "Connexion"
+  },
+  "news": {
+    "title": "Dernières nouvelles",
+    "readMore": "Lire la suite",
+    "viewAll": "Voir toutes les nouvelles"
+  },
+  "ranking": {
+    "title": "Classement",
+    "pos": "Pos",
+    "nameFamily": "Nom / Famille",
+    "level": "Niveau",
+    "heroicLevel": "Niveau héroïque"
+  },
+  "footer": {
+    "rights": "- Tous droits réservés.",
+    "joinDiscord": "REJOINDRE DISCORD",
+    "clickLink": "Voir le lien"
+  }
+}

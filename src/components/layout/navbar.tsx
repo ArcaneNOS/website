@@ -1,0 +1,316 @@
+"use client";
+
+import { useEffect, useState, useSyncExternalStore } from "react";
+import Image from "next/image";
+import { useTranslations } from "next-intl";
+import { Menu } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { ArcaneButton } from "@/components/ui/arcane-button";
+import { LanguageSelector } from "@/components/layout/language-selector";
+import {
+  Sheet,
+  SheetTrigger,
+  SheetContent,
+  SheetHeader,
+  SheetTitle,
+  SheetDescription,
+} from "@/components/ui/sheet";
+import {
+  DropdownMenu,
+  DropdownMenuTrigger,
+  DropdownMenuContent,
+} from "@/components/ui/dropdown-menu";
+import {
+  imgLogo,
+  imgFacebookLogo,
+  imgTwitchLogo,
+  imgDiscordLogo,
+  imgVector,
+  imgEllipse3,
+  imgVector1,
+  imgFrame,
+  imgAccountDropdownBg,
+  imgAccountPolygon,
+  imgIconSettings,
+  imgIconSignup,
+  imgIconSupport,
+  imgIconCoins,
+  imgIconDownloadArrow,
+} from "@/lib/assets";
+
+const navLinkKeys = [
+  { key: "home" as const, href: "#" },
+  { key: "shop" as const, href: "#" },
+  { key: "wheel" as const, href: "#" },
+  { key: "buyCoins" as const, href: "#" },
+];
+
+function AccountButtonInner({ label }: { label: string }) {
+  return (
+    <div className="relative w-[136px] h-[33px] overflow-hidden cursor-pointer hover:opacity-80 transition-opacity">
+      <div className="absolute inset-0 flex items-center justify-center">
+        <Image src={imgVector} alt="" width={132} height={30} unoptimized className="w-full h-full" />
+      </div>
+      <span
+        className="absolute inset-0 flex items-center justify-center font-extrabold text-[16px] text-[#323d68]"
+      >
+        {label}
+      </span>
+      <div className="absolute bottom-[23%] left-[12%]">
+        <Image src={imgEllipse3} alt="" width={11} height={8} unoptimized />
+      </div>
+      <div className="absolute top-[33%] left-[11%]">
+        <Image src={imgVector1} alt="" width={11} height={11} unoptimized />
+      </div>
+      <div className="absolute top-[31%] right-[11%]">
+        <Image src={imgFrame} alt="" width={15} height={15} unoptimized />
+      </div>
+    </div>
+  );
+}
+
+function AccountMenuItems({ t, gap = "gap-[18px]" }: { t: (key: string) => string; gap?: string }) {
+  return (
+    <>
+      {/* Log In button */}
+      <div className="flex justify-center mb-5">
+        <a
+          href="#"
+          className="flex items-center justify-center w-[157px] h-[29px] bg-[#f0fdfe] border-2 border-[#37467f] rounded-xl hover:opacity-90 transition-opacity"
+        >
+          <span className="font-bold text-[14px] text-[#4a5b94]">
+            {t("logIn")}
+          </span>
+        </a>
+      </div>
+
+      {/* Top group */}
+      <div className={`flex flex-col ${gap} mb-5`}>
+        <a href="#" className="flex items-center gap-3 hover:opacity-80 transition-opacity">
+          <Image src={imgIconSettings} alt="" width={20} height={22} unoptimized className="shrink-0" />
+          <span className="font-semibold text-[14px] text-white whitespace-nowrap">
+            {t("accountSettings")}
+          </span>
+        </a>
+        <a href="#" className="flex items-center gap-3 hover:opacity-80 transition-opacity">
+          <Image src={imgIconSignup} alt="" width={20} height={18} unoptimized className="shrink-0" />
+          <span className="font-semibold text-[14px] text-white whitespace-nowrap">
+            {t("signUp")}
+          </span>
+        </a>
+        <a href="#" className="flex items-center gap-3 hover:opacity-80 transition-opacity">
+          <Image src={imgIconSupport} alt="" width={20} height={20} unoptimized className="shrink-0" />
+          <span className="font-semibold text-[14px] text-white whitespace-nowrap">
+            {t("support")}
+          </span>
+        </a>
+      </div>
+
+      {/* Separator */}
+      <div className="h-px bg-[rgba(255,255,255,0.2)] mb-5" />
+
+      {/* Bottom group */}
+      <div className={`flex flex-col ${gap}`}>
+        <a href="#" className="flex items-center gap-[17px] hover:opacity-80 transition-opacity">
+          <Image src={imgIconCoins} alt="" width={20} height={20} unoptimized className="shrink-0" />
+          <span className="font-semibold text-[14px] text-white whitespace-nowrap">
+            {t("buyCoinsMenu")}
+          </span>
+        </a>
+        <a href="#" className="flex items-center gap-[17px] hover:opacity-80 transition-opacity">
+          <Image src={imgIconDownloadArrow} alt="" width={14} height={18} unoptimized className="shrink-0 ml-[3px]" />
+          <span className="font-semibold text-[14px] text-white whitespace-nowrap">
+            {t("download")}
+          </span>
+        </a>
+      </div>
+    </>
+  );
+}
+
+function AccountDropdownContent({ t }: { t: (key: string) => string }) {
+  return (
+    <div className="relative w-[320px] overflow-hidden rounded-lg">
+      {/* Background image */}
+      <div className="absolute inset-0 pointer-events-none">
+        <Image
+          src={imgAccountDropdownBg}
+          alt=""
+          fill
+          unoptimized
+          className="object-cover"
+        />
+      </div>
+
+      {/* Polygon arrow */}
+      <div className="absolute -top-[10px] left-1/2 -translate-x-1/2 z-10">
+        <Image src={imgAccountPolygon} alt="" width={13} height={11} unoptimized />
+      </div>
+
+      <div className="relative flex flex-col py-5 px-5">
+        <AccountMenuItems t={t} />
+      </div>
+    </div>
+  );
+}
+
+const emptySubscribe = () => () => {};
+const getTrue = () => true;
+const getFalse = () => false;
+
+export function Navbar() {
+  const t = useTranslations("nav");
+  const [scrolled, setScrolled] = useState(false);
+  const mounted = useSyncExternalStore(emptySubscribe, getTrue, getFalse);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 10);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  return (
+    <nav className={`fixed top-0 left-0 right-0 z-50 transition-colors duration-300 ${scrolled ? "bg-[rgba(255,255,255,0.95)] shadow-md" : "bg-[rgba(255,255,255,0.3)]"}`}>
+      <div className="mx-auto flex h-[56px] xl:h-[75px] max-w-[1533px] items-center justify-between px-4 xl:px-8">
+        {/* Left: Logo + Links */}
+        <div className="flex items-center gap-14">
+          <Image
+            src={imgLogo}
+            alt="Arcane"
+            width={135}
+            height={35}
+            unoptimized
+            className="shrink-0"
+          />
+          <div className="hidden xl:flex items-center gap-14">
+            {navLinkKeys.map((link) => (
+              <Button
+                key={link.key}
+                variant="ghost"
+                className="font-semibold text-[16px] text-[#323d68] whitespace-nowrap hover:bg-transparent hover:opacity-80 transition-opacity p-0 h-auto rounded-none"
+                        nativeButton={false}
+                render={<a href={link.href} />}
+              >
+                {t(link.key)}
+              </Button>
+            ))}
+          </div>
+        </div>
+
+        {/* Right: Social + Account + Download (desktop only) */}
+        <div className="hidden xl:flex items-center gap-9">
+          <Button variant="ghost" nativeButton={false} className="p-0 h-auto hover:bg-transparent hover:opacity-80" render={<a href="#" aria-label="Facebook" />}>
+            <Image src={imgFacebookLogo} alt="" width={8} height={16} unoptimized />
+          </Button>
+          <Button variant="ghost" nativeButton={false} className="p-0 h-auto hover:bg-transparent hover:opacity-80" render={<a href="#" aria-label="Twitch" />}>
+            <Image src={imgTwitchLogo} alt="" width={16} height={17} unoptimized />
+          </Button>
+          <Button variant="ghost" nativeButton={false} className="p-0 h-auto hover:bg-transparent hover:opacity-80" render={<a href="#" aria-label="Discord" />}>
+            <Image src={imgDiscordLogo} alt="" width={19} height={15} unoptimized />
+          </Button>
+
+          <div className="w-px h-[19px] bg-white self-center" />
+
+          <LanguageSelector />
+
+          {/* Account Dropdown */}
+          {mounted ? (
+            <DropdownMenu>
+              <DropdownMenuTrigger className="outline-none">
+                <AccountButtonInner label={t("account")} />
+              </DropdownMenuTrigger>
+              <DropdownMenuContent
+                align="center"
+                sideOffset={12}
+                className="p-0 border-none bg-transparent shadow-none rounded-none w-auto"
+              >
+                <AccountDropdownContent t={t} />
+              </DropdownMenuContent>
+            </DropdownMenu>
+          ) : (
+            <AccountButtonInner label={t("account")} />
+          )}
+
+          <ArcaneButton variant="primary" size="default">
+            {t("download")}
+          </ArcaneButton>
+        </div>
+
+        {/* Mobile: Hamburger + Sheet */}
+        <div className="xl:hidden">
+          {mounted ? <Sheet>
+            <SheetTrigger
+              className="p-2 text-[#323d68] hover:opacity-80 transition-opacity"
+              aria-label="Open menu"
+            >
+              <Menu size={28} />
+            </SheetTrigger>
+            <SheetContent
+              side="right"
+              className="w-[300px] bg-[#0a1a3a] border-l-[#1a2d5a] p-0"
+            >
+              <SheetHeader className="px-6 pt-6 pb-2">
+                <SheetTitle className="sr-only">Menu</SheetTitle>
+                <SheetDescription className="sr-only">Navigation menu</SheetDescription>
+                <Image
+                  src={imgLogo}
+                  alt="Arcane"
+                  width={120}
+                  height={31}
+                  unoptimized
+                />
+              </SheetHeader>
+
+              {/* Nav links */}
+              <div className="flex flex-col px-6 mt-4">
+                {navLinkKeys.map((link) => (
+                  <a
+                    key={link.key}
+                    href={link.href}
+                    className="font-semibold text-[16px] text-white py-3 border-b border-[rgba(255,255,255,0.1)] hover:text-[#6bbcf3] transition-colors"
+                              >
+                    {t(link.key)}
+                  </a>
+                ))}
+              </div>
+
+              {/* Social Icons */}
+              <div className="flex items-center gap-6 px-6 mt-6">
+                <a href="#" aria-label="Facebook" className="hover:opacity-80 transition-opacity">
+                  <Image src={imgFacebookLogo} alt="" width={8} height={16} unoptimized />
+                </a>
+                <a href="#" aria-label="Twitch" className="hover:opacity-80 transition-opacity">
+                  <Image src={imgTwitchLogo} alt="" width={16} height={17} unoptimized />
+                </a>
+                <a href="#" aria-label="Discord" className="hover:opacity-80 transition-opacity">
+                  <Image src={imgDiscordLogo} alt="" width={19} height={15} unoptimized />
+                </a>
+              </div>
+
+              {/* Language Selector */}
+              <div className="px-6 mt-4">
+                <LanguageSelector />
+              </div>
+
+              {/* Separator */}
+              <div className="mx-6 my-5 h-px bg-[rgba(255,255,255,0.15)]" />
+
+              {/* Account section — reuse shared menu items */}
+              <div className="px-6 flex flex-col pb-6">
+                <AccountMenuItems t={t} gap="gap-4" />
+              </div>
+            </SheetContent>
+          </Sheet> : (
+            <button
+              className="p-2 text-[#323d68] hover:opacity-80 transition-opacity"
+              aria-label="Open menu"
+            >
+              <Menu size={28} />
+            </button>
+          )}
+        </div>
+      </div>
+    </nav>
+  );
+}

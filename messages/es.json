@@ -1,0 +1,37 @@
+{
+  "nav": {
+    "home": "Inicio",
+    "shop": "Tienda",
+    "wheel": "Ruleta",
+    "buyCoins": "Comprar Monedas",
+    "account": "Cuenta",
+    "download": "Descargar",
+    "logIn": "Iniciar Sesión",
+    "accountSettings": "Configuración de Cuenta",
+    "signUp": "Registrarse",
+    "support": "Soporte",
+    "buyCoinsMenu": "Comprar Monedas"
+  },
+  "hero": { "pcDownload": "DESCARGAR PARA PC" },
+  "server": {
+    "title": "Sobre el Servidor",
+    "serverTime": "Hora del Servidor",
+    "serverStatus": "Estado del Servidor",
+    "online": "En línea",
+    "offline": "Desconectado",
+    "login": "Iniciar Sesión"
+  },
+  "news": {
+    "title": "Últimas Noticias",
+    "readMore": "Leer Más",
+    "viewAll": "Ver Todas las Noticias"
+  },
+  "ranking": {
+    "title": "Clasificación",
+    "pos": "Pos",
+    "nameFamily": "Nombre / Familia",
+    "level": "Nivel",
+    "heroicLevel": "Nivel Heroico"
+  },
+  "footer": { "rights": "- Todos los derechos reservados.", "joinDiscord": "ÚNETE A DISCORD", "clickLink": "Ver Enlace" }
+}

@@ -1,0 +1,37 @@
+{
+  "nav": {
+    "home": "Главная",
+    "shop": "Магазин",
+    "wheel": "Колесо",
+    "buyCoins": "Купить Монеты",
+    "account": "Аккаунт",
+    "download": "Скачать",
+    "logIn": "Войти",
+    "accountSettings": "Настройки Аккаунта",
+    "signUp": "Регистрация",
+    "support": "Поддержка",
+    "buyCoinsMenu": "Купить Монеты"
+  },
+  "hero": { "pcDownload": "СКАЧАТЬ ДЛЯ ПК" },
+  "server": {
+    "title": "О Сервере",
+    "serverTime": "Время Сервера",
+    "serverStatus": "Статус Сервера",
+    "online": "Онлайн",
+    "offline": "Офлайн",
+    "login": "Войти"
+  },
+  "news": {
+    "title": "Последние Новости",
+    "readMore": "Читать Далее",
+    "viewAll": "Все Новости"
+  },
+  "ranking": {
+    "title": "Рейтинг",
+    "pos": "Поз",
+    "nameFamily": "Имя / Семья",
+    "level": "Уровень",
+    "heroicLevel": "Героический Уровень"
+  },
+  "footer": { "rights": "- Все права защищены.", "joinDiscord": "ПРИСОЕДИНИТЬСЯ К DISCORD", "clickLink": "Перейти" }
+}

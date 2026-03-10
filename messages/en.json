@@ -1,0 +1,43 @@
+{
+  "nav": {
+    "home": "Home",
+    "shop": "Shop",
+    "wheel": "Wheel",
+    "buyCoins": "Buy Coins",
+    "account": "Account",
+    "download": "Download",
+    "logIn": "Log In",
+    "accountSettings": "Account Settings",
+    "signUp": "Sign Up",
+    "support": "Support",
+    "buyCoinsMenu": "Buy Coins"
+  },
+  "hero": {
+    "pcDownload": "PC DOWNLOAD"
+  },
+  "server": {
+    "title": "About Server",
+    "serverTime": "Server Time",
+    "serverStatus": "Server Status",
+    "online": "Online",
+    "offline": "Offline",
+    "login": "Login"
+  },
+  "news": {
+    "title": "Latest News",
+    "readMore": "Read More",
+    "viewAll": "View All News"
+  },
+  "ranking": {
+    "title": "Ranking",
+    "pos": "Pos",
+    "nameFamily": "Name / Family",
+    "level": "Level",
+    "heroicLevel": "Heroic Level"
+  },
+  "footer": {
+    "rights": "- All rights reserved.",
+    "joinDiscord": "JOIN OUR DISCORD",
+    "clickLink": "Click Link"
+  }
+}

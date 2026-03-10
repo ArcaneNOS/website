@@ -1,0 +1,37 @@
+{
+  "nav": {
+    "home": "Strona Główna",
+    "shop": "Sklep",
+    "wheel": "Koło Fortuny",
+    "buyCoins": "Kup Monety",
+    "account": "Konto",
+    "download": "Pobierz",
+    "logIn": "Zaloguj się",
+    "accountSettings": "Ustawienia Konta",
+    "signUp": "Zarejestruj się",
+    "support": "Wsparcie",
+    "buyCoinsMenu": "Kup Monety"
+  },
+  "hero": { "pcDownload": "POBIERZ NA PC" },
+  "server": {
+    "title": "O Serwerze",
+    "serverTime": "Czas Serwera",
+    "serverStatus": "Status Serwera",
+    "online": "Online",
+    "offline": "Offline",
+    "login": "Zaloguj się"
+  },
+  "news": {
+    "title": "Najnowsze Wiadomości",
+    "readMore": "Czytaj Więcej",
+    "viewAll": "Zobacz Wszystkie Wiadomości"
+  },
+  "ranking": {
+    "title": "Ranking",
+    "pos": "Poz",
+    "nameFamily": "Imię / Rodzina",
+    "level": "Poziom",
+    "heroicLevel": "Poziom Heroiczny"
+  },
+  "footer": { "rights": "- Wszelkie prawa zastrzeżone.", "joinDiscord": "DOŁĄCZ DO DISCORDA", "clickLink": "Otwórz Link" }
+}
