@@ -67,6 +67,9 @@ export const imgAdminBgWhite = "/assets/admin-bg-white.png";
 export const imgAdminBtnDark = "/assets/admin-btn-dark.svg";
 export const imgAdminBtnLight = "/assets/admin-btn-light.svg";
 
+// Wheel page
+export const imgWheelArrowLeft = "/assets/wheel/wheel-arrow-left.png";
+
 // Footer partner icons
 export const imgDiscordIcon = "/assets/discord-footer.png";
 export const imgIcon2 = "/assets/elitepvpers.png";

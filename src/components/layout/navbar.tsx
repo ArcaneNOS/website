@@ -43,7 +43,7 @@ import { useAuth } from "@/components/providers/auth-provider";
 const navLinkKeys = [
   { key: "home" as const, href: "#" },
   { key: "shop" as const, href: "#" },
-  { key: "wheel" as const, href: "#" },
+  { key: "wheel" as const, href: "/wheel" },
   { key: "buyCoins" as const, href: "#" },
 ];
 

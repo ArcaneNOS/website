@@ -50,5 +50,31 @@
     "emailChangeSuccess": "E-mailová adresa úspěšně změněna!",
     "passwordChangeSuccess": "Heslo úspěšně změněno!"
   },
+  "wheel": {
+    "title": "Kolo Štěstí",
+    "subtitle": "Zatočte kolem a vyhrajte odměny",
+    "selectCharacter": "Vybrat postavu",
+    "selectCharacterDesc": "Zvolte postavu pro přijímání cen",
+    "rewards": "Odměny",
+    "rewardsDesc": "Vyberte požadovanou odměnu jackpotu",
+    "jackpotReward": "Odměny Jackpotu",
+    "jackpotRewardDesc": "Toto jsou možné jackpotové ceny, které můžete vyhrát",
+    "spinsLeft": "Cena: {cost} Mincí | Zbývá {remaining} zatočení",
+    "spinsLeftText": "Ještě {count} zatočení do garantovaného jackpotu!",
+    "start": "START",
+    "howItWorks": "Jak to funguje",
+    "howItWorksSubtitle": "Naučte se základy před zatočením",
+    "howItWorksBody": "Použijte Lístky na Kolo Štěstí nebo Mince k zatočení kolem a výhře úžasných cen! Každé zatočení má šanci vyhrát Mince, Zlato, Předměty nebo dokonce Jackpot. Vyberte svou postavu, která obdrží ceny, zvolte požadovanou odměnu jackpotu a stiskněte START!",
+    "jackpotGuaranteed": "Jackpot je garantován každých {count} zatočení!",
+    "insufficientCoins": "Nedostatek mincí na zatočení",
+    "noCharacterSelected": "Nejprve vyberte postavu",
+    "noJackpotSelected": "Nejprve vyberte odměnu jackpotu",
+    "spinError": "Při zatáčení došlo k chybě",
+    "youWon": "Vyhráli jste!",
+    "jackpotWon": "JACKPOT!",
+    "freeSpinAvailable": "Zatočení zdarma k dispozici!",
+    "useFreeSpin": "Použít zatočení zdarma",
+    "level": "Úr."
+  },
   "footer": { "rights": "- Všechna práva vyhrazena.", "joinDiscord": "PŘIDEJTE SE NA DISCORD", "clickLink": "Otevřít Odkaz" }
 }

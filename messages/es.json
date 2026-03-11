@@ -80,5 +80,31 @@
     "emailChangeSuccess": "¡Correo electrónico cambiado exitosamente!",
     "passwordChangeSuccess": "¡Contraseña cambiada exitosamente!"
   },
+  "wheel": {
+    "title": "Ruleta de la Fortuna",
+    "subtitle": "Gira la ruleta para ganar recompensas",
+    "selectCharacter": "Seleccionar Personaje",
+    "selectCharacterDesc": "Elige un personaje para recibir los premios",
+    "rewards": "Recompensas",
+    "rewardsDesc": "Selecciona tu recompensa de jackpot deseada",
+    "jackpotReward": "Premios Jackpot",
+    "jackpotRewardDesc": "Estos son los posibles premios jackpot que puedes ganar",
+    "spinsLeft": "Costo: {cost} Monedas | {remaining} giros restantes",
+    "spinsLeftText": "¡Quedan {count} giros para el jackpot garantizado!",
+    "start": "GIRAR",
+    "howItWorks": "Cómo funciona",
+    "howItWorksSubtitle": "Aprende lo básico antes de girar",
+    "howItWorksBody": "¡Usa Tickets de Ruleta de la Fortuna o Monedas para girar la ruleta y ganar premios increíbles! Cada giro tiene la oportunidad de ganar Monedas, Oro, Objetos o incluso el Jackpot. Selecciona tu personaje que recibirá los premios, elige tu recompensa de jackpot deseada y presiona GIRAR!",
+    "jackpotGuaranteed": "¡Un jackpot está garantizado cada {count} giros!",
+    "insufficientCoins": "Monedas insuficientes para girar",
+    "noCharacterSelected": "Por favor selecciona un personaje primero",
+    "noJackpotSelected": "Por favor selecciona una recompensa de jackpot primero",
+    "spinError": "Ocurrió un error al girar",
+    "youWon": "¡Ganaste!",
+    "jackpotWon": "¡JACKPOT!",
+    "freeSpinAvailable": "¡Giro gratuito disponible!",
+    "useFreeSpin": "Usar giro gratuito",
+    "level": "Nv."
+  },
   "footer": { "rights": "- Todos los derechos reservados.", "joinDiscord": "ÚNETE A DISCORD", "clickLink": "Ver Enlace" }
 }

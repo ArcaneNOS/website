@@ -50,5 +50,31 @@
     "emailChangeSuccess": "E-Mail-Adresse erfolgreich geändert!",
     "passwordChangeSuccess": "Passwort erfolgreich geändert!"
   },
+  "wheel": {
+    "title": "Glücksrad",
+    "subtitle": "Drehe das Rad, um Belohnungen zu gewinnen",
+    "selectCharacter": "Charakter auswählen",
+    "selectCharacterDesc": "Wähle einen Charakter, der die Preise erhält",
+    "rewards": "Belohnungen",
+    "rewardsDesc": "Wähle deine gewünschte Jackpot-Belohnung",
+    "jackpotReward": "Jackpot-Belohnungen",
+    "jackpotRewardDesc": "Dies sind die möglichen Jackpot-Preise, die du gewinnen kannst",
+    "spinsLeft": "Kosten: {cost} Münzen | {remaining} Drehungen übrig",
+    "spinsLeftText": "Noch {count} Drehungen bis zum garantierten Jackpot!",
+    "start": "START",
+    "howItWorks": "So funktioniert es",
+    "howItWorksSubtitle": "Lerne die Grundlagen, bevor du drehst",
+    "howItWorksBody": "Verwende Glücksrad-Tickets oder Münzen, um das Rad zu drehen und tolle Preise zu gewinnen! Jede Drehung hat die Chance auf Münzen, Gold, Gegenstände oder sogar den Jackpot. Wähle deinen Charakter, der die Preise erhält, wähle deine gewünschte Jackpot-Belohnung und drücke START!",
+    "jackpotGuaranteed": "Ein Jackpot ist alle {count} Drehungen garantiert!",
+    "insufficientCoins": "Nicht genügend Münzen zum Drehen",
+    "noCharacterSelected": "Bitte wähle zuerst einen Charakter aus",
+    "noJackpotSelected": "Bitte wähle zuerst eine Jackpot-Belohnung aus",
+    "spinError": "Beim Drehen ist ein Fehler aufgetreten",
+    "youWon": "Du hast gewonnen!",
+    "jackpotWon": "JACKPOT!",
+    "freeSpinAvailable": "Kostenlose Drehung verfügbar!",
+    "useFreeSpin": "Kostenlose Drehung nutzen",
+    "level": "Lv."
+  },
   "footer": { "rights": "- Alle Rechte vorbehalten.", "joinDiscord": "DISCORD BEITRETEN", "clickLink": "Link Öffnen" }
 }
