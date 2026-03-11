@@ -13,8 +13,7 @@ import { ArcaneButton } from "@/components/ui/arcane-button";
 import { Input } from "@/components/ui/input";
 import { Field, FieldError } from "@/components/ui/field";
 import { useAuth } from "@/components/providers/auth-provider";
-
-const inputClassName = "w-full h-[48px] px-4 rounded-xl border-2 border-[#c8d3e8] bg-[#e8edf7] text-[#2e3a6b] text-[14px] font-semibold placeholder:text-[#2e3a6b]/50 focus:outline-none focus:border-[#6bbcf3] transition-colors";
+import { inputClassName } from "@/lib/utils";
 
 const registerSchema = z.object({
   username: z.string().min(3, "Username must be at least 3 characters"),

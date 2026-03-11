@@ -61,6 +61,27 @@
     "subtitle": "Complétez la configuration de votre compte pour continuer",
     "keepLoggedIn": "Rester connecté sur cet appareil"
   },
+  "accountSettings": {
+    "title": "Paramètres du compte",
+    "subtitle": "Gérez vos informations personnelles et vos paramètres de sécurité",
+    "personalInfo": "Informations personnelles",
+    "username": "Nom d'utilisateur",
+    "mobileNumber": "Numéro de téléphone",
+    "emailAddress": "Adresse e-mail",
+    "emailDescription": "Entrez votre nouvelle adresse e-mail et votre mot de passe actuel pour confirmer le changement.",
+    "emailPlaceholder": "Nouvelle adresse e-mail",
+    "passwordPlaceholder": "Votre mot de passe",
+    "change": "Modifier",
+    "comingSoon": "Bientôt disponible",
+    "notSet": "Non défini",
+    "password": "Mot de passe",
+    "newPassword": "Nouveau mot de passe",
+    "newPasswordDescription": "Le mot de passe doit contenir au moins 8 caractères.",
+    "confirmNewPassword": "Confirmer le nouveau mot de passe",
+    "savePassword": "Enregistrer le mot de passe",
+    "emailChangeSuccess": "Adresse e-mail modifiée avec succès !",
+    "passwordChangeSuccess": "Mot de passe modifié avec succès !"
+  },
   "footer": {
     "rights": "- Tous droits réservés.",
     "joinDiscord": "REJOINDRE DISCORD",

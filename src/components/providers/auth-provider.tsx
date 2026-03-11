@@ -14,6 +14,7 @@ interface AuthContextType {
   login: (username: string, password: string, captchaToken?: string) => Promise<AuthResult>;
   register: (username: string, email: string, password: string, captchaToken?: string) => Promise<AuthResult>;
   logout: () => Promise<void>;
+  refreshUser: () => Promise<void>;
 }
 
 const AuthContext = createContext<AuthContextType | null>(null);
@@ -45,7 +46,12 @@ export function AuthProvider({
     setUser(null);
   }, []);
 
-  const value = useMemo(() => ({ user, login, register, logout }), [user, login, register, logout]);
+  const refreshUser = useCallback(async () => {
+    const res = await authService.getMe();
+    setUser(res.user);
+  }, []);
+
+  const value = useMemo(() => ({ user, login, register, logout, refreshUser }), [user, login, register, logout, refreshUser]);
 
   return (
     <AuthContext value={value}>

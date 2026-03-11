@@ -29,5 +29,26 @@
     "subtitle": "Dokončete nastavení účtu pro pokračování",
     "keepLoggedIn": "Zůstat přihlášen na tomto zařízení"
   },
+  "accountSettings": {
+    "title": "Nastavení účtu",
+    "subtitle": "Spravujte své osobní údaje a nastavení zabezpečení",
+    "personalInfo": "Osobní údaje",
+    "username": "Uživatelské jméno",
+    "mobileNumber": "Telefonní číslo",
+    "emailAddress": "E-mailová adresa",
+    "emailDescription": "Zadejte novou e-mailovou adresu a aktuální heslo pro potvrzení změny.",
+    "emailPlaceholder": "Nová e-mailová adresa",
+    "passwordPlaceholder": "Vaše heslo",
+    "change": "Změnit",
+    "comingSoon": "Již brzy",
+    "notSet": "Nenastaveno",
+    "password": "Heslo",
+    "newPassword": "Nové heslo",
+    "newPasswordDescription": "Heslo musí mít alespoň 8 znaků.",
+    "confirmNewPassword": "Potvrďte nové heslo",
+    "savePassword": "Uložit heslo",
+    "emailChangeSuccess": "E-mailová adresa úspěšně změněna!",
+    "passwordChangeSuccess": "Heslo úspěšně změněno!"
+  },
   "footer": { "rights": "- Všechna práva vyhrazena.", "joinDiscord": "PŘIDEJTE SE NA DISCORD", "clickLink": "Otevřít Odkaz" }
 }

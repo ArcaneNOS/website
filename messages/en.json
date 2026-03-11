@@ -61,6 +61,27 @@
     "subtitle": "Complete your account setup to continue",
     "keepLoggedIn": "Keep me logged in on this device"
   },
+  "accountSettings": {
+    "title": "Account Settings",
+    "subtitle": "Manage your personal information and security settings",
+    "personalInfo": "Personal Information",
+    "username": "Username",
+    "mobileNumber": "Mobile Number",
+    "emailAddress": "Email Address",
+    "emailDescription": "Enter your new email address and your current password to confirm the change.",
+    "emailPlaceholder": "New email address",
+    "passwordPlaceholder": "Your password",
+    "change": "Change",
+    "comingSoon": "Coming soon",
+    "notSet": "Not set",
+    "password": "Password",
+    "newPassword": "New Password",
+    "newPasswordDescription": "Password must be at least 8 characters long.",
+    "confirmNewPassword": "Confirm New Password",
+    "savePassword": "Save password",
+    "emailChangeSuccess": "Email changed successfully!",
+    "passwordChangeSuccess": "Password changed successfully!"
+  },
   "footer": {
     "rights": "- All rights reserved.",
     "joinDiscord": "JOIN OUR DISCORD",

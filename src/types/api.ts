@@ -94,3 +94,15 @@ export interface RegisterRequest {
   password: string;
   captchaToken?: string;
 }
+
+// User settings
+export interface ChangeEmailResponse {
+  success: boolean;
+  email?: string;
+  error?: string;
+}
+
+export interface ChangePasswordResponse {
+  success: boolean;
+  error?: string;
+}

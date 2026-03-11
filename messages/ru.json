@@ -59,5 +59,26 @@
     "subtitle": "Завершите настройку аккаунта, чтобы продолжить",
     "keepLoggedIn": "Оставаться в системе на этом устройстве"
   },
+  "accountSettings": {
+    "title": "Настройки аккаунта",
+    "subtitle": "Управляйте личной информацией и настройками безопасности",
+    "personalInfo": "Личная информация",
+    "username": "Имя пользователя",
+    "mobileNumber": "Номер телефона",
+    "emailAddress": "Адрес электронной почты",
+    "emailDescription": "Введите новый адрес электронной почты и текущий пароль для подтверждения изменения.",
+    "emailPlaceholder": "Новый адрес электронной почты",
+    "passwordPlaceholder": "Ваш пароль",
+    "change": "Изменить",
+    "comingSoon": "Скоро",
+    "notSet": "Не задано",
+    "password": "Пароль",
+    "newPassword": "Новый пароль",
+    "newPasswordDescription": "Пароль должен содержать не менее 8 символов.",
+    "confirmNewPassword": "Подтвердите новый пароль",
+    "savePassword": "Сохранить пароль",
+    "emailChangeSuccess": "Адрес электронной почты успешно изменён!",
+    "passwordChangeSuccess": "Пароль успешно изменён!"
+  },
   "footer": { "rights": "- Все права защищены.", "joinDiscord": "ПРИСОЕДИНИТЬСЯ К DISCORD", "clickLink": "Перейти" }
 }

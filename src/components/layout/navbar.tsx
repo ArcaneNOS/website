@@ -91,12 +91,12 @@ function AccountMenuItems({ t, gap = "gap-[18px]" }: { t: (key: string) => strin
 
         {/* Top group */}
         <div className={`flex flex-col ${gap} mb-5`}>
-          <a href="#" className="flex items-center gap-3 hover:opacity-80 transition-opacity">
+          <Link href="/account-settings" className="flex items-center gap-3 hover:opacity-80 transition-opacity">
             <Image src={imgIconSettings} alt="" width={20} height={22} unoptimized className="shrink-0" />
             <span className="font-semibold text-[14px] text-white whitespace-nowrap">
               {t("accountSettings")}
             </span>
-          </a>
+          </Link>
           <a href="#" className="flex items-center gap-3 hover:opacity-80 transition-opacity">
             <Image src={imgIconSupport} alt="" width={20} height={20} unoptimized className="shrink-0" />
             <span className="font-semibold text-[14px] text-white whitespace-nowrap">
@@ -158,12 +158,12 @@ function AccountMenuItems({ t, gap = "gap-[18px]" }: { t: (key: string) => strin
 
       {/* Top group */}
       <div className={`flex flex-col ${gap} mb-5`}>
-        <a href="#" className="flex items-center gap-3 hover:opacity-80 transition-opacity">
+        <Link href="/account-settings" className="flex items-center gap-3 hover:opacity-80 transition-opacity">
           <Image src={imgIconSettings} alt="" width={20} height={22} unoptimized className="shrink-0" />
           <span className="font-semibold text-[14px] text-white whitespace-nowrap">
             {t("accountSettings")}
           </span>
-        </a>
+        </Link>
         <Link href="/register" className="flex items-center gap-3 hover:opacity-80 transition-opacity">
           <Image src={imgIconSignup} alt="" width={20} height={18} unoptimized className="shrink-0" />
           <span className="font-semibold text-[14px] text-white whitespace-nowrap">

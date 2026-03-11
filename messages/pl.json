@@ -59,5 +59,26 @@
     "subtitle": "Dokończ konfigurację konta, aby kontynuować",
     "keepLoggedIn": "Nie wylogowuj mnie na tym urządzeniu"
   },
+  "accountSettings": {
+    "title": "Ustawienia Konta",
+    "subtitle": "Zarządzaj swoimi danymi osobowymi i ustawieniami bezpieczeństwa",
+    "personalInfo": "Dane Osobowe",
+    "username": "Nazwa użytkownika",
+    "mobileNumber": "Numer telefonu",
+    "emailAddress": "Adres e-mail",
+    "emailDescription": "Wprowadź nowy adres e-mail i aktualne hasło, aby potwierdzić zmianę.",
+    "emailPlaceholder": "Nowy adres e-mail",
+    "passwordPlaceholder": "Twoje hasło",
+    "change": "Zmień",
+    "comingSoon": "Wkrótce",
+    "notSet": "Nie ustawiono",
+    "password": "Hasło",
+    "newPassword": "Nowe hasło",
+    "newPasswordDescription": "Hasło musi mieć co najmniej 8 znaków.",
+    "confirmNewPassword": "Potwierdź nowe hasło",
+    "savePassword": "Zapisz hasło",
+    "emailChangeSuccess": "Adres e-mail zmieniony pomyślnie!",
+    "passwordChangeSuccess": "Hasło zmienione pomyślnie!"
+  },
   "footer": { "rights": "- Wszelkie prawa zastrzeżone.", "joinDiscord": "DOŁĄCZ DO DISCORDA", "clickLink": "Otwórz Link" }
 }
