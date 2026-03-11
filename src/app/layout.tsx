@@ -6,7 +6,7 @@ import { getLocale, getMessages } from "next-intl/server";
 import "./globals.css";
 import { cn } from "@/lib/utils";
 import { AuthProvider } from "@/components/providers/auth-provider";
-import { AUTH_COOKIE_NAME, AUTH_TIMEOUT_MS, DEV_FAKE_USER } from "@/lib/auth";
+import { AUTH_COOKIE_NAME, AUTH_TIMEOUT_MS } from "@/lib/auth";
 import type { User } from "@/types/api";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-sans" });
@@ -41,11 +41,6 @@ async function getInitialUser(): Promise<User | null> {
     if (!res.ok) return null;
     return await res.json();
   } catch {
-    // Dev fallback: return fake user when backend is unavailable
-    if (process.env.NODE_ENV === "development") {
-      return DEV_FAKE_USER;
-    }
-    return null;
   }
 }
 

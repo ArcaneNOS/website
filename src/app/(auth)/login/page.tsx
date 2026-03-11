@@ -1,12 +1,13 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useRef } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { useForm, Controller } from "react-hook-form";
 import { standardSchemaResolver } from "@hookform/resolvers/standard-schema";
 import { z } from "zod";
+import { Turnstile, type TurnstileInstance } from "@marsidev/react-turnstile";
 import { AuthCard } from "@/components/auth/auth-card";
 import { SocialIcon } from "@/components/auth/social-icon";
 import { ArcaneButton } from "@/components/ui/arcane-button";
@@ -14,6 +15,8 @@ import { Input } from "@/components/ui/input";
 import { Field, FieldError } from "@/components/ui/field";
 import { useAuth } from "@/components/providers/auth-provider";
 import { inputClassName } from "@/lib/utils";
+
+const TURNSTILE_SITE_KEY = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY || "1x00000000000000000000AA";
 
 const loginSchema = z.object({
   username: z.string().min(1, "Username is required"),
@@ -28,6 +31,8 @@ export default function LoginPage() {
   const router = useRouter();
   const { login } = useAuth();
   const [serverError, setServerError] = useState<string | null>(null);
+  const [captchaToken, setCaptchaToken] = useState<string | null>(null);
+  const turnstileRef = useRef<TurnstileInstance>(null);
 
   const form = useForm<LoginFormData>({
     resolver: standardSchemaResolver(loginSchema),
@@ -41,15 +46,22 @@ export default function LoginPage() {
   async function onSubmit(data: LoginFormData) {
     setServerError(null);
 
+    if (!captchaToken) {
+      setServerError("Please complete the captcha");
+      return;
+    }
+
     try {
-      const result = await login(data.username, data.password);
+      const result = await login(data.username, data.password, captchaToken);
       if (result.success) {
         router.push("/dashboard");
       } else {
         setServerError(result.error || "Login failed");
+        turnstileRef.current?.reset();
       }
     } catch {
       setServerError("An unexpected error occurred");
+      turnstileRef.current?.reset();
     }
   }
 
@@ -137,8 +149,19 @@ export default function LoginPage() {
           )}
         />
 
+        {/* Captcha */}
+        <div className="mb-4">
+          <Turnstile
+            ref={turnstileRef}
+            siteKey={TURNSTILE_SITE_KEY}
+            onSuccess={setCaptchaToken}
+            onExpire={() => setCaptchaToken(null)}
+            options={{ theme: "light", size: "normal" }}
+          />
+        </div>
+
         {/* Login button */}
-        <ArcaneButton type="submit" variant="primary" size="login" disabled={form.formState.isSubmitting}>
+        <ArcaneButton type="submit" variant="primary" size="login" disabled={form.formState.isSubmitting || !captchaToken}>
           {form.formState.isSubmitting ? "..." : t("loginButton")}
         </ArcaneButton>
 

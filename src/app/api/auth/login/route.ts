@@ -1,6 +1,10 @@
 import { cookies } from "next/headers";
 import { NextResponse } from "next/server";
-import { AUTH_COOKIE_NAME, AUTH_COOKIE_MAX_AGE, AUTH_TIMEOUT_MS, DEV_FAKE_USER } from "@/lib/auth";
+import {
+  AUTH_COOKIE_NAME,
+  AUTH_COOKIE_MAX_AGE,
+  AUTH_TIMEOUT_MS,
+} from "@/lib/auth";
 
 const API_URL = process.env.API_URL || "http://localhost:5000";
 
@@ -51,23 +55,6 @@ export async function POST(request: Request) {
       error: null,
     });
   } catch {
-    // Dev fallback: fake login when backend is unavailable
-    if (process.env.NODE_ENV === "development") {
-      const cookieStore = await cookies();
-      cookieStore.set(AUTH_COOKIE_NAME, "dev-fake-token", {
-        httpOnly: true,
-        secure: false,
-        sameSite: "lax",
-        maxAge: AUTH_COOKIE_MAX_AGE,
-        path: "/",
-      });
-      return NextResponse.json({
-        success: true,
-        user: { ...DEV_FAKE_USER, accountName: body.username || DEV_FAKE_USER.accountName },
-        error: null,
-      });
-    }
-
     return NextResponse.json(
       { success: false, user: null, error: "Internal server error" },
       { status: 500 },
