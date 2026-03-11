@@ -1,8 +1,28 @@
 {
-  "nav": { "home": "Startseite", "shop": "Shop", "wheel": "Glücksrad", "buyCoins": "Münzen Kaufen", "account": "Konto", "download": "Herunterladen", "logIn": "Anmelden", "accountSettings": "Kontoeinstellungen", "signUp": "Registrieren", "support": "Support", "buyCoinsMenu": "Münzen Kaufen" },
+  "nav": { "home": "Startseite", "shop": "Shop", "wheel": "Glücksrad", "buyCoins": "Münzen Kaufen", "account": "Konto", "download": "Herunterladen", "logIn": "Anmelden", "accountSettings": "Kontoeinstellungen", "signUp": "Registrieren", "support": "Support", "buyCoinsMenu": "Münzen Kaufen", "logOut": "Abmelden" },
   "hero": { "pcDownload": "PC-DOWNLOAD" },
   "server": { "title": "Über den Server", "serverTime": "Serverzeit", "serverStatus": "Serverstatus", "online": "Online", "offline": "Offline", "login": "Anmelden" },
   "news": { "title": "Neueste Nachrichten", "readMore": "Weiterlesen", "viewAll": "Alle Nachrichten Anzeigen" },
   "ranking": { "title": "Rangliste", "pos": "Pos", "nameFamily": "Name / Familie", "level": "Stufe", "heroicLevel": "Heldenstufe" },
+  "auth": {
+    "signInTitle": "Anmelden",
+    "signUpTitle": "Registrieren",
+    "usernameEmail": "Benutzername / E-Mail",
+    "password": "Passwort",
+    "rememberMe": "Angemeldet bleiben",
+    "loginButton": "ANMELDEN",
+    "registerButton": "REGISTRIEREN",
+    "noAccount": "Noch kein Konto?",
+    "signUpLink": "Registrieren",
+    "noAccountSuffix": "jetzt erstellen.",
+    "cantSignIn": "Anmeldung nicht möglich?",
+    "hasAccount": "Bereits ein Konto?",
+    "logInLink": "Anmelden",
+    "cantSignUp": "Registrierung nicht möglich?",
+    "agreeTerms": "Ich habe die",
+    "termsOfService": "Nutzungsbedingungen",
+    "and": "und",
+    "privacyPolicy": "Datenschutzrichtlinie"
+  },
   "footer": { "rights": "- Alle Rechte vorbehalten.", "joinDiscord": "DISCORD BEITRETEN", "clickLink": "Link Öffnen" }
 }

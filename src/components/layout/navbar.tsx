@@ -2,6 +2,7 @@
 
 import { useEffect, useState, useSyncExternalStore } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { useTranslations } from "next-intl";
 import { Menu } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -37,6 +38,7 @@ import {
   imgIconCoins,
   imgIconDownloadArrow,
 } from "@/lib/assets";
+import { useAuth } from "@/components/providers/auth-provider";
 
 const navLinkKeys = [
   { key: "home" as const, href: "#" },
@@ -70,18 +72,88 @@ function AccountButtonInner({ label }: { label: string }) {
 }
 
 function AccountMenuItems({ t, gap = "gap-[18px]" }: { t: (key: string) => string; gap?: string }) {
+  const { user, logout } = useAuth();
+
+  if (user) {
+    // Logged-in state
+    return (
+      <>
+        {/* User info */}
+        <div className="flex items-center gap-3 mb-5">
+          <div className="flex flex-col">
+            <span className="font-bold text-[14px] text-white">{user.accountName}</span>
+            <div className="flex items-center gap-1">
+              <Image src={imgIconCoins} alt="" width={14} height={14} unoptimized />
+              <span className="font-semibold text-[12px] text-[#fecc08]">{user.coins}</span>
+            </div>
+          </div>
+        </div>
+
+        {/* Top group */}
+        <div className={`flex flex-col ${gap} mb-5`}>
+          <a href="#" className="flex items-center gap-3 hover:opacity-80 transition-opacity">
+            <Image src={imgIconSettings} alt="" width={20} height={22} unoptimized className="shrink-0" />
+            <span className="font-semibold text-[14px] text-white whitespace-nowrap">
+              {t("accountSettings")}
+            </span>
+          </a>
+          <a href="#" className="flex items-center gap-3 hover:opacity-80 transition-opacity">
+            <Image src={imgIconSupport} alt="" width={20} height={20} unoptimized className="shrink-0" />
+            <span className="font-semibold text-[14px] text-white whitespace-nowrap">
+              {t("support")}
+            </span>
+          </a>
+        </div>
+
+        {/* Separator */}
+        <div className="h-px bg-[rgba(255,255,255,0.2)] mb-5" />
+
+        {/* Bottom group */}
+        <div className={`flex flex-col ${gap}`}>
+          <a href="#" className="flex items-center gap-[17px] hover:opacity-80 transition-opacity">
+            <Image src={imgIconCoins} alt="" width={20} height={20} unoptimized className="shrink-0" />
+            <span className="font-semibold text-[14px] text-white whitespace-nowrap">
+              {t("buyCoinsMenu")}
+            </span>
+          </a>
+          <a href="#" className="flex items-center gap-[17px] hover:opacity-80 transition-opacity">
+            <Image src={imgIconDownloadArrow} alt="" width={14} height={18} unoptimized className="shrink-0 ml-[3px]" />
+            <span className="font-semibold text-[14px] text-white whitespace-nowrap">
+              {t("download")}
+            </span>
+          </a>
+        </div>
+
+        {/* Separator */}
+        <div className="h-px bg-[rgba(255,255,255,0.2)] my-5" />
+
+        {/* Log Out */}
+        <button
+          onClick={() => logout()}
+          className="flex items-center gap-3 hover:opacity-80 transition-opacity cursor-pointer"
+        >
+          <Image src={imgIconSignup} alt="" width={20} height={18} unoptimized className="shrink-0" />
+          <span className="font-semibold text-[14px] text-white whitespace-nowrap">
+            {t("logOut")}
+          </span>
+        </button>
+      </>
+    );
+  }
+
+  // Logged-out state
   return (
     <>
       {/* Log In button */}
       <div className="flex justify-center mb-5">
-        <a
-          href="#"
+        <Link
+          href="/login"
           className="flex items-center justify-center w-[157px] h-[29px] bg-[#f0fdfe] border-2 border-[#37467f] rounded-xl hover:opacity-90 transition-opacity"
         >
           <span className="font-bold text-[14px] text-[#4a5b94]">
             {t("logIn")}
           </span>
-        </a>
+        </Link>
       </div>
 
       {/* Top group */}
@@ -92,12 +164,12 @@ function AccountMenuItems({ t, gap = "gap-[18px]" }: { t: (key: string) => strin
             {t("accountSettings")}
           </span>
         </a>
-        <a href="#" className="flex items-center gap-3 hover:opacity-80 transition-opacity">
+        <Link href="/register" className="flex items-center gap-3 hover:opacity-80 transition-opacity">
           <Image src={imgIconSignup} alt="" width={20} height={18} unoptimized className="shrink-0" />
           <span className="font-semibold text-[14px] text-white whitespace-nowrap">
             {t("signUp")}
           </span>
-        </a>
+        </Link>
         <a href="#" className="flex items-center gap-3 hover:opacity-80 transition-opacity">
           <Image src={imgIconSupport} alt="" width={20} height={20} unoptimized className="shrink-0" />
           <span className="font-semibold text-[14px] text-white whitespace-nowrap">
@@ -160,8 +232,11 @@ const getFalse = () => false;
 
 export function Navbar() {
   const t = useTranslations("nav");
+  const { user } = useAuth();
   const [scrolled, setScrolled] = useState(false);
   const mounted = useSyncExternalStore(emptySubscribe, getTrue, getFalse);
+
+  const accountLabel = user ? user.accountName : t("account");
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 10);
@@ -214,11 +289,19 @@ export function Navbar() {
 
           <LanguageSelector />
 
+          {/* Coins display when logged in */}
+          {user && (
+            <div className="flex items-center gap-1">
+              <Image src={imgIconCoins} alt="" width={16} height={16} unoptimized />
+              <span className="font-bold text-[14px] text-[#fecc08]">{user.coins}</span>
+            </div>
+          )}
+
           {/* Account Dropdown */}
           {mounted ? (
             <DropdownMenu>
               <DropdownMenuTrigger className="outline-none">
-                <AccountButtonInner label={t("account")} />
+                <AccountButtonInner label={accountLabel} />
               </DropdownMenuTrigger>
               <DropdownMenuContent
                 align="center"
@@ -229,7 +312,7 @@ export function Navbar() {
               </DropdownMenuContent>
             </DropdownMenu>
           ) : (
-            <AccountButtonInner label={t("account")} />
+            <AccountButtonInner label={accountLabel} />
           )}
 
           <ArcaneButton variant="primary" size="default">

@@ -10,7 +10,8 @@
     "accountSettings": "Настройки Аккаунта",
     "signUp": "Регистрация",
     "support": "Поддержка",
-    "buyCoinsMenu": "Купить Монеты"
+    "buyCoinsMenu": "Купить Монеты",
+    "logOut": "Выйти"
   },
   "hero": { "pcDownload": "СКАЧАТЬ ДЛЯ ПК" },
   "server": {
@@ -32,6 +33,26 @@
     "nameFamily": "Имя / Семья",
     "level": "Уровень",
     "heroicLevel": "Героический Уровень"
+  },
+  "auth": {
+    "signInTitle": "Вход",
+    "signUpTitle": "Регистрация",
+    "usernameEmail": "Имя пользователя / Email",
+    "password": "Пароль",
+    "rememberMe": "Запомнить меня",
+    "loginButton": "ВОЙТИ",
+    "registerButton": "ЗАРЕГИСТРИРОВАТЬСЯ",
+    "noAccount": "Нет аккаунта?",
+    "signUpLink": "Зарегистрируйтесь",
+    "noAccountSuffix": "сейчас.",
+    "cantSignIn": "Не удаётся войти?",
+    "hasAccount": "Уже есть аккаунт?",
+    "logInLink": "Войти",
+    "cantSignUp": "Не удаётся зарегистрироваться?",
+    "agreeTerms": "Я прочитал и принимаю",
+    "termsOfService": "Условия использования",
+    "and": "и",
+    "privacyPolicy": "Политику конфиденциальности"
   },
   "footer": { "rights": "- Все права защищены.", "joinDiscord": "ПРИСОЕДИНИТЬСЯ К DISCORD", "clickLink": "Перейти" }
 }

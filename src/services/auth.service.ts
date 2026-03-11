@@ -1,0 +1,44 @@
+import type { AuthResponse, User } from "@/types/api";
+
+export async function login(
+  username: string,
+  password: string,
+  captchaToken?: string,
+): Promise<AuthResponse> {
+  const res = await fetch("/api/auth/login", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ username, password, captchaToken }),
+  });
+  return res.json();
+}
+
+export async function register(
+  username: string,
+  email: string,
+  password: string,
+  captchaToken?: string,
+): Promise<{ success: boolean; error: string | null }> {
+  const res = await fetch("/api/auth/register", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ username, email, password, captchaToken }),
+  });
+  return res.json();
+}
+
+export async function logout(): Promise<{ success: boolean }> {
+  const res = await fetch("/api/auth/logout", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+  });
+  return res.json();
+}
+
+export async function getMe(): Promise<{ user: User | null }> {
+  const res = await fetch("/api/auth/me", {
+    method: "GET",
+    headers: { "Content-Type": "application/json" },
+  });
+  return res.json();
+}

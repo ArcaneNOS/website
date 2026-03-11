@@ -10,7 +10,8 @@
     "accountSettings": "Configuración de Cuenta",
     "signUp": "Registrarse",
     "support": "Soporte",
-    "buyCoinsMenu": "Comprar Monedas"
+    "buyCoinsMenu": "Comprar Monedas",
+    "logOut": "Cerrar Sesión"
   },
   "hero": { "pcDownload": "DESCARGAR PARA PC" },
   "server": {
@@ -32,6 +33,26 @@
     "nameFamily": "Nombre / Familia",
     "level": "Nivel",
     "heroicLevel": "Nivel Heroico"
+  },
+  "auth": {
+    "signInTitle": "Iniciar Sesión",
+    "signUpTitle": "Registrarse",
+    "usernameEmail": "Usuario / Email",
+    "password": "Contraseña",
+    "rememberMe": "Mantener sesión iniciada",
+    "loginButton": "INICIAR SESIÓN",
+    "registerButton": "REGISTRARSE",
+    "noAccount": "¿No tienes cuenta?",
+    "signUpLink": "Regístrate",
+    "noAccountSuffix": "ahora.",
+    "cantSignIn": "¿No puedes iniciar sesión?",
+    "hasAccount": "¿Ya tienes cuenta?",
+    "logInLink": "Iniciar Sesión",
+    "cantSignUp": "¿No puedes registrarte?",
+    "agreeTerms": "He leído y acepto los",
+    "termsOfService": "Términos de Servicio",
+    "and": "y",
+    "privacyPolicy": "Política de Privacidad"
   },
   "footer": { "rights": "- Todos los derechos reservados.", "joinDiscord": "ÚNETE A DISCORD", "clickLink": "Ver Enlace" }
 }

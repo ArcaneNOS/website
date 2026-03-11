@@ -58,6 +58,9 @@ export const imgIconSupport = "/assets/icon-support.svg";
 export const imgIconCoins = "/assets/icon-coins.svg";
 export const imgIconDownloadArrow = "/assets/icon-download-arrow.svg";
 
+// Auth pages
+export const imgSignBg = "/assets/sign-bg.png";
+
 // Footer partner icons
 export const imgDiscordIcon = "/assets/discord-footer.png";
 export const imgIcon2 = "/assets/elitepvpers.png";

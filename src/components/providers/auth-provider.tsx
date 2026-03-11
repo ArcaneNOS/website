@@ -1,0 +1,61 @@
+"use client";
+
+import { createContext, useCallback, useContext, useState } from "react";
+import type { User } from "@/types/api";
+import * as authService from "@/services/auth.service";
+
+interface AuthResult {
+  success: boolean;
+  error: string | null;
+}
+
+interface AuthContextType {
+  user: User | null;
+  login: (username: string, password: string, captchaToken?: string) => Promise<AuthResult>;
+  register: (username: string, email: string, password: string, captchaToken?: string) => Promise<AuthResult>;
+  logout: () => Promise<void>;
+}
+
+const AuthContext = createContext<AuthContextType | null>(null);
+
+export function AuthProvider({
+  initialUser,
+  children,
+}: {
+  initialUser: User | null;
+  children: React.ReactNode;
+}) {
+  const [user, setUser] = useState<User | null>(initialUser);
+
+  const login = useCallback(async (username: string, password: string, captchaToken?: string): Promise<AuthResult> => {
+    const res = await authService.login(username, password, captchaToken);
+    if (res.success && res.user) {
+      setUser(res.user);
+    }
+    return { success: res.success, error: res.error };
+  }, []);
+
+  const register = useCallback(async (username: string, email: string, password: string, captchaToken?: string): Promise<AuthResult> => {
+    const res = await authService.register(username, email, password, captchaToken);
+    return { success: res.success, error: res.error };
+  }, []);
+
+  const logout = useCallback(async () => {
+    await authService.logout();
+    setUser(null);
+  }, []);
+
+  return (
+    <AuthContext value={{ user, login, register, logout }}>
+      {children}
+    </AuthContext>
+  );
+}
+
+export function useAuth(): AuthContextType {
+  const ctx = useContext(AuthContext);
+  if (!ctx) {
+    throw new Error("useAuth must be used within an AuthProvider");
+  }
+  return ctx;
+}

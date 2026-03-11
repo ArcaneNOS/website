@@ -10,7 +10,8 @@
     "accountSettings": "Account Settings",
     "signUp": "Sign Up",
     "support": "Support",
-    "buyCoinsMenu": "Buy Coins"
+    "buyCoinsMenu": "Buy Coins",
+    "logOut": "Log Out"
   },
   "hero": {
     "pcDownload": "PC DOWNLOAD"
@@ -34,6 +35,26 @@
     "nameFamily": "Name / Family",
     "level": "Level",
     "heroicLevel": "Heroic Level"
+  },
+  "auth": {
+    "signInTitle": "Sign In",
+    "signUpTitle": "Sign Up",
+    "usernameEmail": "Username/ Email",
+    "password": "Password",
+    "rememberMe": "Don't log me out",
+    "loginButton": "LOGIN",
+    "registerButton": "REGISTER",
+    "noAccount": "Don't have an account?",
+    "signUpLink": "Sign Up",
+    "noAccountSuffix": "for an account now.",
+    "cantSignIn": "Can't Sign In?",
+    "hasAccount": "Already have an account?",
+    "logInLink": "Log In",
+    "cantSignUp": "Can't Sign Up?",
+    "agreeTerms": "I have read and agree the",
+    "termsOfService": "Terms of Service",
+    "and": "and",
+    "privacyPolicy": "Privacy Policy"
   },
   "footer": {
     "rights": "- All rights reserved.",

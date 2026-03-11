@@ -83,7 +83,7 @@ function NewsArticle({
   reversed?: boolean;
   readMoreLabel: string;
 }) {
-  const fullText = `${article.summary} \n\n${article.content}`;
+  const fullText = `${article.summary ?? ""} \n\n${article.content ?? ""}`;
   const parts = highlightKeywords(fullText, article.tags);
 
   return (
@@ -100,13 +100,19 @@ function NewsArticle({
       <div className={`flex flex-col lg:flex-row items-start ${reversed ? "lg:flex-row-reverse" : ""}`}>
         {/* Image */}
         <div className="w-full lg:w-[562px] h-[200px] sm:h-[260px] lg:h-[317px] relative shrink-0 overflow-hidden">
-          <Image
-            src={article.image}
-            alt={article.title}
-            fill
-            unoptimized
-            className="object-cover"
-          />
+          {article.image ? (
+            <Image
+              src={article.image}
+              alt={article.title}
+              fill
+              unoptimized
+              className="object-cover"
+            />
+          ) : (
+            <div className="absolute inset-0 bg-[#0a1a3a] flex items-center justify-center">
+              <span className="text-[#a4b4cb] text-sm">No image</span>
+            </div>
+          )}
         </div>
 
         {/* Content */}
