@@ -24,5 +24,10 @@
     "and": "a",
     "privacyPolicy": "Zásadami ochrany osobních údajů"
   },
+  "dashboard": {
+    "welcomeBack": "Vítejte zpět, {name}",
+    "subtitle": "Dokončete nastavení účtu pro pokračování",
+    "keepLoggedIn": "Zůstat přihlášen na tomto zařízení"
+  },
   "footer": { "rights": "- Všechna práva vyhrazena.", "joinDiscord": "PŘIDEJTE SE NA DISCORD", "clickLink": "Otevřít Odkaz" }
 }

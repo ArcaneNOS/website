@@ -56,6 +56,11 @@
     "and": "et",
     "privacyPolicy": "Politique de confidentialité"
   },
+  "dashboard": {
+    "welcomeBack": "Bon retour, {name}",
+    "subtitle": "Complétez la configuration de votre compte pour continuer",
+    "keepLoggedIn": "Rester connecté sur cet appareil"
+  },
   "footer": {
     "rights": "- Tous droits réservés.",
     "joinDiscord": "REJOINDRE DISCORD",

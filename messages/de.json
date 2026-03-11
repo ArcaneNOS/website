@@ -24,5 +24,10 @@
     "and": "und",
     "privacyPolicy": "Datenschutzrichtlinie"
   },
+  "dashboard": {
+    "welcomeBack": "Willkommen zurück, {name}",
+    "subtitle": "Vervollständige deine Kontoeinrichtung, um fortzufahren",
+    "keepLoggedIn": "Auf diesem Gerät angemeldet bleiben"
+  },
   "footer": { "rights": "- Alle Rechte vorbehalten.", "joinDiscord": "DISCORD BEITRETEN", "clickLink": "Link Öffnen" }
 }

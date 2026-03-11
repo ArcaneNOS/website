@@ -54,5 +54,10 @@
     "and": "i",
     "privacyPolicy": "Politykę Prywatności"
   },
+  "dashboard": {
+    "welcomeBack": "Witaj ponownie, {name}",
+    "subtitle": "Dokończ konfigurację konta, aby kontynuować",
+    "keepLoggedIn": "Nie wylogowuj mnie na tym urządzeniu"
+  },
   "footer": { "rights": "- Wszelkie prawa zastrzeżone.", "joinDiscord": "DOŁĄCZ DO DISCORDA", "clickLink": "Otwórz Link" }
 }

@@ -61,6 +61,12 @@ export const imgIconDownloadArrow = "/assets/icon-download-arrow.svg";
 // Auth pages
 export const imgSignBg = "/assets/sign-bg.png";
 
+// Dashboard / Admin panel
+export const imgAdminSection = "/assets/admin-section.svg";
+export const imgAdminBgWhite = "/assets/admin-bg-white.png";
+export const imgAdminBtnDark = "/assets/admin-btn-dark.svg";
+export const imgAdminBtnLight = "/assets/admin-btn-light.svg";
+
 // Footer partner icons
 export const imgDiscordIcon = "/assets/discord-footer.png";
 export const imgIcon2 = "/assets/elitepvpers.png";

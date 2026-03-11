@@ -54,5 +54,10 @@
     "and": "e",
     "privacyPolicy": "Informativa sulla Privacy"
   },
+  "dashboard": {
+    "welcomeBack": "Bentornato, {name}",
+    "subtitle": "Completa la configurazione del tuo account per continuare",
+    "keepLoggedIn": "Mantieni l'accesso su questo dispositivo"
+  },
   "footer": { "rights": "- Tutti i diritti riservati.", "joinDiscord": "UNISCITI A DISCORD", "clickLink": "Apri Link" }
 }

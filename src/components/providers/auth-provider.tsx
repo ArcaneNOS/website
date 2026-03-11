@@ -1,6 +1,6 @@
 "use client";
 
-import { createContext, useCallback, useContext, useState } from "react";
+import { createContext, useCallback, useContext, useMemo, useState } from "react";
 import type { User } from "@/types/api";
 import * as authService from "@/services/auth.service";
 
@@ -45,8 +45,10 @@ export function AuthProvider({
     setUser(null);
   }, []);
 
+  const value = useMemo(() => ({ user, login, register, logout }), [user, login, register, logout]);
+
   return (
-    <AuthContext value={{ user, login, register, logout }}>
+    <AuthContext value={value}>
       {children}
     </AuthContext>
   );
