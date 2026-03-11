@@ -31,5 +31,6 @@ export async function GET() {
     const user = await res.json();
     return NextResponse.json({ user });
   } catch {
+    return NextResponse.json({ user: null });
   }
 }

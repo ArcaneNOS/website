@@ -1,19 +1,9 @@
 import { cookies } from "next/headers";
 import { NextResponse } from "next/server";
 import { AUTH_COOKIE_NAME, AUTH_TIMEOUT_MS } from "@/lib/auth";
+import { normalizePrize } from "@/lib/wheel-utils";
 
 const API_URL = process.env.API_URL || "http://localhost:5000";
-
-const MOCK_PRIZES = [
-  { id: 1, prizeType: "Coins", amount: 100 },
-  { id: 2, prizeType: "Coins", amount: 500 },
-  { id: 3, prizeType: "Gold", amount: 50000, itemVNum: 1 },
-  { id: 4, prizeType: "Gold", amount: 200000, itemVNum: 1 },
-  { id: 5, prizeType: "Item", amount: 1, itemVNum: 1126 },
-  { id: 6, prizeType: "Item", amount: 1, itemVNum: 1127 },
-  { id: 7, prizeType: "Jackpot", amount: 1, itemVNum: 1129 },
-  { id: 8, prizeType: "Jackpot", amount: 1, itemVNum: 1147 },
-];
 
 export async function POST(request: Request) {
   const cookieStore = await cookies();
@@ -56,20 +46,11 @@ export async function POST(request: Request) {
       );
     }
 
+    if (data.prize) {
+      data.prize = normalizePrize(data.prize);
+    }
     return NextResponse.json(data);
   } catch {
-    if (process.env.NODE_ENV === "development") {
-      const randomPrize = MOCK_PRIZES[Math.floor(Math.random() * MOCK_PRIZES.length)];
-      return NextResponse.json({
-        success: true,
-        prize: randomPrize,
-        isJackpot: randomPrize.prizeType === "Jackpot",
-        newBalance: 50,
-        spinsRemaining: 9,
-        pityCount: 6,
-      });
-    }
-
     return NextResponse.json(
       { success: false, error: "Internal server error" },
       { status: 500 },

@@ -1,4 +1,29 @@
-import type { WheelPrize, WonPrize } from "@/types/api";
+import type { WheelPrize, WheelPrizeType, WonPrize } from "@/types/api";
+
+const PRIZE_TYPE_MAP: Record<number, WheelPrizeType> = {
+  0: "Coins",
+  1: "Gold",
+  2: "Item",
+  3: "Jackpot",
+};
+
+/** Convert numeric prizeType from backend enum to string */
+export function mapPrizeType(value: number | string): WheelPrizeType {
+  if (typeof value === "string") return value as WheelPrizeType;
+  return PRIZE_TYPE_MAP[value] ?? "Coins";
+}
+
+/** Normalize a single prize from backend (numeric enum → string type) */
+export function normalizePrize<T extends { prizeType: number | string }>(prize: T): T {
+  const mapped = mapPrizeType(prize.prizeType);
+  if (mapped === prize.prizeType) return prize;
+  return { ...prize, prizeType: mapped };
+}
+
+/** Normalize prizes from backend (numeric enums → string types) */
+export function normalizePrizes<T extends { prizeType: number | string }>(prizes: T[]): T[] {
+  return prizes.map(normalizePrize);
+}
 
 export function getPrizeName(prize: WheelPrize | WonPrize): string {
   if ("name" in prize && prize.name) return prize.name;
