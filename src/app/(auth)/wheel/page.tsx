@@ -1,9 +1,9 @@
 "use client";
 
-import { useRouter } from "next/navigation";
 import { useEffect, useState, useCallback, useRef, useMemo } from "react";
 import { useTranslations } from "next-intl";
-import { useAuth } from "@/components/providers/auth-provider";
+import { useAuthGuard } from "@/hooks/use-auth-guard";
+import { LoadingSpinner } from "@/components/ui/loading-spinner";
 import { CharacterSelector } from "@/components/wheel/character-selector";
 import { FortuneWheel } from "@/components/wheel/fortune-wheel";
 import { SpinsProgress } from "@/components/wheel/spins-progress";
@@ -18,8 +18,7 @@ import * as wheelService from "@/services/wheel.service";
 
 export default function WheelPage() {
   const t = useTranslations("wheel");
-  const { user } = useAuth();
-  const router = useRouter();
+  const { user } = useAuthGuard();
 
   const [config, setConfig] = useState<WheelConfigResponse | null>(null);
   const [selectedCharacterId, setSelectedCharacterId] = useState<number | null>(null);
@@ -36,13 +35,6 @@ export default function WheelPage() {
       if (spinTimerRef.current) clearTimeout(spinTimerRef.current);
     };
   }, []);
-
-  // Auth guard
-  useEffect(() => {
-    if (!user) {
-      router.replace("/login");
-    }
-  }, [user, router]);
 
   // Load config
   useEffect(() => {
@@ -108,7 +100,7 @@ export default function WheelPage() {
   if (!config) {
     return (
       <div className="flex-1 flex items-center justify-center pt-[100px]">
-        <div className="w-8 h-8 border-2 border-[#6bbcf3] border-t-transparent rounded-full animate-spin" />
+        <LoadingSpinner />
       </div>
     );
   }

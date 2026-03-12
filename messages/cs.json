@@ -76,5 +76,20 @@
     "useFreeSpin": "Použít zatočení zdarma",
     "level": "Úr."
   },
+  "buyCoins": {
+    "title": "Koupit mince Arcane",
+    "subtitle": "Dobijte si mince Arcane",
+    "coins": "{amount} Mincí",
+    "bonus": "+{bonus} bonus (+{percent}%)",
+    "popular": "Populární",
+    "bestPrice": "Nejlepší cena",
+    "termsCheckbox": "Souhlasím s podmínkami a chápu, že po aktivaci digitálního obsahu Arcane nemohu zrušit ani požádat o vrácení peněz.",
+    "termsOfService": "Podmínky služby",
+    "needSupport": "Potřebujete pomoc?",
+    "proceedToPayment": "Pokračovat k platbě",
+    "selectPackage": "Vyberte balíček",
+    "agreeToTerms": "Pro pokračování přijměte podmínky",
+    "checkoutError": "Nepodařilo se zahájit platbu. Zkuste to znovu."
+  },
   "footer": { "rights": "- Všechna práva vyhrazena.", "joinDiscord": "PŘIDEJTE SE NA DISCORD", "clickLink": "Otevřít Odkaz" }
 }

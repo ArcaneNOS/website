@@ -106,5 +106,20 @@
     "useFreeSpin": "Usar giro gratuito",
     "level": "Nv."
   },
+  "buyCoins": {
+    "title": "Comprar monedas Arcane",
+    "subtitle": "Recarga tus monedas Arcane",
+    "coins": "{amount} Monedas",
+    "bonus": "+{bonus} bonus (+{percent}%)",
+    "popular": "Popular",
+    "bestPrice": "Mejor precio",
+    "termsCheckbox": "Acepto los términos y entiendo que una vez que Arcane active este contenido digital, no puedo cancelar ni solicitar un reembolso.",
+    "termsOfService": "Términos de servicio",
+    "needSupport": "¿Necesitas ayuda?",
+    "proceedToPayment": "Proceder al pago",
+    "selectPackage": "Por favor selecciona un paquete",
+    "agreeToTerms": "Por favor acepta los términos para continuar",
+    "checkoutError": "Error al iniciar el pago. Por favor inténtalo de nuevo."
+  },
   "footer": { "rights": "- Todos los derechos reservados.", "joinDiscord": "ÚNETE A DISCORD", "clickLink": "Ver Enlace" }
 }

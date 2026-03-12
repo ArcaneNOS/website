@@ -106,5 +106,20 @@
     "useFreeSpin": "Użyj darmowego obrotu",
     "level": "Poz."
   },
+  "buyCoins": {
+    "title": "Kup monety Arcane",
+    "subtitle": "Doładuj swoje monety Arcane",
+    "coins": "{amount} Monet",
+    "bonus": "+{bonus} bonus (+{percent}%)",
+    "popular": "Popularne",
+    "bestPrice": "Najlepsza cena",
+    "termsCheckbox": "Zgadzam się z warunkami i rozumiem, że po aktywacji treści cyfrowych przez Arcane nie mogę anulować ani poprosić o zwrot.",
+    "termsOfService": "Regulamin",
+    "needSupport": "Potrzebujesz pomocy?",
+    "proceedToPayment": "Przejdź do płatności",
+    "selectPackage": "Wybierz pakiet",
+    "agreeToTerms": "Zaakceptuj warunki, aby kontynuować",
+    "checkoutError": "Nie udało się rozpocząć płatności. Spróbuj ponownie."
+  },
   "footer": { "rights": "- Wszelkie prawa zastrzeżone.", "joinDiscord": "DOŁĄCZ DO DISCORDA", "clickLink": "Otwórz Link" }
 }

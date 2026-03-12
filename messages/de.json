@@ -76,5 +76,20 @@
     "useFreeSpin": "Kostenlose Drehung nutzen",
     "level": "Lv."
   },
+  "buyCoins": {
+    "title": "Arcane-Münzen kaufen",
+    "subtitle": "Laden Sie Ihre Arcane-Münzen auf",
+    "coins": "{amount} Münzen",
+    "bonus": "+{bonus} Bonus (+{percent}%)",
+    "popular": "Beliebt",
+    "bestPrice": "Bester Preis",
+    "termsCheckbox": "Ich stimme den Bedingungen zu und verstehe, dass ich nach Aktivierung des digitalen Inhalts durch Arcane weder stornieren noch eine Rückerstattung beantragen kann.",
+    "termsOfService": "Nutzungsbedingungen",
+    "needSupport": "Hilfe benötigt?",
+    "proceedToPayment": "Zur Zahlung",
+    "selectPackage": "Bitte wählen Sie ein Paket",
+    "agreeToTerms": "Bitte stimmen Sie den Bedingungen zu",
+    "checkoutError": "Zahlung konnte nicht gestartet werden. Bitte versuchen Sie es erneut."
+  },
   "footer": { "rights": "- Alle Rechte vorbehalten.", "joinDiscord": "DISCORD BEITRETEN", "clickLink": "Link Öffnen" }
 }

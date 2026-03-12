@@ -1,10 +1,9 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useEffect } from "react";
 import Image from "next/image";
 import { useTranslations } from "next-intl";
-import { useAuth } from "@/components/providers/auth-provider";
+import { useAuthGuard } from "@/hooks/use-auth-guard";
 import {
   imgSignBg,
   imgAdminSection,
@@ -15,14 +14,8 @@ import {
 
 export default function DashboardPage() {
   const t = useTranslations("dashboard");
-  const { user } = useAuth();
+  const { user } = useAuthGuard();
   const router = useRouter();
-
-  useEffect(() => {
-    if (!user) {
-      router.replace("/login");
-    }
-  }, [user, router]);
 
   if (!user) return null;
 

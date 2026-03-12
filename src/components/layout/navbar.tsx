@@ -44,7 +44,7 @@ const navLinkKeys = [
   { key: "home" as const, href: "#" },
   { key: "shop" as const, href: "#" },
   { key: "wheel" as const, href: "/wheel" },
-  { key: "buyCoins" as const, href: "#" },
+  { key: "buyCoins" as const, href: "/buy-coins" },
 ];
 
 function AccountButtonInner({ label }: { label: string }) {
@@ -110,12 +110,12 @@ function AccountMenuItems({ t, gap = "gap-[18px]" }: { t: (key: string) => strin
 
         {/* Bottom group */}
         <div className={`flex flex-col ${gap}`}>
-          <a href="#" className="flex items-center gap-[17px] hover:opacity-80 transition-opacity">
+          <Link href="/buy-coins" className="flex items-center gap-[17px] hover:opacity-80 transition-opacity">
             <Image src={imgIconCoins} alt="" width={20} height={20} unoptimized className="shrink-0" />
             <span className="font-semibold text-[14px] text-white whitespace-nowrap">
               {t("buyCoinsMenu")}
             </span>
-          </a>
+          </Link>
           <a href="#" className="flex items-center gap-[17px] hover:opacity-80 transition-opacity">
             <Image src={imgIconDownloadArrow} alt="" width={14} height={18} unoptimized className="shrink-0 ml-[3px]" />
             <span className="font-semibold text-[14px] text-white whitespace-nowrap">
@@ -183,12 +183,12 @@ function AccountMenuItems({ t, gap = "gap-[18px]" }: { t: (key: string) => strin
 
       {/* Bottom group */}
       <div className={`flex flex-col ${gap}`}>
-        <a href="#" className="flex items-center gap-[17px] hover:opacity-80 transition-opacity">
+        <Link href="/buy-coins" className="flex items-center gap-[17px] hover:opacity-80 transition-opacity">
           <Image src={imgIconCoins} alt="" width={20} height={20} unoptimized className="shrink-0" />
           <span className="font-semibold text-[14px] text-white whitespace-nowrap">
             {t("buyCoinsMenu")}
           </span>
-        </a>
+        </Link>
         <a href="#" className="flex items-center gap-[17px] hover:opacity-80 transition-opacity">
           <Image src={imgIconDownloadArrow} alt="" width={14} height={18} unoptimized className="shrink-0 ml-[3px]" />
           <span className="font-semibold text-[14px] text-white whitespace-nowrap">

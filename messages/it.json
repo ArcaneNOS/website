@@ -106,5 +106,20 @@
     "useFreeSpin": "Usa giro gratuito",
     "level": "Lv."
   },
+  "buyCoins": {
+    "title": "Acquista monete Arcane",
+    "subtitle": "Ricarica le tue monete Arcane",
+    "coins": "{amount} Monete",
+    "bonus": "+{bonus} bonus (+{percent}%)",
+    "popular": "Popolare",
+    "bestPrice": "Miglior prezzo",
+    "termsCheckbox": "Accetto i termini e comprendo che una volta che Arcane attiva questo contenuto digitale, non posso annullare o richiedere un rimborso.",
+    "termsOfService": "Termini di servizio",
+    "needSupport": "Hai bisogno di aiuto?",
+    "proceedToPayment": "Procedi al pagamento",
+    "selectPackage": "Seleziona un pacchetto",
+    "agreeToTerms": "Accetta i termini per continuare",
+    "checkoutError": "Impossibile avviare il pagamento. Riprova."
+  },
   "footer": { "rights": "- Tutti i diritti riservati.", "joinDiscord": "UNISCITI A DISCORD", "clickLink": "Apri Link" }
 }

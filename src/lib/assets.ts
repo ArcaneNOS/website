@@ -55,7 +55,7 @@ export const imgAccountSep = "/assets/account-sep.svg";
 export const imgIconSettings = "/assets/icon-settings.svg";
 export const imgIconSignup = "/assets/icon-signup.svg";
 export const imgIconSupport = "/assets/icon-support.svg";
-export const imgIconCoins = "/assets/icon-coins.svg";
+export const imgIconCoins = "/assets/icon-coins.png";
 export const imgIconDownloadArrow = "/assets/icon-download-arrow.svg";
 
 // Auth pages

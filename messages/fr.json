@@ -108,6 +108,21 @@
     "useFreeSpin": "Utiliser le tour gratuit",
     "level": "Nv."
   },
+  "buyCoins": {
+    "title": "Acheter des pièces Arcane",
+    "subtitle": "Rechargez vos pièces Arcane",
+    "coins": "{amount} Pièces",
+    "bonus": "+{bonus} bonus (+{percent}%)",
+    "popular": "Populaire",
+    "bestPrice": "Meilleur prix",
+    "termsCheckbox": "J'accepte les conditions et comprends qu'une fois le contenu numérique activé par Arcane, je ne peux ni annuler ni demander un remboursement.",
+    "termsOfService": "Conditions d'utilisation",
+    "needSupport": "Besoin d'aide ?",
+    "proceedToPayment": "Procéder au paiement",
+    "selectPackage": "Veuillez sélectionner un pack",
+    "agreeToTerms": "Veuillez accepter les conditions pour continuer",
+    "checkoutError": "Échec de l'initialisation du paiement. Veuillez réessayer."
+  },
   "footer": {
     "rights": "- Tous droits réservés.",
     "joinDiscord": "REJOINDRE DISCORD",

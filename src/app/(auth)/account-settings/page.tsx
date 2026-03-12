@@ -1,23 +1,14 @@
 "use client";
 
-import { useEffect } from "react";
-import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
-import { useAuth } from "@/components/providers/auth-provider";
+import { useAuthGuard } from "@/hooks/use-auth-guard";
 import { PersonalInfoCard } from "@/components/account-settings/personal-info-card";
 import { PasswordCard } from "@/components/account-settings/password-card";
 import { imgSignBg } from "@/lib/assets";
 
 export default function AccountSettingsPage() {
   const t = useTranslations("accountSettings");
-  const { user } = useAuth();
-  const router = useRouter();
-
-  useEffect(() => {
-    if (!user) {
-      router.replace("/login");
-    }
-  }, [user, router]);
+  const { user } = useAuthGuard();
 
   if (!user) return null;
 

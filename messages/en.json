@@ -108,6 +108,21 @@
     "useFreeSpin": "Use Free Spin",
     "level": "Lv."
   },
+  "buyCoins": {
+    "title": "Purchase Arcane Coins",
+    "subtitle": "Recharge your Arcane Coins",
+    "coins": "{amount} Coins",
+    "bonus": "+{bonus} bonus (+{percent}%)",
+    "popular": "Popular",
+    "bestPrice": "Best Price",
+    "termsCheckbox": "I agree to the terms and understand that once Arcane activates this digital content, I can't cancel or request a refund.",
+    "termsOfService": "Terms of Service",
+    "needSupport": "Need Support?",
+    "proceedToPayment": "Proceed to Payment",
+    "selectPackage": "Please select a package",
+    "agreeToTerms": "Please agree to the terms to continue",
+    "checkoutError": "Failed to initiate checkout. Please try again."
+  },
   "footer": {
     "rights": "- All rights reserved.",
     "joinDiscord": "JOIN OUR DISCORD",

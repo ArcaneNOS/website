@@ -146,3 +146,21 @@ export interface SpinResponse {
   pityCount: number;
   error?: string;
 }
+
+// Shop / Buy Coins
+export interface CoinPackage {
+  id: number;
+  coins: number;
+  priceCents: number;
+}
+
+export interface ShopPackagesResponse {
+  packages: CoinPackage[];
+}
+
+export interface CheckoutResponse {
+  success: boolean;
+  sessionId?: string;
+  url?: string;
+  error?: string;
+}
