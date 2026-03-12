@@ -96,7 +96,7 @@
     "start": "START",
     "howItWorks": "How it works",
     "howItWorksSubtitle": "Learn the basics before you spin",
-    "howItWorksBody": "Use Fortune Wheel Tickets or Coins to spin the wheel and win amazing prizes! Each spin has a chance to win Coins, Gold, Items, or even the Jackpot. Select your character who will receive the prizes, choose your desired jackpot reward, and hit START!",
+    "howItWorksBody": "To spin the wheel, you'll beed Fortune Wheel Tickets. You can buy them in the shop or trade with other player in-game. Once you have one or more tickets use them on your character- they'll appear there automatically. Choose wich character should receive the rewards. All items you win will automatically go that character's storage.",
     "jackpotGuaranteed": "A jackpot is guaranteed every {count} spins!",
     "insufficientCoins": "Insufficient coins to spin",
     "noCharacterSelected": "Please select a character first",

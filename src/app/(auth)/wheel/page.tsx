@@ -13,6 +13,7 @@ import { HowItWorks } from "@/components/wheel/how-it-works";
 import { WheelSectionTitle } from "@/components/wheel/wheel-section-title";
 import { getPrizeName } from "@/lib/wheel-utils";
 import type { WheelConfigResponse, SpinResponse } from "@/types/api";
+import { imgWheelBg } from "@/lib/assets";
 import * as wheelService from "@/services/wheel.service";
 
 export default function WheelPage() {
@@ -50,27 +51,19 @@ export default function WheelPage() {
     });
   }, []);
 
-  // Auto-select first character
-  useEffect(() => {
-    if (user?.characters?.length && !selectedCharacterId) {
-      setSelectedCharacterId(user.characters[0].id);
-    }
-  }, [user, selectedCharacterId]);
+  const jackpotPrizes = useMemo(
+    () => config?.prizes.filter((p) => p.prizeType === "Jackpot") ?? [],
+    [config?.prizes],
+  );
 
-  // Auto-select first jackpot
-  useEffect(() => {
-    if (config && !selectedJackpotId) {
-      const jackpots = config.prizes.filter((p) => p.prizeType === "Jackpot");
-      if (jackpots.length > 0) {
-        setSelectedJackpotId(jackpots[0].id);
-      }
-    }
-  }, [config, selectedJackpotId]);
+  // Derive effective selections (fall back to first available)
+  const effectiveCharacterId = selectedCharacterId ?? user?.characters?.[0]?.id ?? null;
+  const effectiveJackpotId = selectedJackpotId ?? jackpotPrizes[0]?.id ?? null;
 
   const handleSpin = useCallback(async () => {
-    if (!config || !selectedCharacterId || !selectedJackpotId) {
-      if (!selectedCharacterId) setError(t("noCharacterSelected"));
-      else if (!selectedJackpotId) setError(t("noJackpotSelected"));
+    if (!config || !effectiveCharacterId || !effectiveJackpotId) {
+      if (!effectiveCharacterId) setError(t("noCharacterSelected"));
+      else if (!effectiveJackpotId) setError(t("noJackpotSelected"));
       return;
     }
 
@@ -81,7 +74,7 @@ export default function WheelPage() {
 
     try {
       const useFreeSpin = config.freeSpinAvailable;
-      const result = await wheelService.spinWheel(selectedCharacterId, selectedJackpotId, useFreeSpin);
+      const result = await wheelService.spinWheel(effectiveCharacterId, effectiveJackpotId, useFreeSpin);
 
       if (!result.success) {
         setError(result.error || t("spinError"));
@@ -109,12 +102,7 @@ export default function WheelPage() {
       setError(t("spinError"));
       setSpinning(false);
     }
-  }, [config, selectedCharacterId, selectedJackpotId, t]);
-
-  const jackpotPrizes = useMemo(
-    () => config?.prizes.filter((p) => p.prizeType === "Jackpot") ?? [],
-    [config?.prizes],
-  );
+  }, [config, effectiveCharacterId, effectiveJackpotId, t]);
 
   if (!user) return null;
   if (!config) {
@@ -126,7 +114,10 @@ export default function WheelPage() {
   }
 
   return (
-    <div className="flex-1 pt-[80px] sm:pt-[100px] pb-12 px-4">
+    <div
+      className="flex-1 pt-[80px] sm:pt-[100px] pb-12 px-4 bg-cover bg-center bg-no-repeat"
+      style={{ backgroundImage: `url(${imgWheelBg})` }}
+    >
       <div className="max-w-[1200px] mx-auto">
         {/* Title */}
         <div className="text-center mb-8 sm:mb-12">
@@ -148,7 +139,7 @@ export default function WheelPage() {
               <div className="mt-3">
                 <CharacterSelector
                   characters={user.characters}
-                  selectedId={selectedCharacterId}
+                  selectedId={effectiveCharacterId}
                   onSelect={setSelectedCharacterId}
                 />
               </div>
@@ -160,7 +151,7 @@ export default function WheelPage() {
               <div className="mt-3">
                 <RewardsCarousel
                   jackpotPrizes={jackpotPrizes}
-                  selectedId={selectedJackpotId}
+                  selectedId={effectiveJackpotId}
                   onSelect={setSelectedJackpotId}
                 />
               </div>
@@ -174,7 +165,7 @@ export default function WheelPage() {
               spinning={spinning}
               onSpin={handleSpin}
               resultIndex={resultIndex}
-              disabled={!selectedCharacterId || !selectedJackpotId}
+              disabled={!effectiveCharacterId || !effectiveJackpotId}
             />
 
             {/* Spins Progress */}

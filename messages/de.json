@@ -64,7 +64,7 @@
     "start": "START",
     "howItWorks": "So funktioniert es",
     "howItWorksSubtitle": "Lerne die Grundlagen, bevor du drehst",
-    "howItWorksBody": "Verwende Glücksrad-Tickets oder Münzen, um das Rad zu drehen und tolle Preise zu gewinnen! Jede Drehung hat die Chance auf Münzen, Gold, Gegenstände oder sogar den Jackpot. Wähle deinen Charakter, der die Preise erhält, wähle deine gewünschte Jackpot-Belohnung und drücke START!",
+    "howItWorksBody": "Um das Rad zu drehen, benötigst du Glücksrad-Tickets. Du kannst sie im Shop kaufen oder mit anderen Spielern im Spiel tauschen. Sobald du ein oder mehrere Tickets hast, verwende sie auf deinem Charakter — sie erscheinen dort automatisch. Wähle, welcher Charakter die Belohnungen erhalten soll. Alle gewonnenen Gegenstände landen automatisch im Lager dieses Charakters.",
     "jackpotGuaranteed": "Ein Jackpot ist alle {count} Drehungen garantiert!",
     "insufficientCoins": "Nicht genügend Münzen zum Drehen",
     "noCharacterSelected": "Bitte wähle zuerst einen Charakter aus",

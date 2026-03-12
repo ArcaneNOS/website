@@ -1,4 +1,4 @@
-const BASE_URL = process.env.API_URL || "http://localhost:5000";
+export const API_URL = process.env.API_URL || "http://localhost:5000";
 
 class ApiError extends Error {
   constructor(
@@ -14,7 +14,7 @@ async function apiFetch<T>(
   path: string,
   options?: RequestInit,
 ): Promise<T> {
-  const url = `${BASE_URL}${path}`;
+  const url = `${API_URL}${path}`;
   const headers: HeadersInit = {
     "Content-Type": "application/json",
     ...options?.headers,

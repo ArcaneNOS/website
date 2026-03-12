@@ -94,7 +94,7 @@
     "start": "GIRA",
     "howItWorks": "Come funziona",
     "howItWorksSubtitle": "Impara le basi prima di girare",
-    "howItWorksBody": "Usa i Biglietti della Ruota della Fortuna o le Monete per girare la ruota e vincere premi fantastici! Ogni giro ha la possibilità di vincere Monete, Oro, Oggetti o persino il Jackpot. Seleziona il tuo personaggio che riceverà i premi, scegli il tuo premio jackpot desiderato e premi GIRA!",
+    "howItWorksBody": "Per girare la ruota, avrai bisogno di Biglietti della Ruota della Fortuna. Puoi comprarli nel negozio o scambiarli con altri giocatori nel gioco. Una volta che hai uno o più biglietti, usali sul tuo personaggio — appariranno automaticamente. Scegli quale personaggio deve ricevere le ricompense. Tutti gli oggetti che vinci andranno automaticamente nell'inventario di quel personaggio.",
     "jackpotGuaranteed": "Un jackpot è garantito ogni {count} giri!",
     "insufficientCoins": "Monete insufficienti per girare",
     "noCharacterSelected": "Seleziona prima un personaggio",

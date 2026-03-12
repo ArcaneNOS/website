@@ -1,32 +1,12 @@
-import { cookies } from "next/headers";
 import { NextResponse } from "next/server";
-import { AUTH_COOKIE_NAME, AUTH_TIMEOUT_MS } from "@/lib/auth";
+import { authenticatedProxy } from "@/lib/api-proxy";
 import { normalizePrizes } from "@/lib/wheel-utils";
 
-const API_URL = process.env.API_URL || "http://localhost:5000";
-
 export async function GET() {
-  const cookieStore = await cookies();
-  const token = cookieStore.get(AUTH_COOKIE_NAME)?.value;
-
-  if (!token) {
-    return NextResponse.json(
-      { error: "Unauthorized" },
-      { status: 401 },
-    );
-  }
-
   try {
-    const res = await fetch(`${API_URL}/api/wheel/config`, {
-      method: "GET",
-      headers: {
-        Authorization: `Bearer ${token}`,
-        "Content-Type": "application/json",
-      },
-      signal: AbortSignal.timeout(AUTH_TIMEOUT_MS),
-    });
-
-    const data = await res.json();
+    const result = await authenticatedProxy("GET", "/api/wheel/config");
+    if (result instanceof NextResponse) return result;
+    const { res, data } = result;
 
     if (!res.ok) {
       return NextResponse.json(
@@ -36,7 +16,8 @@ export async function GET() {
     }
 
     if (data.prizes) {
-      data.prizes = normalizePrizes(data.prizes);
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+      data.prizes = normalizePrizes(data.prizes as any[]);
     }
     return NextResponse.json(data);
   } catch {

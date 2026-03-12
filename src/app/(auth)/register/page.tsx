@@ -69,7 +69,7 @@ export default function RegisterPage() {
 
   return (
     <AuthCard>
-      <form onSubmit={form.handleSubmit(onSubmit)} className="flex flex-col items-center">
+      <form onSubmit={(e) => form.handleSubmit(onSubmit)(e)} className="flex flex-col items-center">
         {/* Title */}
         <h1 className="text-[32px] font-semibold text-[#06142e] mb-8">
           {t("signUpTitle")}

@@ -40,9 +40,11 @@ export function FortuneWheel({ prizes, spinning, onSpin, resultIndex, disabled }
       const segmentCenter = resultIndex * segmentAngle + segmentAngle / 2;
       const extraTurns = 5 + Math.floor(Math.random() * 3); // 5-7 full turns
       const targetRotation = rotation + extraTurns * 360 + (360 - segmentCenter) - (rotation % 360);
-      setRotation(targetRotation);
-      setIsAnimating(true);
       prevResultRef.current = resultIndex;
+      requestAnimationFrame(() => {
+        setRotation(targetRotation);
+        setIsAnimating(true);
+      });
     }
   }, [resultIndex, spinning, segmentAngle, rotation]);
 

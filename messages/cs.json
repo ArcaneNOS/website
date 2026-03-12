@@ -64,7 +64,7 @@
     "start": "START",
     "howItWorks": "Jak to funguje",
     "howItWorksSubtitle": "Naučte se základy před zatočením",
-    "howItWorksBody": "Použijte Lístky na Kolo Štěstí nebo Mince k zatočení kolem a výhře úžasných cen! Každé zatočení má šanci vyhrát Mince, Zlato, Předměty nebo dokonce Jackpot. Vyberte svou postavu, která obdrží ceny, zvolte požadovanou odměnu jackpotu a stiskněte START!",
+    "howItWorksBody": "K zatočení kolem budete potřebovat Lístky na Kolo Štěstí. Můžete je koupit v obchodě nebo vyměnit s ostatními hráči ve hře. Jakmile máte jeden nebo více lístků, použijte je na své postavě — objeví se tam automaticky. Zvolte, která postava má obdržet odměny. Všechny vyhrané předměty automaticky putují do úložiště dané postavy.",
     "jackpotGuaranteed": "Jackpot je garantován každých {count} zatočení!",
     "insufficientCoins": "Nedostatek mincí na zatočení",
     "noCharacterSelected": "Nejprve vyberte postavu",

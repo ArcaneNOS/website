@@ -1,8 +1,7 @@
 import { cookies } from "next/headers";
 import { NextResponse } from "next/server";
 import { AUTH_COOKIE_NAME } from "@/lib/auth";
-
-const API_URL = process.env.API_URL || "http://localhost:5000";
+import { API_URL } from "@/lib/api";
 
 export async function POST() {
   try {

@@ -96,7 +96,7 @@
     "start": "LANCER",
     "howItWorks": "Comment ça marche",
     "howItWorksSubtitle": "Apprenez les bases avant de tourner",
-    "howItWorksBody": "Utilisez des Tickets de Roue de la Fortune ou des Pièces pour tourner la roue et gagner des prix incroyables ! Chaque tour a une chance de gagner des Pièces, de l'Or, des Objets ou même le Jackpot. Sélectionnez votre personnage qui recevra les prix, choisissez votre récompense jackpot et appuyez sur LANCER !",
+    "howItWorksBody": "Pour tourner la roue, vous aurez besoin de Tickets de Roue de la Fortune. Vous pouvez les acheter dans la boutique ou les échanger avec d'autres joueurs en jeu. Une fois que vous avez un ou plusieurs tickets, utilisez-les sur votre personnage — ils apparaîtront automatiquement. Choisissez quel personnage doit recevoir les récompenses. Tous les objets que vous gagnez iront automatiquement dans le stockage de ce personnage.",
     "jackpotGuaranteed": "Un jackpot est garanti tous les {count} tours !",
     "insufficientCoins": "Pièces insuffisantes pour tourner",
     "noCharacterSelected": "Veuillez d'abord sélectionner un personnage",

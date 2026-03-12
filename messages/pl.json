@@ -94,7 +94,7 @@
     "start": "START",
     "howItWorks": "Jak to działa",
     "howItWorksSubtitle": "Poznaj podstawy przed kręceniem",
-    "howItWorksBody": "Użyj Biletów Koła Fortuny lub Monet, aby zakręcić kołem i wygrać niesamowite nagrody! Każdy obrót daje szansę na wygranie Monet, Złota, Przedmiotów lub nawet Jackpota. Wybierz swoją postać, która otrzyma nagrody, wybierz pożądaną nagrodę jackpot i naciśnij START!",
+    "howItWorksBody": "Aby zakręcić kołem, potrzebujesz Biletów Koła Fortuny. Możesz je kupić w sklepie lub wymienić z innymi graczami w grze. Gdy masz jeden lub więcej biletów, użyj ich na swojej postaci — pojawią się tam automatycznie. Wybierz, która postać ma otrzymać nagrody. Wszystkie wygrane przedmioty trafią automatycznie do magazynu tej postaci.",
     "jackpotGuaranteed": "Jackpot jest gwarantowany co {count} obrotów!",
     "insufficientCoins": "Niewystarczająca ilość monet do kręcenia",
     "noCharacterSelected": "Najpierw wybierz postać",

@@ -1,6 +1,15 @@
 import type { WheelConfigResponse, SpinResponse } from "@/types/api";
 
+let cachedConfig: WheelConfigResponse | null = null;
+let cacheTimestamp = 0;
+const CACHE_TTL_MS = 60_000;
+
 export async function getWheelConfig(): Promise<WheelConfigResponse> {
+  const now = Date.now();
+  if (cachedConfig && now - cacheTimestamp < CACHE_TTL_MS) {
+    return cachedConfig;
+  }
+
   const res = await fetch("/api/wheel/config", {
     method: "GET",
     headers: { "Content-Type": "application/json" },
@@ -8,7 +17,10 @@ export async function getWheelConfig(): Promise<WheelConfigResponse> {
   if (!res.ok) {
     throw new Error(`Failed to fetch wheel config: ${res.status}`);
   }
-  return res.json();
+  const data: WheelConfigResponse = await res.json();
+  cachedConfig = data;
+  cacheTimestamp = now;
+  return data;
 }
 
 export async function spinWheel(

@@ -94,7 +94,7 @@
     "start": "GIRAR",
     "howItWorks": "Cómo funciona",
     "howItWorksSubtitle": "Aprende lo básico antes de girar",
-    "howItWorksBody": "¡Usa Tickets de Ruleta de la Fortuna o Monedas para girar la ruleta y ganar premios increíbles! Cada giro tiene la oportunidad de ganar Monedas, Oro, Objetos o incluso el Jackpot. Selecciona tu personaje que recibirá los premios, elige tu recompensa de jackpot deseada y presiona GIRAR!",
+    "howItWorksBody": "Para girar la ruleta, necesitarás Tickets de Ruleta de la Fortuna. Puedes comprarlos en la tienda o intercambiarlos con otros jugadores en el juego. Una vez que tengas uno o más tickets, úsalos en tu personaje — aparecerán automáticamente. Elige qué personaje debe recibir las recompensas. Todos los objetos que ganes irán automáticamente al almacenamiento de ese personaje.",
     "jackpotGuaranteed": "¡Un jackpot está garantizado cada {count} giros!",
     "insufficientCoins": "Monedas insuficientes para girar",
     "noCharacterSelected": "Por favor selecciona un personaje primero",

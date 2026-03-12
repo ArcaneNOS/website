@@ -69,6 +69,9 @@ export const imgAdminBtnLight = "/assets/admin-btn-light.svg";
 
 // Wheel page
 export const imgWheelArrowLeft = "/assets/wheel/wheel-arrow-left.png";
+export const imgWheelBg = "/assets/wheel/background-wheel.png";
+export const imgHowItWorksBg = "/assets/wheel/how-it-works-bg.svg";
+export const imgHowItWorksCheck = "/assets/wheel/how-it-works-check.svg";
 
 // Footer partner icons
 export const imgDiscordIcon = "/assets/discord-footer.png";
