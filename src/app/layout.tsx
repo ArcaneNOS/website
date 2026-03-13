@@ -6,6 +6,7 @@ import { getLocale, getMessages } from "next-intl/server";
 import "./globals.css";
 import { cn } from "@/lib/utils";
 import { AuthProvider } from "@/components/providers/auth-provider";
+import { SWRProvider } from "@/components/providers/swr-provider";
 import { AUTH_COOKIE_NAME, AUTH_TIMEOUT_MS } from "@/lib/auth";
 import type { User } from "@/types/api";
 
@@ -61,7 +62,9 @@ export default async function RootLayout({
       >
         <NextIntlClientProvider messages={messages}>
           <AuthProvider initialUser={initialUser}>
-            {children}
+            <SWRProvider>
+              {children}
+            </SWRProvider>
           </AuthProvider>
         </NextIntlClientProvider>
       </body>

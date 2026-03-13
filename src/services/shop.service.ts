@@ -6,11 +6,10 @@ import type {
   ItemInfoResponse,
   PurchaseResponse,
 } from "@/types/api";
-import { createCachedFetch } from "@/lib/cached-fetch";
 
-// --- Buy Coins (existing) ---
+// --- Buy Coins ---
 
-async function fetchPackages(): Promise<ShopPackagesResponse> {
+export async function fetchPackages(): Promise<ShopPackagesResponse> {
   const res = await fetch("/api/shop/packages", {
     method: "GET",
     headers: { "Content-Type": "application/json" },
@@ -20,8 +19,6 @@ async function fetchPackages(): Promise<ShopPackagesResponse> {
   }
   return res.json();
 }
-
-export const getPackages = createCachedFetch(fetchPackages);
 
 export async function checkout(packageId: number): Promise<CheckoutResponse> {
   const res = await fetch("/api/shop/checkout", {
@@ -34,7 +31,7 @@ export async function checkout(packageId: number): Promise<CheckoutResponse> {
 
 // --- Shop (items) ---
 
-async function fetchCategories(): Promise<ShopCategoriesResponse> {
+export async function fetchCategories(): Promise<ShopCategoriesResponse> {
   const res = await fetch("/api/shop/categories", {
     method: "GET",
     headers: { "Content-Type": "application/json" },
@@ -44,8 +41,6 @@ async function fetchCategories(): Promise<ShopCategoriesResponse> {
   }
   return res.json();
 }
-
-export const getCategories = createCachedFetch(fetchCategories);
 
 export async function getItems(params: {
   category?: string;
@@ -70,20 +65,10 @@ export async function getItems(params: {
   return res.json();
 }
 
-const itemInfoCache = new Map<string, { data: ItemInfoResponse; ts: number }>();
-const ITEM_INFO_TTL = 60_000;
-const ITEM_INFO_CACHE_MAX = 200;
-
-export async function getItemInfo(
+export async function fetchItemInfo(
   vnum: number,
   lang: string,
 ): Promise<ItemInfoResponse> {
-  const key = `${vnum}-${lang}`;
-  const cached = itemInfoCache.get(key);
-  if (cached && Date.now() - cached.ts < ITEM_INFO_TTL) {
-    return cached.data;
-  }
-
   const res = await fetch(`/api/items/${vnum}?lang=${lang}`, {
     method: "GET",
     headers: { "Content-Type": "application/json" },
@@ -91,13 +76,7 @@ export async function getItemInfo(
   if (!res.ok) {
     throw new Error(`Failed to fetch item info: ${res.status}`);
   }
-  const data: ItemInfoResponse = await res.json();
-  if (itemInfoCache.size >= ITEM_INFO_CACHE_MAX) {
-    const oldest = itemInfoCache.keys().next().value!;
-    itemInfoCache.delete(oldest);
-  }
-  itemInfoCache.set(key, { data, ts: Date.now() });
-  return data;
+  return res.json();
 }
 
 export async function purchase(

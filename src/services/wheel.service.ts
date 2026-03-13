@@ -1,7 +1,6 @@
 import type { WheelConfigResponse, SpinResponse } from "@/types/api";
-import { createCachedFetch } from "@/lib/cached-fetch";
 
-async function fetchWheelConfig(): Promise<WheelConfigResponse> {
+export async function fetchWheelConfig(): Promise<WheelConfigResponse> {
   const res = await fetch("/api/wheel/config", {
     method: "GET",
     headers: { "Content-Type": "application/json" },
@@ -11,8 +10,6 @@ async function fetchWheelConfig(): Promise<WheelConfigResponse> {
   }
   return res.json();
 }
-
-export const getWheelConfig = createCachedFetch(fetchWheelConfig);
 
 export async function spinWheel(
   characterId: number,

@@ -12,15 +12,17 @@ import { JackpotRewards } from "@/components/wheel/jackpot-rewards";
 import { HowItWorks } from "@/components/wheel/how-it-works";
 import { WheelSectionTitle } from "@/components/wheel/wheel-section-title";
 import { getPrizeName } from "@/lib/wheel-utils";
-import type { WheelConfigResponse, SpinResponse } from "@/types/api";
+import type { SpinResponse } from "@/types/api";
 import { imgWheelBg } from "@/lib/assets";
-import * as wheelService from "@/services/wheel.service";
+import { useWheelConfig, useSpinWheel } from "@/hooks/use-wheel";
 
 export default function WheelPage() {
   const t = useTranslations("wheel");
   const { user } = useAuthGuard();
 
-  const [config, setConfig] = useState<WheelConfigResponse | null>(null);
+  const { config, error: configError, updateConfig } = useWheelConfig();
+  const { trigger: doSpin } = useSpinWheel();
+
   const [selectedCharacterId, setSelectedCharacterId] = useState<number | null>(null);
   const [selectedJackpotId, setSelectedJackpotId] = useState<number | null>(null);
   const [spinning, setSpinning] = useState(false);
@@ -34,13 +36,6 @@ export default function WheelPage() {
     return () => {
       if (spinTimerRef.current) clearTimeout(spinTimerRef.current);
     };
-  }, []);
-
-  // Load config
-  useEffect(() => {
-    wheelService.getWheelConfig().then(setConfig).catch(() => {
-      setError("Failed to load wheel configuration");
-    });
   }, []);
 
   const jackpotPrizes = useMemo(
@@ -66,7 +61,11 @@ export default function WheelPage() {
 
     try {
       const useFreeSpin = config.freeSpinAvailable;
-      const result = await wheelService.spinWheel(effectiveCharacterId, effectiveJackpotId, useFreeSpin);
+      const result = await doSpin({
+        characterId: effectiveCharacterId,
+        jackpotId: effectiveJackpotId,
+        useFreeSpin,
+      });
 
       if (!result.success) {
         setError(result.error || t("spinError"));
@@ -81,12 +80,7 @@ export default function WheelPage() {
 
       // Update config with new values after animation
       spinTimerRef.current = setTimeout(() => {
-        setConfig((prev) => prev ? {
-          ...prev,
-          userSpinsRemaining: result.spinsRemaining,
-          pityCount: result.pityCount,
-          freeSpinAvailable: false,
-        } : prev);
+        updateConfig(result);
         setSpinning(false);
         spinTimerRef.current = null;
       }, 5500);
@@ -94,9 +88,16 @@ export default function WheelPage() {
       setError(t("spinError"));
       setSpinning(false);
     }
-  }, [config, effectiveCharacterId, effectiveJackpotId, t]);
+  }, [config, effectiveCharacterId, effectiveJackpotId, t, doSpin, updateConfig]);
 
   if (!user) return null;
+  if (configError) {
+    return (
+      <div className="flex-1 flex items-center justify-center pt-[100px]">
+        <p className="text-red-400 text-[14px]">{t("loadError")}</p>
+      </div>
+    );
+  }
   if (!config) {
     return (
       <div className="flex-1 flex items-center justify-center pt-[100px]">

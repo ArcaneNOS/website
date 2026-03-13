@@ -1,42 +1,25 @@
 "use client";
 
-import { useEffect, useState, useCallback } from "react";
+import { useState, useCallback } from "react";
 import { useTranslations } from "next-intl";
 import { useAuthGuard } from "@/hooks/use-auth-guard";
 import { LoadingSpinner } from "@/components/ui/loading-spinner";
 import { PackageGrid } from "@/components/buy-coins/package-grid";
 import { TermsSection } from "@/components/buy-coins/terms-section";
 import { CheckoutButton } from "@/components/buy-coins/checkout-button";
-import type { CoinPackage } from "@/types/api";
-import * as shopService from "@/services/shop.service";
+import { usePackages, useCheckout } from "@/hooks/use-buy-coins";
 import { imgRectangle } from "@/lib/assets";
 
 export default function BuyCoinsPage() {
   const t = useTranslations("buyCoins");
   const { user } = useAuthGuard();
 
-  const [packages, setPackages] = useState<CoinPackage[]>([]);
-  const [selectedPackageId, setSelectedPackageId] = useState<number | null>(
-    null,
-  );
-  const [termsAgreed, setTermsAgreed] = useState(false);
-  const [loading, setLoading] = useState(true);
-  const [checkoutLoading, setCheckoutLoading] = useState(false);
-  const [error, setError] = useState<string | null>(null);
+  const { packages, isLoading, error: loadError } = usePackages();
+  const { trigger: doCheckout, isMutating: checkoutLoading } = useCheckout();
 
-  // Load packages
-  useEffect(() => {
-    shopService
-      .getPackages()
-      .then((data) => {
-        setPackages(data.packages);
-        setLoading(false);
-      })
-      .catch(() => {
-        setError("Failed to load packages");
-        setLoading(false);
-      });
-  }, []);
+  const [selectedPackageId, setSelectedPackageId] = useState<number | null>(null);
+  const [termsAgreed, setTermsAgreed] = useState(false);
+  const [error, setError] = useState<string | null>(null);
 
   const handleCheckout = useCallback(async () => {
     if (!selectedPackageId) {
@@ -49,13 +32,11 @@ export default function BuyCoinsPage() {
     }
 
     setError(null);
-    setCheckoutLoading(true);
 
     try {
-      const result = await shopService.checkout(selectedPackageId);
+      const result = await doCheckout({ packageId: selectedPackageId });
       if (!result.success) {
         setError(result.error || t("checkoutError"));
-        setCheckoutLoading(false);
         return;
       }
       if (result.url) {
@@ -63,13 +44,20 @@ export default function BuyCoinsPage() {
       }
     } catch {
       setError(t("checkoutError"));
-      setCheckoutLoading(false);
     }
-  }, [selectedPackageId, termsAgreed, t]);
+  }, [selectedPackageId, termsAgreed, t, doCheckout]);
 
   if (!user) return null;
 
-  if (loading) {
+  if (loadError) {
+    return (
+      <div className="flex-1 flex items-center justify-center pt-[100px]">
+        <p className="text-red-400 text-[14px]">{t("loadError")}</p>
+      </div>
+    );
+  }
+
+  if (isLoading) {
     return (
       <div className="flex-1 flex items-center justify-center pt-[100px]">
         <LoadingSpinner />
