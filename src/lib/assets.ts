@@ -73,6 +73,25 @@ export const imgWheelBg = "/assets/wheel/background-wheel.png";
 export const imgHowItWorksBg = "/assets/wheel/how-it-works-bg.svg";
 export const imgHowItWorksCheck = "/assets/wheel/how-it-works-check.svg";
 
+// Shop page
+export const imgShopBg = "/assets/shop/shop-bg.png";
+export const imgShopCardBg = "/assets/shop/card-bg.png";
+export const imgShopCardSep = "/assets/shop/card-sep.png";
+export const imgShopCoinSm = "/assets/shop/coin-sm.png";
+export const imgShopIconCart = "/assets/shop/icon-cart.png";
+export const imgShopCartBadge = "/assets/shop/cart-badge.png";
+export const imgShopArrowDown = "/assets/shop/arrow-down.png";
+export const imgShopMenuSep = "/assets/shop/menu-sep.png";
+export const imgShopDialogBg = "/assets/shop/dialog-bg.png";
+export const imgShopDialogSep = "/assets/shop/dialog-sep.png";
+export const imgShopBtnMinus = "/assets/shop/btn-minus.png";
+export const imgShopBtnPlus = "/assets/shop/btn-plus.png";
+export const imgShopCoinLg = "/assets/shop/coin-lg.png";
+export const imgShopAddToCartBtn = "/assets/shop/add-to-cart-btn.png";
+export const imgShopCloseIcon = "/assets/shop/close-icon.png";
+export const imgShopCheckIcon = "/assets/shop/check-icon.png";
+export const imgShopCheckMark = "/assets/shop/check-mark.png";
+
 // Footer partner icons
 export const imgDiscordIcon = "/assets/discord-footer.png";
 export const imgIcon2 = "/assets/elitepvpers.png";

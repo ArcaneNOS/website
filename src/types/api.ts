@@ -164,3 +164,61 @@ export interface CheckoutResponse {
   url?: string;
   error?: string;
 }
+
+// Shop Categories
+export interface ShopCategory {
+  id: number;
+  slug: string;
+  name: string;
+  icon: string | null;
+}
+
+export interface ShopCategoriesResponse {
+  categories: ShopCategory[];
+}
+
+// Shop Items
+export interface ShopItem {
+  id: number;
+  vnum: number;
+  price: number;
+  categoryId: number;
+  quantity: number;
+  sortOrder: number;
+  isFeatured: boolean;
+  discountPercent: number | null;
+}
+
+export interface ShopItemsResponse {
+  items: ShopItem[];
+  pagination: {
+    page: number;
+    limit: number;
+    total: number;
+    totalPages: number;
+  };
+}
+
+// Item Info (translated name/description/icon)
+export interface ItemInfo {
+  vnum: number;
+  name: string;
+  description: string | null;
+  iconId: number;
+}
+
+export interface ItemInfoResponse {
+  success: boolean;
+  error: string | null;
+  item: ItemInfo | null;
+}
+
+// Purchase
+export interface PurchaseResponse {
+  success: boolean;
+  error: string | null;
+  itemName: string | null;
+  quantity: number;
+  totalCost: number;
+  newBalance: number;
+}

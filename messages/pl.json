@@ -121,5 +121,32 @@
     "agreeToTerms": "Zaakceptuj warunki, aby kontynuować",
     "checkoutError": "Nie udało się rozpocząć płatności. Spróbuj ponownie."
   },
-  "footer": { "rights": "- Wszelkie prawa zastrzeżone.", "joinDiscord": "DOŁĄCZ DO DISCORDA", "clickLink": "Otwórz Link" }
+  "footer": { "rights": "- Wszelkie prawa zastrzeżone.", "joinDiscord": "DOŁĄCZ DO DISCORDA", "clickLink": "Otwórz Link" },
+  "shop": {
+    "title": "Shop",
+    "subtitle": "Unlock boosts and exclusive skins",
+    "all": "All",
+    "searchPlaceholder": "Search items...",
+    "allSubcategories": "All Subcategories",
+    "sortBy": "Sort by",
+    "bestMatch": "Best Match",
+    "priceLowHigh": "Price: Low to High",
+    "priceHighLow": "Price: High to Low",
+    "selectOne": "Select one",
+    "couponPlaceholder": "Coupon code...",
+    "termsCheckbox": "I have read and agree to the",
+    "termsOfService": "Terms of Service",
+    "and": "and",
+    "privacyPolicy": "Privacy Policy",
+    "totalAmount": "Total amount",
+    "addToCart": "ADD TO CART",
+    "quantity": "Quantity",
+    "purchaseSuccess": "Purchase successful!",
+    "purchaseError": "Failed to purchase. Please try again.",
+    "insufficientCoins": "Insufficient coins",
+    "noCharacterSelected": "Please select a character",
+    "loading": "Loading...",
+    "noItems": "No items found",
+    "featured": "Featured"
+  }
 }
