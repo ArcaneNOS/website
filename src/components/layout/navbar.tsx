@@ -260,15 +260,13 @@ export function Navbar() {
           />
           <div className="hidden xl:flex items-center gap-14">
             {navLinkKeys.map((link) => (
-              <Button
+              <Link
                 key={link.key}
-                variant="ghost"
-                className="font-semibold text-[16px] text-[#323d68] whitespace-nowrap hover:bg-transparent hover:opacity-80 transition-opacity p-0 h-auto rounded-none"
-                        nativeButton={false}
-                render={<a href={link.href} />}
+                href={link.href}
+                className="inline-flex items-center justify-center font-semibold text-[16px] text-[#323d68] whitespace-nowrap hover:opacity-80 transition-opacity"
               >
                 {t(link.key)}
-              </Button>
+              </Link>
             ))}
           </div>
         </div>
@@ -348,13 +346,13 @@ export function Navbar() {
               {/* Nav links */}
               <div className="flex flex-col px-6 mt-4">
                 {navLinkKeys.map((link) => (
-                  <a
+                  <Link
                     key={link.key}
                     href={link.href}
                     className="font-semibold text-[16px] text-white py-3 border-b border-[rgba(255,255,255,0.1)] hover:text-[#6bbcf3] transition-colors"
-                              >
+                  >
                     {t(link.key)}
-                  </a>
+                  </Link>
                 ))}
               </div>
 
