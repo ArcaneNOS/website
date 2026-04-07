@@ -3,6 +3,7 @@
 import { useEffect, useState, useSyncExternalStore } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { Menu } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -59,7 +60,7 @@ function AccountButtonInner({ label }: { label: string }) {
         <Image src={imgVector} alt="" width={132} height={30} unoptimized className="w-full h-full" />
       </div>
       <span
-        className="absolute inset-0 flex items-center justify-center font-extrabold text-[16px] text-[#323d68]"
+        className="absolute inset-0 flex items-center justify-center font-extrabold text-[16px] text-[color:var(--arcane-nav-text)]"
       >
         {label}
       </span>
@@ -238,12 +239,14 @@ const getTrue = () => true;
 const getFalse = () => false;
 
 export function Navbar() {
+  const pathname = usePathname();
   const t = useTranslations("nav");
   const { user } = useAuth();
   const [scrolled, setScrolled] = useState(false);
   const mounted = useSyncExternalStore(emptySubscribe, getTrue, getFalse);
 
   const accountLabel = user ? user.accountName : t("account");
+  const isLandingPage = pathname === "/";
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 10);
@@ -255,24 +258,34 @@ export function Navbar() {
   const isAuthenticated = Boolean(user);
 
   return (
-    <nav className={`fixed top-0 left-0 right-0 z-50 transition-colors duration-300 ${scrolled ? "bg-[rgba(255,255,255,0.95)] shadow-md" : "bg-[rgba(255,255,255,0.3)]"}`}>
+    <nav
+      className={`fixed top-0 left-0 right-0 z-50 border-b backdrop-blur-[2px] transition-[background-color,border-color,box-shadow] duration-300 ${
+        isLandingPage && !scrolled
+          ? "bg-[rgba(220,226,238,0.56)] border-[rgba(71,88,135,0.08)] shadow-none"
+          : scrolled
+          ? "bg-[color:var(--arcane-nav-bg-scrolled)] border-[color:var(--arcane-nav-border)] shadow-[0_8px_24px_var(--arcane-nav-shadow)]"
+          : "bg-[color:var(--arcane-nav-bg)] border-[color:var(--arcane-nav-border)] shadow-[0_2px_10px_rgba(14,28,68,0.03)]"
+      }`}
+    >
       <div className="mx-auto flex h-[56px] xl:h-[75px] max-w-[1533px] items-center justify-between px-4 xl:px-8">
         {/* Left: Logo + Links */}
         <div className="flex items-center gap-14">
-          <Image
-            src={imgLogo}
-            alt="Arcane"
-            width={135}
-            height={35}
-            unoptimized
-            className="shrink-0"
-          />
+          <Link href="/" className="shrink-0 hover:opacity-85 transition-opacity" aria-label="Go to home">
+            <Image
+              src={imgLogo}
+              alt="Arcane"
+              width={135}
+              height={35}
+              unoptimized
+              className="shrink-0"
+            />
+          </Link>
           <div className="hidden xl:flex items-center gap-14">
             {navLinkKeys.map((link) => (
               <Link
                 key={link.key}
                 href={link.href === "/" ? link.href : getProtectedHref(link.href, isAuthenticated)}
-                className="inline-flex items-center justify-center font-semibold text-[16px] text-[#323d68] whitespace-nowrap hover:opacity-80 transition-opacity"
+                className="inline-flex items-center justify-center font-semibold text-[16px] text-[color:var(--arcane-nav-text)] whitespace-nowrap hover:opacity-80 transition-opacity"
               >
                 {t(link.key)}
               </Link>
@@ -292,7 +305,7 @@ export function Navbar() {
             <Image src={imgDiscordLogo} alt="" width={19} height={15} unoptimized />
           </Button>
 
-          <div className="w-px h-[19px] bg-white self-center" />
+          <div className="w-px h-[19px] self-center bg-[rgba(255,255,255,0.82)]" />
 
           <LanguageSelector />
 
@@ -331,7 +344,7 @@ export function Navbar() {
         <div className="xl:hidden">
           {mounted ? <Sheet>
             <SheetTrigger
-              className="p-2 text-[#323d68] hover:opacity-80 transition-opacity"
+              className="p-2 text-[color:var(--arcane-nav-text)] hover:opacity-80 transition-opacity"
               aria-label="Open menu"
             >
               <Menu size={28} />
@@ -343,13 +356,15 @@ export function Navbar() {
               <SheetHeader className="px-6 pt-6 pb-2">
                 <SheetTitle className="sr-only">Menu</SheetTitle>
                 <SheetDescription className="sr-only">Navigation menu</SheetDescription>
-                <Image
-                  src={imgLogo}
-                  alt="Arcane"
-                  width={120}
-                  height={31}
-                  unoptimized
-                />
+                <Link href="/" className="w-fit hover:opacity-85 transition-opacity" aria-label="Go to home">
+                  <Image
+                    src={imgLogo}
+                    alt="Arcane"
+                    width={120}
+                    height={31}
+                    unoptimized
+                  />
+                </Link>
               </SheetHeader>
 
               {/* Nav links */}
@@ -393,7 +408,7 @@ export function Navbar() {
             </SheetContent>
           </Sheet> : (
             <button
-              className="p-2 text-[#323d68] hover:opacity-80 transition-opacity"
+              className="p-2 text-[color:var(--arcane-nav-text)] hover:opacity-80 transition-opacity"
               aria-label="Open menu"
             >
               <Menu size={28} />

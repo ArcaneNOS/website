@@ -45,6 +45,10 @@
   --arcane-link: #9cc7ff;
   --arcane-gold: #FECC08;
   --arcane-nav-text: #323d68;
+  --arcane-nav-bg: rgba(220, 226, 238, 0.94);
+  --arcane-nav-bg-scrolled: rgba(226, 232, 242, 0.98);
+  --arcane-nav-border: rgba(71, 88, 135, 0.16);
+  --arcane-nav-shadow: rgba(14, 28, 68, 0.08);
   --arcane-table-bg: #09122d;
   --arcane-text-secondary: #a4b4cb;
   --arcane-online: #3DEF34;
