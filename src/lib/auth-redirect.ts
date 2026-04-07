@@ -18,6 +18,6 @@ export function buildRegisterHref(nextPath?: string | null) {
   return withNextParam("/register", nextPath);
 }
 
-export function resolvePostLoginPath(nextPath: string | null | undefined, fallback = "/dashboard") {
+export function resolvePostLoginPath(nextPath: string | null | undefined, fallback = "/") {
   return isSafeNextPath(nextPath) ? nextPath : fallback;
 }

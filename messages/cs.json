@@ -24,11 +24,6 @@
     "and": "a",
     "privacyPolicy": "Zásadami ochrany osobních údajů"
   },
-  "dashboard": {
-    "welcomeBack": "Vítejte zpět, {name}",
-    "subtitle": "Dokončete nastavení účtu pro pokračování",
-    "keepLoggedIn": "Zůstat přihlášen na tomto zařízení"
-  },
   "accountSettings": {
     "title": "Nastavení účtu",
     "subtitle": "Spravujte své osobní údaje a nastavení zabezpečení",

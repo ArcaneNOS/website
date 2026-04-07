@@ -54,11 +54,6 @@
     "and": "e",
     "privacyPolicy": "Informativa sulla Privacy"
   },
-  "dashboard": {
-    "welcomeBack": "Bentornato, {name}",
-    "subtitle": "Completa la configurazione del tuo account per continuare",
-    "keepLoggedIn": "Mantieni l'accesso su questo dispositivo"
-  },
   "accountSettings": {
     "title": "Impostazioni Account",
     "subtitle": "Gestisci le tue informazioni personali e le impostazioni di sicurezza",

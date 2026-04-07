@@ -54,11 +54,6 @@
     "and": "i",
     "privacyPolicy": "Politykę Prywatności"
   },
-  "dashboard": {
-    "welcomeBack": "Witaj ponownie, {name}",
-    "subtitle": "Dokończ konfigurację konta, aby kontynuować",
-    "keepLoggedIn": "Nie wylogowuj mnie na tym urządzeniu"
-  },
   "accountSettings": {
     "title": "Ustawienia Konta",
     "subtitle": "Zarządzaj swoimi danymi osobowymi i ustawieniami bezpieczeństwa",

@@ -24,11 +24,6 @@
     "and": "und",
     "privacyPolicy": "Datenschutzrichtlinie"
   },
-  "dashboard": {
-    "welcomeBack": "Willkommen zurück, {name}",
-    "subtitle": "Vervollständige deine Kontoeinrichtung, um fortzufahren",
-    "keepLoggedIn": "Auf diesem Gerät angemeldet bleiben"
-  },
   "accountSettings": {
     "title": "Kontoeinstellungen",
     "subtitle": "Verwalte deine persönlichen Daten und Sicherheitseinstellungen",

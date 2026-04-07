@@ -56,11 +56,6 @@
     "and": "and",
     "privacyPolicy": "Privacy Policy"
   },
-  "dashboard": {
-    "welcomeBack": "Welcome Back, {name}",
-    "subtitle": "Complete your account setup to continue",
-    "keepLoggedIn": "Keep me logged in on this device"
-  },
   "accountSettings": {
     "title": "Account Settings",
     "subtitle": "Manage your personal information and security settings",

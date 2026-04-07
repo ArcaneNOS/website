@@ -56,11 +56,6 @@
     "and": "et",
     "privacyPolicy": "Politique de confidentialité"
   },
-  "dashboard": {
-    "welcomeBack": "Bon retour, {name}",
-    "subtitle": "Complétez la configuration de votre compte pour continuer",
-    "keepLoggedIn": "Rester connecté sur cet appareil"
-  },
   "accountSettings": {
     "title": "Paramètres du compte",
     "subtitle": "Gérez vos informations personnelles et vos paramètres de sécurité",
