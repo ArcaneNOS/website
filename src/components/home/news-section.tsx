@@ -9,8 +9,8 @@ import {
   imgRectangle4,
   imgLayer1,
 } from "@/lib/assets";
-import { buildNewsHref, fallbackArticles } from "@/lib/news";
-import { getArticles } from "@/services/news.service";
+import { buildNewsHref } from "@/lib/news";
+import { getArticlesWithFallback } from "@/services/news.service";
 import type { Article } from "@/types/api";
 
 function highlightKeywords(text: string, keywords: string[]) {
@@ -162,13 +162,7 @@ function NewsArticle({
 export async function NewsSection() {
   const t = await getTranslations("news");
 
-  let articles: Article[];
-  try {
-    const data = await getArticles(2);
-    articles = data.articles;
-  } catch {
-    articles = fallbackArticles;
-  }
+  const articles: Article[] = await getArticlesWithFallback(2);
 
   return (
     <section id="news" className="relative py-20 overflow-hidden">
@@ -191,7 +185,12 @@ export async function NewsSection() {
 
       {/* View All News Button */}
       <div className="flex justify-center mt-16">
-        <ArcaneButton variant="accent" size="xl">
+        <ArcaneButton
+          variant="accent"
+          size="xl"
+          nativeButton={false}
+          render={<Link href="/news" />}
+        >
           {t("viewAll")}
         </ArcaneButton>
       </div>

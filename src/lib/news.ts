@@ -44,6 +44,44 @@ export const fallbackArticles: Article[] = [
   },
 ];
 
+function normalizeArticleField(value: string | null) {
+  return value?.trim().toLowerCase() ?? "";
+}
+
+function getArticleFingerprint(article: Article) {
+  return [
+    normalizeArticleField(article.title),
+    normalizeArticleField(article.author),
+    normalizeArticleField(article.publishedAt),
+    normalizeArticleField(article.summary),
+  ].join("::");
+}
+
+export function dedupeArticles(articles: Article[]) {
+  const seenIds = new Set<string>();
+  const seenFingerprints = new Set<string>();
+
+  return articles.filter((article) => {
+    const normalizedId = normalizeArticleField(article.id);
+    const fingerprint = getArticleFingerprint(article);
+
+    if (normalizedId && seenIds.has(normalizedId)) {
+      return false;
+    }
+
+    if (seenFingerprints.has(fingerprint)) {
+      return false;
+    }
+
+    if (normalizedId) {
+      seenIds.add(normalizedId);
+    }
+
+    seenFingerprints.add(fingerprint);
+    return true;
+  });
+}
+
 export function buildNewsHref(articleId: string) {
   return `/news/${articleId}`;
 }

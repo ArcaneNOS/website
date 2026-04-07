@@ -249,7 +249,11 @@ export function Navbar() {
   const isLandingPage = pathname === "/";
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 10);
+    const onScroll = () => {
+      const nextScrolled = window.scrollY > 10;
+      setScrolled((current) => (current === nextScrolled ? current : nextScrolled));
+    };
+
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
@@ -259,12 +263,12 @@ export function Navbar() {
 
   return (
     <nav
-      className={`fixed top-0 left-0 right-0 z-50 border-b backdrop-blur-[2px] transition-[background-color,border-color,box-shadow] duration-300 ${
+      className={`fixed top-0 left-0 right-0 z-50 border-b transition-[background-color,border-color,box-shadow,backdrop-filter] duration-300 ${
         isLandingPage && !scrolled
-          ? "bg-[rgba(220,226,238,0.56)] border-[rgba(71,88,135,0.08)] shadow-none"
+          ? "backdrop-blur-[2px] bg-[rgba(220,226,238,0.56)] border-[rgba(71,88,135,0.08)] shadow-none"
           : scrolled
-          ? "bg-[color:var(--arcane-nav-bg-scrolled)] border-[color:var(--arcane-nav-border)] shadow-[0_8px_24px_var(--arcane-nav-shadow)]"
-          : "bg-[color:var(--arcane-nav-bg)] border-[color:var(--arcane-nav-border)] shadow-[0_2px_10px_rgba(14,28,68,0.03)]"
+          ? "backdrop-blur-none bg-[color:var(--arcane-nav-bg-scrolled)] border-[color:var(--arcane-nav-border)] shadow-[0_8px_24px_var(--arcane-nav-shadow)]"
+          : "backdrop-blur-none bg-[color:var(--arcane-nav-bg)] border-[color:var(--arcane-nav-border)] shadow-[0_2px_10px_rgba(14,28,68,0.03)]"
       }`}
     >
       <div className="mx-auto flex h-[56px] xl:h-[75px] max-w-[1533px] items-center justify-between px-4 xl:px-8">

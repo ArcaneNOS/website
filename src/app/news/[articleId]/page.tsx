@@ -12,8 +12,8 @@ import {
   imgRectangle,
   imgRectangle4,
 } from "@/lib/assets";
-import { buildNewsHref, fallbackArticles, getArticleParagraphs } from "@/lib/news";
-import { getArticleById, getArticles } from "@/services/news.service";
+import { buildNewsHref, getArticleParagraphs } from "@/lib/news";
+import { getArticleById, getArticlesWithFallback } from "@/services/news.service";
 import type { Article } from "@/types/api";
 
 type NewsArticlePageProps = {
@@ -23,14 +23,7 @@ type NewsArticlePageProps = {
 };
 
 async function getRelatedArticles(currentArticleId: string) {
-  let articles: Article[];
-
-  try {
-    const data = await getArticles(6);
-    articles = data.articles;
-  } catch {
-    articles = fallbackArticles;
-  }
+  const articles = await getArticlesWithFallback(6);
 
   return articles.filter((article) => article.id !== currentArticleId).slice(0, 2);
 }
@@ -43,7 +36,10 @@ function RelatedArticleCard({
   readMoreLabel: string;
 }) {
   return (
-    <article className="group overflow-hidden rounded-[28px] border border-[rgba(123,155,236,0.24)] bg-[rgba(4,16,48,0.66)] shadow-[0_20px_60px_rgba(0,0,0,0.28)] backdrop-blur-sm">
+    <article
+      className="group overflow-hidden rounded-[28px] border border-[rgba(123,155,236,0.24)] bg-[rgba(4,16,48,0.66)] shadow-[0_16px_48px_rgba(0,0,0,0.2)]"
+      style={{ contentVisibility: "auto", containIntrinsicSize: "440px" }}
+    >
       <Link href={buildNewsHref(article.id)} className="block">
         <div className="relative aspect-[16/9] overflow-hidden">
           {article.image ? (
@@ -52,6 +48,7 @@ function RelatedArticleCard({
               alt={article.title}
               fill
               unoptimized
+              sizes="(min-width: 1024px) 36rem, 100vw"
               className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
             />
           ) : (
@@ -118,7 +115,8 @@ export default async function NewsArticlePage({ params }: NewsArticlePageProps) 
               alt=""
               fill
               unoptimized
-              className="object-cover opacity-18 scale-[1.08]"
+              sizes="100vw"
+              className="object-cover opacity-[0.18] scale-[1.03]"
             />
           ) : null}
           <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(4,15,42,0.72)_0%,rgba(4,15,42,0.9)_42%,#001030_100%)]" />
@@ -126,7 +124,7 @@ export default async function NewsArticlePage({ params }: NewsArticlePageProps) 
 
         <div className="relative mx-auto max-w-[1280px] px-4 pb-20 lg:px-8">
           <Link
-            href="/#news"
+            href="/news"
             className="inline-flex items-center gap-2 rounded-full border border-[rgba(123,155,236,0.22)] bg-[rgba(224,231,242,0.08)] px-4 py-2 text-[13px] font-semibold text-[#d8e6ff] transition-colors hover:border-[rgba(123,155,236,0.38)] hover:bg-[rgba(224,231,242,0.14)]"
           >
             <ChevronLeft className="size-4" />
