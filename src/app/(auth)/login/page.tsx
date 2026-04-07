@@ -2,7 +2,7 @@
 
 import { useState, useRef } from "react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { useForm, Controller } from "react-hook-form";
 import { standardSchemaResolver } from "@hookform/resolvers/standard-schema";
@@ -15,6 +15,7 @@ import { Input } from "@/components/ui/input";
 import { Field, FieldError } from "@/components/ui/field";
 import { useAuth } from "@/components/providers/auth-provider";
 import { inputClassName } from "@/lib/utils";
+import { buildRegisterHref, resolvePostLoginPath } from "@/lib/auth-redirect";
 
 const TURNSTILE_SITE_KEY = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY || "1x00000000000000000000AA";
 
@@ -29,10 +30,13 @@ type LoginFormData = z.infer<typeof loginSchema>;
 export default function LoginPage() {
   const t = useTranslations("auth");
   const router = useRouter();
+  const searchParams = useSearchParams();
   const { login } = useAuth();
   const [serverError, setServerError] = useState<string | null>(null);
   const [captchaToken, setCaptchaToken] = useState<string | null>(null);
   const turnstileRef = useRef<TurnstileInstance>(null);
+  const nextPath = resolvePostLoginPath(searchParams.get("next"));
+  const registerHref = buildRegisterHref(searchParams.get("next"));
 
   const form = useForm<LoginFormData>({
     resolver: standardSchemaResolver(loginSchema),
@@ -54,7 +58,7 @@ export default function LoginPage() {
     try {
       const result = await login(data.username, data.password, captchaToken);
       if (result.success) {
-        router.push("/dashboard");
+        router.replace(nextPath);
       } else {
         setServerError(result.error || "Login failed");
         turnstileRef.current?.reset();
@@ -169,7 +173,7 @@ export default function LoginPage() {
         <div className="mt-6 flex flex-col items-center gap-2">
           <p className="text-[13px] text-[#2e3a6b]">
             {t("noAccount")}{" "}
-            <Link href="/register" className="font-bold text-[#37467f] hover:underline">
+            <Link href={registerHref} className="font-bold text-[#37467f] hover:underline">
               {t("signUpLink")}
             </Link>{" "}
             {t("noAccountSuffix")}

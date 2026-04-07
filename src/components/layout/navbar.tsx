@@ -39,6 +39,7 @@ import {
   imgIconDownloadArrow,
 } from "@/lib/assets";
 import { useAuth } from "@/components/providers/auth-provider";
+import { buildLoginHref } from "@/lib/auth-redirect";
 
 const navLinkKeys = [
   { key: "home" as const, href: "/" },
@@ -46,6 +47,10 @@ const navLinkKeys = [
   { key: "wheel" as const, href: "/wheel" },
   { key: "buyCoins" as const, href: "/buy-coins" },
 ];
+
+function getProtectedHref(href: string, isAuthenticated: boolean) {
+  return isAuthenticated ? href : buildLoginHref(href);
+}
 
 function AccountButtonInner({ label }: { label: string }) {
   return (
@@ -73,6 +78,8 @@ function AccountButtonInner({ label }: { label: string }) {
 
 function AccountMenuItems({ t, gap = "gap-[18px]" }: { t: (key: string) => string; gap?: string }) {
   const { user, logout } = useAuth();
+  const accountSettingsHref = getProtectedHref("/account-settings", Boolean(user));
+  const buyCoinsHref = getProtectedHref("/buy-coins", Boolean(user));
 
   if (user) {
     // Logged-in state
@@ -91,7 +98,7 @@ function AccountMenuItems({ t, gap = "gap-[18px]" }: { t: (key: string) => strin
 
         {/* Top group */}
         <div className={`flex flex-col ${gap} mb-5`}>
-          <Link href="/account-settings" className="flex items-center gap-3 hover:opacity-80 transition-opacity">
+          <Link href={accountSettingsHref} className="flex items-center gap-3 hover:opacity-80 transition-opacity">
             <Image src={imgIconSettings} alt="" width={20} height={22} unoptimized className="shrink-0" />
             <span className="font-semibold text-[14px] text-white whitespace-nowrap">
               {t("accountSettings")}
@@ -110,7 +117,7 @@ function AccountMenuItems({ t, gap = "gap-[18px]" }: { t: (key: string) => strin
 
         {/* Bottom group */}
         <div className={`flex flex-col ${gap}`}>
-          <Link href="/buy-coins" className="flex items-center gap-[17px] hover:opacity-80 transition-opacity">
+          <Link href={buyCoinsHref} className="flex items-center gap-[17px] hover:opacity-80 transition-opacity">
             <Image src={imgIconCoins} alt="" width={20} height={20} unoptimized className="shrink-0" />
             <span className="font-semibold text-[14px] text-white whitespace-nowrap">
               {t("buyCoinsMenu")}
@@ -158,7 +165,7 @@ function AccountMenuItems({ t, gap = "gap-[18px]" }: { t: (key: string) => strin
 
       {/* Top group */}
       <div className={`flex flex-col ${gap} mb-5`}>
-        <Link href="/account-settings" className="flex items-center gap-3 hover:opacity-80 transition-opacity">
+        <Link href={accountSettingsHref} className="flex items-center gap-3 hover:opacity-80 transition-opacity">
           <Image src={imgIconSettings} alt="" width={20} height={22} unoptimized className="shrink-0" />
           <span className="font-semibold text-[14px] text-white whitespace-nowrap">
             {t("accountSettings")}
@@ -183,7 +190,7 @@ function AccountMenuItems({ t, gap = "gap-[18px]" }: { t: (key: string) => strin
 
       {/* Bottom group */}
       <div className={`flex flex-col ${gap}`}>
-        <Link href="/buy-coins" className="flex items-center gap-[17px] hover:opacity-80 transition-opacity">
+        <Link href={buyCoinsHref} className="flex items-center gap-[17px] hover:opacity-80 transition-opacity">
           <Image src={imgIconCoins} alt="" width={20} height={20} unoptimized className="shrink-0" />
           <span className="font-semibold text-[14px] text-white whitespace-nowrap">
             {t("buyCoinsMenu")}
@@ -245,6 +252,8 @@ export function Navbar() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
+  const isAuthenticated = Boolean(user);
+
   return (
     <nav className={`fixed top-0 left-0 right-0 z-50 transition-colors duration-300 ${scrolled ? "bg-[rgba(255,255,255,0.95)] shadow-md" : "bg-[rgba(255,255,255,0.3)]"}`}>
       <div className="mx-auto flex h-[56px] xl:h-[75px] max-w-[1533px] items-center justify-between px-4 xl:px-8">
@@ -262,7 +271,7 @@ export function Navbar() {
             {navLinkKeys.map((link) => (
               <Link
                 key={link.key}
-                href={link.href}
+                href={link.href === "/" ? link.href : getProtectedHref(link.href, isAuthenticated)}
                 className="inline-flex items-center justify-center font-semibold text-[16px] text-[#323d68] whitespace-nowrap hover:opacity-80 transition-opacity"
               >
                 {t(link.key)}
@@ -348,7 +357,7 @@ export function Navbar() {
                 {navLinkKeys.map((link) => (
                   <Link
                     key={link.key}
-                    href={link.href}
+                    href={link.href === "/" ? link.href : getProtectedHref(link.href, isAuthenticated)}
                     className="font-semibold text-[16px] text-white py-3 border-b border-[rgba(255,255,255,0.1)] hover:text-[#6bbcf3] transition-colors"
                   >
                     {t(link.key)}

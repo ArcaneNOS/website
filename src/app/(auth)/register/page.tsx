@@ -2,7 +2,7 @@
 
 import { useState, useRef } from "react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { useForm, Controller } from "react-hook-form";
 import { standardSchemaResolver } from "@hookform/resolvers/standard-schema";
@@ -15,6 +15,7 @@ import { Input } from "@/components/ui/input";
 import { Field, FieldError } from "@/components/ui/field";
 import { useAuth } from "@/components/providers/auth-provider";
 import { inputClassName } from "@/lib/utils";
+import { buildLoginHref } from "@/lib/auth-redirect";
 
 const TURNSTILE_SITE_KEY = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY || "1x00000000000000000000AA";
 
@@ -30,10 +31,12 @@ type RegisterFormData = z.infer<typeof registerSchema>;
 export default function RegisterPage() {
   const t = useTranslations("auth");
   const router = useRouter();
+  const searchParams = useSearchParams();
   const { register: registerUser } = useAuth();
   const [serverError, setServerError] = useState<string | null>(null);
   const [captchaToken, setCaptchaToken] = useState<string | null>(null);
   const turnstileRef = useRef<TurnstileInstance>(null);
+  const loginHref = buildLoginHref(searchParams.get("next"));
 
   const form = useForm<RegisterFormData>({
     resolver: standardSchemaResolver(registerSchema),
@@ -56,7 +59,7 @@ export default function RegisterPage() {
     try {
       const result = await registerUser(data.username, data.email, data.password, captchaToken);
       if (result.success) {
-        router.push("/login");
+        router.push(loginHref);
       } else {
         setServerError(result.error || "Registration failed");
         turnstileRef.current?.reset();
@@ -196,7 +199,7 @@ export default function RegisterPage() {
         <div className="mt-6 flex flex-col items-center gap-2">
           <p className="text-[13px] text-[#2e3a6b]">
             {t("hasAccount")}{" "}
-            <Link href="/login" className="font-bold text-[#37467f] hover:underline">
+            <Link href={loginHref} className="font-bold text-[#37467f] hover:underline">
               {t("logInLink")}
             </Link>
           </p>

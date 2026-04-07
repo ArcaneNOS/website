@@ -1,8 +1,9 @@
 "use client";
 
-import { useEffect } from "react";
-import { useRouter } from "next/navigation";
+import { useLayoutEffect } from "react";
+import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useAuth } from "@/components/providers/auth-provider";
+import { buildLoginHref } from "@/lib/auth-redirect";
 
 /**
  * Auth guard hook — redirects to /login if user is not authenticated.
@@ -11,12 +12,16 @@ import { useAuth } from "@/components/providers/auth-provider";
 export function useAuthGuard() {
   const { user } = useAuth();
   const router = useRouter();
+  const pathname = usePathname();
+  const searchParams = useSearchParams();
+  const queryString = searchParams.toString();
+  const nextPath = queryString ? `${pathname}?${queryString}` : pathname;
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (!user) {
-      router.replace("/login");
+      router.replace(buildLoginHref(nextPath));
     }
-  }, [user, router]);
+  }, [nextPath, router, user]);
 
   return { user };
 }
