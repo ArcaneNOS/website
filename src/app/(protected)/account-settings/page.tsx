@@ -1,6 +1,7 @@
 "use client";
 
 import { useTranslations } from "next-intl";
+import { ProtectedRouteFallback } from "@/components/layout/protected-route-fallback";
 import { useAuthGuard } from "@/hooks/use-auth-guard";
 import { PersonalInfoCard } from "@/components/account-settings/personal-info-card";
 import { PasswordCard } from "@/components/account-settings/password-card";
@@ -10,7 +11,7 @@ export default function AccountSettingsPage() {
   const t = useTranslations("accountSettings");
   const { user } = useAuthGuard();
 
-  if (!user) return null;
+  if (!user) return <ProtectedRouteFallback />;
 
   return (
     <div

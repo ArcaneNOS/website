@@ -2,6 +2,7 @@
 
 import { useEffect, useState, useCallback, useRef, useMemo } from "react";
 import { useTranslations } from "next-intl";
+import { ProtectedRouteFallback } from "@/components/layout/protected-route-fallback";
 import { useAuthGuard } from "@/hooks/use-auth-guard";
 import { LoadingSpinner } from "@/components/ui/loading-spinner";
 import { CharacterSelector } from "@/components/wheel/character-selector";
@@ -90,7 +91,7 @@ export default function WheelPage() {
     }
   }, [config, effectiveCharacterId, effectiveJackpotId, t, doSpin, updateConfig]);
 
-  if (!user) return null;
+  if (!user) return <ProtectedRouteFallback />;
   if (configError) {
     return (
       <div className="flex-1 flex items-center justify-center pt-[100px]">

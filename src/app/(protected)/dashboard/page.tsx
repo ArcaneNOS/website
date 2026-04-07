@@ -3,6 +3,7 @@
 import { useRouter } from "next/navigation";
 import Image from "next/image";
 import { useTranslations } from "next-intl";
+import { ProtectedRouteFallback } from "@/components/layout/protected-route-fallback";
 import { useAuthGuard } from "@/hooks/use-auth-guard";
 import {
   imgSignBg,
@@ -17,7 +18,7 @@ export default function DashboardPage() {
   const { user } = useAuthGuard();
   const router = useRouter();
 
-  if (!user) return null;
+  if (!user) return <ProtectedRouteFallback />;
 
   return (
     <div

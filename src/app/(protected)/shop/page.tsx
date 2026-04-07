@@ -2,6 +2,7 @@
 
 import { useState, useCallback, useMemo } from "react";
 import { useTranslations, useLocale } from "next-intl";
+import { ProtectedRouteFallback } from "@/components/layout/protected-route-fallback";
 import { useAuthGuard } from "@/hooks/use-auth-guard";
 import { useAuth } from "@/components/providers/auth-provider";
 import { ShopCategoryTabs } from "@/components/shop/shop-category-tabs";
@@ -143,7 +144,7 @@ export default function ShopPage() {
     [t, refreshUser, doPurchase],
   );
 
-  if (!user) return null;
+  if (!user) return <ProtectedRouteFallback />;
 
   return (
     <div

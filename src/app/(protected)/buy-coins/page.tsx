@@ -2,6 +2,7 @@
 
 import { useState, useCallback } from "react";
 import { useTranslations } from "next-intl";
+import { ProtectedRouteFallback } from "@/components/layout/protected-route-fallback";
 import { useAuthGuard } from "@/hooks/use-auth-guard";
 import { LoadingSpinner } from "@/components/ui/loading-spinner";
 import { PackageGrid } from "@/components/buy-coins/package-grid";
@@ -47,7 +48,7 @@ export default function BuyCoinsPage() {
     }
   }, [selectedPackageId, termsAgreed, t, doCheckout]);
 
-  if (!user) return null;
+  if (!user) return <ProtectedRouteFallback />;
 
   if (loadError) {
     return (
