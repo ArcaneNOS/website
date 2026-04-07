@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import { getTranslations } from "next-intl/server";
 import { SectionTitle } from "@/components/shared/section-title";
 import { ArcaneButton } from "@/components/ui/arcane-button";
@@ -7,38 +8,10 @@ import {
   imgIcon4,
   imgRectangle4,
   imgLayer1,
-  imgImage,
-  imgRectangle5,
 } from "@/lib/assets";
+import { buildNewsHref, fallbackArticles } from "@/lib/news";
 import { getArticles } from "@/services/news.service";
 import type { Article } from "@/types/api";
-
-const fallbackArticles: Article[] = [
-  {
-    id: "1",
-    title: "News from YaY !",
-    summary:
-      "Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s.",
-    content:
-      "It has survived not only five centuries, but also the leap into electronic typesetting, remaining essentially unchanged. It was popularised in the 1960s with the release of Letraset sheets containing",
-    image: imgImage,
-    author: "Admin",
-    publishedAt: "2025 - 09 - 07   16:18",
-    tags: ["standard", "essentially", "release"],
-  },
-  {
-    id: "2",
-    title: "Arcane is launching now",
-    summary:
-      "Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s.",
-    content:
-      "It has survived not only five centuries, but also the leap into electronic typesetting, remaining essentially unchanged. It was popularised in the 1960s with the release of Letraset sheets containing",
-    image: imgRectangle5,
-    author: "Admin",
-    publishedAt: "2025 - 09 - 07   16:18",
-    tags: ["standard", "essentially", "release"],
-  },
-];
 
 function highlightKeywords(text: string, keywords: string[]) {
   const parts: { text: string; highlighted: boolean }[] = [];
@@ -170,7 +143,13 @@ function NewsArticle({
                 Lorem ipsum , consectetur adipiscing elit.
               </p>
             </div>
-            <ArcaneButton variant="primary" size="sm" className="shrink-0 ml-auto">
+            <ArcaneButton
+              variant="primary"
+              size="sm"
+              className="shrink-0 ml-auto"
+              nativeButton={false}
+              render={<Link href={buildNewsHref(article.id)} />}
+            >
               {readMoreLabel}
             </ArcaneButton>
           </CardFooter>
@@ -192,7 +171,7 @@ export async function NewsSection() {
   }
 
   return (
-    <section className="relative py-20 overflow-hidden">
+    <section id="news" className="relative py-20 overflow-hidden">
       {/* Title */}
       <div className="mb-16">
         <SectionTitle title={t("title")} />
