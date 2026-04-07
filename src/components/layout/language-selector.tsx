@@ -1,15 +1,18 @@
 "use client";
 
-import { useState, useRef, useEffect } from "react";
+import { useEffect, useRef, useState, useTransition } from "react";
 import Image from "next/image";
+import { useRouter } from "next/navigation";
 import { useLocale } from "next-intl";
 import { imgWebIcon, imgLanguageCard, imgLanguagePolygon } from "@/lib/assets";
 import { locales, localeNames, type Locale } from "@/i18n/config";
 import { setLocale } from "@/i18n/actions";
 
 export function LanguageSelector() {
+  const router = useRouter();
   const currentLocale = useLocale() as Locale;
   const [open, setOpen] = useState(false);
+  const [isPending, startTransition] = useTransition();
   const ref = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -22,10 +25,19 @@ export function LanguageSelector() {
     return () => document.removeEventListener("mousedown", handleClickOutside);
   }, []);
 
-  async function handleSelect(locale: Locale) {
+  function handleSelect(locale: Locale) {
+    if (locale === currentLocale || isPending) {
+      setOpen(false);
+      return;
+    }
+
     setOpen(false);
-    await setLocale(locale);
-    window.location.reload();
+    startTransition(() => {
+      void (async () => {
+        await setLocale(locale);
+        router.refresh();
+      })();
+    });
   }
 
   return (
@@ -33,8 +45,9 @@ export function LanguageSelector() {
       {/* Trigger: Globe icon */}
       <button
         onClick={() => setOpen((prev) => !prev)}
-        className="flex items-center justify-center cursor-pointer -scale-y-100 hover:opacity-80 transition-opacity"
+        className="flex items-center justify-center cursor-pointer -scale-y-100 hover:opacity-80 transition-opacity disabled:cursor-wait disabled:opacity-60"
         aria-label="Change language"
+        disabled={isPending}
       >
         <Image src={imgWebIcon} alt="" width={16} height={16} unoptimized />
       </button>
@@ -64,6 +77,7 @@ export function LanguageSelector() {
                 <button
                   key={locale}
                   onClick={() => handleSelect(locale)}
+                  disabled={isPending}
                   className={`text-left font-semibold text-[14px] text-white hover:opacity-70 transition-opacity cursor-pointer ${
                     locale === currentLocale ? "opacity-100" : "opacity-80"
                   }`}

@@ -53,7 +53,7 @@ function ServerList({
 }
 
 const fallbackServers: Server[] = [
-  { name: "Login Sever", status: "online" },
+  { name: "Login Server", status: "online" },
   { name: "Channel 1", status: "online" },
   { name: "Channel 2", status: "online" },
   { name: "Glacernon", status: "offline" },

@@ -5,8 +5,8 @@ import Image from "next/image";
 import {
   Dialog,
   DialogContent,
-  DialogTitle,
   DialogDescription,
+  DialogTitle,
 } from "@/components/ui/dialog";
 import {
   Select,
@@ -16,14 +16,21 @@ import {
 } from "@/components/ui/select";
 import { imgIconCoins } from "@/lib/assets";
 import type { Character } from "@/types/api";
-import { getDiscountedPrice, type ShopItemWithInfo } from "@/components/shop/shop-item-grid";
+import {
+  getDiscountedPrice,
+  type ShopItemWithInfo,
+} from "@/components/shop/shop-item-grid";
 
 interface ShopItemDialogProps {
   item: ShopItemWithInfo | null;
   open: boolean;
   onOpenChange: (open: boolean) => void;
   characters: Character[];
-  onPurchase: (vnum: number, characterId: number, quantity: number) => Promise<void>;
+  onPurchase: (
+    vnum: number,
+    characterId: number,
+    quantity: number,
+  ) => Promise<void>;
   t: (key: string) => string;
   purchaseLoading?: boolean;
 }
@@ -37,7 +44,7 @@ export function ShopItemDialog({
   t,
   purchaseLoading,
 }: ShopItemDialogProps) {
-  const [selectedCharacterId, setSelectedCharacterId] = useState<string>("");
+  const [selectedCharacterId, setSelectedCharacterId] = useState("");
   const [quantity, setQuantity] = useState(1);
   const [termsAgreed, setTermsAgreed] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -52,10 +59,12 @@ export function ShopItemDialog({
       setError(t("noCharacterSelected"));
       return;
     }
+
     if (!termsAgreed) {
       setError(t("termsCheckbox"));
       return;
     }
+
     setError(null);
     await onPurchase(item.vnum, Number(selectedCharacterId), quantity);
   };
@@ -67,18 +76,18 @@ export function ShopItemDialog({
       setTermsAgreed(false);
       setError(null);
     }
+
     onOpenChange(next);
   };
 
   return (
     <Dialog open={open} onOpenChange={handleOpenChange}>
       <DialogContent
-        className="sm:max-w-[480px] bg-white border border-[#9cc7ff] rounded-[12px] p-0 overflow-hidden"
+        className="sm:max-w-[480px] overflow-hidden rounded-[12px] border border-[#9cc7ff] bg-white p-0"
         showCloseButton
       >
-        {/* Header */}
-        <div className="flex items-center gap-4 px-6 pt-6 pb-4">
-          <div className="w-[50px] h-[50px] flex-shrink-0">
+        <div className="flex items-center gap-4 px-6 pb-4 pt-6">
+          <div className="h-[50px] w-[50px] flex-shrink-0">
             <Image
               src={item.iconUrl}
               alt={item.name}
@@ -88,81 +97,78 @@ export function ShopItemDialog({
               className="object-contain"
             />
           </div>
-          <DialogTitle className="text-[#06142e] font-bold text-[24px] lg:text-[32px] leading-tight">
+          <DialogTitle className="text-[24px] leading-tight font-bold text-[#06142e] lg:text-[32px]">
             {item.name}
           </DialogTitle>
         </div>
 
-        {/* Separator */}
-        <div className="h-px bg-[#e0e7f1] mx-6" />
+        <div className="mx-6 h-px bg-[#e0e7f1]" />
 
-        {/* Description */}
-        <DialogDescription className="px-6 py-3 text-[#06142e] text-[14px]">
+        <DialogDescription className="px-6 py-3 text-[14px] text-[#06142e]">
           {item.description || ""}
         </DialogDescription>
 
-        {/* Character select + Quantity */}
         <div className="flex items-center gap-3 px-6 pb-3">
-          {/* Character select */}
-          <Select value={selectedCharacterId} onValueChange={(v) => { if (v) setSelectedCharacterId(v); }}>
-            <SelectTrigger className="flex-1 h-[40px] bg-[#cad3e1] border-none rounded-[6px] text-[13px] text-[#06142e]">
-              <span className="flex flex-1 text-left truncate">
+          <Select
+            value={selectedCharacterId}
+            onValueChange={(value) => {
+              if (value) setSelectedCharacterId(value);
+            }}
+          >
+            <SelectTrigger className="h-[40px] flex-1 rounded-[6px] border-none bg-[#cad3e1] text-[13px] text-[#06142e]">
+              <span className="flex flex-1 truncate text-left">
                 {selectedCharacterId
                   ? (() => {
-                      const char = characters.find((c) => String(c.id) === selectedCharacterId);
-                      return char ? `${char.name} (Lv.${char.level})` : t("selectOne");
+                      const character = characters.find(
+                        (entry) => String(entry.id) === selectedCharacterId,
+                      );
+
+                      return character
+                        ? `${character.name} (Lv.${character.level})`
+                        : t("selectOne");
                     })()
                   : t("selectOne")}
               </span>
             </SelectTrigger>
-            <SelectContent className="bg-white border-[#cad3e1]">
-              {characters.map((char) => (
-                <SelectItem key={char.id} value={String(char.id)}>
-                  {char.name} (Lv.{char.level})
+            <SelectContent className="border-[#cad3e1] bg-white">
+              {characters.map((character) => (
+                <SelectItem key={character.id} value={String(character.id)}>
+                  {character.name} (Lv.{character.level})
                 </SelectItem>
               ))}
             </SelectContent>
           </Select>
 
-          {/* Quantity selector */}
-          <div className="flex items-center gap-0 bg-[#9cc7ff] rounded-[6px] h-[40px] overflow-hidden">
+          <div className="flex h-[40px] items-center gap-0 overflow-hidden rounded-[6px] bg-[#9cc7ff]">
             <button
-              onClick={() => setQuantity((q) => Math.max(1, q - 1))}
-              className="w-[36px] h-full flex items-center justify-center text-white font-bold text-[18px] hover:bg-[#7ab3f0] transition-colors cursor-pointer"
+              type="button"
+              onClick={() => setQuantity((current) => Math.max(1, current - 1))}
+              className="flex h-full w-[36px] cursor-pointer items-center justify-center text-[18px] font-bold text-white transition-colors hover:bg-[#7ab3f0]"
             >
-              −
+              -
             </button>
-            <span className="w-[40px] text-center text-white font-bold text-[14px]">
+            <span className="w-[40px] text-center text-[14px] font-bold text-white">
               {quantity}
             </span>
             <button
-              onClick={() => setQuantity((q) => q + 1)}
-              className="w-[36px] h-full flex items-center justify-center text-white font-bold text-[18px] hover:bg-[#7ab3f0] transition-colors cursor-pointer"
+              type="button"
+              onClick={() => setQuantity((current) => current + 1)}
+              className="flex h-full w-[36px] cursor-pointer items-center justify-center text-[18px] font-bold text-white transition-colors hover:bg-[#7ab3f0]"
             >
               +
             </button>
           </div>
         </div>
 
-        {/* Coupon code */}
         <div className="px-6 pb-3">
-          <input
-            type="text"
-            placeholder={t("couponPlaceholder")}
-            className="w-full h-[40px] bg-[#0e1838] rounded-[8px] px-4 text-[13px] text-white placeholder:text-[#6b7a99] outline-none"
-          />
-        </div>
-
-        {/* Terms checkbox */}
-        <div className="px-6 pb-3">
-          <label className="flex items-start gap-2 cursor-pointer">
+          <label className="flex cursor-pointer items-start gap-2">
             <input
               type="checkbox"
               checked={termsAgreed}
-              onChange={(e) => setTermsAgreed(e.target.checked)}
-              className="mt-0.5 w-4 h-4 rounded accent-[#5c94db]"
+              onChange={(event) => setTermsAgreed(event.target.checked)}
+              className="mt-0.5 h-4 w-4 rounded accent-[#5c94db]"
             />
-            <span className="text-[12px] text-[#06142e] leading-tight">
+            <span className="text-[12px] leading-tight text-[#06142e]">
               {t("termsCheckbox")}{" "}
               <a href="#" className="text-[#5c94db] underline">
                 {t("termsOfService")}
@@ -175,35 +181,32 @@ export function ShopItemDialog({
           </label>
         </div>
 
-        {/* Separator */}
-        <div className="h-px bg-[#e0e7f1] mx-6" />
+        <div className="mx-6 h-px bg-[#e0e7f1]" />
 
-        {/* Total amount */}
         <div className="flex items-center justify-between px-6 py-4">
-          <span className="text-[#0e1838] font-bold text-[18px] lg:text-[20px]">
+          <span className="text-[18px] font-bold text-[#0e1838] lg:text-[20px]">
             {t("totalAmount")}
           </span>
           <div className="flex items-center gap-2">
             <Image src={imgIconCoins} alt="" width={26} height={26} unoptimized />
-            <span className="text-[#5c94db] font-bold text-[28px] lg:text-[32px]">
+            <span className="text-[28px] font-bold text-[#5c94db] lg:text-[32px]">
               {totalPrice}
             </span>
           </div>
         </div>
 
-        {/* Error */}
-        {error && (
+        {error ? (
           <div className="px-6 pb-2">
-            <p className="text-red-500 text-[12px]">{error}</p>
+            <p className="text-[12px] text-red-500">{error}</p>
           </div>
-        )}
+        ) : null}
 
-        {/* Add to cart button */}
         <div className="px-6 pb-6">
           <button
+            type="button"
             onClick={handlePurchase}
             disabled={purchaseLoading}
-            className="w-full h-[48px] bg-[#5c94db] hover:bg-[#4a80c7] disabled:opacity-50 rounded-[8px] text-white font-bold text-[16px] transition-colors cursor-pointer disabled:cursor-not-allowed"
+            className="h-[48px] w-full cursor-pointer rounded-[8px] bg-[#5c94db] text-[16px] font-bold text-white transition-colors hover:bg-[#4a80c7] disabled:cursor-not-allowed disabled:opacity-50"
             style={{ textShadow: "0 1px 2px rgba(0,0,0,0.3)" }}
           >
             {purchaseLoading ? t("loading") : t("addToCart")}
