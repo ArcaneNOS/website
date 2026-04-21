@@ -73,6 +73,10 @@ export const imgWheelBg = "/assets/wheel/background-wheel.png";
 export const imgHowItWorksBg = "/assets/wheel/how-it-works-bg.svg";
 export const imgHowItWorksCheck = "/assets/wheel/how-it-works-check.svg";
 
+// Daily rewards page
+export const imgDailyRewardChest = "/assets/daily-rewards/chest-standard-nostale.png";
+export const imgDailyRewardJackpotChest = "/assets/daily-rewards/chest-jackpot-nostale.png";
+
 // Shop page
 export const imgShopBg = "/assets/shop/shop-bg.png";
 export const imgShopCardBg = "/assets/shop/card-bg.png";

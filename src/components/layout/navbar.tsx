@@ -43,10 +43,11 @@ import { useAuth } from "@/components/providers/auth-provider";
 import { buildLoginHref } from "@/lib/auth-redirect";
 
 const navLinkKeys = [
-  { key: "home" as const, href: "/" },
-  { key: "shop" as const, href: "/shop" },
-  { key: "wheel" as const, href: "/wheel" },
-  { key: "buyCoins" as const, href: "/buy-coins" },
+  { key: "home" as const, href: "/", protected: false },
+  { key: "shop" as const, href: "/shop", protected: true },
+  { key: "wheel" as const, href: "/wheel", protected: true },
+  { key: "dailyRewards" as const, href: "/daily-rewards", protected: false },
+  { key: "buyCoins" as const, href: "/buy-coins", protected: true },
 ];
 
 function getProtectedHref(href: string, isAuthenticated: boolean) {
@@ -271,9 +272,9 @@ export function Navbar() {
           : "backdrop-blur-none bg-[color:var(--arcane-nav-bg)] border-[color:var(--arcane-nav-border)] shadow-[0_2px_10px_rgba(14,28,68,0.03)]"
       }`}
     >
-      <div className="mx-auto flex h-[56px] xl:h-[75px] max-w-[1533px] items-center justify-between px-4 xl:px-8">
+      <div className="mx-auto flex h-[56px] xl:h-[75px] max-w-[1533px] items-center justify-between px-4 xl:px-6 2xl:px-8">
         {/* Left: Logo + Links */}
-        <div className="flex items-center gap-14">
+        <div className="flex items-center gap-8 2xl:gap-14">
           <Link href="/" className="shrink-0 hover:opacity-85 transition-opacity" aria-label="Go to home">
             <Image
               src={imgLogo}
@@ -284,12 +285,12 @@ export function Navbar() {
               className="shrink-0"
             />
           </Link>
-          <div className="hidden xl:flex items-center gap-14">
+          <div className="hidden xl:flex items-center gap-8 2xl:gap-14">
             {navLinkKeys.map((link) => (
               <Link
                 key={link.key}
-                href={link.href === "/" ? link.href : getProtectedHref(link.href, isAuthenticated)}
-                className="inline-flex items-center justify-center font-semibold text-[16px] text-[color:var(--arcane-nav-text)] whitespace-nowrap hover:opacity-80 transition-opacity"
+                href={link.protected ? getProtectedHref(link.href, isAuthenticated) : link.href}
+                className="inline-flex items-center justify-center font-semibold text-[15px] 2xl:text-[16px] text-[color:var(--arcane-nav-text)] whitespace-nowrap hover:opacity-80 transition-opacity"
               >
                 {t(link.key)}
               </Link>
@@ -298,7 +299,7 @@ export function Navbar() {
         </div>
 
         {/* Right: Social + Account + Download (desktop only) */}
-        <div className="hidden xl:flex items-center gap-9">
+        <div className="hidden xl:flex items-center gap-5 2xl:gap-9">
           <Button variant="ghost" nativeButton={false} className="p-0 h-auto hover:bg-transparent hover:opacity-80" render={<a href="#" aria-label="Facebook" />}>
             <Image src={imgFacebookLogo} alt="" width={8} height={16} unoptimized />
           </Button>
@@ -376,7 +377,7 @@ export function Navbar() {
                 {navLinkKeys.map((link) => (
                   <Link
                     key={link.key}
-                    href={link.href === "/" ? link.href : getProtectedHref(link.href, isAuthenticated)}
+                    href={link.protected ? getProtectedHref(link.href, isAuthenticated) : link.href}
                     className="font-semibold text-[16px] text-white py-3 border-b border-[rgba(255,255,255,0.1)] hover:text-[#6bbcf3] transition-colors"
                   >
                     {t(link.key)}
