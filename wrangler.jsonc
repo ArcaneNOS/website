@@ -1,0 +1,20 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "website",
+  "main": ".open-next/worker.js",
+  "compatibility_date": "2025-03-25",
+  "compatibility_flags": [
+    "nodejs_compat",
+    "global_fetch_strictly_public"
+  ],
+  "assets": {
+    "binding": "ASSETS",
+    "directory": ".open-next/assets"
+  },
+  "observability": {
+    "enabled": true
+  }
+  // Runtime variables (API_URL, NEXT_PUBLIC_TURNSTILE_SITE_KEY, etc.) are
+  // configured as Worker variables/secrets in the Cloudflare dashboard or via
+  // `wrangler secret put`. For local `pnpm preview`, put them in `.dev.vars`.
+}

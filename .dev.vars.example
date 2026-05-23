@@ -1,0 +1,6 @@
+# Copy to `.dev.vars` for local `pnpm preview` (Cloudflare Workers runtime).
+# In production, set these as Worker variables/secrets in the Cloudflare
+# dashboard (or via `wrangler secret put`).
+
+API_URL=http://localhost:5000
+NEXT_PUBLIC_TURNSTILE_SITE_KEY=your_turnstile_site_key

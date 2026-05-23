@@ -36,11 +36,51 @@ Notes:
 ## Available Scripts
 
 ```bash
-npm run dev
-npm run build
-npm run start
-npm run lint
+pnpm dev        # Next.js dev server
+pnpm build      # Next.js production build
+pnpm start      # Serve the Next.js production build
+pnpm lint       # ESLint
+pnpm preview    # Build with OpenNext and preview on the Cloudflare Workers runtime locally
+pnpm deploy     # Build with OpenNext and deploy to Cloudflare
+pnpm cf-typegen # Generate Cloudflare env types from wrangler.jsonc
 ```
+
+## Deployment (Cloudflare)
+
+This app is deployed to Cloudflare via the [OpenNext](https://opennext.js.org/cloudflare)
+Cloudflare adapter (`@opennextjs/cloudflare`), which runs the full Next.js
+server — App Router, middleware, and the API proxy routes — on the Cloudflare
+Workers runtime (the platform Cloudflare Pages builds on).
+
+Adapter configuration:
+
+- `wrangler.jsonc` — Worker name, `nodejs_compat` flag, and the static `ASSETS` binding.
+- `open-next.config.ts` — OpenNext build config.
+- `next.config.ts` — calls `initOpenNextCloudflareForDev()` so `pnpm dev` sees Cloudflare bindings.
+
+### Production environment variables
+
+Runtime variables are **not** committed. Set them as Worker variables/secrets:
+
+```bash
+wrangler secret put API_URL
+wrangler secret put NEXT_PUBLIC_TURNSTILE_SITE_KEY
+```
+
+(or via the Cloudflare dashboard → Workers → Settings → Variables). For local
+`pnpm preview`, copy `.dev.vars.example` to `.dev.vars`.
+
+### Deploying
+
+- **Git integration (recommended):** connect the repo in the Cloudflare dashboard
+  (Workers Builds). Set the build command to `pnpm exec opennextjs-cloudflare build`
+  and the deploy command to `pnpm exec opennextjs-cloudflare deploy`. Cloudflare's
+  Linux builders produce the bundle on every push.
+- **Manual:** run `pnpm deploy` locally (requires `wrangler login`).
+
+> **Windows note:** local OpenNext bundling uses symlinks and requires Windows
+> Developer Mode (or an Administrator shell) when using pnpm's default linked
+> `node_modules`. This does not affect Cloudflare's Linux build environment.
 
 ## Local Development
 
