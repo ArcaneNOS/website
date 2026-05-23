@@ -56,7 +56,13 @@ Adapter configuration:
 
 - `wrangler.jsonc` — Worker name, `nodejs_compat` flag, and the static `ASSETS` binding.
 - `open-next.config.ts` — OpenNext build config.
-- `next.config.ts` — calls `initOpenNextCloudflareForDev()` so `pnpm dev` sees Cloudflare bindings.
+- `next.config.ts` — `output: "standalone"` and `initOpenNextCloudflareForDev()` so `pnpm dev` sees Cloudflare bindings.
+
+> **Build with webpack, not Turbopack.** Next 16 builds with Turbopack by
+> default, but its server chunk loading is not compatible with the Cloudflare
+> Workers runtime (causes a `ChunkLoadError` at request time). The Cloudflare
+> build therefore runs `next build --webpack` followed by
+> `opennextjs-cloudflare build --skipBuild` — wrapped in the `build:cf` script.
 
 ### Production environment variables
 

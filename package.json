@@ -7,9 +7,10 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "preview": "opennextjs-cloudflare build && opennextjs-cloudflare preview",
-    "deploy": "opennextjs-cloudflare build && opennextjs-cloudflare deploy",
-    "upload": "opennextjs-cloudflare build && opennextjs-cloudflare upload",
+    "build:cf": "next build --webpack && opennextjs-cloudflare build --skipBuild",
+    "preview": "pnpm build:cf && opennextjs-cloudflare preview",
+    "deploy": "pnpm build:cf && opennextjs-cloudflare deploy",
+    "upload": "pnpm build:cf && opennextjs-cloudflare upload",
     "cf-typegen": "wrangler types --env-interface CloudflareEnv cloudflare-env.d.ts"
   },
   "dependencies": {

@@ -6,6 +6,11 @@ const withNextIntl = createNextIntlPlugin("./src/i18n/request.ts");
 const nextConfig: NextConfig = {
   /* config options here */
   reactCompiler: true,
+  // Required by the OpenNext Cloudflare adapter. Set explicitly because the
+  // production build runs `next build --webpack` separately (Turbopack's server
+  // chunk loading is not compatible with the Workers runtime) followed by
+  // `opennextjs-cloudflare build --skipBuild`, so OpenNext can't inject it.
+  output: "standalone",
 };
 
 export default withNextIntl(nextConfig);

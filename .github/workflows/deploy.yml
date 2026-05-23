@@ -31,8 +31,12 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
-      - name: Build (OpenNext)
-        run: pnpm exec opennextjs-cloudflare build
+      - name: Build (Next.js + OpenNext)
+        # Build with webpack: Turbopack's server chunk loading is not compatible
+        # with the Workers runtime (causes ChunkLoadError at request time).
+        run: |
+          pnpm exec next build --webpack
+          pnpm exec opennextjs-cloudflare build --skipBuild
         env:
           # Build-time public var (inlined into the client bundle).
           NEXT_PUBLIC_TURNSTILE_SITE_KEY: ${{ secrets.NEXT_PUBLIC_TURNSTILE_SITE_KEY }}

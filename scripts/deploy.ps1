@@ -25,8 +25,11 @@ try {
     Write-Host "==> Switching to hoisted node_modules (Windows symlink workaround)..." -ForegroundColor Cyan
     pnpm install --config.node-linker=hoisted
 
-    Write-Host "==> Building OpenNext bundle..." -ForegroundColor Cyan
-    pnpm exec opennextjs-cloudflare build
+    Write-Host "==> Building (next --webpack, then OpenNext bundle)..." -ForegroundColor Cyan
+    # Turbopack server chunks are not compatible with the Workers runtime, so
+    # build with webpack and let OpenNext bundle the existing output.
+    pnpm exec next build --webpack
+    pnpm exec opennextjs-cloudflare build --skipBuild
 
     Write-Host "==> Deploying to Cloudflare..." -ForegroundColor Cyan
     pnpm exec opennextjs-cloudflare deploy
