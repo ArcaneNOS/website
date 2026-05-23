@@ -72,15 +72,29 @@ wrangler secret put NEXT_PUBLIC_TURNSTILE_SITE_KEY
 
 ### Deploying
 
-- **Git integration (recommended):** connect the repo in the Cloudflare dashboard
-  (Workers Builds). Set the build command to `pnpm exec opennextjs-cloudflare build`
-  and the deploy command to `pnpm exec opennextjs-cloudflare deploy`. Cloudflare's
-  Linux builders produce the bundle on every push.
-- **Manual:** run `pnpm deploy` locally (requires `wrangler login`).
+- **Auto-deploy (recommended):** `.github/workflows/deploy.yml` builds and
+  deploys on every push to `main` (and via manual *Run workflow*). It runs on
+  Linux, so the OpenNext bundle builds with no Windows symlink caveat. Add these
+  repository secrets (GitHub → Settings → Secrets and variables → Actions):
+  - `CLOUDFLARE_API_TOKEN`
+  - `CLOUDFLARE_ACCOUNT_ID`
+  - `NEXT_PUBLIC_TURNSTILE_SITE_KEY` (build-time public var)
+- **Local (Windows):** run `pwsh -File scripts/deploy.ps1` after setting
+  `$env:CLOUDFLARE_API_TOKEN` and `$env:CLOUDFLARE_ACCOUNT_ID`. The script handles
+  the hoisted-install symlink workaround automatically.
+- **Local (other):** `pnpm deploy` (requires `wrangler login` or the env vars above).
 
 > **Windows note:** local OpenNext bundling uses symlinks and requires Windows
 > Developer Mode (or an Administrator shell) when using pnpm's default linked
-> `node_modules`. This does not affect Cloudflare's Linux build environment.
+> `node_modules`; `scripts/deploy.ps1` works around this. This does not affect
+> Cloudflare's Linux build environment (CI or Workers Builds).
+
+### Custom domain
+
+`arcanegn.com` (and `www`) is attached to the Worker as a **Custom Domain** in
+the Cloudflare dashboard (Workers & Pages → `website` → Settings → Domains &
+Routes → Add → Custom Domain). It persists across deploys, so it is not declared
+in `wrangler.jsonc` (which keeps `workers_dev: false`).
 
 ## Local Development
 

@@ -7,10 +7,21 @@
     "nodejs_compat",
     "global_fetch_strictly_public"
   ],
+  // Not served on workers.dev; reachable via the custom domain (arcanegn.com).
+  "workers_dev": false,
   "assets": {
     "binding": "ASSETS",
     "directory": ".open-next/assets"
   },
+  // Custom domain (arcanegn.com / www) is attached to this Worker once via the
+  // Cloudflare dashboard (Workers & Pages -> website -> Settings -> Domains &
+  // Routes -> Add Custom Domain). It persists across deploys, so it is managed
+  // out-of-band here. To manage it from this file instead, use a token with
+  // Zone:DNS:Edit + Zone:Workers Routes:Edit and uncomment:
+  // "routes": [
+  //   { "pattern": "arcanegn.com", "custom_domain": true },
+  //   { "pattern": "www.arcanegn.com", "custom_domain": true }
+  // ],
   "observability": {
     "enabled": true
   }
