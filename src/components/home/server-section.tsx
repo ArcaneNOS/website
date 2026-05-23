@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { useTranslations } from "next-intl";
 import { ServerClock } from "@/components/home/server-clock";
 import { SectionTitle } from "@/components/shared/section-title";
@@ -168,7 +169,12 @@ export function ServerSection() {
               <ServerClock />
             </div>
             <div className="absolute bottom-0 left-[50px]">
-              <ArcaneButton variant="accent" size="login">
+              <ArcaneButton
+                variant="accent"
+                size="login"
+                nativeButton={false}
+                render={<Link href="/login" />}
+              >
                 {t("login")}
               </ArcaneButton>
             </div>
@@ -203,7 +209,12 @@ export function ServerSection() {
             {t("serverTime")}
           </p>
           <ServerClock />
-          <ArcaneButton variant="accent" size="login">
+          <ArcaneButton
+            variant="accent"
+            size="login"
+            nativeButton={false}
+            render={<Link href="/login" />}
+          >
             {t("login")}
           </ArcaneButton>
         </div>
