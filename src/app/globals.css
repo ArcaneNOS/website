@@ -116,9 +116,5 @@
   }
   html {
     @apply font-sans;
-    /* Always reserve the scrollbar gutter so opening a popover/menu/dialog
-       (which locks body scroll and hides the scrollbar) doesn't change the
-       layout width and shift the page. */
-    scrollbar-gutter: stable;
   }
 }

@@ -324,7 +324,7 @@ export function Navbar() {
 
           {/* Account Dropdown */}
           {mounted ? (
-            <DropdownMenu>
+            <DropdownMenu modal={false}>
               <DropdownMenuTrigger className="outline-none">
                 <AccountButtonInner label={accountLabel} />
               </DropdownMenuTrigger>
