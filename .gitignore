@@ -42,6 +42,10 @@ yarn-error.log*
 .dev.vars
 cloudflare-env.d.ts
 
+# forum-post assets (kept locally, not part of the website)
+/public/assets/elitepvpers-nostale/
+/public/assets/elitepvpers-presentation/
+
 # typescript
 *.tsbuildinfo
 next-env.d.ts

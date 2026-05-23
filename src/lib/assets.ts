@@ -3,17 +3,17 @@
 // Backgrounds
 export const imgHeader = "/assets/header.webp";
 export const imgRectangle = "/assets/bg-blue.webp";
-export const imgServerStatutMain = "/assets/server-statut-main.png";
+export const imgServerStatutMain = "/assets/server-statut-main.webp";
 export const imgRankingBoard = "/assets/ranking-board.webp";
-export const imgFooterSection = "/assets/footer-section.png";
+export const imgFooterSection = "/assets/footer-section.webp";
 
 // Logos
 export const imgMainLogo = "/assets/main-logo.webp";
-export const imgLogo = "/assets/logo.png";
+export const imgLogo = "/assets/logo.webp";
 
 // Buttons
-export const imgButton = "/assets/button.png";
-export const imgNewsButton = "/assets/news-button.png";
+export const imgButton = "/assets/button.webp";
+export const imgNewsButton = "/assets/news-button.webp";
 
 // Navbar icons (SVGs)
 export const imgFacebookLogo = "/assets/facebook-logo.svg";
@@ -27,10 +27,10 @@ export const imgVector1 = "/assets/vector1.svg";
 export const imgFrame = "/assets/frame.svg";
 
 // Section title decorations (PNGs)
-export const imgIconLeft = "/assets/icon-left.png";
-export const imgIconRight = "/assets/icon-right.png";
-export const imgIconDark = "/assets/icon-dark.png";
-export const imgIconDarkRight = "/assets/icon-dark-right.png";
+export const imgIconLeft = "/assets/icon-left.webp";
+export const imgIconRight = "/assets/icon-right.webp";
+export const imgIconDark = "/assets/icon-dark.webp";
+export const imgIconDarkRight = "/assets/icon-dark-right.webp";
 
 // Server section (SVGs)
 export const imgClockIcon = "/assets/clock-icon.svg";
@@ -38,24 +38,24 @@ export const imgCheckIcon = "/assets/check-icon.svg";
 export const imgErrorIcon = "/assets/error-icon.svg";
 
 // News section
-export const imgIcon4 = "/assets/icon4.png";
-export const imgRectangle4 = "/assets/separator.png";
+export const imgIcon4 = "/assets/icon4.webp";
+export const imgRectangle4 = "/assets/separator.webp";
 export const imgLayer1 = "/assets/layer1.svg";
 export const imgImage = "/assets/news-image1.webp";
 export const imgRectangle5 = "/assets/news-image2.webp";
 
 // Language selector
-export const imgLanguageCard = "/assets/language-card.png";
+export const imgLanguageCard = "/assets/language-card.webp";
 export const imgLanguagePolygon = "/assets/language-polygon.svg";
 
 // Account dropdown
-export const imgAccountDropdownBg = "/assets/account-dropdown-bg.png";
+export const imgAccountDropdownBg = "/assets/account-dropdown-bg.webp";
 export const imgAccountPolygon = "/assets/account-polygon.svg";
 export const imgAccountSep = "/assets/account-sep.svg";
 export const imgIconSettings = "/assets/icon-settings.svg";
 export const imgIconSignup = "/assets/icon-signup.svg";
 export const imgIconSupport = "/assets/icon-support.svg";
-export const imgIconCoins = "/assets/icon-coins.png";
+export const imgIconCoins = "/assets/icon-coins.webp";
 export const imgIconDownloadArrow = "/assets/icon-download-arrow.svg";
 
 // Auth pages
@@ -63,12 +63,12 @@ export const imgSignBg = "/assets/sign-bg.webp";
 
 // Dashboard / Admin panel
 export const imgAdminSection = "/assets/admin-section.svg";
-export const imgAdminBgWhite = "/assets/admin-bg-white.png";
+export const imgAdminBgWhite = "/assets/admin-bg-white.webp";
 export const imgAdminBtnDark = "/assets/admin-btn-dark.svg";
 export const imgAdminBtnLight = "/assets/admin-btn-light.svg";
 
 // Wheel page
-export const imgWheelArrowLeft = "/assets/wheel/wheel-arrow-left.png";
+export const imgWheelArrowLeft = "/assets/wheel/wheel-arrow-left.webp";
 export const imgWheelBg = "/assets/wheel/background-wheel.webp";
 export const imgHowItWorksBg = "/assets/wheel/how-it-works-bg.svg";
 export const imgHowItWorksCheck = "/assets/wheel/how-it-works-check.svg";
@@ -97,8 +97,8 @@ export const imgShopCheckIcon = "/assets/shop/check-icon.png";
 export const imgShopCheckMark = "/assets/shop/check-mark.png";
 
 // Footer partner icons
-export const imgDiscordIcon = "/assets/discord-footer.png";
-export const imgIcon2 = "/assets/elitepvpers.png";
-export const imgRectangle1 = "/assets/elitepvpers2.png";
-export const imgRectangle2 = "/assets/cheat-gam3.png";
-export const imgRectangle3 = "/assets/ragezone.png";
+export const imgDiscordIcon = "/assets/discord-footer.webp";
+export const imgIcon2 = "/assets/elitepvpers.webp";
+export const imgRectangle1 = "/assets/elitepvpers2.webp";
+export const imgRectangle2 = "/assets/cheat-gam3.webp";
+export const imgRectangle3 = "/assets/ragezone.webp";
