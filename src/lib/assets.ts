@@ -1,14 +1,14 @@
 // Local assets in /public/assets/
 
 // Backgrounds
-export const imgHeader = "/assets/header.png";
-export const imgRectangle = "/assets/bg-blue.png";
+export const imgHeader = "/assets/header.webp";
+export const imgRectangle = "/assets/bg-blue.webp";
 export const imgServerStatutMain = "/assets/server-statut-main.png";
-export const imgRankingBoard = "/assets/ranking-board.png";
+export const imgRankingBoard = "/assets/ranking-board.webp";
 export const imgFooterSection = "/assets/footer-section.png";
 
 // Logos
-export const imgMainLogo = "/assets/main-logo.png";
+export const imgMainLogo = "/assets/main-logo.webp";
 export const imgLogo = "/assets/logo.png";
 
 // Buttons
@@ -41,8 +41,8 @@ export const imgErrorIcon = "/assets/error-icon.svg";
 export const imgIcon4 = "/assets/icon4.png";
 export const imgRectangle4 = "/assets/separator.png";
 export const imgLayer1 = "/assets/layer1.svg";
-export const imgImage = "/assets/news-image1.png";
-export const imgRectangle5 = "/assets/news-image2.png";
+export const imgImage = "/assets/news-image1.webp";
+export const imgRectangle5 = "/assets/news-image2.webp";
 
 // Language selector
 export const imgLanguageCard = "/assets/language-card.png";
@@ -59,7 +59,7 @@ export const imgIconCoins = "/assets/icon-coins.png";
 export const imgIconDownloadArrow = "/assets/icon-download-arrow.svg";
 
 // Auth pages
-export const imgSignBg = "/assets/sign-bg.png";
+export const imgSignBg = "/assets/sign-bg.webp";
 
 // Dashboard / Admin panel
 export const imgAdminSection = "/assets/admin-section.svg";
@@ -69,13 +69,13 @@ export const imgAdminBtnLight = "/assets/admin-btn-light.svg";
 
 // Wheel page
 export const imgWheelArrowLeft = "/assets/wheel/wheel-arrow-left.png";
-export const imgWheelBg = "/assets/wheel/background-wheel.png";
+export const imgWheelBg = "/assets/wheel/background-wheel.webp";
 export const imgHowItWorksBg = "/assets/wheel/how-it-works-bg.svg";
 export const imgHowItWorksCheck = "/assets/wheel/how-it-works-check.svg";
 
 // Daily rewards page
-export const imgDailyRewardChest = "/assets/daily-rewards/chest-standard-nostale.png";
-export const imgDailyRewardJackpotChest = "/assets/daily-rewards/chest-jackpot-nostale.png";
+export const imgDailyRewardChest = "/assets/daily-rewards/chest-standard-nostale.webp";
+export const imgDailyRewardJackpotChest = "/assets/daily-rewards/chest-jackpot-nostale.webp";
 
 // Shop page
 export const imgShopBg = "/assets/shop/shop-bg.png";

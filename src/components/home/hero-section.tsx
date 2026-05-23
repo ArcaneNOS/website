@@ -11,6 +11,9 @@ export async function HeroSection() {
       className="relative h-screen w-full overflow-hidden bg-cover bg-center bg-no-repeat"
       style={{ backgroundImage: `url(${imgHeader})` }}
     >
+      {/* Preheat the LCP background image (React hoists this <link> to <head>). */}
+      <link rel="preload" as="image" href={imgHeader} fetchPriority="high" />
+
       {/* Main Logo */}
       <div className="absolute left-1/2 top-[30%] sm:top-[35%] lg:top-[38%] -translate-x-1/2 w-[85vw] sm:w-[70vw] md:w-[60vw] lg:w-[651px] aspect-[651/284]">
         <Image
