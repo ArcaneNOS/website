@@ -78,7 +78,15 @@ function AccountButtonInner({ label }: { label: string }) {
   );
 }
 
-function AccountMenuItems({ t, gap = "gap-[18px]" }: { t: (key: string) => string; gap?: string }) {
+function AccountMenuItems({
+  t,
+  gap = "gap-[18px]",
+  onNavigate,
+}: {
+  t: (key: string) => string;
+  gap?: string;
+  onNavigate?: () => void;
+}) {
   const { user, logout } = useAuth();
   const accountSettingsHref = getProtectedHref("/account-settings", Boolean(user));
   const buyCoinsHref = getProtectedHref("/buy-coins", Boolean(user));
@@ -100,13 +108,13 @@ function AccountMenuItems({ t, gap = "gap-[18px]" }: { t: (key: string) => strin
 
         {/* Top group */}
         <div className={`flex flex-col ${gap} mb-5`}>
-          <Link href={accountSettingsHref} className="flex items-center gap-3 hover:opacity-80 transition-opacity">
+          <Link href={accountSettingsHref} onClick={onNavigate} className="flex items-center gap-3 hover:opacity-80 transition-opacity">
             <Image src={imgIconSettings} alt="" width={20} height={22} unoptimized className="shrink-0" />
             <span className="font-semibold text-[14px] text-white whitespace-nowrap">
               {t("accountSettings")}
             </span>
           </Link>
-          <a href="#" className="flex items-center gap-3 hover:opacity-80 transition-opacity">
+          <a href="#" onClick={onNavigate} className="flex items-center gap-3 hover:opacity-80 transition-opacity">
             <Image src={imgIconSupport} alt="" width={20} height={20} unoptimized className="shrink-0" />
             <span className="font-semibold text-[14px] text-white whitespace-nowrap">
               {t("support")}
@@ -119,13 +127,13 @@ function AccountMenuItems({ t, gap = "gap-[18px]" }: { t: (key: string) => strin
 
         {/* Bottom group */}
         <div className={`flex flex-col ${gap}`}>
-          <Link href={buyCoinsHref} className="flex items-center gap-[17px] hover:opacity-80 transition-opacity">
+          <Link href={buyCoinsHref} onClick={onNavigate} className="flex items-center gap-[17px] hover:opacity-80 transition-opacity">
             <Image src={imgIconCoins} alt="" width={20} height={20} unoptimized className="shrink-0" />
             <span className="font-semibold text-[14px] text-white whitespace-nowrap">
               {t("buyCoinsMenu")}
             </span>
           </Link>
-          <a href="#" className="flex items-center gap-[17px] hover:opacity-80 transition-opacity">
+          <a href="#" onClick={onNavigate} className="flex items-center gap-[17px] hover:opacity-80 transition-opacity">
             <Image src={imgIconDownloadArrow} alt="" width={14} height={18} unoptimized className="shrink-0 ml-[3px]" />
             <span className="font-semibold text-[14px] text-white whitespace-nowrap">
               {t("download")}
@@ -138,7 +146,10 @@ function AccountMenuItems({ t, gap = "gap-[18px]" }: { t: (key: string) => strin
 
         {/* Log Out */}
         <button
-          onClick={() => logout()}
+          onClick={() => {
+            onNavigate?.();
+            logout();
+          }}
           className="flex items-center gap-3 hover:opacity-80 transition-opacity cursor-pointer"
         >
           <Image src={imgIconSignup} alt="" width={20} height={18} unoptimized className="shrink-0" />
@@ -157,6 +168,7 @@ function AccountMenuItems({ t, gap = "gap-[18px]" }: { t: (key: string) => strin
       <div className="flex justify-center mb-5">
         <Link
           href="/login"
+          onClick={onNavigate}
           className="flex items-center justify-center w-[157px] h-[29px] bg-[#f0fdfe] border-2 border-[#37467f] rounded-xl hover:opacity-90 transition-opacity"
         >
           <span className="font-bold text-[14px] text-[#4a5b94]">
@@ -167,19 +179,19 @@ function AccountMenuItems({ t, gap = "gap-[18px]" }: { t: (key: string) => strin
 
       {/* Top group */}
       <div className={`flex flex-col ${gap} mb-5`}>
-        <Link href={accountSettingsHref} className="flex items-center gap-3 hover:opacity-80 transition-opacity">
+        <Link href={accountSettingsHref} onClick={onNavigate} className="flex items-center gap-3 hover:opacity-80 transition-opacity">
           <Image src={imgIconSettings} alt="" width={20} height={22} unoptimized className="shrink-0" />
           <span className="font-semibold text-[14px] text-white whitespace-nowrap">
             {t("accountSettings")}
           </span>
         </Link>
-        <Link href="/register" className="flex items-center gap-3 hover:opacity-80 transition-opacity">
+        <Link href="/register" onClick={onNavigate} className="flex items-center gap-3 hover:opacity-80 transition-opacity">
           <Image src={imgIconSignup} alt="" width={20} height={18} unoptimized className="shrink-0" />
           <span className="font-semibold text-[14px] text-white whitespace-nowrap">
             {t("signUp")}
           </span>
         </Link>
-        <a href="#" className="flex items-center gap-3 hover:opacity-80 transition-opacity">
+        <a href="#" onClick={onNavigate} className="flex items-center gap-3 hover:opacity-80 transition-opacity">
           <Image src={imgIconSupport} alt="" width={20} height={20} unoptimized className="shrink-0" />
           <span className="font-semibold text-[14px] text-white whitespace-nowrap">
             {t("support")}
@@ -192,13 +204,13 @@ function AccountMenuItems({ t, gap = "gap-[18px]" }: { t: (key: string) => strin
 
       {/* Bottom group */}
       <div className={`flex flex-col ${gap}`}>
-        <Link href={buyCoinsHref} className="flex items-center gap-[17px] hover:opacity-80 transition-opacity">
+        <Link href={buyCoinsHref} onClick={onNavigate} className="flex items-center gap-[17px] hover:opacity-80 transition-opacity">
           <Image src={imgIconCoins} alt="" width={20} height={20} unoptimized className="shrink-0" />
           <span className="font-semibold text-[14px] text-white whitespace-nowrap">
             {t("buyCoinsMenu")}
           </span>
         </Link>
-        <a href="#" className="flex items-center gap-[17px] hover:opacity-80 transition-opacity">
+        <a href="#" onClick={onNavigate} className="flex items-center gap-[17px] hover:opacity-80 transition-opacity">
           <Image src={imgIconDownloadArrow} alt="" width={14} height={18} unoptimized className="shrink-0 ml-[3px]" />
           <span className="font-semibold text-[14px] text-white whitespace-nowrap">
             {t("download")}
@@ -244,6 +256,7 @@ export function Navbar() {
   const t = useTranslations("nav");
   const { user } = useAuth();
   const [scrolled, setScrolled] = useState(false);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const mounted = useSyncExternalStore(emptySubscribe, getTrue, getFalse);
 
   const accountLabel = user ? user.accountName : t("account");
@@ -261,6 +274,7 @@ export function Navbar() {
   }, []);
 
   const isAuthenticated = Boolean(user);
+  const closeMobileMenu = () => setMobileMenuOpen(false);
 
   return (
     <nav
@@ -347,7 +361,7 @@ export function Navbar() {
 
         {/* Mobile: Hamburger + Sheet */}
         <div className="xl:hidden">
-          {mounted ? <Sheet>
+          {mounted ? <Sheet open={mobileMenuOpen} onOpenChange={setMobileMenuOpen}>
             <SheetTrigger
               className="p-2 text-[color:var(--arcane-nav-text)] hover:opacity-80 transition-opacity"
               aria-label="Open menu"
@@ -361,7 +375,7 @@ export function Navbar() {
               <SheetHeader className="px-6 pt-6 pb-2">
                 <SheetTitle className="sr-only">Menu</SheetTitle>
                 <SheetDescription className="sr-only">Navigation menu</SheetDescription>
-                <Link href="/" className="w-fit hover:opacity-85 transition-opacity" aria-label="Go to home">
+                <Link href="/" onClick={closeMobileMenu} className="w-fit hover:opacity-85 transition-opacity" aria-label="Go to home">
                   <Image
                     src={imgLogo}
                     alt="Arcane"
@@ -378,6 +392,7 @@ export function Navbar() {
                   <Link
                     key={link.key}
                     href={link.protected ? getProtectedHref(link.href, isAuthenticated) : link.href}
+                    onClick={closeMobileMenu}
                     className="font-semibold text-[16px] text-white py-3 border-b border-[rgba(255,255,255,0.1)] hover:text-[#6bbcf3] transition-colors"
                   >
                     {t(link.key)}
@@ -387,13 +402,13 @@ export function Navbar() {
 
               {/* Social Icons */}
               <div className="flex items-center gap-6 px-6 mt-6">
-                <a href="#" aria-label="Facebook" className="hover:opacity-80 transition-opacity">
+                <a href="#" onClick={closeMobileMenu} aria-label="Facebook" className="hover:opacity-80 transition-opacity">
                   <Image src={imgFacebookLogo} alt="" width={8} height={16} unoptimized />
                 </a>
-                <a href="#" aria-label="Twitch" className="hover:opacity-80 transition-opacity">
+                <a href="#" onClick={closeMobileMenu} aria-label="Twitch" className="hover:opacity-80 transition-opacity">
                   <Image src={imgTwitchLogo} alt="" width={16} height={17} unoptimized />
                 </a>
-                <a href="#" aria-label="Discord" className="hover:opacity-80 transition-opacity">
+                <a href="#" onClick={closeMobileMenu} aria-label="Discord" className="hover:opacity-80 transition-opacity">
                   <Image src={imgDiscordLogo} alt="" width={19} height={15} unoptimized />
                 </a>
               </div>
@@ -408,7 +423,7 @@ export function Navbar() {
 
               {/* Account section — reuse shared menu items */}
               <div className="px-6 flex flex-col pb-6">
-                <AccountMenuItems t={t} gap="gap-4" />
+                <AccountMenuItems t={t} gap="gap-4" onNavigate={closeMobileMenu} />
               </div>
             </SheetContent>
           </Sheet> : (
