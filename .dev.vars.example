@@ -3,4 +3,4 @@
 # dashboard (or via `wrangler secret put`).
 
 API_URL=http://localhost:5000
-NEXT_PUBLIC_TURNSTILE_SITE_KEY=0x4AAAAAADYo0NvAYbUSXAaA
+NEXT_PUBLIC_TURNSTILE_SITE_KEY=0x4AAAAAADYo1s1hfZiPVjZ-
