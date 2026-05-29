@@ -17,9 +17,9 @@ import { getPrizeName } from "@/lib/wheel-utils";
 const WHEEL_SEGMENTS = 16;
 const WHEEL_VIEWBOX_SIZE = 462;
 const WHEEL_CENTER = WHEEL_VIEWBOX_SIZE / 2;
-const WHEEL_RADIUS = 222;
+const WHEEL_RADIUS = WHEEL_CENTER;
 const WHEEL_LINE_INNER_RADIUS = 62;
-const WHEEL_LINE_OUTER_RADIUS = 218;
+const WHEEL_LINE_OUTER_RADIUS = WHEEL_RADIUS - 1;
 
 function pointOnCircle(angle: number, radius: number) {
   const radians = ((angle - 90) * Math.PI) / 180;
@@ -185,21 +185,21 @@ export function FortuneWheel({
       <button
         onClick={onSpin}
         disabled={disabled || spinning}
-        className="absolute left-1/2 top-1/2 z-20 flex size-[34.63%] -translate-x-1/2 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full transition-[filter,opacity,transform] hover:brightness-110 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-55"
+        className="group absolute left-1/2 top-1/2 z-20 flex size-[34.63%] -translate-x-1/2 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full disabled:cursor-not-allowed"
       >
         <Image
           src={imgWheelButtonGlow}
           alt=""
           fill
           unoptimized
-          className="scale-[1.28] object-contain"
+          className="pointer-events-none scale-[1.28] object-contain"
         />
         <Image
           src={imgWheelStartButton}
           alt=""
           fill
           unoptimized
-          className="scale-[1.26] object-contain"
+          className="pointer-events-none scale-[1.26] object-contain transition-[filter] group-hover:brightness-110 group-disabled:brightness-100"
         />
         <span
           className="relative z-10 text-[clamp(22px,6.9vw,32px)] font-bold leading-none text-white min-[1800px]:text-[32px]"
