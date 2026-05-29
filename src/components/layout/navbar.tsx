@@ -99,10 +99,15 @@ function AccountMenuItems({
         <div className="flex items-center gap-3 mb-5">
           <div className="flex flex-col">
             <span className="font-bold text-[14px] text-white">{user.accountName}</span>
-            <div className="flex items-center gap-1">
+            <Link
+              href={buyCoinsHref}
+              onClick={onNavigate}
+              className="flex w-fit items-center gap-1 transition-opacity hover:opacity-80"
+              aria-label={t("buyCoinsMenu")}
+            >
               <Image src={imgIconCoins} alt="" width={14} height={14} unoptimized />
               <span className="font-semibold text-[12px] text-[#fecc08]">{user.coins}</span>
-            </div>
+            </Link>
           </div>
         </div>
 
@@ -330,10 +335,14 @@ export function Navbar() {
 
           {/* Coins display when logged in */}
           {user && (
-            <div className="flex items-center gap-1">
+            <Link
+              href="/buy-coins"
+              className="flex items-center gap-1 transition-opacity hover:opacity-80"
+              aria-label={t("buyCoinsMenu")}
+            >
               <Image src={imgIconCoins} alt="" width={16} height={16} unoptimized />
               <span className="font-bold text-[14px] text-[#fecc08]">{user.coins}</span>
-            </div>
+            </Link>
           )}
 
           {/* Account Dropdown */}
