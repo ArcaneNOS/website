@@ -12,21 +12,34 @@ import {
   imgWheelPointer,
   imgWheelButtonGlow,
   imgWheelStartButton,
+  imgJackpotIcons,
 } from "@/lib/assets";
+import { getPrizeName } from "@/lib/wheel-utils";
 
 interface FortuneWheelProps {
   prizes: WheelPrize[];
+  selectedJackpotPrize?: WheelPrize | null;
   spinning: boolean;
   onSpin: () => void;
   resultIndex?: number | null;
   disabled?: boolean;
 }
 
-export function FortuneWheel({ prizes, spinning, onSpin, resultIndex, disabled }: FortuneWheelProps) {
+export function FortuneWheel({
+  prizes,
+  selectedJackpotPrize,
+  spinning,
+  onSpin,
+  resultIndex,
+  disabled,
+}: FortuneWheelProps) {
   const t = useTranslations("wheel");
   const [rotation, setRotation] = useState(0);
   const wheelRef = useRef<HTMLDivElement>(null);
   const prevResultRef = useRef<number | null | undefined>(undefined);
+  const jackpotIcon = selectedJackpotPrize?.icon?.startsWith("/")
+    ? selectedJackpotPrize.icon
+    : imgJackpotIcons[0];
 
   const segmentCount = Math.max(prizes.length || 8, 8);
   const segmentAngle = 360 / segmentCount;
@@ -59,26 +72,28 @@ export function FortuneWheel({ prizes, spinning, onSpin, resultIndex, disabled }
     <div className="relative size-[clamp(300px,26vw,462px)] shrink-0">
       <Image src={imgWheelBgRing} alt="" fill unoptimized priority className="object-contain" />
 
-      <div
-        ref={wheelRef}
-        className="absolute inset-0 will-change-transform"
-        style={{
-          transform: `rotate(${rotation}deg)`,
-          transition: spinning
-            ? "transform 5s cubic-bezier(0.17, 0.67, 0.12, 0.99)"
-            : "none",
-        }}
-      >
-        <Image src={imgWheelRays} alt="" fill unoptimized priority className="object-contain" />
-        <Image
-          src={imgWheelBlueCase}
-          alt=""
-          width={471}
-          height={430}
-          unoptimized
-          priority
-          className="absolute left-[-1.13%] top-[7.7%] h-[93.27%] w-[101.8%]"
-        />
+      <div className="absolute inset-[3px] overflow-hidden rounded-full">
+        <div
+          ref={wheelRef}
+          className="absolute inset-0 will-change-transform"
+          style={{
+            transform: `rotate(${rotation}deg)`,
+            transition: spinning
+              ? "transform 5s cubic-bezier(0.17, 0.67, 0.12, 0.99)"
+              : "none",
+          }}
+        >
+          <Image src={imgWheelRays} alt="" fill unoptimized priority className="object-contain" />
+          <Image
+            src={imgWheelBlueCase}
+            alt=""
+            width={471}
+            height={430}
+            unoptimized
+            priority
+            className="absolute left-[-1.13%] top-[7.7%] h-[93.27%] w-[101.8%]"
+          />
+        </div>
       </div>
 
       <Image
@@ -90,15 +105,19 @@ export function FortuneWheel({ prizes, spinning, onSpin, resultIndex, disabled }
         className="pointer-events-none z-10 scale-[1.025] object-contain"
       />
 
-      <Image
-        src={imgWheelPointer}
-        alt=""
-        width={92}
-        height={138}
-        unoptimized
-        priority
-        className="pointer-events-none absolute left-[40.26%] top-[-1.41%] z-10 h-[29.93%] w-[19.91%]"
-      />
+      <div className="pointer-events-none absolute left-[40.26%] top-[-1.41%] z-30 h-[29.93%] w-[19.91%]">
+        <Image src={imgWheelPointer} alt="" fill unoptimized priority className="object-fill" />
+        {selectedJackpotPrize && (
+          <Image
+            src={jackpotIcon}
+            alt={getPrizeName(selectedJackpotPrize)}
+            width={42}
+            height={42}
+            unoptimized
+            className="absolute left-1/2 top-[43%] size-[34%] -translate-x-1/2 -translate-y-1/2 object-contain drop-shadow-[0_2px_4px_rgba(0,0,0,0.45)]"
+          />
+        )}
+      </div>
 
       <button
         onClick={onSpin}

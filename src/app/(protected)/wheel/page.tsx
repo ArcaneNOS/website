@@ -46,6 +46,7 @@ export default function WheelPage() {
 
   const effectiveCharacterId = selectedCharacterId ?? characters[0]?.id ?? null;
   const effectiveJackpotId = selectedJackpotId ?? jackpotPrizes[0]?.id ?? null;
+  const selectedJackpotPrize = jackpotPrizes.find((p) => p.id === effectiveJackpotId) ?? null;
 
   const handleSpin = useCallback(async () => {
     if (!config || !effectiveCharacterId || !effectiveJackpotId) {
@@ -147,6 +148,7 @@ export default function WheelPage() {
           <div className="order-1 flex flex-col items-center gap-[67px] lg:order-2 min-[1800px]:absolute min-[1800px]:left-[608px] min-[1800px]:top-[226px] min-[1800px]:w-[462px]">
             <FortuneWheel
               prizes={config.prizes}
+              selectedJackpotPrize={selectedJackpotPrize}
               spinning={spinning}
               onSpin={handleSpin}
               resultIndex={resultIndex}

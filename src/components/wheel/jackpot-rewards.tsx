@@ -5,7 +5,6 @@ import type { WheelPrize } from "@/types/api";
 import {
   imgJackpotCardBg,
   imgJackpotIcons,
-  imgJackpotScroll,
   imgWheelSectionTitleIcon,
 } from "@/lib/assets";
 import { getPrizeName } from "@/lib/wheel-utils";
@@ -14,7 +13,7 @@ interface JackpotRewardsProps {
   prizes: WheelPrize[];
 }
 
-const JACKPOT_CARD_COUNT = 8;
+const JACKPOT_CARD_COUNT = 12;
 
 export function JackpotRewards({ prizes }: JackpotRewardsProps) {
   const displayPrizes = prizes.length > 0
@@ -45,12 +44,12 @@ export function JackpotRewards({ prizes }: JackpotRewardsProps) {
         </p>
       </div>
 
-      <div className="flex h-[701px] w-full items-center justify-center gap-2 rounded-[12px] border border-[#3a73bf] bg-[#0a1535] px-[22px] py-[30px]">
-        <div className="grid h-[641px] w-[446px] grid-cols-2 gap-x-[22px] gap-y-[22px] overflow-y-auto pr-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+      <div className="flex h-[701px] w-full items-center justify-center rounded-[12px] border border-[#3a73bf] bg-[#0a1535] px-[22px] py-[30px]">
+        <div className="grid h-[641px] w-full grid-cols-1 justify-items-center gap-x-[22px] gap-y-[22px] overflow-y-scroll pr-[18px] [scrollbar-color:#aebbd1_#07142d] [scrollbar-gutter:stable] [scrollbar-width:thin] min-[520px]:grid-cols-2 [&::-webkit-scrollbar]:w-[6px] [&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-thumb]:bg-[#aebbd1] [&::-webkit-scrollbar-track]:rounded-full [&::-webkit-scrollbar-track]:bg-[#07142d]">
           {displayPrizes.map(({ prize, displayIndex }) => (
             <div
               key={`${prize.id}-${displayIndex}`}
-              className="relative flex h-[143px] w-[203px] flex-col items-center overflow-hidden rounded-[12px] border border-[rgba(107,188,243,0.7)] px-[50px] py-[17px]"
+              className="relative flex h-[143px] w-full max-w-[203px] flex-col items-center overflow-hidden rounded-[12px] border border-[rgba(107,188,243,0.7)] px-[50px] py-[17px]"
             >
               <Image src={imgJackpotCardBg} alt="" fill unoptimized className="object-cover" />
               <div className="relative z-10 flex h-[68px] items-center">
@@ -68,9 +67,6 @@ export function JackpotRewards({ prizes }: JackpotRewardsProps) {
               </p>
             </div>
           ))}
-        </div>
-        <div className="relative h-[641px] w-[6px] shrink-0">
-          <Image src={imgJackpotScroll} alt="" fill unoptimized className="object-fill" />
         </div>
       </div>
     </div>
