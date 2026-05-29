@@ -2,6 +2,7 @@ import { cache } from "react";
 import { cookies } from "next/headers";
 import { API_URL } from "@/lib/api";
 import { AUTH_COOKIE_NAME, AUTH_TIMEOUT_MS } from "@/lib/auth";
+import { normalizeUser } from "@/lib/user-normalization";
 import type { User } from "@/types/api";
 
 export const getServerUser = cache(async (): Promise<User | null> => {
@@ -26,7 +27,7 @@ export const getServerUser = cache(async (): Promise<User | null> => {
       return null;
     }
 
-    return await res.json();
+    return normalizeUser(await res.json());
   } catch {
     return null;
   }

@@ -31,7 +31,8 @@ export function AuthProvider({
   const login = useCallback(async (username: string, password: string, captchaToken?: string, rememberMe = false): Promise<AuthResult> => {
     const res = await authService.login(username, password, captchaToken, rememberMe);
     if (res.success && res.user) {
-      setUser(res.user);
+      const refreshed = await authService.getMe();
+      setUser(refreshed.user ?? res.user);
     }
     return { success: res.success, error: res.error };
   }, []);

@@ -1,4 +1,5 @@
 import type { AuthResponse, User } from "@/types/api";
+import { normalizeUser } from "@/lib/user-normalization";
 
 export async function login(
   username: string,
@@ -11,7 +12,12 @@ export async function login(
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ username, password, captchaToken, rememberMe }),
   });
-  return res.json();
+  const data = await res.json();
+
+  return {
+    ...data,
+    user: normalizeUser(data.user),
+  };
 }
 
 export async function register(
@@ -41,5 +47,9 @@ export async function getMe(): Promise<{ user: User | null }> {
     method: "GET",
     headers: { "Content-Type": "application/json" },
   });
-  return res.json();
+  const data = await res.json();
+
+  return {
+    user: normalizeUser(data.user),
+  };
 }

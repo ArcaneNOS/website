@@ -43,9 +43,10 @@ export default function WheelPage() {
     () => config?.prizes.filter((p) => p.prizeType === "Jackpot") ?? [],
     [config?.prizes],
   );
+  const characters = user?.characters ?? [];
 
   // Derive effective selections (fall back to first available)
-  const effectiveCharacterId = selectedCharacterId ?? user?.characters?.[0]?.id ?? null;
+  const effectiveCharacterId = selectedCharacterId ?? characters[0]?.id ?? null;
   const effectiveJackpotId = selectedJackpotId ?? jackpotPrizes[0]?.id ?? null;
 
   const handleSpin = useCallback(async () => {
@@ -132,7 +133,7 @@ export default function WheelPage() {
               <WheelSectionTitle title={t("selectCharacter")} subtitle={t("selectCharacterDesc")} />
               <div className="mt-3">
                 <CharacterSelector
-                  characters={user.characters}
+                  characters={characters}
                   selectedId={effectiveCharacterId}
                   onSelect={setSelectedCharacterId}
                 />

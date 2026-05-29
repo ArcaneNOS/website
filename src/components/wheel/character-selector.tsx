@@ -6,7 +6,7 @@ import { ChevronDown } from "lucide-react";
 import type { Character } from "@/types/api";
 
 interface CharacterSelectorProps {
-  characters: Character[];
+  characters?: Character[];
   selectedId: number | null;
   onSelect: (id: number) => void;
 }
@@ -15,8 +15,9 @@ export function CharacterSelector({ characters, selectedId, onSelect }: Characte
   const t = useTranslations("wheel");
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
+  const safeCharacters = characters ?? [];
 
-  const selected = characters.find((c) => c.id === selectedId);
+  const selected = safeCharacters.find((c) => c.id === selectedId);
 
   useEffect(() => {
     function handleClickOutside(e: MouseEvent) {
@@ -47,9 +48,9 @@ export function CharacterSelector({ characters, selectedId, onSelect }: Characte
           )}
         </div>
         <div className="flex items-center gap-2">
-          {characters.length > 0 && (
+          {safeCharacters.length > 0 && (
             <span className="bg-[#1a3a6a] text-[#6bbcf3] text-[12px] font-bold px-2 py-0.5 rounded-md">
-              {characters.length}
+              {safeCharacters.length}
             </span>
           )}
           <ChevronDown
@@ -62,7 +63,7 @@ export function CharacterSelector({ characters, selectedId, onSelect }: Characte
       {/* Dropdown */}
       {open && (
         <div className="absolute top-full left-0 right-0 mt-1 z-20 rounded-xl bg-[#0a1e3d] border border-[#1a3a6a] overflow-hidden shadow-lg">
-          {characters.map((char) => (
+          {safeCharacters.map((char) => (
             <button
               key={char.id}
               onClick={() => {

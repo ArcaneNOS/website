@@ -53,6 +53,7 @@ export default function ShopPage() {
   const t = useTranslations("shop");
   const locale = useLocale();
   const { user } = useAuthGuard();
+  const characters = user?.characters ?? [];
   const { refreshUser } = useAuth();
 
   const [selectedCategory, setSelectedCategory] = useState<string | null>(null);
@@ -222,7 +223,7 @@ export default function ShopPage() {
           onOpenChange={(open) => {
             if (!open) setSelectedItem(null);
           }}
-          characters={USE_MOCK && user.characters.length === 0 ? MOCK_CHARACTERS : user.characters}
+          characters={USE_MOCK && characters.length === 0 ? MOCK_CHARACTERS : characters}
           onPurchase={handlePurchase}
           t={t}
           purchaseLoading={purchaseLoading}

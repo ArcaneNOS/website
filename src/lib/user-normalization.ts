@@ -1,0 +1,52 @@
+import type { Character, User } from "@/types/api";
+
+type UserInput = Partial<Record<keyof User, unknown>>;
+type CharacterInput = Partial<Record<keyof Character, unknown>>;
+
+function toNumber(value: unknown): number {
+  const parsed = Number(value);
+  return Number.isFinite(parsed) ? parsed : 0;
+}
+
+function toStringValue(value: unknown): string {
+  return value == null ? "" : String(value);
+}
+
+function toNullableString(value: unknown): string | null {
+  return value == null ? null : String(value);
+}
+
+export function normalizeCharacter(value: unknown): Character {
+  const character = (value ?? {}) as CharacterInput;
+
+  return {
+    id: toNumber(character.id),
+    name: toStringValue(character.name),
+    level: toNumber(character.level),
+    class: toStringValue(character.class),
+    gender: toNullableString(character.gender),
+    heroLevel: toNumber(character.heroLevel),
+    reputation: toNumber(character.reputation),
+  };
+}
+
+export function normalizeCharacters(value: unknown): Character[] {
+  return Array.isArray(value) ? value.map(normalizeCharacter) : [];
+}
+
+export function normalizeUser(value: unknown): User | null {
+  if (!value || typeof value !== "object") {
+    return null;
+  }
+
+  const user = value as UserInput;
+
+  return {
+    accountId: toNumber(user.accountId),
+    accountName: toStringValue(user.accountName),
+    email: toNullableString(user.email),
+    authority: toStringValue(user.authority),
+    coins: toNumber(user.coins),
+    characters: normalizeCharacters(user.characters),
+  };
+}
