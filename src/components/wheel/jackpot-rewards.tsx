@@ -11,17 +11,15 @@ import { getPrizeName } from "@/lib/wheel-utils";
 
 interface JackpotRewardsProps {
   prizes: WheelPrize[];
+  selectedId: number | null;
+  onSelect: (id: number) => void;
 }
 
-const JACKPOT_CARD_COUNT = 12;
-
-export function JackpotRewards({ prizes }: JackpotRewardsProps) {
-  const displayPrizes = prizes.length > 0
-    ? Array.from({ length: Math.max(JACKPOT_CARD_COUNT, prizes.length) }, (_, index) => ({
-        prize: prizes[index % prizes.length],
-        displayIndex: index,
-      }))
-    : [];
+export function JackpotRewards({ prizes, selectedId, onSelect }: JackpotRewardsProps) {
+  const displayPrizes = prizes.map((prize, index) => ({
+    prize,
+    displayIndex: index,
+  }));
 
   return (
     <div className="flex w-full max-w-[513px] flex-col items-end gap-9">
@@ -47,14 +45,19 @@ export function JackpotRewards({ prizes }: JackpotRewardsProps) {
       <div className="flex h-[701px] w-full items-center justify-center rounded-[12px] border border-[#3a73bf] bg-[#0a1535] px-[22px] py-[30px]">
         <div className="grid h-[641px] w-full grid-cols-1 justify-items-center gap-x-[22px] gap-y-[22px] overflow-y-scroll pr-[18px] [scrollbar-color:#aebbd1_#07142d] [scrollbar-gutter:stable] [scrollbar-width:thin] min-[520px]:grid-cols-2 [&::-webkit-scrollbar]:w-[6px] [&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-thumb]:bg-[#aebbd1] [&::-webkit-scrollbar-track]:rounded-full [&::-webkit-scrollbar-track]:bg-[#07142d]">
           {displayPrizes.map(({ prize, displayIndex }) => (
-            <div
+            <button
               key={`${prize.id}-${displayIndex}`}
-              className="relative flex h-[143px] w-full max-w-[203px] flex-col items-center overflow-hidden rounded-[12px] border border-[rgba(107,188,243,0.7)] px-[50px] py-[17px]"
+              onClick={() => onSelect(prize.id)}
+              className={`relative flex h-[143px] w-full max-w-[203px] cursor-pointer flex-col items-center overflow-hidden rounded-[12px] border px-[50px] py-[17px] transition-[border-color,filter] hover:brightness-110 ${
+                selectedId === prize.id
+                  ? "border-[#fecc08]"
+                  : "border-[rgba(107,188,243,0.7)]"
+              }`}
             >
               <Image src={imgJackpotCardBg} alt="" fill unoptimized className="object-cover" />
               <div className="relative z-10 flex h-[68px] items-center">
                 <Image
-                  src={imgJackpotIcons[displayIndex % imgJackpotIcons.length]}
+                  src={prize.icon || imgJackpotIcons[displayIndex % imgJackpotIcons.length]}
                   alt=""
                   width={45}
                   height={45}
@@ -65,7 +68,7 @@ export function JackpotRewards({ prizes }: JackpotRewardsProps) {
               <p className="relative z-10 mt-auto w-[150px] truncate text-center text-[16px] font-semibold leading-normal text-white">
                 {getPrizeName(prize)}
               </p>
-            </div>
+            </button>
           ))}
         </div>
       </div>

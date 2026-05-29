@@ -136,6 +136,8 @@ export interface WonPrize {
   prizeType: WheelPrizeType;
   amount: number;
   itemVNum?: number;
+  name?: string;
+  icon?: string;
 }
 
 export interface SpinResponse {

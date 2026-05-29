@@ -42,6 +42,10 @@ export default function WheelPage() {
     () => config?.prizes.filter((p) => p.prizeType === "Jackpot") ?? [],
     [config?.prizes],
   );
+  const rewardPrizes = useMemo(
+    () => config?.prizes.filter((p) => p.prizeType !== "Jackpot") ?? [],
+    [config?.prizes],
+  );
   const characters = user?.characters ?? [];
 
   const effectiveCharacterId = selectedCharacterId ?? characters[0]?.id ?? null;
@@ -143,9 +147,7 @@ export default function WheelPage() {
               <WheelSectionTitle title={t("rewards")} subtitle={t("rewardsDesc")} />
               <div className="mt-9">
                 <RewardsCarousel
-                  jackpotPrizes={jackpotPrizes}
-                  selectedId={effectiveJackpotId}
-                  onSelect={setSelectedJackpotId}
+                  prizes={rewardPrizes}
                 />
               </div>
             </div>
@@ -192,7 +194,11 @@ export default function WheelPage() {
           </div>
 
           <div className="order-3 flex justify-center min-[1800px]:absolute min-[1800px]:left-[1153px] min-[1800px]:top-[96px] min-[1800px]:w-[513px]">
-            <JackpotRewards prizes={jackpotPrizes} />
+            <JackpotRewards
+              prizes={jackpotPrizes}
+              selectedId={effectiveJackpotId}
+              onSelect={setSelectedJackpotId}
+            />
           </div>
         </div>
 
