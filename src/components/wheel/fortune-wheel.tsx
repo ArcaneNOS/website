@@ -113,7 +113,7 @@ export function FortuneWheel({
     <div className="relative size-[clamp(300px,26vw,462px)] shrink-0">
       <Image src={imgWheelBgRing} alt="" fill unoptimized priority className="object-contain" />
 
-      <div className="absolute inset-[7px] overflow-hidden rounded-full">
+      <div className="absolute inset-0 overflow-hidden rounded-full">
         <div
           ref={wheelRef}
           className="absolute inset-0 rounded-full shadow-[inset_0_0_34px_rgba(0,0,0,0.24)] will-change-transform"

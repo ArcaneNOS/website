@@ -118,6 +118,12 @@ export default function WheelPage() {
           <p className="w-full text-[16px] font-semibold leading-normal">
             {t("subtitle")}
           </p>
+          <p className="w-full text-[13px] font-semibold leading-normal text-[#7fb5ff]">
+            {t("spinsLeft", {
+              cost: config.spinCost.toLocaleString(),
+              remaining: config.userSpinsRemaining.toLocaleString(),
+            })}
+          </p>
         </div>
 
         <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-[minmax(300px,525px)_minmax(360px,462px)_minmax(320px,513px)] lg:justify-center xl:gap-12 min-[1800px]:block">
