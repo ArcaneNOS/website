@@ -15,6 +15,8 @@ import {
 import { getPrizeName } from "@/lib/wheel-utils";
 
 const WHEEL_SEGMENTS = 16;
+const WHEEL_SEGMENT_ANGLE = 360 / WHEEL_SEGMENTS;
+const WHEEL_SEGMENT_OFFSET = -WHEEL_SEGMENT_ANGLE / 2;
 const WHEEL_VIEWBOX_SIZE = 462;
 const WHEEL_CENTER = WHEEL_VIEWBOX_SIZE / 2;
 const WHEEL_RADIUS = WHEEL_CENTER;
@@ -31,9 +33,8 @@ function pointOnCircle(angle: number, radius: number) {
 }
 
 function sectorPath(index: number) {
-  const angle = 360 / WHEEL_SEGMENTS;
-  const start = index * angle;
-  const end = start + angle;
+  const start = WHEEL_SEGMENT_OFFSET + index * WHEEL_SEGMENT_ANGLE;
+  const end = start + WHEEL_SEGMENT_ANGLE;
   const startPoint = pointOnCircle(start, WHEEL_RADIUS);
   const endPoint = pointOnCircle(end, WHEEL_RADIUS);
 
@@ -51,7 +52,7 @@ const wheelSectors = Array.from({ length: WHEEL_SEGMENTS }, (_, index) => ({
 }));
 
 const wheelLines = Array.from({ length: WHEEL_SEGMENTS }, (_, index) => {
-  const angle = index * (360 / WHEEL_SEGMENTS);
+  const angle = WHEEL_SEGMENT_OFFSET + index * WHEEL_SEGMENT_ANGLE;
   const from = pointOnCircle(angle, WHEEL_LINE_INNER_RADIUS);
   const to = pointOnCircle(angle, WHEEL_LINE_OUTER_RADIUS);
 
@@ -82,7 +83,7 @@ export function FortuneWheel({
     ? selectedJackpotPrize.icon
     : imgJackpotIcons[0];
 
-  const segmentAngle = 360 / WHEEL_SEGMENTS;
+  const segmentAngle = WHEEL_SEGMENT_ANGLE;
 
   useEffect(() => {
     if (resultIndex == null) {
@@ -93,7 +94,7 @@ export function FortuneWheel({
     if (!spinning || resultIndex === prevResultRef.current) return;
 
     const visualResultIndex = resultIndex % WHEEL_SEGMENTS;
-    const segmentCenter = visualResultIndex * segmentAngle + segmentAngle / 2;
+    const segmentCenter = visualResultIndex * segmentAngle;
     prevResultRef.current = resultIndex;
 
     requestAnimationFrame(() => {
@@ -116,7 +117,7 @@ export function FortuneWheel({
       <div className="absolute inset-0 overflow-hidden rounded-full">
         <div
           ref={wheelRef}
-          className="absolute inset-0 rounded-full shadow-[inset_0_0_34px_rgba(0,0,0,0.24)] will-change-transform"
+          className="absolute -inset-[5px] rounded-full shadow-[inset_0_0_34px_rgba(0,0,0,0.24)] will-change-transform"
           style={{
             transform: `rotate(${rotation}deg)`,
             transition: spinning
