@@ -17,10 +17,22 @@ interface RewardsCarouselProps {
   onSelect: (id: number) => void;
 }
 
+const REWARD_CARD_COUNT = 4;
+
 export function RewardsCarousel({ jackpotPrizes, selectedId, onSelect }: RewardsCarouselProps) {
   const [offset, setOffset] = useState(0);
   const visibleCount = 4;
-  const visiblePrizes = useMemo(() => jackpotPrizes.slice(0, 12), [jackpotPrizes]);
+  const visiblePrizes = useMemo(() => {
+    if (jackpotPrizes.length === 0) return [];
+
+    return Array.from(
+      { length: Math.max(REWARD_CARD_COUNT, jackpotPrizes.length) },
+      (_, index) => ({
+        prize: jackpotPrizes[index % jackpotPrizes.length],
+        displayIndex: index,
+      }),
+    ).slice(0, 12);
+  }, [jackpotPrizes]);
   const maxOffset = Math.max(0, visiblePrizes.length - visibleCount);
   const safeOffset = Math.min(offset, maxOffset);
 
@@ -35,9 +47,9 @@ export function RewardsCarousel({ jackpotPrizes, selectedId, onSelect }: Rewards
           className="flex gap-4 transition-transform duration-300"
           style={{ transform: `translateX(-${safeOffset * 108}px)` }}
         >
-          {visiblePrizes.map((prize, index) => (
+          {visiblePrizes.map(({ prize, displayIndex }) => (
             <button
-              key={prize.id}
+              key={`${prize.id}-${displayIndex}`}
               onClick={() => onSelect(prize.id)}
               className={`relative flex h-[93px] w-[92px] shrink-0 cursor-pointer items-center justify-center rounded-[4px] border-0 p-[2px] transition-[filter,background-color] hover:brightness-105 ${
                 selectedId === prize.id ? "bg-[#9cc7ff]" : "bg-[#e7ebf6]"
@@ -48,7 +60,7 @@ export function RewardsCarousel({ jackpotPrizes, selectedId, onSelect }: Rewards
               </div>
               <div className="relative z-10 flex h-[60px] w-[77px] flex-col items-center justify-start">
                 <Image
-                  src={imgRewardIcons[index % imgRewardIcons.length]}
+                  src={imgRewardIcons[displayIndex % imgRewardIcons.length]}
                   alt=""
                   width={38}
                   height={37}

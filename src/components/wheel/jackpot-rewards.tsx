@@ -14,7 +14,16 @@ interface JackpotRewardsProps {
   prizes: WheelPrize[];
 }
 
+const JACKPOT_CARD_COUNT = 8;
+
 export function JackpotRewards({ prizes }: JackpotRewardsProps) {
+  const displayPrizes = prizes.length > 0
+    ? Array.from({ length: Math.max(JACKPOT_CARD_COUNT, prizes.length) }, (_, index) => ({
+        prize: prizes[index % prizes.length],
+        displayIndex: index,
+      }))
+    : [];
+
   return (
     <div className="flex w-full max-w-[513px] flex-col items-end gap-9">
       <div className="w-[226px]">
@@ -38,15 +47,15 @@ export function JackpotRewards({ prizes }: JackpotRewardsProps) {
 
       <div className="flex h-[701px] w-full items-center justify-center gap-2 rounded-[12px] border border-[#3a73bf] bg-[#0a1535] px-[22px] py-[30px]">
         <div className="grid h-[641px] w-[446px] grid-cols-2 gap-x-[22px] gap-y-[22px] overflow-y-auto pr-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-          {prizes.map((prize, index) => (
+          {displayPrizes.map(({ prize, displayIndex }) => (
             <div
-              key={prize.id}
+              key={`${prize.id}-${displayIndex}`}
               className="relative flex h-[143px] w-[203px] flex-col items-center overflow-hidden rounded-[12px] border border-[rgba(107,188,243,0.7)] px-[50px] py-[17px]"
             >
               <Image src={imgJackpotCardBg} alt="" fill unoptimized className="object-cover" />
               <div className="relative z-10 flex h-[68px] items-center">
                 <Image
-                  src={imgJackpotIcons[index % imgJackpotIcons.length]}
+                  src={imgJackpotIcons[displayIndex % imgJackpotIcons.length]}
                   alt=""
                   width={45}
                   height={45}
