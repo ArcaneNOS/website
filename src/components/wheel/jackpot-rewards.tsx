@@ -1,7 +1,13 @@
 "use client";
 
-import { useTranslations } from "next-intl";
+import Image from "next/image";
 import type { WheelPrize } from "@/types/api";
+import {
+  imgJackpotCardBg,
+  imgJackpotIcons,
+  imgJackpotScroll,
+  imgWheelSectionTitleIcon,
+} from "@/lib/assets";
 import { getPrizeName } from "@/lib/wheel-utils";
 
 interface JackpotRewardsProps {
@@ -9,31 +15,53 @@ interface JackpotRewardsProps {
 }
 
 export function JackpotRewards({ prizes }: JackpotRewardsProps) {
-  const t = useTranslations("wheel");
-
   return (
-    <div className="w-full">
-      <div className="flex items-center gap-2 mb-4">
-        <span className="text-[#fecc08] text-[20px]">&#9733;</span>
-        <h3 className="text-white font-semibold text-[18px]">{t("jackpotReward")}</h3>
+    <div className="flex w-full max-w-[513px] flex-col items-end gap-9">
+      <div className="w-[226px]">
+        <div className="flex items-center gap-[11px]">
+          <Image
+            src={imgWheelSectionTitleIcon}
+            alt=""
+            width={14}
+            height={14}
+            unoptimized
+            className="size-[14px] shrink-0"
+          />
+          <h3 className="whitespace-nowrap text-[24px] font-semibold leading-normal text-white">
+            Jackpot Reward
+          </h3>
+        </div>
+        <p className="ml-[25px] mt-[-1px] whitespace-nowrap text-[14px] font-semibold leading-normal text-[#a4b4cb]">
+          Use tokens to claim rewards
+        </p>
       </div>
-      <p className="text-[#a4b4cb] text-[13px] mb-4">{t("jackpotRewardDesc")}</p>
 
-      <div className="rounded-xl border border-[#1a3a6a] bg-[#0a1e3d]/60 p-3">
-        <div className="grid grid-cols-2 gap-2 max-h-[320px] overflow-y-auto">
-          {prizes.map((prize) => (
+      <div className="flex h-[701px] w-full items-center justify-center gap-2 rounded-[12px] border border-[#3a73bf] bg-[#0a1535] px-[22px] py-[30px]">
+        <div className="grid h-[641px] w-[446px] grid-cols-2 gap-x-[22px] gap-y-[22px] overflow-y-auto pr-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+          {prizes.map((prize, index) => (
             <div
               key={prize.id}
-              className="rounded-lg bg-[#0a1535] border border-[#1a3a6a] p-3 flex flex-col items-center gap-2"
+              className="relative flex h-[143px] w-[203px] flex-col items-center overflow-hidden rounded-[12px] border border-[rgba(107,188,243,0.7)] px-[50px] py-[17px]"
             >
-              <div className="w-10 h-10 rounded-lg bg-[#1a3a6a] flex items-center justify-center">
-                <span className="text-[#fecc08] text-[18px]">&#9733;</span>
+              <Image src={imgJackpotCardBg} alt="" fill unoptimized className="object-cover" />
+              <div className="relative z-10 flex h-[68px] items-center">
+                <Image
+                  src={imgJackpotIcons[index % imgJackpotIcons.length]}
+                  alt=""
+                  width={45}
+                  height={45}
+                  unoptimized
+                  className="max-h-[48px] w-[48px] object-contain"
+                />
               </div>
-              <span className="text-white text-[12px] font-semibold text-center leading-tight">
+              <p className="relative z-10 mt-auto w-[150px] truncate text-center text-[16px] font-semibold leading-normal text-white">
                 {getPrizeName(prize)}
-              </span>
+              </p>
             </div>
           ))}
+        </div>
+        <div className="relative h-[641px] w-[6px] shrink-0">
+          <Image src={imgJackpotScroll} alt="" fill unoptimized className="object-fill" />
         </div>
       </div>
     </div>

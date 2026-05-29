@@ -1,9 +1,14 @@
 "use client";
 
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import Image from "next/image";
 import type { WheelPrize } from "@/types/api";
-import { imgWheelArrowLeft } from "@/lib/assets";
+import {
+  imgWheelArrowLeft,
+  imgRewardsSelectorBg,
+  imgRewardCardStroke,
+  imgRewardIcons,
+} from "@/lib/assets";
 import { getPrizeName } from "@/lib/wheel-utils";
 
 interface RewardsCarouselProps {
@@ -15,70 +20,66 @@ interface RewardsCarouselProps {
 export function RewardsCarousel({ jackpotPrizes, selectedId, onSelect }: RewardsCarouselProps) {
   const [offset, setOffset] = useState(0);
   const visibleCount = 4;
-  const maxOffset = Math.max(0, jackpotPrizes.length - visibleCount);
+  const visiblePrizes = useMemo(() => jackpotPrizes.slice(0, 12), [jackpotPrizes]);
+  const maxOffset = Math.max(0, visiblePrizes.length - visibleCount);
+  const safeOffset = Math.min(offset, maxOffset);
 
   return (
-    <div className="relative w-full">
-      {/* Background container */}
-      <div className="relative rounded-lg bg-[#0b1a36] border border-[#152a50] py-5 px-[46px]">
-        {/* Cards row */}
-        <div className="overflow-hidden">
-          <div
-            className="flex gap-4 transition-transform duration-300 justify-center"
-            style={jackpotPrizes.length > visibleCount ? { transform: `translateX(-${offset * (108 / visibleCount)}px)`, justifyContent: "flex-start" } : undefined}
-          >
-            {jackpotPrizes.map((prize) => (
-              <button
-                key={prize.id}
-                onClick={() => onSelect(prize.id)}
-                className={`shrink-0 w-[92px] h-[93px] rounded-[4px] flex flex-col items-center justify-center cursor-pointer transition-colors border border-[#c3d8e9] p-[2px] ${
-                  selectedId === prize.id
-                    ? "bg-[#9cc7ff]"
-                    : "bg-[#e7ebf6] hover:bg-[#d8dff0]"
-                }`}
-              >
-                {/* Icon */}
-                <div className="w-[38px] h-[37px] flex items-center justify-center mb-1">
-                  <span className="text-[22px]">🎁</span>
-                </div>
-                {/* Prize name */}
-                <p className="font-semibold text-[12px] text-[#06142e] leading-tight text-center w-full px-0.5">
+    <div className="relative h-[154px] w-full max-w-[525px]">
+      <div className="absolute inset-x-[5.2%] inset-y-0">
+        <Image src={imgRewardsSelectorBg} alt="" fill unoptimized className="object-fill" />
+      </div>
+
+      <div className="absolute bottom-[20%] left-[55px] top-[19.5%] w-[calc(100%-109px)] overflow-hidden">
+        <div
+          className="flex gap-4 transition-transform duration-300"
+          style={{ transform: `translateX(-${safeOffset * 108}px)` }}
+        >
+          {visiblePrizes.map((prize, index) => (
+            <button
+              key={prize.id}
+              onClick={() => onSelect(prize.id)}
+              className={`relative flex h-[93px] w-[92px] shrink-0 cursor-pointer items-center justify-center rounded-[4px] border-0 p-[2px] transition-[filter,background-color] hover:brightness-105 ${
+                selectedId === prize.id ? "bg-[#9cc7ff]" : "bg-[#e7ebf6]"
+              }`}
+            >
+              <div className="absolute inset-[2px]">
+                <Image src={imgRewardCardStroke} alt="" fill unoptimized className="object-fill" />
+              </div>
+              <div className="relative z-10 flex h-[60px] w-[77px] flex-col items-center justify-start">
+                <Image
+                  src={imgRewardIcons[index % imgRewardIcons.length]}
+                  alt=""
+                  width={38}
+                  height={37}
+                  unoptimized
+                  className="h-[37px] w-[38px] object-contain"
+                />
+                <span className="mt-[6px] w-full truncate text-center text-[12px] font-semibold leading-normal text-[#06142e]">
                   {getPrizeName(prize)}
-                </p>
-              </button>
-            ))}
-          </div>
+                </span>
+              </div>
+            </button>
+          ))}
         </div>
       </div>
 
-      {/* Left Arrow */}
       <button
-        onClick={() => setOffset(Math.max(0, offset - 1))}
-        disabled={offset === 0}
-        className="absolute left-0 top-1/2 -translate-y-1/2 w-[38px] h-[33px] cursor-pointer disabled:opacity-30 disabled:cursor-not-allowed z-10 hover:brightness-125 transition-all"
+        onClick={() => setOffset((current) => Math.max(0, current - 1))}
+        disabled={safeOffset === 0}
+        className="absolute left-0 top-1/2 z-10 h-[33px] w-[38px] -translate-y-1/2 cursor-pointer transition-[filter,opacity] hover:brightness-125 disabled:cursor-not-allowed disabled:opacity-30"
+        aria-label="Previous rewards"
       >
-        <Image
-          src={imgWheelArrowLeft}
-          alt="Previous"
-          width={38}
-          height={33}
-          unoptimized
-        />
+        <Image src={imgWheelArrowLeft} alt="" width={38} height={33} unoptimized />
       </button>
 
-      {/* Right Arrow (flipped) */}
       <button
-        onClick={() => setOffset(Math.min(maxOffset, offset + 1))}
-        disabled={offset >= maxOffset}
-        className="absolute right-0 top-1/2 -translate-y-1/2 w-[38px] h-[33px] rotate-180 cursor-pointer disabled:opacity-30 disabled:cursor-not-allowed z-10 hover:brightness-125 transition-all"
+        onClick={() => setOffset((current) => Math.min(maxOffset, current + 1))}
+        disabled={safeOffset >= maxOffset}
+        className="absolute right-0 top-1/2 z-10 h-[33px] w-[38px] -translate-y-1/2 rotate-180 cursor-pointer transition-[filter,opacity] hover:brightness-125 disabled:cursor-not-allowed disabled:opacity-30"
+        aria-label="Next rewards"
       >
-        <Image
-          src={imgWheelArrowLeft}
-          alt="Next"
-          width={38}
-          height={33}
-          unoptimized
-        />
+        <Image src={imgWheelArrowLeft} alt="" width={38} height={33} unoptimized />
       </button>
     </div>
   );

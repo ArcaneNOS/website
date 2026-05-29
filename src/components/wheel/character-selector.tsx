@@ -1,9 +1,15 @@
 "use client";
 
 import { useState, useRef, useEffect } from "react";
+import Image from "next/image";
 import { useTranslations } from "next-intl";
-import { ChevronDown } from "lucide-react";
 import type { Character } from "@/types/api";
+import {
+  imgCharacterSelectorBg,
+  imgCharacterInputBg,
+  imgCharacterPill,
+  imgCharacterArrow,
+} from "@/lib/assets";
 
 interface CharacterSelectorProps {
   characters?: Character[];
@@ -16,8 +22,8 @@ export function CharacterSelector({ characters, selectedId, onSelect }: Characte
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
   const safeCharacters = characters ?? [];
-
   const selected = safeCharacters.find((c) => c.id === selectedId);
+  const heroLevel = selected?.heroLevel ?? 0;
 
   useEffect(() => {
     function handleClickOutside(e: MouseEvent) {
@@ -30,57 +36,78 @@ export function CharacterSelector({ characters, selectedId, onSelect }: Characte
   }, []);
 
   return (
-    <div ref={ref} className="relative w-full">
-      {/* Trigger */}
+    <div ref={ref} className="relative h-[106px] w-full max-w-[447px]">
+      <Image src={imgCharacterSelectorBg} alt="" fill unoptimized className="object-fill" />
+
       <button
-        onClick={() => setOpen(!open)}
-        className="w-full flex items-center justify-between px-4 py-3 rounded-xl bg-[#0a1e3d]/80 border border-[#1a3a6a] hover:border-[#2a5a9a] transition-colors cursor-pointer"
+        onClick={() => setOpen((current) => !current)}
+        className="absolute left-1/2 top-1/2 flex w-[calc(100%-2px)] max-w-[444px] -translate-x-1/2 -translate-y-1/2 items-center justify-center gap-3 px-5 outline-none"
       >
-        <div className="flex items-center gap-3">
-          <div className={`w-2.5 h-2.5 rounded-full ${selected ? "bg-[#4ade80]" : "bg-gray-500"}`} />
-          <span className="text-white font-semibold text-[14px]">
-            {selected ? selected.name : t("selectCharacter")}
-          </span>
-          {selected && (
-            <span className="text-[#a4b4cb] text-[13px]">
-              {t("level")} {selected.level}
+        <div className="relative h-[41px] min-w-0 flex-1">
+          <Image src={imgCharacterInputBg} alt="" fill unoptimized className="object-fill" />
+          <div className="absolute inset-y-0 right-0 flex w-[63px] items-center justify-center rounded-[4px] bg-[#3a73bf] px-[19px] py-[11px]">
+            <span className="text-[14px] font-semibold leading-normal text-white">
+              {selected ? `+${heroLevel}` : safeCharacters.length}
             </span>
-          )}
+          </div>
+          <div className="absolute left-[19px] right-[83px] top-1/2 flex -translate-y-1/2 items-center justify-between gap-3">
+            <div className="flex min-w-0 items-center gap-3">
+              <Image
+                src={imgCharacterPill}
+                alt=""
+                width={6}
+                height={6}
+                unoptimized
+                className="size-[6px] shrink-0"
+              />
+              <span className="truncate text-[14px] font-semibold leading-normal text-[#323d68]">
+                {selected ? selected.name : t("selectCharacter")}
+              </span>
+            </div>
+            {selected && (
+              <span className="shrink-0 text-[14px] font-semibold leading-normal text-[#323d68]">
+                {t("level")} {selected.level}
+              </span>
+            )}
+          </div>
         </div>
-        <div className="flex items-center gap-2">
-          {safeCharacters.length > 0 && (
-            <span className="bg-[#1a3a6a] text-[#6bbcf3] text-[12px] font-bold px-2 py-0.5 rounded-md">
-              {safeCharacters.length}
-            </span>
-          )}
-          <ChevronDown
-            size={16}
-            className={`text-[#a4b4cb] transition-transform ${open ? "rotate-180" : ""}`}
-          />
-        </div>
+        <Image
+          src={imgCharacterArrow}
+          alt=""
+          width={24}
+          height={24}
+          unoptimized
+          className={`size-6 shrink-0 transition-transform ${open ? "rotate-180" : ""}`}
+        />
       </button>
 
-      {/* Dropdown */}
       {open && (
-        <div className="absolute top-full left-0 right-0 mt-1 z-20 rounded-xl bg-[#0a1e3d] border border-[#1a3a6a] overflow-hidden shadow-lg">
-          {safeCharacters.map((char) => (
-            <button
-              key={char.id}
-              onClick={() => {
-                onSelect(char.id);
-                setOpen(false);
-              }}
-              className={`w-full flex items-center gap-3 px-4 py-3 hover:bg-[#1a2d5a] transition-colors cursor-pointer ${
-                char.id === selectedId ? "bg-[#1a2d5a]" : ""
-              }`}
-            >
-              <div className={`w-2.5 h-2.5 rounded-full ${char.id === selectedId ? "bg-[#4ade80]" : "bg-gray-500"}`} />
-              <span className="text-white font-semibold text-[14px]">{char.name}</span>
-              <span className="text-[#a4b4cb] text-[13px]">
-                {t("level")} {char.level}
-              </span>
-            </button>
-          ))}
+        <div className="absolute left-2 right-2 top-[78px] z-20 overflow-hidden rounded-[8px] border border-[#3a73bf] bg-[#0a1535] shadow-[0_18px_35px_rgba(0,0,0,0.35)]">
+          {safeCharacters.length === 0 ? (
+            <div className="px-4 py-3 text-[13px] font-semibold text-[#a4b4cb]">
+              {t("noCharacterSelected")}
+            </div>
+          ) : (
+            safeCharacters.map((char) => (
+              <button
+                key={char.id}
+                onClick={() => {
+                  onSelect(char.id);
+                  setOpen(false);
+                }}
+                className={`flex w-full items-center justify-between gap-3 px-4 py-3 text-left transition-colors hover:bg-[#132653] ${
+                  char.id === selectedId ? "bg-[#193869]" : ""
+                }`}
+              >
+                <span className="min-w-0 truncate text-[14px] font-semibold text-white">
+                  {char.name}
+                </span>
+                <span className="shrink-0 text-[13px] font-semibold text-[#9cc7ff]">
+                  {t("level")} {char.level}
+                </span>
+              </button>
+            ))
+          )}
         </div>
       )}
     </div>

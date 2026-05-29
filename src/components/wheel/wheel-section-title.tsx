@@ -1,6 +1,7 @@
 "use client";
 
-import { ClipboardList } from "lucide-react";
+import Image from "next/image";
+import { imgWheelSectionTitleIcon } from "@/lib/assets";
 
 interface WheelSectionTitleProps {
   title: string;
@@ -9,14 +10,23 @@ interface WheelSectionTitleProps {
 
 export function WheelSectionTitle({ title, subtitle }: WheelSectionTitleProps) {
   return (
-    <div className="flex items-start gap-3">
-      <div className="shrink-0 mt-0.5">
-        <ClipboardList size={22} className="text-[#6bbcf3]" />
-      </div>
+    <div className="flex items-start gap-[11px]">
+      <Image
+        src={imgWheelSectionTitleIcon}
+        alt=""
+        width={14}
+        height={14}
+        unoptimized
+        className="mt-[7px] size-[14px] shrink-0"
+      />
       <div>
-        <h3 className="text-white font-semibold text-[18px] sm:text-[20px]">{title}</h3>
+        <h3 className="text-[22px] font-semibold leading-normal text-white sm:text-[24px]">
+          {title}
+        </h3>
         {subtitle && (
-          <p className="text-[#a4b4cb] text-[13px] sm:text-[14px] mt-0.5">{subtitle}</p>
+          <p className="mt-[-1px] text-[14px] font-semibold leading-normal text-[#a4b4cb]">
+            {subtitle}
+          </p>
         )}
       </div>
     </div>

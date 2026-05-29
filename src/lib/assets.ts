@@ -72,6 +72,39 @@ export const imgWheelArrowLeft = "/assets/wheel/wheel-arrow-left.webp";
 export const imgWheelBg = "/assets/wheel/background-wheel.webp";
 export const imgHowItWorksBg = "/assets/wheel/how-it-works-bg.svg";
 export const imgHowItWorksCheck = "/assets/wheel/how-it-works-check.svg";
+export const imgWheelBgRing = "/assets/wheel/wheel-bg-ring.svg";
+export const imgWheelStrokeCircle = "/assets/wheel/wheel-stroke-circle.svg";
+export const imgWheelRays = "/assets/wheel/wheel-rays.svg";
+export const imgWheelBlueCase = "/assets/wheel/wheel-blue-case.svg";
+export const imgWheelPointer = "/assets/wheel/wheel-pointer.svg";
+export const imgWheelButtonGlow = "/assets/wheel/wheel-button-glow.svg";
+export const imgWheelStartButton = "/assets/wheel/wheel-start-button.svg";
+export const imgSpinsLeftBg = "/assets/wheel/spins-left-bg.svg";
+export const imgSpinsProgressBar = "/assets/wheel/spins-progress-bar.svg";
+export const imgJackpotCardBg = "/assets/wheel/jackpot-card-bg.png";
+export const imgJackpotScroll = "/assets/wheel/jackpot-scroll.svg";
+export const imgRewardsSelectorBg = "/assets/wheel/rewards-selector-bg.svg";
+export const imgRewardCardStroke = "/assets/wheel/reward-card-stroke.svg";
+export const imgCharacterSelectorBg = "/assets/wheel/character-selector-bg.svg";
+export const imgCharacterInputBg = "/assets/wheel/character-input-bg.svg";
+export const imgCharacterPill = "/assets/wheel/character-pill.svg";
+export const imgCharacterArrow = "/assets/wheel/character-arrow.svg";
+export const imgWheelSectionTitleIcon = "/assets/wheel/section-title-icon.png";
+export const imgRewardIcons = [
+  "/assets/wheel/reward-icon-1.png",
+  "/assets/wheel/reward-icon-2.png",
+  "/assets/wheel/reward-icon-3.png",
+] as const;
+export const imgJackpotIcons = [
+  "/assets/wheel/jackpot-icon-1.png",
+  "/assets/wheel/jackpot-icon-2.png",
+  "/assets/wheel/jackpot-icon-3.png",
+  "/assets/wheel/jackpot-icon-4.png",
+  "/assets/wheel/jackpot-icon-5.png",
+  "/assets/wheel/jackpot-icon-6.png",
+  "/assets/wheel/jackpot-icon-7.png",
+  "/assets/wheel/jackpot-icon-8.png",
+] as const;
 
 // Daily rewards page
 export const imgDailyRewardChest = "/assets/daily-rewards/chest-standard-nostale.webp";

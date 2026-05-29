@@ -32,7 +32,6 @@ export default function WheelPage() {
   const [error, setError] = useState<string | null>(null);
   const spinTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
-  // Cleanup spin timer on unmount
   useEffect(() => {
     return () => {
       if (spinTimerRef.current) clearTimeout(spinTimerRef.current);
@@ -45,7 +44,6 @@ export default function WheelPage() {
   );
   const characters = user?.characters ?? [];
 
-  // Derive effective selections (fall back to first available)
   const effectiveCharacterId = selectedCharacterId ?? characters[0]?.id ?? null;
   const effectiveJackpotId = selectedJackpotId ?? jackpotPrizes[0]?.id ?? null;
 
@@ -75,12 +73,10 @@ export default function WheelPage() {
         return;
       }
 
-      // Find the prize index in the wheel
       const prizeIndex = config.prizes.findIndex((p) => p.id === result.prize?.id);
       setResultIndex(prizeIndex >= 0 ? prizeIndex : 0);
       setSpinResult(result);
 
-      // Update config with new values after animation
       spinTimerRef.current = setTimeout(() => {
         updateConfig(result);
         setSpinning(false);
@@ -95,14 +91,14 @@ export default function WheelPage() {
   if (!user) return <ProtectedRouteFallback />;
   if (configError) {
     return (
-      <div className="flex-1 flex items-center justify-center pt-[100px]">
-        <p className="text-red-400 text-[14px]">{t("loadError")}</p>
+      <div className="flex flex-1 items-center justify-center pt-[100px]">
+        <p className="text-[14px] text-red-400">{t("loadError")}</p>
       </div>
     );
   }
   if (!config) {
     return (
-      <div className="flex-1 flex items-center justify-center pt-[100px]">
+      <div className="flex flex-1 items-center justify-center pt-[100px]">
         <LoadingSpinner />
       </div>
     );
@@ -110,28 +106,24 @@ export default function WheelPage() {
 
   return (
     <div
-      className="flex-1 pt-[80px] sm:pt-[100px] pb-12 px-4 bg-cover bg-center bg-no-repeat"
+      className="relative flex-1 overflow-hidden bg-[#001030] bg-cover bg-top bg-no-repeat px-4 pb-14 pt-[120px] sm:pt-[150px] xl:pt-[180px] min-[1800px]:pt-[235px]"
       style={{ backgroundImage: `url(${imgWheelBg})` }}
     >
-      <div className="max-w-[1200px] mx-auto">
-        {/* Title */}
-        <div className="text-center mb-8 sm:mb-12">
-          <h1 className="text-white font-bold text-[28px] sm:text-[36px] lg:text-[42px]">
+      <div className="relative mx-auto flex w-full max-w-[1695px] flex-col gap-10 min-[1800px]:block min-[1800px]:min-h-[1216px]">
+        <div className="mx-auto flex w-full max-w-[360px] flex-col items-center justify-center gap-2 text-center text-white min-[1800px]:absolute min-[1800px]:left-[711px] min-[1800px]:top-0 min-[1800px]:w-[254px]">
+          <h1 className="whitespace-nowrap text-[34px] font-semibold leading-normal sm:text-[40px]">
             {t("title")}
           </h1>
-          <p className="text-[#a4b4cb] text-[14px] sm:text-[16px] mt-2">
+          <p className="w-full text-[16px] font-semibold leading-normal">
             {t("subtitle")}
           </p>
         </div>
 
-        {/* Main 3-column layout */}
-        <div className="grid grid-cols-1 lg:grid-cols-[280px_1fr_280px] gap-6 lg:gap-8">
-          {/* Left column — Select Character + Rewards */}
-          <div className="flex flex-col gap-6 order-2 lg:order-1">
-            {/* Character Selector */}
-            <div className="self-center w-full">
-              <WheelSectionTitle title={t("selectCharacter")} subtitle={t("selectCharacterDesc")} />
-              <div className="mt-3">
+        <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-[minmax(300px,525px)_minmax(360px,462px)_minmax(320px,513px)] lg:justify-center xl:gap-12 min-[1800px]:block">
+          <div className="order-2 flex flex-col gap-12 lg:order-1 min-[1800px]:contents">
+            <div className="w-full max-w-[452px] min-[1800px]:absolute min-[1800px]:left-[22px] min-[1800px]:top-[244px] min-[1800px]:w-[452px]">
+              <WheelSectionTitle title={t("selectCharacter")} subtitle="Choose your hero to continue" />
+              <div className="mt-5">
                 <CharacterSelector
                   characters={characters}
                   selectedId={effectiveCharacterId}
@@ -140,10 +132,9 @@ export default function WheelPage() {
               </div>
             </div>
 
-            {/* Rewards Carousel */}
-            <div>
+            <div className="w-full max-w-[525px] min-[1800px]:absolute min-[1800px]:left-0 min-[1800px]:top-[641px] min-[1800px]:w-[525px]">
               <WheelSectionTitle title={t("rewards")} subtitle={t("rewardsDesc")} />
-              <div className="mt-3">
+              <div className="mt-9">
                 <RewardsCarousel
                   jackpotPrizes={jackpotPrizes}
                   selectedId={effectiveJackpotId}
@@ -153,8 +144,7 @@ export default function WheelPage() {
             </div>
           </div>
 
-          {/* Center column — Wheel + Spins Progress */}
-          <div className="flex flex-col items-center order-1 lg:order-2">
+          <div className="order-1 flex flex-col items-center gap-[67px] lg:order-2 min-[1800px]:absolute min-[1800px]:left-[608px] min-[1800px]:top-[226px] min-[1800px]:w-[462px]">
             <FortuneWheel
               prizes={config.prizes}
               spinning={spinning}
@@ -163,56 +153,42 @@ export default function WheelPage() {
               disabled={!effectiveCharacterId || !effectiveJackpotId}
             />
 
-            {/* Spins Progress */}
-            <SpinsProgress
-              pityCount={config.pityCount}
-              pityThreshold={config.pityThreshold}
-            />
+            <div className="flex flex-col items-center gap-3">
+              <SpinsProgress pityCount={config.pityCount} pityThreshold={config.pityThreshold} />
 
-            {/* Free spin indicator */}
-            {config.freeSpinAvailable && (
-              <div className="mt-3 px-4 py-2 rounded-lg bg-[#4ade80]/10 border border-[#4ade80]/30">
-                <span className="text-[#4ade80] text-[13px] font-semibold">
-                  {t("freeSpinAvailable")}
-                </span>
-              </div>
-            )}
+              {config.freeSpinAvailable && (
+                <div className="rounded-[8px] border border-[#4ade80]/30 bg-[#4ade80]/10 px-4 py-2">
+                  <span className="text-[13px] font-semibold text-[#4ade80]">
+                    {t("freeSpinAvailable")}
+                  </span>
+                </div>
+              )}
 
-            {/* Spin cost */}
-            {!config.freeSpinAvailable && (
-              <p className="text-[#a4b4cb] text-[13px] mt-3">
-                {t("spinsLeft", { cost: config.spinCost, remaining: config.userSpinsRemaining })}
-              </p>
-            )}
+              {error && (
+                <div className="rounded-[8px] border border-red-500/30 bg-red-500/10 px-4 py-2">
+                  <span className="text-[13px] text-red-400">{error}</span>
+                </div>
+              )}
 
-            {/* Error display */}
-            {error && (
-              <div className="mt-3 px-4 py-2 rounded-lg bg-red-500/10 border border-red-500/30">
-                <span className="text-red-400 text-[13px]">{error}</span>
-              </div>
-            )}
-
-            {/* Win display */}
-            {spinResult?.prize && !spinning && (
-              <div className="mt-4 px-6 py-3 rounded-xl bg-[#fecc08]/10 border border-[#fecc08]/30 text-center">
-                <p className="text-[#fecc08] font-bold text-[16px]">
-                  {spinResult.isJackpot ? t("jackpotWon") : t("youWon")}
-                </p>
-                <p className="text-white text-[14px] mt-1">
-                  {getPrizeName(spinResult.prize)}
-                </p>
-              </div>
-            )}
+              {spinResult?.prize && !spinning && (
+                <div className="rounded-[10px] border border-[#fecc08]/30 bg-[#fecc08]/10 px-6 py-3 text-center">
+                  <p className="text-[16px] font-bold text-[#fecc08]">
+                    {spinResult.isJackpot ? t("jackpotWon") : t("youWon")}
+                  </p>
+                  <p className="mt-1 text-[14px] text-white">
+                    {getPrizeName(spinResult.prize)}
+                  </p>
+                </div>
+              )}
+            </div>
           </div>
 
-          {/* Right column — Jackpot Rewards */}
-          <div className="order-3">
+          <div className="order-3 flex justify-center min-[1800px]:absolute min-[1800px]:left-[1153px] min-[1800px]:top-[96px] min-[1800px]:w-[513px]">
             <JackpotRewards prizes={jackpotPrizes} />
           </div>
         </div>
 
-        {/* How it works */}
-        <div className="mt-10 sm:mt-14">
+        <div className="mx-auto w-full max-w-[1454px] min-[1800px]:absolute min-[1800px]:left-[110px] min-[1800px]:top-[954px]">
           <HowItWorks pityThreshold={config.pityThreshold} />
         </div>
       </div>

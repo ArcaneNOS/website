@@ -1,6 +1,8 @@
 "use client";
 
+import Image from "next/image";
 import { useTranslations } from "next-intl";
+import { imgSpinsLeftBg } from "@/lib/assets";
 
 interface SpinsProgressProps {
   pityCount: number;
@@ -13,20 +15,28 @@ export function SpinsProgress({ pityCount, pityThreshold }: SpinsProgressProps) 
   const spinsLeft = Math.max(pityThreshold - pityCount, 0);
 
   return (
-    <div className="w-full max-w-[400px] mt-6">
-      <div className="rounded-xl bg-[#0a1e3d]/80 border border-[#1a3a6a] px-5 py-4">
-        <p className="text-white font-semibold text-[14px] text-center mb-3">
-          {t("spinsLeftText", { count: spinsLeft })}
+    <div className="relative h-[131px] w-full max-w-[348px] overflow-hidden">
+      <div className="absolute inset-[1px]">
+        <Image src={imgSpinsLeftBg} alt="" fill unoptimized className="object-fill" />
+      </div>
+
+      <div className="absolute left-[22px] top-[29px] flex w-[304px] flex-col items-center gap-[22px]">
+        <p className="w-full text-center text-[14px] font-normal leading-normal text-[#3a73bf]">
+          <span className="text-white">{spinsLeft}</span>{" "}
+          {t("spinsLeftText", { count: spinsLeft }).replace(String(spinsLeft), "").trim()}
         </p>
-        <div className="relative h-3 rounded-full bg-[#0a1535] overflow-hidden">
-          <div
-            className="absolute inset-y-0 left-0 rounded-full bg-gradient-to-r from-[#3a7acf] to-[#6bbcf3] transition-all duration-500"
-            style={{ width: `${progress}%` }}
-          />
-        </div>
-        <div className="flex justify-between mt-1.5">
-          <span className="text-[#a4b4cb] text-[12px]">0</span>
-          <span className="text-[#a4b4cb] text-[12px]">{pityThreshold}</span>
+
+        <div className="flex h-[33px] w-full flex-col gap-[5px]">
+          <div className="relative h-[12px] w-full overflow-hidden rounded-full bg-[#07142d]">
+            <div
+              className="absolute inset-y-0 left-0 rounded-full bg-[#5fa8fa] transition-[width] duration-500"
+              style={{ width: `${progress}%` }}
+            />
+          </div>
+          <div className="flex w-full items-center justify-between text-center text-[12px] font-semibold leading-normal text-white/70">
+            <span>0</span>
+            <span>{pityThreshold}</span>
+          </div>
         </div>
       </div>
     </div>
