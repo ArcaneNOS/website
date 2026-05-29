@@ -14,9 +14,9 @@ import { ShopPagination } from "@/components/shop/shop-pagination";
 import type { ShopCategory, Character } from "@/types/api";
 import { imgRectangle } from "@/lib/assets";
 import { useCategories, useShopItems, usePurchase } from "@/hooks/use-shop";
+import { getItemIconUrl } from "@/lib/item-icons";
 
 const ITEMS_PER_PAGE = 20;
-const ICON_BASE_URL = "https://nosapki.com/images/items";
 
 // ── Temporary mock data (remove when backend has real data) ──
 const MOCK_CATEGORIES: ShopCategory[] = [
@@ -29,16 +29,16 @@ const MOCK_CATEGORIES: ShopCategory[] = [
 ];
 
 const MOCK_ITEMS: ShopItemWithInfo[] = [
-  { id: 1, vnum: 1001, price: 500, categoryId: 1, quantity: 1, sortOrder: 1, isFeatured: true, discountPercent: null, name: "Angel Wings", description: "Majestic wings that glow with divine light", iconUrl: `${ICON_BASE_URL}/2282.png` },
-  { id: 2, vnum: 1002, price: 300, categoryId: 1, quantity: 1, sortOrder: 2, isFeatured: false, discountPercent: 20, name: "Speed Booster", description: "Increases movement speed by 20% for 30 min", iconUrl: `${ICON_BASE_URL}/2429.png` },
-  { id: 3, vnum: 1003, price: 1200, categoryId: 2, quantity: 1, sortOrder: 3, isFeatured: true, discountPercent: null, name: "Shadow Wolf Pet", description: "A loyal companion that fights by your side", iconUrl: `${ICON_BASE_URL}/2500.png` },
-  { id: 4, vnum: 1004, price: 150, categoryId: 3, quantity: 10, sortOrder: 4, isFeatured: false, discountPercent: null, name: "Inventory Expansion", description: "Adds 12 extra inventory slots permanently", iconUrl: `${ICON_BASE_URL}/1904.png` },
-  { id: 5, vnum: 1005, price: 800, categoryId: 4, quantity: 1, sortOrder: 5, isFeatured: false, discountPercent: 10, name: "Mystery Box Gold", description: "Contains rare items and exclusive rewards", iconUrl: `${ICON_BASE_URL}/302.png` },
-  { id: 6, vnum: 1006, price: 2000, categoryId: 5, quantity: 1, sortOrder: 6, isFeatured: true, discountPercent: null, name: "Dragon Mount Skin", description: "Transform your mount into a fearsome dragon", iconUrl: `${ICON_BASE_URL}/2511.png` },
-  { id: 7, vnum: 1007, price: 350, categoryId: 6, quantity: 5, sortOrder: 7, isFeatured: false, discountPercent: null, name: "Resurrection Scroll", description: "Instantly resurrect on the spot without penalty", iconUrl: `${ICON_BASE_URL}/1010.png` },
-  { id: 8, vnum: 1008, price: 600, categoryId: 1, quantity: 1, sortOrder: 8, isFeatured: false, discountPercent: 15, name: "Demon Aura", description: "Dark aura effect surrounding your character", iconUrl: `${ICON_BASE_URL}/2285.png` },
-  { id: 9, vnum: 1009, price: 450, categoryId: 2, quantity: 1, sortOrder: 9, isFeatured: false, discountPercent: null, name: "Phoenix Companion", description: "A fiery bird that provides passive healing", iconUrl: `${ICON_BASE_URL}/2513.png` },
-  { id: 10, vnum: 1010, price: 100, categoryId: 3, quantity: 20, sortOrder: 10, isFeatured: false, discountPercent: null, name: "Blessing of Protection", description: "Reduces damage taken by 10% for 1 hour", iconUrl: `${ICON_BASE_URL}/2070.png` },
+  { id: 1, vnum: 1001, price: 500, categoryId: 1, quantity: 1, sortOrder: 1, isFeatured: true, discountPercent: null, name: "Angel Wings", description: "Majestic wings that glow with divine light", iconUrl: getItemIconUrl(2282) },
+  { id: 2, vnum: 1002, price: 300, categoryId: 1, quantity: 1, sortOrder: 2, isFeatured: false, discountPercent: 20, name: "Speed Booster", description: "Increases movement speed by 20% for 30 min", iconUrl: getItemIconUrl(2429) },
+  { id: 3, vnum: 1003, price: 1200, categoryId: 2, quantity: 1, sortOrder: 3, isFeatured: true, discountPercent: null, name: "Shadow Wolf Pet", description: "A loyal companion that fights by your side", iconUrl: getItemIconUrl(2500) },
+  { id: 4, vnum: 1004, price: 150, categoryId: 3, quantity: 10, sortOrder: 4, isFeatured: false, discountPercent: null, name: "Inventory Expansion", description: "Adds 12 extra inventory slots permanently", iconUrl: getItemIconUrl(1906) },
+  { id: 5, vnum: 1005, price: 800, categoryId: 4, quantity: 1, sortOrder: 5, isFeatured: false, discountPercent: 10, name: "Mystery Box Gold", description: "Contains rare items and exclusive rewards", iconUrl: getItemIconUrl(302) },
+  { id: 6, vnum: 1006, price: 2000, categoryId: 5, quantity: 1, sortOrder: 6, isFeatured: true, discountPercent: null, name: "Dragon Mount Skin", description: "Transform your mount into a fearsome dragon", iconUrl: getItemIconUrl(2511) },
+  { id: 7, vnum: 1007, price: 350, categoryId: 6, quantity: 5, sortOrder: 7, isFeatured: false, discountPercent: null, name: "Resurrection Scroll", description: "Instantly resurrect on the spot without penalty", iconUrl: getItemIconUrl(1010) },
+  { id: 8, vnum: 1008, price: 600, categoryId: 1, quantity: 1, sortOrder: 8, isFeatured: false, discountPercent: 15, name: "Demon Aura", description: "Dark aura effect surrounding your character", iconUrl: getItemIconUrl(2285) },
+  { id: 9, vnum: 1009, price: 450, categoryId: 2, quantity: 1, sortOrder: 9, isFeatured: false, discountPercent: null, name: "Phoenix Companion", description: "A fiery bird that provides passive healing", iconUrl: getItemIconUrl(2513) },
+  { id: 10, vnum: 1010, price: 100, categoryId: 3, quantity: 20, sortOrder: 10, isFeatured: false, discountPercent: null, name: "Blessing of Protection", description: "Reduces damage taken by 10% for 1 hour", iconUrl: getItemIconUrl(2070) },
 ];
 const MOCK_CHARACTERS: Character[] = [
   { id: 1, name: "ArcaneAdmin", level: 99, class: "Swordsman", gender: "Male", heroLevel: 50, reputation: 50000 },

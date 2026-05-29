@@ -7,8 +7,7 @@ import {
   purchase,
 } from "@/services/shop.service";
 import type { ShopItemWithInfo } from "@/components/shop/shop-item-grid";
-
-const ICON_BASE_URL = "https://nosapki.com/images/items";
+import { getItemIconUrl } from "@/lib/item-icons";
 
 export function useCategories(enabled = true) {
   const { data, error, isLoading } = useSWR(
@@ -45,16 +44,14 @@ export function useShopItems(
               ...item,
               name: info.item?.name || `Item #${item.vnum}`,
               description: info.item?.description || null,
-              iconUrl: info.item?.iconId
-                ? `${ICON_BASE_URL}/${info.item.iconId}.png`
-                : `${ICON_BASE_URL}/0.png`,
+              iconUrl: getItemIconUrl(info.item?.iconId),
             };
           } catch {
             return {
               ...item,
               name: `Item #${item.vnum}`,
               description: null,
-              iconUrl: `${ICON_BASE_URL}/0.png`,
+              iconUrl: getItemIconUrl(0),
             };
           }
         }),
