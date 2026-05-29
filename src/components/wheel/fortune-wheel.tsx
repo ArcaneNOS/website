@@ -1,14 +1,12 @@
 "use client";
 
-import { useState, useRef, useEffect } from "react";
+import { useMemo, useState, useRef, useEffect } from "react";
 import Image from "next/image";
 import { useTranslations } from "next-intl";
 import type { WheelPrize } from "@/types/api";
 import {
   imgWheelBgRing,
   imgWheelStrokeCircle,
-  imgWheelRays,
-  imgWheelBlueCase,
   imgWheelPointer,
   imgWheelButtonGlow,
   imgWheelStartButton,
@@ -43,6 +41,21 @@ export function FortuneWheel({
 
   const segmentCount = Math.max(prizes.length || 8, 8);
   const segmentAngle = 360 / segmentCount;
+  const wheelFaceBackground = useMemo(() => {
+    const stops = Array.from({ length: segmentCount }, (_, index) => {
+      const start = index * segmentAngle;
+      const end = start + segmentAngle;
+      const lineStart = Math.max(start, end - 0.85);
+      const color = index % 2 === 0 ? "#101b3f" : "#0a1432";
+
+      return `${color} ${start}deg ${lineStart}deg, #2e62a8 ${lineStart}deg ${end}deg`;
+    }).join(", ");
+
+    return [
+      "radial-gradient(circle at 50% 50%, rgba(71,126,205,0.10) 0 33%, transparent 34%)",
+      `conic-gradient(from -90deg, ${stops})`,
+    ].join(", ");
+  }, [segmentAngle, segmentCount]);
 
   useEffect(() => {
     if (resultIndex == null) {
@@ -72,28 +85,18 @@ export function FortuneWheel({
     <div className="relative size-[clamp(300px,26vw,462px)] shrink-0">
       <Image src={imgWheelBgRing} alt="" fill unoptimized priority className="object-contain" />
 
-      <div className="absolute inset-[3px] overflow-hidden rounded-full">
+      <div className="absolute inset-[7px] overflow-hidden rounded-full">
         <div
           ref={wheelRef}
-          className="absolute inset-0 will-change-transform"
+          className="absolute inset-0 rounded-full shadow-[inset_0_0_34px_rgba(0,0,0,0.24)] will-change-transform"
           style={{
+            background: wheelFaceBackground,
             transform: `rotate(${rotation}deg)`,
             transition: spinning
               ? "transform 5s cubic-bezier(0.17, 0.67, 0.12, 0.99)"
               : "none",
           }}
-        >
-          <Image src={imgWheelRays} alt="" fill unoptimized priority className="object-contain" />
-          <Image
-            src={imgWheelBlueCase}
-            alt=""
-            width={471}
-            height={430}
-            unoptimized
-            priority
-            className="absolute left-[-1.13%] top-[7.7%] h-[93.27%] w-[101.8%]"
-          />
-        </div>
+        />
       </div>
 
       <Image

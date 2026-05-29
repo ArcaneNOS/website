@@ -145,7 +145,7 @@ export default function WheelPage() {
             </div>
           </div>
 
-          <div className="order-1 flex flex-col items-center gap-[67px] lg:order-2 min-[1800px]:absolute min-[1800px]:left-[608px] min-[1800px]:top-[226px] min-[1800px]:w-[462px]">
+          <div className="order-1 flex flex-col items-center gap-8 lg:order-2 min-[1800px]:absolute min-[1800px]:left-[608px] min-[1800px]:top-[226px] min-[1800px]:w-[462px] min-[1800px]:gap-[67px]">
             <FortuneWheel
               prizes={config.prizes}
               selectedJackpotPrize={selectedJackpotPrize}

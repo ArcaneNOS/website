@@ -11,25 +11,34 @@ interface SpinsProgressProps {
 
 export function SpinsProgress({ pityCount, pityThreshold }: SpinsProgressProps) {
   const t = useTranslations("wheel");
-  const progress = pityThreshold > 0 ? Math.min((pityCount / pityThreshold) * 100, 100) : 0;
+  const completedSpins = Math.max(0, Math.min(pityCount, pityThreshold));
+  const progress = pityThreshold > 0 ? (completedSpins / pityThreshold) * 100 : 0;
   const spinsLeft = Math.max(pityThreshold - pityCount, 0);
+  const label = t("spinsLeftText", { count: spinsLeft });
+  const suffix = label.replace(String(spinsLeft), "").trim();
 
   return (
-    <div className="relative h-[131px] w-full max-w-[348px] overflow-hidden">
+    <div className="relative h-[131px] w-[348px] shrink-0 overflow-hidden">
       <div className="absolute inset-[1px]">
         <Image src={imgSpinsLeftBg} alt="" fill unoptimized className="object-fill" />
       </div>
 
       <div className="absolute left-[22px] top-[29px] flex w-[304px] flex-col items-center gap-[22px]">
         <p className="w-full text-center text-[14px] font-normal leading-normal text-[#3a73bf]">
-          <span className="text-white">{spinsLeft}</span>{" "}
-          {t("spinsLeftText", { count: spinsLeft }).replace(String(spinsLeft), "").trim()}
+          <span className="text-white">{spinsLeft}</span> {suffix}
         </p>
 
         <div className="flex h-[33px] w-full flex-col gap-[5px]">
-          <div className="relative h-[12px] w-full overflow-hidden rounded-full bg-[#07142d]">
+          <div
+            className="relative h-[12px] w-full overflow-hidden rounded-full bg-[#070d20]"
+            aria-label={label}
+            aria-valuemax={pityThreshold}
+            aria-valuemin={0}
+            aria-valuenow={completedSpins}
+            role="progressbar"
+          >
             <div
-              className="absolute inset-y-0 left-0 rounded-full bg-[#5fa8fa] transition-[width] duration-500"
+              className="absolute inset-y-0 left-0 rounded-full bg-[#3a73bf] transition-[width] duration-500"
               style={{ width: `${progress}%` }}
             />
           </div>
