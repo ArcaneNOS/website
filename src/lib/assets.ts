@@ -1,7 +1,7 @@
 // Local assets in /public/assets/
 
 // Backgrounds
-export const imgHeader = "/assets/header.webp";
+export const imgHeader = "/assets/header.webp?v=old-bg-20260529";
 export const imgRectangle = "/assets/bg-blue.webp";
 export const imgServerStatutMain = "/assets/server-statut-main.webp";
 export const imgRankingBoard = "/assets/ranking-board.webp";
