@@ -86,6 +86,7 @@ export interface LoginRequest {
   username: string;
   password: string;
   captchaToken?: string;
+  rememberMe?: boolean;
 }
 
 export interface RegisterRequest {

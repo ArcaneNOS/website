@@ -56,7 +56,7 @@ export default function LoginPage() {
     }
 
     try {
-      const result = await login(data.username, data.password, captchaToken);
+      const result = await login(data.username, data.password, captchaToken, data.rememberMe);
       if (result.success) {
         router.replace(nextPath);
       } else {
@@ -127,25 +127,29 @@ export default function LoginPage() {
           name="rememberMe"
           control={form.control}
           render={({ field }) => (
-            <label className="flex items-center gap-2 self-start mb-6 cursor-pointer">
-              <div
+            <label htmlFor="rememberMe" className="flex items-center gap-2 self-start mb-6 cursor-pointer">
+              <input
+                id="rememberMe"
+                name={field.name}
+                ref={field.ref}
+                type="checkbox"
+                checked={field.value}
+                onBlur={field.onBlur}
+                onChange={(e) => field.onChange(e.target.checked)}
+                className="sr-only"
+              />
+              <span
+                aria-hidden="true"
                 className={`w-[18px] h-[18px] rounded border-2 flex items-center justify-center transition-colors ${
                   field.value ? "bg-[#37467f] border-[#37467f]" : "border-[#c8d3e8] bg-white"
                 }`}
-                onClick={() => field.onChange(!field.value)}
               >
                 {field.value && (
                   <svg width="10" height="8" viewBox="0 0 10 8" fill="none">
                     <path d="M1 4L3.5 6.5L9 1" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
                   </svg>
                 )}
-              </div>
-              <input
-                type="checkbox"
-                checked={field.value}
-                onChange={(e) => field.onChange(e.target.checked)}
-                className="sr-only"
-              />
+              </span>
               <span className="text-[13px] font-medium text-[#2e3a6b]">
                 {t("rememberMe")}
               </span>

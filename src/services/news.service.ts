@@ -1,9 +1,14 @@
 import { apiGet } from "@/lib/api";
+import { normalizeArticles } from "@/lib/article-normalization";
 import { dedupeArticles, fallbackArticles } from "@/lib/news";
 import type { Article, NewsResponse } from "@/types/api";
 
 export async function getArticles(limit = 2): Promise<NewsResponse> {
-  return apiGet<NewsResponse>(`/api/news/articles?limit=${limit}`);
+  const data = await apiGet<{ articles?: unknown }>(`/api/news/articles?limit=${limit}`);
+
+  return {
+    articles: normalizeArticles(data.articles),
+  };
 }
 
 export async function getArticlesWithFallback(limit = 2): Promise<Article[]> {

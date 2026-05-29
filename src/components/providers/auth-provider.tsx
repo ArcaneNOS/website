@@ -11,7 +11,7 @@ interface AuthResult {
 
 interface AuthContextType {
   user: User | null;
-  login: (username: string, password: string, captchaToken?: string) => Promise<AuthResult>;
+  login: (username: string, password: string, captchaToken?: string, rememberMe?: boolean) => Promise<AuthResult>;
   register: (username: string, email: string, password: string, captchaToken?: string) => Promise<AuthResult>;
   logout: () => Promise<void>;
   refreshUser: () => Promise<void>;
@@ -28,8 +28,8 @@ export function AuthProvider({
 }) {
   const [user, setUser] = useState<User | null>(initialUser);
 
-  const login = useCallback(async (username: string, password: string, captchaToken?: string): Promise<AuthResult> => {
-    const res = await authService.login(username, password, captchaToken);
+  const login = useCallback(async (username: string, password: string, captchaToken?: string, rememberMe = false): Promise<AuthResult> => {
+    const res = await authService.login(username, password, captchaToken, rememberMe);
     if (res.success && res.user) {
       setUser(res.user);
     }

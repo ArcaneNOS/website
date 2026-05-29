@@ -8,7 +8,7 @@ import {
 import { API_URL } from "@/lib/api";
 
 export async function POST(request: Request) {
-  let body: { username?: string; password?: string; captchaToken?: string };
+  let body: { username?: string; password?: string; captchaToken?: string; rememberMe?: boolean };
   try {
     body = await request.json();
   } catch {
@@ -42,7 +42,7 @@ export async function POST(request: Request) {
         httpOnly: true,
         secure: process.env.NODE_ENV === "production",
         sameSite: "lax",
-        maxAge: AUTH_COOKIE_MAX_AGE,
+        ...(body.rememberMe ? { maxAge: AUTH_COOKIE_MAX_AGE } : {}),
         path: "/",
       });
     }
