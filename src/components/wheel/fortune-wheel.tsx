@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState, useRef, useEffect } from "react";
+import { useState, useRef, useEffect } from "react";
 import Image from "next/image";
 import { useTranslations } from "next-intl";
 import type { WheelPrize } from "@/types/api";
@@ -14,6 +14,50 @@ import {
 } from "@/lib/assets";
 import { getPrizeName } from "@/lib/wheel-utils";
 
+const WHEEL_SEGMENTS = 16;
+const WHEEL_VIEWBOX_SIZE = 462;
+const WHEEL_CENTER = WHEEL_VIEWBOX_SIZE / 2;
+const WHEEL_RADIUS = 222;
+const WHEEL_LINE_INNER_RADIUS = 62;
+const WHEEL_LINE_OUTER_RADIUS = 218;
+
+function pointOnCircle(angle: number, radius: number) {
+  const radians = ((angle - 90) * Math.PI) / 180;
+
+  return {
+    x: WHEEL_CENTER + radius * Math.cos(radians),
+    y: WHEEL_CENTER + radius * Math.sin(radians),
+  };
+}
+
+function sectorPath(index: number) {
+  const angle = 360 / WHEEL_SEGMENTS;
+  const start = index * angle;
+  const end = start + angle;
+  const startPoint = pointOnCircle(start, WHEEL_RADIUS);
+  const endPoint = pointOnCircle(end, WHEEL_RADIUS);
+
+  return [
+    `M ${WHEEL_CENTER} ${WHEEL_CENTER}`,
+    `L ${startPoint.x} ${startPoint.y}`,
+    `A ${WHEEL_RADIUS} ${WHEEL_RADIUS} 0 0 1 ${endPoint.x} ${endPoint.y}`,
+    "Z",
+  ].join(" ");
+}
+
+const wheelSectors = Array.from({ length: WHEEL_SEGMENTS }, (_, index) => ({
+  d: sectorPath(index),
+  fill: index % 2 === 0 ? "#101b3f" : "#0a1432",
+}));
+
+const wheelLines = Array.from({ length: WHEEL_SEGMENTS }, (_, index) => {
+  const angle = index * (360 / WHEEL_SEGMENTS);
+  const from = pointOnCircle(angle, WHEEL_LINE_INNER_RADIUS);
+  const to = pointOnCircle(angle, WHEEL_LINE_OUTER_RADIUS);
+
+  return { from, to };
+});
+
 interface FortuneWheelProps {
   prizes: WheelPrize[];
   selectedJackpotPrize?: WheelPrize | null;
@@ -24,7 +68,6 @@ interface FortuneWheelProps {
 }
 
 export function FortuneWheel({
-  prizes,
   selectedJackpotPrize,
   spinning,
   onSpin,
@@ -39,23 +82,7 @@ export function FortuneWheel({
     ? selectedJackpotPrize.icon
     : imgJackpotIcons[0];
 
-  const segmentCount = Math.max(prizes.length || 8, 8);
-  const segmentAngle = 360 / segmentCount;
-  const wheelFaceBackground = useMemo(() => {
-    const stops = Array.from({ length: segmentCount }, (_, index) => {
-      const start = index * segmentAngle;
-      const end = start + segmentAngle;
-      const lineStart = Math.max(start, end - 0.85);
-      const color = index % 2 === 0 ? "#101b3f" : "#0a1432";
-
-      return `${color} ${start}deg ${lineStart}deg, #2e62a8 ${lineStart}deg ${end}deg`;
-    }).join(", ");
-
-    return [
-      "radial-gradient(circle at 50% 50%, rgba(71,126,205,0.10) 0 33%, transparent 34%)",
-      `conic-gradient(from -90deg, ${stops})`,
-    ].join(", ");
-  }, [segmentAngle, segmentCount]);
+  const segmentAngle = 360 / WHEEL_SEGMENTS;
 
   useEffect(() => {
     if (resultIndex == null) {
@@ -65,7 +92,8 @@ export function FortuneWheel({
 
     if (!spinning || resultIndex === prevResultRef.current) return;
 
-    const segmentCenter = resultIndex * segmentAngle + segmentAngle / 2;
+    const visualResultIndex = resultIndex % WHEEL_SEGMENTS;
+    const segmentCenter = visualResultIndex * segmentAngle + segmentAngle / 2;
     prevResultRef.current = resultIndex;
 
     requestAnimationFrame(() => {
@@ -90,13 +118,45 @@ export function FortuneWheel({
           ref={wheelRef}
           className="absolute inset-0 rounded-full shadow-[inset_0_0_34px_rgba(0,0,0,0.24)] will-change-transform"
           style={{
-            background: wheelFaceBackground,
             transform: `rotate(${rotation}deg)`,
             transition: spinning
               ? "transform 5s cubic-bezier(0.17, 0.67, 0.12, 0.99)"
               : "none",
           }}
-        />
+        >
+          <svg
+            aria-hidden="true"
+            className="size-full"
+            viewBox={`0 0 ${WHEEL_VIEWBOX_SIZE} ${WHEEL_VIEWBOX_SIZE}`}
+          >
+            <circle cx={WHEEL_CENTER} cy={WHEEL_CENTER} r={WHEEL_RADIUS} fill="#0e1838" />
+            {wheelSectors.map((sector, index) => (
+              <path key={index} d={sector.d} fill={sector.fill} />
+            ))}
+            <circle
+              cx={WHEEL_CENTER}
+              cy={WHEEL_CENTER}
+              fill="none"
+              r={WHEEL_RADIUS - 2}
+              stroke="rgba(44,96,168,0.26)"
+              strokeWidth="1"
+              vectorEffect="non-scaling-stroke"
+            />
+            {wheelLines.map((line, index) => (
+              <line
+                key={index}
+                stroke="#3a73bf"
+                strokeLinecap="butt"
+                strokeWidth="1"
+                vectorEffect="non-scaling-stroke"
+                x1={line.from.x}
+                x2={line.to.x}
+                y1={line.from.y}
+                y2={line.to.y}
+              />
+            ))}
+          </svg>
+        </div>
       </div>
 
       <Image
