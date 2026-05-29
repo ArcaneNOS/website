@@ -55,19 +55,13 @@ export function FortuneWheel({ prizes, spinning, onSpin, resultIndex, disabled }
     });
   }, [resultIndex, spinning, segmentAngle]);
 
-  useEffect(() => {
-    if (!spinning || resultIndex != null) return;
-
-    requestAnimationFrame(() => {
-      setRotation((currentRotation) => currentRotation + 360);
-    });
-  }, [spinning, resultIndex]);
-
   return (
-    <div className="relative h-[min(462px,calc(100vw-32px))] w-[min(462px,calc(100vw-32px))] shrink-0">
+    <div className="relative size-[clamp(300px,26vw,462px)] shrink-0">
+      <Image src={imgWheelBgRing} alt="" fill unoptimized priority className="object-contain" />
+
       <div
         ref={wheelRef}
-        className="absolute inset-0"
+        className="absolute inset-0 will-change-transform"
         style={{
           transform: `rotate(${rotation}deg)`,
           transition: spinning
@@ -75,8 +69,6 @@ export function FortuneWheel({ prizes, spinning, onSpin, resultIndex, disabled }
             : "none",
         }}
       >
-        <Image src={imgWheelBgRing} alt="" fill unoptimized priority className="object-contain" />
-        <Image src={imgWheelStrokeCircle} alt="" fill unoptimized priority className="object-contain" />
         <Image src={imgWheelRays} alt="" fill unoptimized priority className="object-contain" />
         <Image
           src={imgWheelBlueCase}
@@ -88,6 +80,15 @@ export function FortuneWheel({ prizes, spinning, onSpin, resultIndex, disabled }
           className="absolute left-[-1.13%] top-[7.7%] h-[93.27%] w-[101.8%]"
         />
       </div>
+
+      <Image
+        src={imgWheelStrokeCircle}
+        alt=""
+        fill
+        unoptimized
+        priority
+        className="pointer-events-none z-10 scale-[1.025] object-contain"
+      />
 
       <Image
         src={imgWheelPointer}

@@ -106,7 +106,7 @@ export default function WheelPage() {
 
   return (
     <div
-      className="relative flex-1 overflow-hidden bg-[#001030] bg-cover bg-top bg-no-repeat px-4 pb-14 pt-[120px] sm:pt-[150px] xl:pt-[180px] min-[1800px]:pt-[235px]"
+      className="relative flex-1 overflow-x-hidden bg-[#001030] bg-cover bg-top bg-no-repeat px-4 pb-14 pt-[100px] sm:pt-[130px] xl:pt-[155px] min-[1800px]:pt-[180px]"
       style={{ backgroundImage: `url(${imgWheelBg})` }}
     >
       <div className="relative mx-auto flex w-full max-w-[1695px] flex-col gap-10 min-[1800px]:block min-[1800px]:min-h-[1216px]">
