@@ -95,7 +95,7 @@ export default function RegisterPage() {
                 {...field}
                 id={field.name}
                 type="text"
-                placeholder={t("usernameEmail")}
+                placeholder="Username"
                 aria-invalid={fieldState.invalid}
                 className={inputClassName}
               />
