@@ -148,25 +148,29 @@ export default function RegisterPage() {
           control={form.control}
           render={({ field, fieldState }) => (
             <Field data-invalid={fieldState.invalid} className="mb-6 self-start">
-              <label className="flex items-start gap-2 cursor-pointer">
-                <div
+              <label htmlFor="agreedTerms" className="flex items-start gap-2 cursor-pointer">
+                <input
+                  id="agreedTerms"
+                  name={field.name}
+                  ref={field.ref}
+                  type="checkbox"
+                  checked={!!field.value}
+                  onBlur={field.onBlur}
+                  onChange={(e) => field.onChange(e.target.checked)}
+                  className="sr-only"
+                />
+                <span
+                  aria-hidden="true"
                   className={`w-[18px] h-[18px] rounded border-2 flex items-center justify-center shrink-0 mt-0.5 transition-colors ${
                     field.value ? "bg-[#37467f] border-[#37467f]" : "border-[#c8d3e8] bg-white"
                   }`}
-                  onClick={() => field.onChange(!field.value)}
                 >
                   {field.value && (
                     <svg width="10" height="8" viewBox="0 0 10 8" fill="none">
                       <path d="M1 4L3.5 6.5L9 1" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
                     </svg>
                   )}
-                </div>
-                <input
-                  type="checkbox"
-                  checked={!!field.value}
-                  onChange={(e) => field.onChange(e.target.checked)}
-                  className="sr-only"
-                />
+                </span>
                 <span className="text-[13px] font-medium text-[#2e3a6b] leading-snug">
                   {t("agreeTerms")}{" "}
                   <a href="#" className="font-bold text-[#37467f] hover:underline">{t("termsOfService")}</a>
