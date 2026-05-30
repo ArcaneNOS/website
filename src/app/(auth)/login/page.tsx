@@ -182,9 +182,6 @@ export default function LoginPage() {
             </Link>{" "}
             {t("noAccountSuffix")}
           </p>
-          <a href="#" className="text-[13px] font-medium text-[#37467f] hover:underline">
-            {t("cantSignIn")}
-          </a>
         </div>
 
         {/* Separator */}

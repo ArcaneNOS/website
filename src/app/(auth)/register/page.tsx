@@ -207,9 +207,6 @@ export default function RegisterPage() {
               {t("logInLink")}
             </Link>
           </p>
-          <a href="#" className="text-[13px] font-medium text-[#37467f] hover:underline">
-            {t("cantSignUp")}
-          </a>
         </div>
 
         {/* Separator */}
