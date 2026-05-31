@@ -25,6 +25,18 @@ export function normalizePrizes<T extends { prizeType: number | string }>(prizes
   return prizes.map(normalizePrize);
 }
 
+export function normalizeWheelSlices<T extends { prize: { prizeType: number | string } }>(slices: T[]): T[] {
+  return slices.map((slice) => ({
+    ...slice,
+    prize: normalizePrize(slice.prize),
+  }));
+}
+
+export function getPrizeIcon(prize?: WheelPrize | WonPrize | null): string | null {
+  const icon = prize?.icon?.trim();
+  return icon ? icon : null;
+}
+
 export function getPrizeName(prize: WheelPrize | WonPrize): string {
   if ("name" in prize && prize.name) return prize.name;
   switch (prize.prizeType) {

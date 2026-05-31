@@ -13,13 +13,12 @@ export async function fetchWheelConfig(): Promise<WheelConfigResponse> {
 
 export async function spinWheel(
   characterId: number,
-  jackpotId: number,
   useFreeSpin: boolean,
 ): Promise<SpinResponse> {
   const res = await fetch("/api/wheel/spin", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ characterId, jackpotId, useFreeSpin }),
+    body: JSON.stringify({ characterId, useFreeSpin }),
   });
   if (!res.ok) {
     throw new Error(`Spin failed: ${res.status}`);

@@ -1,9 +1,9 @@
 import { NextResponse } from "next/server";
 import { authenticatedProxy } from "@/lib/api-proxy";
-import { normalizePrize } from "@/lib/wheel-utils";
+import { normalizePrize, normalizeWheelSlices } from "@/lib/wheel-utils";
 
 export async function POST(request: Request) {
-  let body: { characterId?: number; jackpotId?: number; useFreeSpin?: boolean };
+  let body: { characterId?: number; useFreeSpin?: boolean };
   try {
     body = await request.json();
   } catch {
@@ -28,6 +28,10 @@ export async function POST(request: Request) {
     if (data.prize) {
       // eslint-disable-next-line @typescript-eslint/no-explicit-any
       data.prize = normalizePrize(data.prize as any);
+    }
+    if (data.slices) {
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+      data.slices = normalizeWheelSlices(data.slices as any[]);
     }
     return NextResponse.json(data);
   } catch {

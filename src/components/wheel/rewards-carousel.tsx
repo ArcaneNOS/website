@@ -7,10 +7,8 @@ import {
   imgWheelArrowLeft,
   imgRewardsSelectorBg,
   imgRewardCardStroke,
-  imgRewardIcons,
-  imgIconCoins,
 } from "@/lib/assets";
-import { getPrizeName } from "@/lib/wheel-utils";
+import { getPrizeIcon, getPrizeName } from "@/lib/wheel-utils";
 
 interface RewardsCarouselProps {
   prizes: WheelPrize[];
@@ -36,34 +34,37 @@ export function RewardsCarousel({ prizes }: RewardsCarouselProps) {
           className="flex gap-4 transition-transform duration-300"
           style={{ transform: `translateX(-${safeOffset * 108}px)` }}
         >
-          {visiblePrizes.map(({ prize, displayIndex }) => (
-            <div
-              key={`${prize.id}-${displayIndex}`}
-              className="relative flex h-[93px] w-[92px] shrink-0 items-center justify-center rounded-[4px] border-0 bg-[#e7ebf6] p-[2px]"
-            >
-              <div className="absolute inset-[2px]">
-                <Image src={imgRewardCardStroke} alt="" fill unoptimized className="object-fill" />
+          {visiblePrizes.map(({ prize, displayIndex }) => {
+            const icon = getPrizeIcon(prize);
+
+            return (
+              <div
+                key={`${prize.id}-${displayIndex}`}
+                className="relative flex h-[93px] w-[92px] shrink-0 items-center justify-center rounded-[4px] border-0 bg-[#e7ebf6] p-[2px]"
+              >
+                <div className="absolute inset-[2px]">
+                  <Image src={imgRewardCardStroke} alt="" fill unoptimized className="object-fill" />
+                </div>
+                <div className="relative z-10 flex h-[60px] w-[77px] flex-col items-center justify-start">
+                  {icon ? (
+                    <Image
+                      src={icon}
+                      alt=""
+                      width={38}
+                      height={37}
+                      unoptimized
+                      className="h-[37px] w-[38px] object-contain"
+                    />
+                  ) : (
+                    <span className="h-[37px] w-[38px]" aria-hidden="true" />
+                  )}
+                  <span className="mt-[6px] w-full truncate text-center text-[12px] font-semibold leading-normal text-[#06142e]">
+                    {getPrizeName(prize)}
+                  </span>
+                </div>
               </div>
-              <div className="relative z-10 flex h-[60px] w-[77px] flex-col items-center justify-start">
-                <Image
-                  src={
-                    prize.icon ||
-                    (prize.prizeType === "Coins"
-                      ? imgIconCoins
-                      : imgRewardIcons[displayIndex % imgRewardIcons.length])
-                  }
-                  alt=""
-                  width={38}
-                  height={37}
-                  unoptimized
-                  className="h-[37px] w-[38px] object-contain"
-                />
-                <span className="mt-[6px] w-full truncate text-center text-[12px] font-semibold leading-normal text-[#06142e]">
-                  {getPrizeName(prize)}
-                </span>
-              </div>
-            </div>
-          ))}
+            );
+          })}
         </div>
       </div>
 

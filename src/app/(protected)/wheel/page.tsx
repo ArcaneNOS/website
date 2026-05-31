@@ -13,7 +13,7 @@ import { JackpotRewards } from "@/components/wheel/jackpot-rewards";
 import { HowItWorks } from "@/components/wheel/how-it-works";
 import { WheelSectionTitle } from "@/components/wheel/wheel-section-title";
 import { getPrizeName } from "@/lib/wheel-utils";
-import type { SpinResponse } from "@/types/api";
+import type { SpinResponse, WheelSlice } from "@/types/api";
 import { imgWheelBg } from "@/lib/assets";
 import { useWheelConfig, useSpinWheel } from "@/hooks/use-wheel";
 
@@ -25,10 +25,10 @@ export default function WheelPage() {
   const { trigger: doSpin } = useSpinWheel();
 
   const [selectedCharacterId, setSelectedCharacterId] = useState<number | null>(null);
-  const [selectedJackpotId, setSelectedJackpotId] = useState<number | null>(null);
   const [spinning, setSpinning] = useState(false);
   const [resultIndex, setResultIndex] = useState<number | null>(null);
   const [spinResult, setSpinResult] = useState<SpinResponse | null>(null);
+  const [spinSlices, setSpinSlices] = useState<WheelSlice[]>([]);
   const [error, setError] = useState<string | null>(null);
   const spinTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
@@ -49,13 +49,10 @@ export default function WheelPage() {
   const characters = user?.characters ?? [];
 
   const effectiveCharacterId = selectedCharacterId ?? characters[0]?.id ?? null;
-  const effectiveJackpotId = selectedJackpotId ?? jackpotPrizes[0]?.id ?? null;
-  const selectedJackpotPrize = jackpotPrizes.find((p) => p.id === effectiveJackpotId) ?? null;
 
   const handleSpin = useCallback(async () => {
-    if (!config || !effectiveCharacterId || !effectiveJackpotId) {
+    if (!config || !effectiveCharacterId) {
       if (!effectiveCharacterId) setError(t("noCharacterSelected"));
-      else if (!effectiveJackpotId) setError(t("noJackpotSelected"));
       return;
     }
 
@@ -68,7 +65,6 @@ export default function WheelPage() {
       const useFreeSpin = config.freeSpinAvailable;
       const result = await doSpin({
         characterId: effectiveCharacterId,
-        jackpotId: effectiveJackpotId,
         useFreeSpin,
       });
 
@@ -78,8 +74,11 @@ export default function WheelPage() {
         return;
       }
 
-      const prizeIndex = config.prizes.findIndex((p) => p.id === result.prize?.id);
-      setResultIndex(prizeIndex >= 0 ? prizeIndex : 0);
+      const resultSlices = result.slices ?? [];
+      if (resultSlices.length > 0) {
+        setSpinSlices(resultSlices);
+      }
+      setResultIndex(Number.isInteger(result.landingSliceIndex) ? result.landingSliceIndex : 0);
       setSpinResult(result);
 
       spinTimerRef.current = setTimeout(() => {
@@ -91,7 +90,7 @@ export default function WheelPage() {
       setError(t("spinError"));
       setSpinning(false);
     }
-  }, [config, effectiveCharacterId, effectiveJackpotId, t, doSpin, updateConfig]);
+  }, [config, effectiveCharacterId, t, doSpin, updateConfig]);
 
   if (!user) return <ProtectedRouteFallback />;
   if (configError) {
@@ -130,8 +129,8 @@ export default function WheelPage() {
         </div>
 
         <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-[minmax(300px,525px)_minmax(360px,462px)_minmax(320px,513px)] lg:justify-center xl:gap-12 min-[1800px]:block">
-          <div className="order-2 flex flex-col gap-12 lg:order-1 min-[1800px]:contents">
-            <div className="w-full max-w-[452px] min-[1800px]:absolute min-[1800px]:left-[22px] min-[1800px]:top-[244px] min-[1800px]:w-[452px]">
+          <div className="contents lg:order-1 lg:flex lg:flex-col lg:gap-12 min-[1800px]:contents">
+            <div className="order-2 w-full max-w-[452px] lg:order-none min-[1800px]:absolute min-[1800px]:left-[22px] min-[1800px]:top-[244px] min-[1800px]:w-[452px]">
               <WheelSectionTitle title={t("selectCharacter")} subtitle="Choose your hero to continue" />
               <div className="mt-5">
                 <CharacterSelector
@@ -142,7 +141,7 @@ export default function WheelPage() {
               </div>
             </div>
 
-            <div className="w-full max-w-[525px] min-[1800px]:absolute min-[1800px]:left-0 min-[1800px]:top-[641px] min-[1800px]:w-[525px]">
+            <div className="order-4 w-full max-w-[525px] lg:order-none min-[1800px]:absolute min-[1800px]:left-0 min-[1800px]:top-[641px] min-[1800px]:w-[525px]">
               <WheelSectionTitle title={t("rewards")} subtitle={t("rewardsDesc")} />
               <div className="mt-9">
                 <RewardsCarousel
@@ -154,24 +153,15 @@ export default function WheelPage() {
 
           <div className="order-1 flex flex-col items-center gap-8 lg:order-2 min-[1800px]:absolute min-[1800px]:left-[608px] min-[1800px]:top-[226px] min-[1800px]:w-[462px] min-[1800px]:gap-[67px]">
             <FortuneWheel
-              prizes={config.prizes}
-              selectedJackpotPrize={selectedJackpotPrize}
+              slices={spinSlices.length > 0 ? spinSlices : (config.slices ?? [])}
               spinning={spinning}
               onSpin={handleSpin}
               resultIndex={resultIndex}
-              disabled={!effectiveCharacterId || !effectiveJackpotId}
+              disabled={!effectiveCharacterId}
             />
 
             <div className="flex flex-col items-center gap-3">
               <SpinsProgress pityCount={config.pityCount} pityThreshold={config.pityThreshold} />
-
-              {config.freeSpinAvailable && (
-                <div className="rounded-[8px] border border-[#4ade80]/30 bg-[#4ade80]/10 px-4 py-2">
-                  <span className="text-[13px] font-semibold text-[#4ade80]">
-                    {t("freeSpinAvailable")}
-                  </span>
-                </div>
-              )}
 
               {error && (
                 <div className="rounded-[8px] border border-red-500/30 bg-red-500/10 px-4 py-2">
@@ -195,8 +185,6 @@ export default function WheelPage() {
           <div className="order-3 flex justify-center min-[1800px]:absolute min-[1800px]:left-[1153px] min-[1800px]:top-[96px] min-[1800px]:w-[513px]">
             <JackpotRewards
               prizes={jackpotPrizes}
-              selectedId={effectiveJackpotId}
-              onSelect={setSelectedJackpotId}
             />
           </div>
         </div>

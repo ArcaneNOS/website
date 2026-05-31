@@ -121,8 +121,15 @@ export interface WheelPrize {
   icon?: string;
 }
 
+export interface WheelSlice {
+  index: number;
+  isJackpot: boolean;
+  prize: WheelPrize;
+}
+
 export interface WheelConfigResponse {
   prizes: WheelPrize[];
+  slices: WheelSlice[];
   spinCost: number;
   userSpinsRemaining: number;
   freeSpinAvailable: boolean;
@@ -143,6 +150,8 @@ export interface WonPrize {
 export interface SpinResponse {
   success: boolean;
   prize?: WonPrize;
+  slices: WheelSlice[];
+  landingSliceIndex: number;
   isJackpot: boolean;
   newBalance: number;
   spinsRemaining: number;

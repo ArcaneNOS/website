@@ -3,18 +3,18 @@
 import { useState, useRef, useEffect } from "react";
 import Image from "next/image";
 import { useTranslations } from "next-intl";
-import type { WheelPrize } from "@/types/api";
+import type { WheelSlice } from "@/types/api";
 import {
   imgWheelBgRing,
   imgWheelStrokeCircle,
   imgWheelPointer,
   imgWheelButtonGlow,
   imgWheelStartButton,
-  imgJackpotIcons,
 } from "@/lib/assets";
-import { getPrizeName } from "@/lib/wheel-utils";
+import { getPrizeIcon, getPrizeName } from "@/lib/wheel-utils";
 
 const WHEEL_SEGMENTS = 16;
+const JACKPOT_SLICE_INDEX = 0;
 const WHEEL_SEGMENT_ANGLE = 360 / WHEEL_SEGMENTS;
 const WHEEL_SEGMENT_OFFSET = -WHEEL_SEGMENT_ANGLE / 2;
 const WHEEL_VIEWBOX_SIZE = 462;
@@ -60,8 +60,7 @@ const wheelLines = Array.from({ length: WHEEL_SEGMENTS }, (_, index) => {
 });
 
 interface FortuneWheelProps {
-  prizes: WheelPrize[];
-  selectedJackpotPrize?: WheelPrize | null;
+  slices: WheelSlice[];
   spinning: boolean;
   onSpin: () => void;
   resultIndex?: number | null;
@@ -69,7 +68,7 @@ interface FortuneWheelProps {
 }
 
 export function FortuneWheel({
-  selectedJackpotPrize,
+  slices,
   spinning,
   onSpin,
   resultIndex,
@@ -79,9 +78,9 @@ export function FortuneWheel({
   const [rotation, setRotation] = useState(0);
   const wheelRef = useRef<HTMLDivElement>(null);
   const prevResultRef = useRef<number | null | undefined>(undefined);
-  const jackpotIcon = selectedJackpotPrize?.icon?.startsWith("/")
-    ? selectedJackpotPrize.icon
-    : imgJackpotIcons[0];
+  const jackpotSlice = slices.find((slice) => slice.isJackpot || slice.index === JACKPOT_SLICE_INDEX);
+  const jackpotIcon = getPrizeIcon(jackpotSlice?.prize);
+  const itemSlices = slices.filter((slice) => !slice.isJackpot && slice.index !== JACKPOT_SLICE_INDEX);
 
   const segmentAngle = WHEEL_SEGMENT_ANGLE;
 
@@ -157,6 +156,30 @@ export function FortuneWheel({
               />
             ))}
           </svg>
+
+          <div className="pointer-events-none absolute inset-0">
+            {itemSlices.map((slice) => {
+              const icon = getPrizeIcon(slice.prize);
+              if (!icon) return null;
+
+              const angle = slice.index * WHEEL_SEGMENT_ANGLE;
+
+              return (
+                <Image
+                  key={`${slice.index}-${slice.prize.id}`}
+                  src={icon}
+                  alt={getPrizeName(slice.prize)}
+                  width={42}
+                  height={42}
+                  unoptimized
+                  className="absolute left-1/2 top-1/2 size-[clamp(24px,3vw,42px)] object-contain drop-shadow-[0_2px_4px_rgba(0,0,0,0.45)]"
+                  style={{
+                    transform: `translate(-50%, -50%) rotate(${angle}deg) translateY(clamp(-136px,-8.1vw,-88px)) rotate(${-angle}deg)`,
+                  }}
+                />
+              );
+            })}
+          </div>
         </div>
       </div>
 
@@ -171,10 +194,10 @@ export function FortuneWheel({
 
       <div className="pointer-events-none absolute left-[40.26%] top-[-1.41%] z-30 h-[29.93%] w-[19.91%]">
         <Image src={imgWheelPointer} alt="" fill unoptimized priority className="object-fill" />
-        {selectedJackpotPrize && (
+        {jackpotSlice && jackpotIcon && (
           <Image
             src={jackpotIcon}
-            alt={getPrizeName(selectedJackpotPrize)}
+            alt={getPrizeName(jackpotSlice.prize)}
             width={42}
             height={42}
             unoptimized
