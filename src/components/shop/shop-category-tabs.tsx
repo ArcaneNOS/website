@@ -15,11 +15,11 @@ export function ShopCategoryTabs({
   onSelect,
 }: ShopCategoryTabsProps) {
   return (
-    <div className="flex items-center gap-8 lg:gap-[60px] overflow-x-auto pb-3 border-b border-[rgba(156,199,255,0.2)]">
+    <div className="flex items-center gap-8 overflow-x-auto border-b border-[rgba(46,58,107,0.14)] pb-[19px] lg:gap-[60px]">
       <button
         onClick={() => onSelect(null)}
         className={cn(
-          "text-[14px] font-semibold whitespace-nowrap transition-colors cursor-pointer",
+          "cursor-pointer whitespace-nowrap text-[15px] font-semibold transition-colors lg:text-[16px]",
           activeSlug === null
             ? "text-[#06142e]"
             : "text-[#2e3a6b] hover:text-[#06142e]",
@@ -32,7 +32,7 @@ export function ShopCategoryTabs({
           key={cat.id}
           onClick={() => onSelect(cat.slug)}
           className={cn(
-            "text-[14px] font-semibold whitespace-nowrap transition-colors cursor-pointer",
+            "cursor-pointer whitespace-nowrap text-[15px] font-semibold transition-colors lg:text-[16px]",
             activeSlug === cat.slug
               ? "text-[#06142e]"
               : "text-[#2e3a6b] hover:text-[#06142e]",

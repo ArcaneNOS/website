@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useId, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import {
@@ -15,6 +15,7 @@ import {
   SelectItem,
   SelectTrigger,
 } from "@/components/ui/select";
+import { ArcaneButton } from "@/components/ui/arcane-button";
 import { imgIconCoins } from "@/lib/assets";
 import type { Character } from "@/types/api";
 import {
@@ -22,18 +23,34 @@ import {
   type ShopItemWithInfo,
 } from "@/components/shop/shop-item-grid";
 
+const coinAmountFormatter = new Intl.NumberFormat("fr-FR");
+const metadataSectionPattern = /^\[[^\]]+\]$/;
+
+function getDisplayDescriptionLines(description: string | null): string[] {
+  const lines = (description || "")
+    .replace(/\[n\]/gi, "\n")
+    .split(/\n+/)
+    .map((line) => line.trim())
+    .filter(Boolean);
+
+  const metadataStartIndex = lines.findIndex((line) =>
+    metadataSectionPattern.test(line),
+  );
+
+  return metadataStartIndex === -1 ? lines : lines.slice(0, metadataStartIndex);
+}
+
 interface ShopItemDialogProps {
   item: ShopItemWithInfo | null;
   open: boolean;
   onOpenChange: (open: boolean) => void;
   characters: Character[];
-  onPurchase: (
-    vnum: number,
-    characterId: number,
+  onAddToCart: (
+    item: ShopItemWithInfo,
     quantity: number,
-  ) => Promise<void>;
+    characterId: number | null,
+  ) => void;
   t: (key: string) => string;
-  purchaseLoading?: boolean;
 }
 
 export function ShopItemDialog({
@@ -41,33 +58,28 @@ export function ShopItemDialog({
   open,
   onOpenChange,
   characters,
-  onPurchase,
+  onAddToCart,
   t,
-  purchaseLoading,
 }: ShopItemDialogProps) {
+  const termsId = useId();
   const [selectedCharacterId, setSelectedCharacterId] = useState("");
   const [quantity, setQuantity] = useState(1);
   const [termsAgreed, setTermsAgreed] = useState(false);
-  const [error, setError] = useState<string | null>(null);
 
   if (!item) return null;
 
   const unitPrice = getDiscountedPrice(item.price, item.discountPercent);
   const totalPrice = unitPrice * quantity;
+  const formattedTotalPrice = coinAmountFormatter.format(totalPrice);
+  const descriptionLines = getDisplayDescriptionLines(item.description);
 
-  const handlePurchase = async () => {
-    if (!selectedCharacterId) {
-      setError(t("noCharacterSelected"));
-      return;
-    }
-
-    if (!termsAgreed) {
-      setError(t("termsCheckbox"));
-      return;
-    }
-
-    setError(null);
-    await onPurchase(item.vnum, Number(selectedCharacterId), quantity);
+  const handleAddToCart = () => {
+    onAddToCart(
+      item,
+      quantity,
+      selectedCharacterId ? Number(selectedCharacterId) : null,
+    );
+    handleOpenChange(false);
   };
 
   const handleOpenChange = (next: boolean) => {
@@ -75,7 +87,6 @@ export function ShopItemDialog({
       setQuantity(1);
       setSelectedCharacterId("");
       setTermsAgreed(false);
-      setError(null);
     }
 
     onOpenChange(next);
@@ -84,39 +95,43 @@ export function ShopItemDialog({
   return (
     <Dialog open={open} onOpenChange={handleOpenChange}>
       <DialogContent
-        className="sm:max-w-[480px] overflow-hidden rounded-[12px] border border-[#9cc7ff] bg-white p-0"
+        className="max-h-[calc(100dvh-24px)] overflow-y-auto rounded-[12px] border border-[#9cc7ff] bg-white p-0 sm:max-w-[480px]"
         showCloseButton
       >
-        <div className="flex items-center gap-4 px-6 pb-4 pt-6">
-          <div className="h-[50px] w-[50px] flex-shrink-0">
+        <div className="flex items-center gap-3 px-5 pb-3 pt-4 sm:gap-4 sm:px-6 sm:pb-4 sm:pt-6">
+          <div className="h-[44px] w-[44px] flex-shrink-0 sm:h-[50px] sm:w-[50px]">
             <Image
               src={item.iconUrl}
               alt={item.name}
-              width={50}
-              height={50}
+              width={44}
+              height={44}
               unoptimized
-              className="object-contain"
+              className="h-full w-full object-contain"
             />
           </div>
-          <DialogTitle className="text-[24px] leading-tight font-bold text-[#06142e] lg:text-[32px]">
+          <DialogTitle className="pr-5 text-[22px] font-bold leading-[1.14] text-[#06142e] sm:pr-0 sm:text-[24px] lg:text-[32px]">
             {item.name}
           </DialogTitle>
         </div>
 
-        <div className="mx-6 h-px bg-[#e0e7f1]" />
+        <div className="mx-5 h-px bg-[#e0e7f1] sm:mx-6" />
 
-        <DialogDescription className="px-6 py-3 text-[14px] text-[#06142e]">
-          {item.description || ""}
+        <DialogDescription className="space-y-1 px-5 py-3 text-[14px] leading-[1.35] text-[#06142e] sm:px-6">
+          {descriptionLines.map((line, index) => (
+            <span key={`${index}-${line}`} className="block">
+              {line}
+            </span>
+          ))}
         </DialogDescription>
 
-        <div className="flex items-center gap-3 px-6 pb-3">
+        <div className="grid grid-cols-[minmax(0,1fr)_112px] items-center gap-2 px-5 pb-3 sm:gap-3 sm:px-6">
           <Select
             value={selectedCharacterId}
             onValueChange={(value) => {
               if (value) setSelectedCharacterId(value);
             }}
           >
-            <SelectTrigger className="h-[40px] flex-1 rounded-[6px] border-none bg-[#cad3e1] text-[13px] text-[#06142e]">
+            <SelectTrigger className="!h-[40px] w-full min-w-0 rounded-[6px] border-none bg-[#cad3e1] text-[13px] text-[#06142e]">
               <span className="flex flex-1 truncate text-left">
                 {selectedCharacterId
                   ? (() => {
@@ -140,41 +155,62 @@ export function ShopItemDialog({
             </SelectContent>
           </Select>
 
-          <div className="flex h-[40px] items-center gap-0 overflow-hidden rounded-[6px] bg-[#9cc7ff]">
+          <div className="grid h-[40px] w-[112px] shrink-0 grid-cols-[36px_40px_36px] items-center overflow-hidden rounded-[6px] bg-gradient-to-b from-[#20b8ff] via-[#1589ee] to-[#2f6fd8] shadow-[inset_0_1px_0_rgba(255,255,255,0.48),0_3px_8px_rgba(34,95,170,0.25)]">
             <button
               type="button"
               onClick={() => setQuantity((current) => Math.max(1, current - 1))}
-              className="flex h-full w-[36px] cursor-pointer items-center justify-center text-[18px] font-bold text-white transition-colors hover:bg-[#7ab3f0]"
+              className="flex h-full w-[36px] cursor-pointer items-center justify-center text-[18px] font-bold text-white transition-colors hover:bg-[#0f74db]/65 active:bg-[#0b62bf]/75"
             >
               -
             </button>
-            <span className="w-[40px] text-center text-[14px] font-bold text-white">
+            <span className="flex h-full w-[40px] items-center justify-center border-x border-white/30 text-center text-[14px] font-bold text-white">
               {quantity}
             </span>
             <button
               type="button"
               onClick={() => setQuantity((current) => current + 1)}
-              className="flex h-full w-[36px] cursor-pointer items-center justify-center text-[18px] font-bold text-white transition-colors hover:bg-[#7ab3f0]"
+              className="flex h-full w-[36px] cursor-pointer items-center justify-center text-[18px] font-bold text-white transition-colors hover:bg-[#0f74db]/65 active:bg-[#0b62bf]/75"
             >
               +
             </button>
           </div>
         </div>
 
-        <div className="px-6 pb-3">
-          <label className="flex cursor-pointer items-start gap-2">
+        <div className="px-5 pb-3 sm:px-6">
+          <label htmlFor={termsId} className="flex cursor-pointer items-start gap-2">
             <input
+              id={termsId}
               type="checkbox"
               checked={termsAgreed}
-              onChange={(event) => setTermsAgreed(event.target.checked)}
-              className="mt-0.5 h-4 w-4 rounded accent-[#5c94db]"
+              onChange={(event) => {
+                setTermsAgreed(event.target.checked);
+              }}
+              className="sr-only"
             />
-            <span className="text-[12px] leading-tight text-[#06142e]">
+            <span
+              aria-hidden="true"
+              className={`mt-0.5 flex h-[18px] w-[18px] shrink-0 items-center justify-center rounded border-2 transition-colors ${
+                termsAgreed ? "border-[#37467f] bg-[#37467f]" : "border-[#c8d3e8] bg-white"
+              }`}
+            >
+              {termsAgreed && (
+                <svg width="10" height="8" viewBox="0 0 10 8" fill="none">
+                  <path
+                    d="M1 4L3.5 6.5L9 1"
+                    stroke="white"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth="2"
+                  />
+                </svg>
+              )}
+            </span>
+            <span className="text-[13px] font-medium leading-snug text-[#2e3a6b]">
               {t("termsCheckbox")}{" "}
               <Link
                 href="/terms-of-service"
                 onClick={(event) => event.stopPropagation()}
-                className="text-[#5c94db] underline"
+                className="font-bold text-[#37467f] hover:underline"
               >
                 {t("termsOfService")}
               </Link>{" "}
@@ -182,7 +218,7 @@ export function ShopItemDialog({
               <Link
                 href="/privacy-policy"
                 onClick={(event) => event.stopPropagation()}
-                className="text-[#5c94db] underline"
+                className="font-bold text-[#37467f] hover:underline"
               >
                 {t("privacyPolicy")}
               </Link>
@@ -190,36 +226,29 @@ export function ShopItemDialog({
           </label>
         </div>
 
-        <div className="mx-6 h-px bg-[#e0e7f1]" />
+        <div className="mx-5 h-px bg-[#e0e7f1] sm:mx-6" />
 
-        <div className="flex items-center justify-between px-6 py-4">
+        <div className="flex items-center justify-between px-5 py-3 sm:px-6 sm:py-4">
           <span className="text-[18px] font-bold text-[#0e1838] lg:text-[20px]">
             {t("totalAmount")}
           </span>
           <div className="flex items-center gap-2">
             <Image src={imgIconCoins} alt="" width={26} height={26} unoptimized />
             <span className="text-[28px] font-bold text-[#5c94db] lg:text-[32px]">
-              {totalPrice}
+              {formattedTotalPrice}
             </span>
           </div>
         </div>
 
-        {error ? (
-          <div className="px-6 pb-2">
-            <p className="text-[12px] text-red-500">{error}</p>
-          </div>
-        ) : null}
-
-        <div className="px-6 pb-6">
-          <button
+        <div className="flex justify-center px-5 pb-4 sm:px-6 sm:pb-6">
+          <ArcaneButton
             type="button"
-            onClick={handlePurchase}
-            disabled={purchaseLoading}
-            className="h-[48px] w-full cursor-pointer rounded-[8px] bg-[#5c94db] text-[16px] font-bold text-white transition-colors hover:bg-[#4a80c7] disabled:cursor-not-allowed disabled:opacity-50"
-            style={{ textShadow: "0 1px 2px rgba(0,0,0,0.3)" }}
+            onClick={handleAddToCart}
+            size="login"
+            variant="primary"
           >
-            {purchaseLoading ? t("loading") : t("addToCart")}
-          </button>
+            {t("addToCart")}
+          </ArcaneButton>
         </div>
       </DialogContent>
     </Dialog>

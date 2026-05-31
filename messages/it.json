@@ -87,7 +87,7 @@
     "rewardsDesc": "Seleziona il tuo premio jackpot desiderato",
     "jackpotReward": "Premi Jackpot",
     "jackpotRewardDesc": "Questi sono i possibili premi jackpot che puoi vincere",
-    "spinsLeft": "Costo: {cost} Monete | {remaining} giri rimanenti",
+    "spinsLeft": "Costo: {cost} Monete",
     "spinsLeftText": "Ancora {count} giri fino al jackpot garantito!",
     "start": "GIRA",
     "howItWorks": "Come funziona",

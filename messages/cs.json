@@ -87,7 +87,7 @@
     "rewardsDesc": "Vyberte požadovanou odměnu jackpotu",
     "jackpotReward": "Odměny Jackpotu",
     "jackpotRewardDesc": "Toto jsou možné jackpotové ceny, které můžete vyhrát",
-    "spinsLeft": "Cena: {cost} Mincí | Zbývá {remaining} zatočení",
+    "spinsLeft": "Cena: {cost} Mincí",
     "spinsLeftText": "Ještě {count} zatočení do garantovaného jackpotu!",
     "start": "START",
     "howItWorks": "Jak to funguje",

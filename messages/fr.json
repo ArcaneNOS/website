@@ -87,7 +87,7 @@
     "rewardsDesc": "Sélectionnez votre récompense jackpot souhaitée",
     "jackpotReward": "Récompenses Jackpot",
     "jackpotRewardDesc": "Voici les prix jackpot que vous pouvez gagner",
-    "spinsLeft": "Coût : {cost} Pièces | {remaining} tours restants",
+    "spinsLeft": "Coût : {cost} Pièces",
     "spinsLeftText": "Encore {count} tours avant le jackpot garanti !",
     "start": "LANCER",
     "howItWorks": "Comment ça marche",

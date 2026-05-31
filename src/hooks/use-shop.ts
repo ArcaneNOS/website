@@ -2,8 +2,8 @@ import useSWR from "swr";
 import useSWRMutation from "swr/mutation";
 import {
   fetchCategories,
-  getItems,
   fetchItemInfo,
+  getItems,
   purchase,
 } from "@/services/shop.service";
 import type { ShopItemWithInfo } from "@/components/shop/shop-item-grid";
@@ -34,10 +34,18 @@ export function useShopItems(
   const { data, error, isLoading } = useSWR(
     params ? ["shop", "items", params, locale] : null,
     async () => {
-      const data = await getItems(params!);
-
+      const data = await getItems({ ...params!, lang: locale });
       const enriched: ShopItemWithInfo[] = await Promise.all(
         data.items.map(async (item) => {
+          if (item.name && typeof item.iconId === "number") {
+            return {
+              ...item,
+              name: item.name,
+              description: item.description || null,
+              iconUrl: item.iconUrl || getItemIconUrl(item.iconId),
+            };
+          }
+
           try {
             const info = await fetchItemInfo(item.vnum, locale);
             return {
@@ -49,9 +57,9 @@ export function useShopItems(
           } catch {
             return {
               ...item,
-              name: `Item #${item.vnum}`,
-              description: null,
-              iconUrl: getItemIconUrl(0),
+              name: item.name || `Item #${item.vnum}`,
+              description: item.description || null,
+              iconUrl: item.iconUrl || getItemIconUrl(item.iconId),
             };
           }
         }),

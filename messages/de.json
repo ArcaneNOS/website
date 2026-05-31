@@ -87,7 +87,7 @@
     "rewardsDesc": "Wähle deine gewünschte Jackpot-Belohnung",
     "jackpotReward": "Jackpot-Belohnungen",
     "jackpotRewardDesc": "Dies sind die möglichen Jackpot-Preise, die du gewinnen kannst",
-    "spinsLeft": "Kosten: {cost} Münzen | {remaining} Drehungen übrig",
+    "spinsLeft": "Kosten: {cost} Münzen",
     "spinsLeftText": "Noch {count} Drehungen bis zum garantierten Jackpot!",
     "start": "START",
     "howItWorks": "So funktioniert es",

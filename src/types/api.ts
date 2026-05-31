@@ -197,6 +197,10 @@ export interface ShopItem {
   sortOrder: number;
   isFeatured: boolean;
   discountPercent: number | null;
+  name?: string | null;
+  description?: string | null;
+  iconId?: number | null;
+  iconUrl?: string | null;
 }
 
 export interface ShopItemsResponse {

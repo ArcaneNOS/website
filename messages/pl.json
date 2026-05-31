@@ -87,7 +87,7 @@
     "rewardsDesc": "Wybierz pożądaną nagrodę jackpot",
     "jackpotReward": "Nagrody Jackpot",
     "jackpotRewardDesc": "To są możliwe nagrody jackpot, które możesz wygrać",
-    "spinsLeft": "Koszt: {cost} Monet | Pozostało {remaining} obrotów",
+    "spinsLeft": "Koszt: {cost} Monet",
     "spinsLeftText": "Jeszcze {count} obrotów do gwarantowanego jackpota!",
     "start": "START",
     "howItWorks": "Jak to działa",

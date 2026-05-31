@@ -87,7 +87,7 @@
     "rewardsDesc": "Choose your perfect rewards",
     "jackpotReward": "Jackpot Rewards",
     "jackpotRewardDesc": "These are the possible jackpot prizes you can win",
-    "spinsLeft": "Cost: {cost} Coins | {remaining} spins left",
+    "spinsLeft": "Cost: {cost} Coins",
     "spinsLeftText": "{count} spins left until guaranteed jackpot!",
     "start": "START",
     "howItWorks": "How it works",

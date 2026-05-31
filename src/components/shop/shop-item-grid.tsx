@@ -38,7 +38,7 @@ export function ShopItemGrid({
 }: ShopItemGridProps) {
   if (loading) {
     return (
-      <div className="flex items-center justify-center py-16">
+      <div className="flex min-h-[463px] items-center justify-center py-16">
         <LoadingSpinner />
       </div>
     );
@@ -46,19 +46,18 @@ export function ShopItemGrid({
 
   if (items.length === 0) {
     return (
-      <div className="flex items-center justify-center py-16">
-        <p className="text-[#a4b4cb] text-[16px]">{emptyMessage}</p>
+      <div className="flex min-h-[463px] items-center justify-center py-16">
+        <p className="text-[16px] font-semibold text-[#2e3a6b]">{emptyMessage}</p>
       </div>
     );
   }
 
   return (
-    <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-x-6 gap-y-5 lg:gap-x-[51px] lg:gap-y-[25px]">
+    <div className="grid justify-center gap-x-6 gap-y-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-[repeat(5,261px)] xl:justify-start xl:gap-x-[51px] xl:gap-y-[25px]">
       {items.map((item) => (
         <ShopItemCard
           key={item.id}
           name={item.name}
-          description={item.description}
           iconUrl={item.iconUrl}
           price={item.price}
           discountPercent={item.discountPercent}

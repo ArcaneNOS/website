@@ -1,117 +1,67 @@
 "use client";
 
-import { useState, useCallback, useMemo } from "react";
-import { useTranslations, useLocale } from "next-intl";
+import { useCallback, useMemo, useState } from "react";
+import Image from "next/image";
+import { useLocale, useTranslations } from "next-intl";
 import { ProtectedRouteFallback } from "@/components/layout/protected-route-fallback";
 import { useAuthGuard } from "@/hooks/use-auth-guard";
 import { useAuth } from "@/components/providers/auth-provider";
 import { ShopCategoryTabs } from "@/components/shop/shop-category-tabs";
 import { ShopSearchBar } from "@/components/shop/shop-search-bar";
-import { ShopFilters } from "@/components/shop/shop-filters";
-import { ShopItemGrid, type ShopItemWithInfo } from "@/components/shop/shop-item-grid";
+import {
+  ShopItemGrid,
+  getDiscountedPrice,
+  type ShopItemWithInfo,
+} from "@/components/shop/shop-item-grid";
 import { ShopItemDialog } from "@/components/shop/shop-item-dialog";
+import {
+  ShopCartDialog,
+  type ShopCartEntry,
+} from "@/components/shop/shop-cart-dialog";
 import { ShopPagination } from "@/components/shop/shop-pagination";
-import type { ShopCategory, Character } from "@/types/api";
-import { imgRectangle } from "@/lib/assets";
-import { useCategories, useShopItems, usePurchase } from "@/hooks/use-shop";
-import { getItemIconUrl } from "@/lib/item-icons";
+import {
+  imgRectangle,
+  imgShopBg,
+  imgShopIconCart,
+} from "@/lib/assets";
+import { useCategories, usePurchase, useShopItems } from "@/hooks/use-shop";
 
-const ITEMS_PER_PAGE = 20;
-
-// ── Temporary mock data (remove when backend has real data) ──
-const MOCK_CATEGORIES: ShopCategory[] = [
-  { id: 1, slug: "general", name: "General", icon: null },
-  { id: 2, slug: "pets", name: "Pets & Partners", icon: null },
-  { id: 3, slug: "qol", name: "QOL", icon: null },
-  { id: 4, slug: "random-boxes", name: "Random Boxes", icon: null },
-  { id: 5, slug: "cosmetics", name: "Cosmetics", icon: null },
-  { id: 6, slug: "misc", name: "Misc", icon: null },
-];
-
-const MOCK_ITEMS: ShopItemWithInfo[] = [
-  { id: 1, vnum: 1001, price: 500, categoryId: 1, quantity: 1, sortOrder: 1, isFeatured: true, discountPercent: null, name: "Angel Wings", description: "Majestic wings that glow with divine light", iconUrl: getItemIconUrl(2282) },
-  { id: 2, vnum: 1002, price: 300, categoryId: 1, quantity: 1, sortOrder: 2, isFeatured: false, discountPercent: 20, name: "Speed Booster", description: "Increases movement speed by 20% for 30 min", iconUrl: getItemIconUrl(2429) },
-  { id: 3, vnum: 1003, price: 1200, categoryId: 2, quantity: 1, sortOrder: 3, isFeatured: true, discountPercent: null, name: "Shadow Wolf Pet", description: "A loyal companion that fights by your side", iconUrl: getItemIconUrl(2500) },
-  { id: 4, vnum: 1004, price: 150, categoryId: 3, quantity: 10, sortOrder: 4, isFeatured: false, discountPercent: null, name: "Inventory Expansion", description: "Adds 12 extra inventory slots permanently", iconUrl: getItemIconUrl(1906) },
-  { id: 5, vnum: 1005, price: 800, categoryId: 4, quantity: 1, sortOrder: 5, isFeatured: false, discountPercent: 10, name: "Mystery Box Gold", description: "Contains rare items and exclusive rewards", iconUrl: getItemIconUrl(302) },
-  { id: 6, vnum: 1006, price: 2000, categoryId: 5, quantity: 1, sortOrder: 6, isFeatured: true, discountPercent: null, name: "Dragon Mount Skin", description: "Transform your mount into a fearsome dragon", iconUrl: getItemIconUrl(2511) },
-  { id: 7, vnum: 1007, price: 350, categoryId: 6, quantity: 5, sortOrder: 7, isFeatured: false, discountPercent: null, name: "Resurrection Scroll", description: "Instantly resurrect on the spot without penalty", iconUrl: getItemIconUrl(1010) },
-  { id: 8, vnum: 1008, price: 600, categoryId: 1, quantity: 1, sortOrder: 8, isFeatured: false, discountPercent: 15, name: "Demon Aura", description: "Dark aura effect surrounding your character", iconUrl: getItemIconUrl(2285) },
-  { id: 9, vnum: 1009, price: 450, categoryId: 2, quantity: 1, sortOrder: 9, isFeatured: false, discountPercent: null, name: "Phoenix Companion", description: "A fiery bird that provides passive healing", iconUrl: getItemIconUrl(2513) },
-  { id: 10, vnum: 1010, price: 100, categoryId: 3, quantity: 20, sortOrder: 10, isFeatured: false, discountPercent: null, name: "Blessing of Protection", description: "Reduces damage taken by 10% for 1 hour", iconUrl: getItemIconUrl(2070) },
-];
-const MOCK_CHARACTERS: Character[] = [
-  { id: 1, name: "ArcaneAdmin", level: 99, class: "Swordsman", gender: "Male", heroLevel: 50, reputation: 50000 },
-  { id: 2, name: "DarkMage", level: 88, class: "Mage", gender: "Female", heroLevel: 30, reputation: 32000 },
-  { id: 3, name: "ShadowArcher", level: 75, class: "Archer", gender: "Male", heroLevel: 20, reputation: 18000 },
-];
-
-const USE_MOCK = true; // ← set to false to use real backend
-// ── End mock data ──
+const ITEMS_PER_PAGE = 10;
 
 export default function ShopPage() {
   const t = useTranslations("shop");
   const locale = useLocale();
   const { user } = useAuthGuard();
-  const characters = user?.characters ?? [];
   const { refreshUser } = useAuth();
 
   const [selectedCategory, setSelectedCategory] = useState<string | null>(null);
   const [searchQuery, setSearchQuery] = useState("");
-  const [sortBy, setSortBy] = useState("best");
   const [page, setPage] = useState(1);
   const [selectedItem, setSelectedItem] = useState<ShopItemWithInfo | null>(null);
-  const [purchaseMessage, setPurchaseMessage] = useState<{ type: "success" | "error"; text: string } | null>(null);
+  const [cart, setCart] = useState<Record<number, ShopCartEntry>>({});
+  const [cartOpen, setCartOpen] = useState(false);
+  const [cartError, setCartError] = useState<string | null>(null);
+  const { trigger: doPurchase, isMutating: purchaseLoading } = usePurchase();
 
-  // SWR hooks for real data (disabled when using mock)
-  const { categories: realCategories } = useCategories(!USE_MOCK);
+  const { categories } = useCategories();
   const {
-    items: realItems,
-    totalPages: realTotalPages,
-    isLoading: realLoading,
+    items,
+    totalPages,
+    isLoading,
   } = useShopItems(
-    USE_MOCK
-      ? null
-      : {
-          category: selectedCategory || undefined,
-          search: searchQuery || undefined,
-          page,
-          limit: ITEMS_PER_PAGE,
-        },
+    {
+      category: selectedCategory || undefined,
+      search: searchQuery || undefined,
+      page,
+      limit: ITEMS_PER_PAGE,
+    },
     locale,
   );
 
-  const { trigger: doPurchase, isMutating: purchaseLoading } = usePurchase();
-
-  // Mock data filtering
-  const mockItems = useMemo(() => {
-    if (!USE_MOCK) return [];
-    let filtered = [...MOCK_ITEMS];
-    if (selectedCategory) {
-      const cat = MOCK_CATEGORIES.find((c) => c.slug === selectedCategory);
-      if (cat) filtered = filtered.filter((i) => i.categoryId === cat.id);
-    }
-    if (searchQuery) {
-      const q = searchQuery.toLowerCase();
-      filtered = filtered.filter(
-        (i) => i.name.toLowerCase().includes(q) || i.description?.toLowerCase().includes(q),
-      );
-    }
-    return filtered;
-  }, [selectedCategory, searchQuery]);
-
-  const categories = USE_MOCK ? MOCK_CATEGORIES : realCategories;
-  const rawItems = USE_MOCK ? mockItems : realItems;
-  const totalPages = USE_MOCK ? 1 : realTotalPages;
-  const loading = USE_MOCK ? false : realLoading;
-
-  // Derive sorted items from raw items
-  const items = useMemo(() => {
-    const sorted = [...rawItems];
-    if (sortBy === "price_asc") sorted.sort((a, b) => a.price - b.price);
-    else if (sortBy === "price_desc") sorted.sort((a, b) => b.price - a.price);
-    return sorted;
-  }, [rawItems, sortBy]);
+  const defaultCharacterId = user?.characters?.[0]?.id ?? null;
+  const userCoins = user?.coins ?? 0;
+  const cartEntries = useMemo(() => Object.values(cart), [cart]);
+  const cartItemCount = cartEntries.length;
 
   const handleCategoryChange = useCallback((category: string | null) => {
     setSelectedCategory(category);
@@ -123,110 +73,220 @@ export default function ShopPage() {
     setPage(1);
   }, []);
 
-  const handlePurchase = useCallback(
-    async (vnum: number, characterId: number, quantity: number) => {
-      setPurchaseMessage(null);
-      try {
-        const result = await doPurchase({ vnum, characterId, quantity });
-        if (result.success) {
-          setPurchaseMessage({ type: "success", text: t("purchaseSuccess") });
-          setSelectedItem(null);
-          refreshUser();
-        } else {
-          setPurchaseMessage({
-            type: "error",
-            text: result.error || t("purchaseError"),
-          });
-        }
-      } catch {
-        setPurchaseMessage({ type: "error", text: t("purchaseError") });
-      }
+  const handleAddToCart = useCallback(
+    (item: ShopItemWithInfo, quantity: number, characterId: number | null) => {
+      setCartError(null);
+      setCart((current) => {
+        const existing = current[item.id];
+
+        return {
+          ...current,
+          [item.id]: {
+            item,
+            quantity: (existing?.quantity ?? 0) + quantity,
+            characterId: characterId ?? existing?.characterId ?? defaultCharacterId,
+          },
+        };
+      });
+      setSelectedItem(null);
     },
-    [t, refreshUser, doPurchase],
+    [defaultCharacterId],
+  );
+
+  const handleCartQuantityChange = useCallback((itemId: number, delta: number) => {
+    setCartError(null);
+    setCart((current) => {
+      const existing = current[itemId];
+      if (!existing) return current;
+
+      const nextQuantity = existing.quantity + delta;
+      if (nextQuantity <= 0) {
+        const next = { ...current };
+        delete next[itemId];
+        return next;
+      }
+
+      return {
+        ...current,
+        [itemId]: {
+          ...existing,
+          quantity: nextQuantity,
+        },
+      };
+    });
+  }, []);
+
+  const handleRemoveFromCart = useCallback((itemId: number) => {
+    setCartError(null);
+    setCart((current) => {
+      const next = { ...current };
+      delete next[itemId];
+      return next;
+    });
+  }, []);
+
+  const handleValidateCart = useCallback(async () => {
+    setCartError(null);
+
+    if (cartEntries.length === 0) return;
+
+    const totalCost = cartEntries.reduce(
+      (sum, entry) =>
+        sum +
+        getDiscountedPrice(entry.item.price, entry.item.discountPercent) *
+          entry.quantity,
+      0,
+    );
+
+    if (userCoins < totalCost) {
+      setCartError(t("insufficientCoins"));
+      return;
+    }
+
+    const missingCharacter = cartEntries.some(
+      (entry) => !(entry.characterId ?? defaultCharacterId),
+    );
+
+    if (missingCharacter) {
+      setCartError(t("noCharacterSelected"));
+      return;
+    }
+
+    try {
+      for (const entry of cartEntries) {
+        const characterId = entry.characterId ?? defaultCharacterId;
+        if (!characterId) {
+          setCartError(t("noCharacterSelected"));
+          return;
+        }
+
+        const result = await doPurchase({
+          vnum: entry.item.vnum,
+          characterId,
+          quantity: entry.quantity,
+        });
+
+        if (!result.success) {
+          setCartError(result.error || t("purchaseError"));
+          return;
+        }
+      }
+
+      setCart({});
+      setCartOpen(false);
+      await refreshUser();
+    } catch {
+      setCartError(t("purchaseError"));
+    }
+  }, [cartEntries, defaultCharacterId, doPurchase, refreshUser, t, userCoins]);
+
+  const handleCartOpenChange = useCallback(
+    (open: boolean) => {
+      setCartOpen(open);
+      if (open) setCartError(null);
+    },
+    [],
   );
 
   if (!user) return <ProtectedRouteFallback />;
 
   return (
     <div
-      className="flex-1 pt-[80px] sm:pt-[100px] pb-12 px-4 bg-cover bg-center bg-no-repeat"
+      className="flex-1 bg-[#001030] bg-cover bg-top bg-no-repeat px-4 pb-16 pt-[92px] sm:pt-[116px] lg:px-8"
       style={{ backgroundImage: `url(${imgRectangle})` }}
     >
-      <div className="max-w-[1200px] mx-auto">
-        {/* Title */}
-        <div className="text-center mb-8 sm:mb-10">
-          <h1 className="text-white font-bold text-[28px] sm:text-[36px] lg:text-[42px]">
+      <div className="mx-auto flex w-full max-w-[1854px] flex-col items-center">
+        <div className="mb-10 mt-4 text-center sm:mb-[62px]">
+          <h1 className="text-[34px] font-semibold leading-tight text-white sm:text-[40px]">
             {t("title")}
           </h1>
-          <p className="text-[#a4b4cb] text-[14px] sm:text-[16px] mt-2">
+          <p className="mt-2 text-[15px] font-semibold text-white sm:text-[16px]">
             {t("subtitle")}
           </p>
         </div>
 
-        {/* Main container */}
-        <div className="bg-[#060e24]/90 border border-[rgba(156,199,255,0.3)] rounded-[12px] p-4 sm:p-6 lg:p-8">
-          {/* Category tabs */}
+        <section
+          className="relative w-full overflow-visible rounded-[16px] border-[7px] border-[#9cc7ff] bg-[#cad3e1] p-5 shadow-[inset_0_0_0_1px_#323d68] sm:p-8 lg:min-h-[836px] lg:px-[117px] lg:pb-[77px] lg:pt-[139px]"
+          style={{
+            backgroundImage: `url(${imgShopBg})`,
+            backgroundSize: "cover",
+            backgroundPosition: "center",
+          }}
+        >
           <ShopCategoryTabs
             categories={categories}
             activeSlug={selectedCategory}
             onSelect={handleCategoryChange}
           />
 
-          {/* Search + Filters row */}
-          <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 mt-5 mb-6">
-            <ShopSearchBar
-              value={searchQuery}
-              onChange={handleSearchChange}
-              placeholder={t("searchPlaceholder")}
-              className="flex-1"
-            />
-            <ShopFilters
-              sortBy={sortBy}
-              onSortChange={setSortBy}
-              t={t}
+          <div className="sticky top-[74px] z-30 mt-[19px] w-full shadow-[0_8px_18px_rgba(0,16,48,0.16)] lg:static lg:z-auto lg:w-[960px] lg:shadow-none">
+            <div className="flex w-full flex-row items-center overflow-visible rounded-[8px] bg-[#cad3e1]">
+              <ShopSearchBar
+                value={searchQuery}
+                onChange={handleSearchChange}
+                placeholder={t("searchPlaceholder")}
+                className="min-w-0 flex-1"
+                inputClassName="rounded-r-none bg-transparent"
+              />
+              <button
+                type="button"
+                aria-label={`Cart (${cartItemCount})`}
+                onClick={() => setCartOpen(true)}
+                className="relative flex h-[42px] w-[55px] shrink-0 cursor-pointer items-center justify-center rounded-r-[8px] border-l border-[#b5c1d4] bg-transparent transition-colors hover:bg-[#d8dfeb]"
+              >
+                <Image
+                  src={imgShopIconCart}
+                  alt=""
+                  width={18}
+                  height={18}
+                  unoptimized
+                  className="h-[18px] w-[18px] object-contain"
+                />
+                {cartItemCount > 0 && (
+                  <span className="absolute -right-1 -top-1 flex h-[17px] min-w-[17px] items-center justify-center rounded-full bg-[#5c94db] px-[4px] text-[10px] font-bold leading-none text-white">
+                    {cartItemCount > 99 ? "99+" : cartItemCount}
+                  </span>
+                )}
+              </button>
+            </div>
+          </div>
+
+          <div className="mt-6 lg:mt-[28px]">
+            <ShopItemGrid
+              items={items}
+              onItemClick={setSelectedItem}
+              loading={isLoading}
+              emptyMessage={t("noItems")}
             />
           </div>
 
-          {/* Purchase success/error message */}
-          {purchaseMessage && (
-            <div
-              className={`mb-4 px-4 py-2 rounded-lg text-[14px] text-center ${
-                purchaseMessage.type === "success"
-                  ? "bg-green-500/10 border border-green-500/30 text-green-400"
-                  : "bg-red-500/10 border border-red-500/30 text-red-400"
-              }`}
-            >
-              {purchaseMessage.text}
-            </div>
-          )}
-
-          {/* Items grid */}
-          <ShopItemGrid
-            items={items}
-            onItemClick={setSelectedItem}
-            loading={loading}
-            emptyMessage={t("noItems")}
-          />
-
-          {/* Pagination */}
           <ShopPagination
             page={page}
             totalPages={totalPages}
             onPageChange={setPage}
           />
-        </div>
+        </section>
 
-        {/* Item dialog */}
         <ShopItemDialog
           item={selectedItem}
           open={selectedItem !== null}
           onOpenChange={(open) => {
             if (!open) setSelectedItem(null);
           }}
-          characters={USE_MOCK && characters.length === 0 ? MOCK_CHARACTERS : characters}
-          onPurchase={handlePurchase}
+          characters={user.characters ?? []}
+          onAddToCart={handleAddToCart}
           t={t}
-          purchaseLoading={purchaseLoading}
+        />
+        <ShopCartDialog
+          open={cartOpen}
+          onOpenChange={handleCartOpenChange}
+          entries={cartEntries}
+          characters={user.characters ?? []}
+          loading={purchaseLoading}
+          error={cartError}
+          onQuantityChange={handleCartQuantityChange}
+          onRemove={handleRemoveFromCart}
+          onValidate={handleValidateCart}
         />
       </div>
     </div>

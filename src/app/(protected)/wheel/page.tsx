@@ -125,7 +125,6 @@ export default function WheelPage() {
           <p className="w-full text-[13px] font-semibold leading-normal text-[#7fb5ff]">
             {t("spinsLeft", {
               cost: config.spinCost.toLocaleString(),
-              remaining: config.userSpinsRemaining.toLocaleString(),
             })}
           </p>
         </div>
