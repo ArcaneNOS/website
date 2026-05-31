@@ -1,7 +1,7 @@
 import {
   imgImage,
+  imgNewsArcaneLaunching,
   imgRectangle,
-  imgRectangle5,
 } from "@/lib/assets";
 import type { Article } from "@/types/api";
 
@@ -25,7 +25,7 @@ export const fallbackArticles: Article[] = [
       "Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s.",
     content:
       "It has survived not only five centuries, but also the leap into electronic typesetting, remaining essentially unchanged. It was popularised in the 1960s with the release of Letraset sheets containing.\n\nOur team is now using this placeholder content to validate the news experience before final production articles are published by the backend.",
-    image: imgRectangle5,
+    image: imgNewsArcaneLaunching,
     author: "Admin",
     publishedAt: "2025 - 09 - 07   16:18",
     tags: ["launch", "arcane", "release"],

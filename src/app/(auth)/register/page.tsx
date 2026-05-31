@@ -173,9 +173,21 @@ export default function RegisterPage() {
                 </span>
                 <span className="text-[13px] font-medium text-[#2e3a6b] leading-snug">
                   {t("agreeTerms")}{" "}
-                  <a href="#" className="font-bold text-[#37467f] hover:underline">{t("termsOfService")}</a>
+                  <Link
+                    href="/terms-of-service"
+                    onClick={(event) => event.stopPropagation()}
+                    className="font-bold text-[#37467f] hover:underline"
+                  >
+                    {t("termsOfService")}
+                  </Link>
                   {" "}{t("and")}{" "}
-                  <a href="#" className="font-bold text-[#37467f] hover:underline">{t("privacyPolicy")}</a>
+                  <Link
+                    href="/privacy-policy"
+                    onClick={(event) => event.stopPropagation()}
+                    className="font-bold text-[#37467f] hover:underline"
+                  >
+                    {t("privacyPolicy")}
+                  </Link>
                 </span>
               </label>
               {fieldState.invalid && <FieldError errors={[fieldState.error]} />}

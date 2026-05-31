@@ -3,8 +3,13 @@
 import Image from "next/image";
 import { useTranslations } from "next-intl";
 import { cn } from "@/lib/utils";
-import { imgIconCoins } from "@/lib/assets";
-import { CheckmarkIcon } from "@/components/ui/checkmark-icon";
+import {
+  imgBuyCoinsCardBg,
+  imgBuyCoinsCardPanelBg,
+  imgBuyCoinsCardSep,
+  imgBuyCoinsCoinIcon,
+  imgBuyCoinsPackageArt,
+} from "@/lib/assets";
 import type { CoinPackage } from "@/types/api";
 
 interface CoinPackageCardProps {
@@ -12,74 +17,208 @@ interface CoinPackageCardProps {
   selected: boolean;
   onSelect: (id: number) => void;
   badge?: "popular" | "bestPrice" | null;
+  artworkIndex?: number;
 }
 
 const badgeStyles = {
-  popular: "bg-[#4ade80] text-[#0a1a2a]",
-  bestPrice: "bg-[#f43f5e] text-white",
+  popular: "bg-[#6bbcf3] text-white",
+  bestPrice: "bg-[#ff315f] text-white",
 };
 
-export function CoinPackageCard({ pkg, selected, onSelect, badge }: CoinPackageCardProps) {
+const artworkLayout = [
+  { width: 84, height: 65, top: 90 },
+  { width: 148, height: 114, top: 45 },
+  { width: 143, height: 128, top: 31 },
+  { width: 152, height: 119, top: 38 },
+  { width: 164, height: 133, top: 27 },
+  { width: 164, height: 120, top: 39 },
+  { width: 152, height: 123, top: 30 },
+  { width: 164, height: 120, top: 39 },
+  { width: 152, height: 123, top: 30 },
+  { width: 143, height: 128, top: 31 },
+] as const;
+
+function CoinArtwork({ variant }: { variant: number }) {
+  const index = variant % imgBuyCoinsPackageArt.length;
+  const layout = artworkLayout[index];
+
+  return (
+    <Image
+      src={imgBuyCoinsPackageArt[index]}
+      alt=""
+      width={layout.width}
+      height={layout.height}
+      unoptimized
+      className="absolute left-1/2 z-10 max-w-none -translate-x-1/2"
+      style={{
+        top: layout.top,
+        width: layout.width,
+        height: layout.height,
+      }}
+    />
+  );
+}
+
+function SelectionMark({ selected }: { selected: boolean }) {
+  return (
+    <span
+      aria-hidden="true"
+      className={cn(
+        "absolute right-[10px] top-[9px] z-20 flex h-[18px] w-[18px] items-center justify-center rounded-full border transition-colors",
+        selected
+          ? "border-[#6bbcf3] bg-[#6bbcf3]"
+          : "border-[rgba(156,199,255,0.5)] bg-transparent",
+      )}
+    >
+      <svg
+        width="11"
+        height="9"
+        viewBox="0 0 11 9"
+        fill="none"
+        className={cn(
+          "transition-colors",
+          selected ? "text-[#06142e]" : "text-[rgba(156,199,255,0.38)]",
+        )}
+      >
+        <path
+          d="M1.25 4.5L4.25 7.25L9.75 1.25"
+          stroke="currentColor"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          strokeWidth="1.35"
+        />
+      </svg>
+    </span>
+  );
+}
+
+function formatEuroPrice(priceCents: number) {
+  const euros = priceCents / 100;
+  return Number.isInteger(euros) ? `${euros}€` : `${euros.toFixed(2)}€`;
+}
+
+export function CoinPackageCard({
+  pkg,
+  selected,
+  onSelect,
+  badge,
+  artworkIndex = 0,
+}: CoinPackageCardProps) {
   const t = useTranslations("buyCoins");
-  const price = (pkg.priceCents / 100).toFixed(2);
-  // Base rate: 1 coin = 1 cent. Bonus = coins beyond what priceCents would give at base rate.
-  const baseCoins = pkg.priceCents;
-  const bonus = pkg.coins - baseCoins;
+  const baseCoins = pkg.baseCoins ?? pkg.priceCents;
+  const bonus = pkg.bonusCoins ?? Math.max(0, pkg.coins - baseCoins);
   const bonusPercent = bonus > 0 ? Math.round((bonus / baseCoins) * 100) : 0;
+  const amount = baseCoins.toLocaleString();
+  const baseAmount = baseCoins.toLocaleString();
+  const priceLabel = formatEuroPrice(pkg.priceCents);
 
   return (
     <button
       type="button"
       onClick={() => onSelect(pkg.id)}
       className={cn(
-        "relative flex flex-col items-center rounded-[12px] border-2 p-4 pt-6 pb-5 transition-all cursor-pointer",
-        "bg-gradient-to-b from-[#0d2147] to-[#091633]",
+        "group relative h-[323px] w-[248px] shrink-0 cursor-pointer overflow-hidden p-[5px] text-left transition-[filter,opacity,transform]",
         selected
-          ? "border-[rgba(107,188,243,0.9)] shadow-[0_0_20px_rgba(107,188,243,0.3)]"
-          : "border-[rgba(107,188,243,0.3)] hover:border-[rgba(107,188,243,0.5)]",
+          ? "brightness-110 drop-shadow-[0_0_14px_rgba(107,188,243,0.28)]"
+          : "hover:brightness-110",
       )}
     >
-      {/* Badge */}
-      {badge && (
-        <div className={cn(
-          "absolute -top-3 left-1/2 -translate-x-1/2 px-3 py-0.5 rounded-full text-[11px] font-bold uppercase whitespace-nowrap z-10",
-          badgeStyles[badge],
-        )}>
-          {t(badge)}
-        </div>
-      )}
+      <Image
+        src={imgBuyCoinsCardBg}
+        alt=""
+        fill
+        sizes="248px"
+        unoptimized
+        className="pointer-events-none object-fill"
+      />
 
-      {/* Selection checkmark */}
-      {selected && (
-        <div className="absolute top-2 right-2 w-5 h-5 rounded-full bg-[#6bbcf3] flex items-center justify-center">
-          <CheckmarkIcon />
-        </div>
-      )}
+      <div className="relative h-[159px] w-[238px] overflow-hidden rounded-t-[16px] border-[0.5px] border-[rgba(107,188,243,0.7)]">
+        <Image
+          src={imgBuyCoinsCardPanelBg}
+          alt=""
+          fill
+          sizes="238px"
+          unoptimized
+          className="pointer-events-none object-fill"
+        />
 
-      {/* Coin icon */}
-      <div className="w-16 h-16 mb-3 flex items-center justify-center">
-        <Image src={imgIconCoins} alt="" width={48} height={48} unoptimized />
+        {badge === "popular" && (
+          <div
+            className={cn(
+              "absolute z-20 rounded-[7px] px-[13px] py-[3px] text-[10px] font-bold leading-none shadow-[0_5px_10px_rgba(0,0,0,0.25)]",
+              "left-[13px] top-[10px]",
+              badgeStyles[badge],
+            )}
+          >
+            {t(badge)}
+          </div>
+        )}
+
+        <SelectionMark selected={selected} />
+
+        <CoinArtwork variant={artworkIndex} />
       </div>
 
-      {/* Coin amount */}
-      <span className="text-white font-bold text-[18px] leading-tight">
-        {t("coins", { amount: pkg.coins.toLocaleString() })}
-      </span>
+      <div className="relative h-[154px] w-[238px] overflow-hidden rounded-b-[16px] border-[0.5px] border-t-0 border-[rgba(107,188,243,0.7)]">
+        {badge === "bestPrice" && (
+          <div
+            className={cn(
+              "absolute bottom-[10px] right-[10px] z-20 rounded-[7px] px-[11px] py-[3px] text-[10px] font-bold leading-none shadow-[0_5px_10px_rgba(0,0,0,0.25)]",
+              badgeStyles[badge],
+            )}
+          >
+            {t(badge)}
+          </div>
+        )}
 
-      {/* Bonus info */}
-      {bonus > 0 && (
-        <span className="text-[#fecc08] text-[12px] font-semibold mt-1">
-          {t("bonus", { bonus: bonus.toLocaleString(), percent: bonusPercent })}
-        </span>
-      )}
+        <div className="absolute left-[18px] top-[17px] flex flex-col items-start">
+          <div className="flex items-center gap-[8px]">
+            <Image
+              src={imgBuyCoinsCoinIcon}
+              alt=""
+              width={24}
+              height={24}
+              unoptimized
+              className="h-[24px] w-[24px]"
+            />
+            <span className="max-w-[180px] truncate text-[24px] font-semibold leading-[33px] text-white">
+              {t("coins", { amount })}
+            </span>
+          </div>
 
-      {/* Separator */}
-      <div className="w-full h-px bg-[rgba(107,188,243,0.2)] my-3" />
+          <span className="mt-[2px] min-h-[17px] max-w-[200px] truncate text-[12px] font-semibold leading-[17px] text-[#a4b4cb]">
+            {bonus > 0
+              ? `${baseAmount} ${t("bonus", {
+                  bonus: bonus.toLocaleString(),
+                  percent: bonusPercent,
+                })}`
+              : ""}
+          </span>
 
-      {/* Price */}
-      <span className="text-[#9cc7ff] font-bold text-[16px]">
-        ${price}
-      </span>
+          <Image
+            src={imgBuyCoinsCardSep}
+            alt=""
+            width={90}
+            height={11}
+            unoptimized
+            className="mt-[10px] h-[11px] w-[90px]"
+          />
+
+          <div className="mt-[14px] flex items-center gap-[8px] py-[4px]">
+            <Image
+              src={imgBuyCoinsCoinIcon}
+              alt=""
+              width={16}
+              height={16}
+              unoptimized
+              className="h-[16px] w-[16px]"
+            />
+            <span className="text-[16px] font-semibold leading-[22px] text-[#9cc7ff]">
+              {priceLabel}
+            </span>
+          </div>
+        </div>
+      </div>
     </button>
   );
 }

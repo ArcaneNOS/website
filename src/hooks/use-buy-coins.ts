@@ -6,6 +6,11 @@ export function usePackages() {
   const { data, error, isLoading } = useSWR(
     ["shop", "packages"],
     fetchPackages,
+    {
+      dedupingInterval: 5 * 60 * 1000,
+      keepPreviousData: true,
+      revalidateOnFocus: false,
+    },
   );
 
   return {

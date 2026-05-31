@@ -68,39 +68,38 @@ export default function BuyCoinsPage() {
 
   return (
     <div
-      className="flex-1 pt-[80px] sm:pt-[100px] pb-12 px-4 bg-cover bg-center bg-no-repeat"
+      className="flex-1 bg-cover bg-center bg-no-repeat px-4 pb-[56px] pt-[88px] sm:px-6 xl:pt-[112px]"
       style={{ backgroundImage: `url(${imgRectangle})` }}
     >
-      <div className="max-w-[1200px] mx-auto">
-        {/* Title */}
-        <div className="text-center mb-8 sm:mb-10">
-          <h1 className="text-white font-bold text-[28px] sm:text-[36px] lg:text-[42px]">
+      <div className="mx-auto flex max-w-[1340px] flex-col items-center">
+        <div className="mb-[48px] text-center">
+          <h1 className="text-[32px] font-semibold leading-tight text-white sm:text-[40px]">
             {t("title")}
           </h1>
-          <p className="text-[#a4b4cb] text-[14px] sm:text-[16px] mt-2">
+          <p className="mt-[8px] text-[14px] font-semibold leading-[22px] text-white sm:text-[16px]">
             {t("subtitle")}
           </p>
         </div>
 
-        {/* Package Grid */}
-        <PackageGrid
-          packages={packages}
-          selectedId={selectedPackageId}
-          onSelect={setSelectedPackageId}
-          columns={packages.length > 4 ? 5 : 4}
-        />
+        <section className="w-full">
+          <PackageGrid
+            packages={packages}
+            selectedId={selectedPackageId}
+            onSelect={(id) => setSelectedPackageId((current) => (current === id ? null : id))}
+          />
+        </section>
 
-        {/* Error display */}
         {error && (
-          <div className="mt-6 mx-auto w-fit text-red-400 text-[14px] bg-red-500/10 border border-red-500/30 px-4 py-2 rounded-lg">
+          <div className="mx-auto mt-6 w-fit rounded-[4px] border border-red-500/30 bg-red-500/10 px-4 py-2 text-[14px] text-red-300">
             {error}
           </div>
         )}
 
-        {/* Terms & Checkout */}
-        <div className="mt-10 flex flex-col items-center gap-8">
+        <div className="mt-[48px] flex w-full flex-col items-start">
           <TermsSection agreed={termsAgreed} onChange={setTermsAgreed} />
+        </div>
 
+        <div className="mt-[64px] flex w-full justify-center">
           <CheckoutButton
             disabled={!selectedPackageId || !termsAgreed}
             loading={checkoutLoading}

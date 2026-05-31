@@ -153,6 +153,8 @@ export interface SpinResponse {
 // Shop / Buy Coins
 export interface CoinPackage {
   id: number;
+  baseCoins?: number;
+  bonusCoins?: number;
   coins: number;
   priceCents: number;
 }

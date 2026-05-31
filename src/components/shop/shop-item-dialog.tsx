@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import {
   Dialog,
   DialogContent,
@@ -170,13 +171,21 @@ export function ShopItemDialog({
             />
             <span className="text-[12px] leading-tight text-[#06142e]">
               {t("termsCheckbox")}{" "}
-              <a href="#" className="text-[#5c94db] underline">
+              <Link
+                href="/terms-of-service"
+                onClick={(event) => event.stopPropagation()}
+                className="text-[#5c94db] underline"
+              >
                 {t("termsOfService")}
-              </a>{" "}
+              </Link>{" "}
               {t("and")}{" "}
-              <a href="#" className="text-[#5c94db] underline">
+              <Link
+                href="/privacy-policy"
+                onClick={(event) => event.stopPropagation()}
+                className="text-[#5c94db] underline"
+              >
                 {t("privacyPolicy")}
-              </a>
+              </Link>
             </span>
           </label>
         </div>

@@ -1,7 +1,9 @@
 "use client";
 
+import Image from "next/image";
 import { useTranslations } from "next-intl";
 import { cn } from "@/lib/utils";
+import { imgBuyCoinsPaymentButton } from "@/lib/assets";
 import { LoadingSpinner } from "@/components/ui/loading-spinner";
 
 interface CheckoutButtonProps {
@@ -19,20 +21,25 @@ export function CheckoutButton({ disabled, loading, onClick }: CheckoutButtonPro
       onClick={onClick}
       disabled={disabled || loading}
       className={cn(
-        "relative w-full max-w-[400px] mx-auto flex items-center justify-center",
-        "h-[50px] rounded-xl font-bold text-[16px] transition-all cursor-pointer",
-        "bg-gradient-to-r from-[#1a5fb4] via-[#2a7de1] to-[#1a5fb4]",
-        "border border-[rgba(107,188,243,0.5)]",
-        "shadow-[0_0_20px_rgba(42,125,225,0.3)]",
-        "hover:shadow-[0_0_30px_rgba(42,125,225,0.5)] hover:brightness-110",
-        disabled && "opacity-50 cursor-not-allowed hover:shadow-none hover:brightness-100",
+        "relative flex h-[44px] w-[226px] items-center justify-center overflow-hidden px-[16px] py-[8px] text-center transition-[filter,opacity]",
+        disabled ? "cursor-not-allowed opacity-65" : "cursor-pointer hover:brightness-110",
         loading && "animate-pulse",
       )}
     >
+      <Image
+        src={imgBuyCoinsPaymentButton}
+        alt=""
+        fill
+        sizes="226px"
+        unoptimized
+        className="pointer-events-none object-fill"
+      />
       {loading ? (
         <LoadingSpinner size="sm" color="white" />
       ) : (
-        <span className="text-white drop-shadow-md">{t("proceedToPayment")}</span>
+        <span className="relative z-10 text-[16px] font-bold leading-[22px] text-white [text-shadow:0_4px_4px_rgba(50,58,169,0.7)]">
+          {t("proceedToPayment")}
+        </span>
       )}
     </button>
   );

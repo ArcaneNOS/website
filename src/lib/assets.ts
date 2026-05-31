@@ -43,6 +43,7 @@ export const imgRectangle4 = "/assets/separator.webp";
 export const imgLayer1 = "/assets/layer1.svg";
 export const imgImage = "/assets/news-image1.webp";
 export const imgRectangle5 = "/assets/news-image2.webp";
+export const imgNewsArcaneLaunching = "/assets/news/arcane-launching.webp";
 
 // Language selector
 export const imgLanguageCard = "/assets/language-card.webp";
@@ -109,6 +110,28 @@ export const imgJackpotIcons = [
 // Daily rewards page
 export const imgDailyRewardChest = "/assets/daily-rewards/chest-standard-nostale.webp";
 export const imgDailyRewardJackpotChest = "/assets/daily-rewards/chest-jackpot-nostale.webp";
+
+// Buy coins page
+export const imgBuyCoinsCardBg = "/assets/buy-coins/card-bg.webp";
+export const imgBuyCoinsCardPanelBg = "/assets/buy-coins/card-panel-bg.webp";
+export const imgBuyCoinsCardSep = "/assets/buy-coins/card-sep.webp";
+export const imgBuyCoinsCoinIcon = "/assets/buy-coins/coin-icon.webp";
+export const imgBuyCoinsSelectIcon = "/assets/buy-coins/select-icon.svg";
+export const imgBuyCoinsCheckedIcon = "/assets/buy-coins/checked-icon.svg";
+export const imgBuyCoinsLinkIcon = "/assets/buy-coins/link-icon.svg";
+export const imgBuyCoinsPaymentButton = "/assets/buy-coins/payment-button.webp";
+export const imgBuyCoinsPackageArt = [
+  "/assets/buy-coins/art-1.webp",
+  "/assets/buy-coins/art-2.webp",
+  "/assets/buy-coins/art-3.webp",
+  "/assets/buy-coins/art-4.webp",
+  "/assets/buy-coins/art-5.webp",
+  "/assets/buy-coins/art-6.webp",
+  "/assets/buy-coins/art-7.webp",
+  "/assets/buy-coins/art-8.webp",
+  "/assets/buy-coins/art-9.webp",
+  "/assets/buy-coins/art-10.webp",
+] as const;
 
 // Shop page
 export const imgShopBg = "/assets/shop/shop-bg.png";

@@ -1,0 +1,7 @@
+<svg preserveAspectRatio="none" width="100%" height="100%" overflow="visible" style="display: block;" viewBox="0 0 8 8" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Link Icon">
+<path id="Vector" d="M2.5 7.5H0.5V5.5" stroke="var(--stroke-0, #9CC7FF)" stroke-linecap="round" stroke-linejoin="round"/>
+<path id="Vector_2" d="M4.5 3.5L0.5 7.5" stroke="var(--stroke-0, #9CC7FF)" stroke-linecap="round" stroke-linejoin="round"/>
+<path id="Vector_3" d="M1.5 3.7V1.3C1.5 1.08783 1.58429 0.884344 1.73431 0.734315C1.88434 0.584286 2.08783 0.5 2.3 0.5H6.7C6.91217 0.5 7.11566 0.584286 7.26569 0.734315C7.41571 0.884344 7.5 1.08783 7.5 1.3V5.7C7.5 5.91217 7.41571 6.11566 7.26569 6.26569C7.11566 6.41571 6.91217 6.5 6.7 6.5H4.3" stroke="var(--stroke-0, #9CC7FF)" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+</svg>

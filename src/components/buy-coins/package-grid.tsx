@@ -7,31 +7,44 @@ interface PackageGridProps {
   packages: CoinPackage[];
   selectedId: number | null;
   onSelect: (id: number) => void;
-  columns?: 4 | 5;
 }
 
-function getBadge(index: number, total: number): "popular" | "bestPrice" | null {
-  if (total <= 2) return null;
-  const mid = Math.floor(total / 2);
-  if (index === mid) return "popular";
-  if (index === total - 1) return "bestPrice";
+function getBadge(pkg: CoinPackage, index: number, total: number): "popular" | "bestPrice" | null {
+  if (total <= 1) return null;
+  if (pkg.priceCents === 2500) return "popular";
+  if (index === (total >= 8 ? 7 : total - 1)) return "bestPrice";
   return null;
 }
 
-export function PackageGrid({ packages, selectedId, onSelect, columns = 5 }: PackageGridProps) {
-  const gridCols = columns === 4
-    ? "grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4"
-    : "grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5";
+function getArtworkIndex(pkg: CoinPackage, fallbackIndex: number): number {
+  const packageTier = pkg.baseCoins ?? pkg.coins;
 
+  switch (packageTier) {
+    case 500:
+    case 2750:
+      return 3;
+    case 1000:
+    case 5750:
+      return 4;
+    case 2000:
+    case 12000:
+      return 2;
+    default:
+      return fallbackIndex;
+  }
+}
+
+export function PackageGrid({ packages, selectedId, onSelect }: PackageGridProps) {
   return (
-    <div className={`grid ${gridCols} gap-4`}>
+    <div className="grid grid-cols-[repeat(auto-fit,minmax(248px,248px))] justify-center gap-[22px]">
       {packages.map((pkg, index) => (
         <CoinPackageCard
           key={pkg.id}
           pkg={pkg}
           selected={selectedId === pkg.id}
           onSelect={onSelect}
-          badge={getBadge(index, packages.length)}
+          badge={getBadge(pkg, index, packages.length)}
+          artworkIndex={getArtworkIndex(pkg, index)}
         />
       ))}
     </div>
