@@ -133,7 +133,7 @@
   },
   "dailyRewards": {
     "title": "Daily Rewards",
-      "subtitle": "Log in each day to claim your next reward and work toward the jackpot chest on day 30.",
+    "subtitle": "Log in each day to claim your next reward and work toward the jackpot chest on day 30.",
     "welcomeBack": "Welcome back, {name}",
     "currentDayLabel": "Ready to claim",
     "day": "Day {day}",
@@ -155,7 +155,7 @@
     "trackTitle": "30-Day Reward Track",
     "trackSubtitle": "A clean month-long cadence with clear claimed, active, and locked states for every login reward.",
     "claimedState": "Claimed",
-      "availableState": "Claimable",
+    "availableState": "Claimable",
     "lockedState": "Locked",
     "jackpotState": "Jackpot",
     "dayTag": "Day",
@@ -176,12 +176,12 @@
     "rewardUpgradeScrolls": "Upgrade Scroll Bundle",
     "rewardRaidSupplies": "Raid Supply Crate",
     "rewardPetTreats": "Pet Treat Pack",
-      "rewardCostumeDyes": "Costume Dye Capsule",
-      "rewardRuneFragments": "Rune Fragment Cache",
-      "rewardJackpotBundle": "Celestial Jackpot Chest",
-        "claimButton": "Claim",
-      "previewMode": "Preview mode"
-    },
+    "rewardCostumeDyes": "Costume Dye Capsule",
+    "rewardRuneFragments": "Rune Fragment Cache",
+    "rewardJackpotBundle": "Celestial Jackpot Chest",
+    "claimButton": "Claim",
+    "previewMode": "Preview mode"
+  },
   "footer": {
     "rights": "- All rights reserved.",
     "joinDiscord": "JOIN OUR DISCORD",
@@ -212,6 +212,18 @@
     "noCharacterSelected": "Please select a character",
     "loading": "Loading...",
     "noItems": "No items found",
-    "featured": "Featured"
+    "featured": "Featured",
+    "cartTitle": "Cart",
+    "cartSubtitle": "Review your items before validating the purchase.",
+    "cartEmpty": "Your cart is empty.",
+    "cartNoCharacterSelected": "No character selected",
+    "cartUnknownCharacter": "Unknown character",
+    "cartCharacter": "{name} (Lv.{level})",
+    "cartDecreaseQuantity": "Decrease {name} quantity",
+    "cartIncreaseQuantity": "Increase {name} quantity",
+    "cartRemoveItem": "Remove {name}",
+    "cartValidate": "VALIDATE PURCHASE",
+    "cartValidating": "VALIDATING...",
+    "cartButtonLabel": "Cart ({count})"
   }
 }

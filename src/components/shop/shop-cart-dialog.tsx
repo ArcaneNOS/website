@@ -33,16 +33,20 @@ interface ShopCartDialogProps {
   onQuantityChange: (itemId: number, delta: number) => void;
   onRemove: (itemId: number) => void;
   onValidate: () => void;
+  t: (key: string, values?: Record<string, string | number>) => string;
 }
 
 function getCharacterName(
   characters: Character[],
   characterId: number | null,
+  t: ShopCartDialogProps["t"],
 ): string {
-  if (!characterId) return "No character selected";
+  if (!characterId) return t("cartNoCharacterSelected");
 
   const character = characters.find((entry) => entry.id === characterId);
-  return character ? `${character.name} (Lv.${character.level})` : "Unknown character";
+  return character
+    ? t("cartCharacter", { name: character.name, level: character.level })
+    : t("cartUnknownCharacter");
 }
 
 export function ShopCartDialog({
@@ -55,6 +59,7 @@ export function ShopCartDialog({
   onQuantityChange,
   onRemove,
   onValidate,
+  t,
 }: ShopCartDialogProps) {
   const total = entries.reduce(
     (sum, entry) =>
@@ -70,10 +75,10 @@ export function ShopCartDialog({
       >
         <div className="px-6 pb-4 pt-6">
           <DialogTitle className="text-[28px] font-bold leading-tight text-[#06142e]">
-            Cart
+            {t("cartTitle")}
           </DialogTitle>
           <p className="mt-1 text-[13px] font-medium text-[#52618b]">
-            Review your items before validating the purchase.
+            {t("cartSubtitle")}
           </p>
         </div>
 
@@ -81,7 +86,7 @@ export function ShopCartDialog({
 
         {entries.length === 0 ? (
           <div className="px-6 py-10 text-center text-[14px] font-semibold text-[#52618b]">
-            Your cart is empty.
+            {t("cartEmpty")}
           </div>
         ) : (
           <div className="max-h-[360px] space-y-3 overflow-y-auto px-6 py-4 pr-4">
@@ -113,7 +118,7 @@ export function ShopCartDialog({
                       {entry.item.name}
                     </p>
                     <p className="mt-1 text-[12px] font-medium text-[#52618b]">
-                      {getCharacterName(characters, entry.characterId)}
+                      {getCharacterName(characters, entry.characterId, t)}
                     </p>
                     <div className="mt-2 flex items-center gap-2">
                       <Image
@@ -135,7 +140,9 @@ export function ShopCartDialog({
                       type="button"
                       onClick={() => onQuantityChange(entry.item.id, -1)}
                       className="flex h-full w-[36px] cursor-pointer items-center justify-center text-[18px] font-bold text-white transition-colors hover:bg-[#0f74db]/65 active:bg-[#0b62bf]/75"
-                      aria-label={`Decrease ${entry.item.name} quantity`}
+                      aria-label={t("cartDecreaseQuantity", {
+                        name: entry.item.name,
+                      })}
                     >
                       -
                     </button>
@@ -146,7 +153,9 @@ export function ShopCartDialog({
                       type="button"
                       onClick={() => onQuantityChange(entry.item.id, 1)}
                       className="flex h-full w-[36px] cursor-pointer items-center justify-center text-[18px] font-bold text-white transition-colors hover:bg-[#0f74db]/65 active:bg-[#0b62bf]/75"
-                      aria-label={`Increase ${entry.item.name} quantity`}
+                      aria-label={t("cartIncreaseQuantity", {
+                        name: entry.item.name,
+                      })}
                     >
                       +
                     </button>
@@ -156,7 +165,7 @@ export function ShopCartDialog({
                     type="button"
                     onClick={() => onRemove(entry.item.id)}
                     className="col-start-2 row-start-1 ml-auto flex h-[34px] w-[34px] cursor-pointer items-center justify-center rounded-[7px] bg-[#e6edf8] text-[#06142e] transition-colors hover:bg-[#d7e3f5] sm:col-start-auto sm:row-start-auto sm:self-center"
-                    aria-label={`Remove ${entry.item.name}`}
+                    aria-label={t("cartRemoveItem", { name: entry.item.name })}
                   >
                     <Trash2 className="h-[16px] w-[16px]" />
                   </button>
@@ -176,7 +185,9 @@ export function ShopCartDialog({
           )}
 
           <div className="mb-4 flex items-center justify-between">
-            <span className="text-[18px] font-bold text-[#0e1838]">Total amount</span>
+            <span className="text-[18px] font-bold text-[#0e1838]">
+              {t("totalAmount")}
+            </span>
             <div className="flex items-center gap-2">
               <Image src={imgIconCoins} alt="" width={26} height={26} unoptimized />
               <span className="text-[28px] font-bold text-[#5c94db]">
@@ -193,7 +204,7 @@ export function ShopCartDialog({
               variant="primary"
               disabled={entries.length === 0 || loading}
             >
-              {loading ? "VALIDATING..." : "VALIDATE PURCHASE"}
+              {loading ? t("cartValidating") : t("cartValidate")}
             </ArcaneButton>
           </div>
         </div>

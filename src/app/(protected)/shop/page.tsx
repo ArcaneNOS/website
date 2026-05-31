@@ -230,7 +230,7 @@ export default function ShopPage() {
               />
               <button
                 type="button"
-                aria-label={`Cart (${cartItemCount})`}
+                aria-label={t("cartButtonLabel", { count: cartItemCount })}
                 onClick={() => setCartOpen(true)}
                 className="relative flex h-[42px] w-[55px] shrink-0 cursor-pointer items-center justify-center rounded-r-[8px] border-l border-[#b5c1d4] bg-transparent transition-colors hover:bg-[#d8dfeb]"
               >
@@ -287,6 +287,7 @@ export default function ShopPage() {
           onQuantityChange={handleCartQuantityChange}
           onRemove={handleRemoveFromCart}
           onValidate={handleValidateCart}
+          t={t}
         />
       </div>
     </div>
