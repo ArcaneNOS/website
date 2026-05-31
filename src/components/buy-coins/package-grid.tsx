@@ -5,8 +5,10 @@ import { CoinPackageCard } from "@/components/buy-coins/coin-package-card";
 
 interface PackageGridProps {
   packages: CoinPackage[];
-  selectedId: number | null;
+  quantities: Record<number, number>;
   onSelect: (id: number) => void;
+  onIncrement: (id: number) => void;
+  onDecrement: (id: number) => void;
 }
 
 function getBadge(pkg: CoinPackage, index: number, total: number): "popular" | "bestPrice" | null {
@@ -34,19 +36,32 @@ function getArtworkIndex(pkg: CoinPackage, fallbackIndex: number): number {
   }
 }
 
-export function PackageGrid({ packages, selectedId, onSelect }: PackageGridProps) {
+export function PackageGrid({
+  packages,
+  quantities,
+  onSelect,
+  onIncrement,
+  onDecrement,
+}: PackageGridProps) {
   return (
     <div className="grid grid-cols-[repeat(auto-fit,minmax(248px,248px))] justify-center gap-[22px]">
-      {packages.map((pkg, index) => (
-        <CoinPackageCard
-          key={pkg.id}
-          pkg={pkg}
-          selected={selectedId === pkg.id}
-          onSelect={onSelect}
-          badge={getBadge(pkg, index, packages.length)}
-          artworkIndex={getArtworkIndex(pkg, index)}
-        />
-      ))}
+      {packages.map((pkg, index) => {
+        const quantity = quantities[pkg.id] ?? 0;
+
+        return (
+          <CoinPackageCard
+            key={pkg.id}
+            pkg={pkg}
+            selected={quantity > 0}
+            quantity={quantity}
+            onSelect={onSelect}
+            onIncrement={onIncrement}
+            onDecrement={onDecrement}
+            badge={getBadge(pkg, index, packages.length)}
+            artworkIndex={getArtworkIndex(pkg, index)}
+          />
+        );
+      })}
     </div>
   );
 }

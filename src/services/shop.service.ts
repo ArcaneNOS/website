@@ -5,6 +5,7 @@ import type {
   ShopItemsResponse,
   ItemInfoResponse,
   PurchaseResponse,
+  CheckoutItem,
 } from "@/types/api";
 
 // --- Buy Coins ---
@@ -20,11 +21,11 @@ export async function fetchPackages(): Promise<ShopPackagesResponse> {
   return res.json();
 }
 
-export async function checkout(packageId: number): Promise<CheckoutResponse> {
+export async function checkout(items: CheckoutItem[]): Promise<CheckoutResponse> {
   const res = await fetch("/api/shop/checkout", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ packageId }),
+    body: JSON.stringify({ items }),
   });
   return res.json();
 }

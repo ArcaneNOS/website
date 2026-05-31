@@ -24,8 +24,6 @@ import {
 } from "@/components/ui/dropdown-menu";
 import {
   imgLogo,
-  imgFacebookLogo,
-  imgTwitchLogo,
   imgDiscordLogo,
   imgVector,
   imgEllipse3,
@@ -41,6 +39,7 @@ import {
 } from "@/lib/assets";
 import { useAuth } from "@/components/providers/auth-provider";
 import { buildLoginHref } from "@/lib/auth-redirect";
+import { DISCORD_INVITE_URL } from "@/lib/social-links";
 
 const navLinkKeys = [
   { key: "home" as const, href: "/", protected: false },
@@ -319,13 +318,12 @@ export function Navbar() {
 
         {/* Right: Social + Account + Download (desktop only) */}
         <div className="hidden xl:flex items-center gap-5 2xl:gap-9">
-          <Button variant="ghost" nativeButton={false} className="p-0 h-auto hover:bg-transparent hover:opacity-80" render={<a href="#" aria-label="Facebook" />}>
-            <Image src={imgFacebookLogo} alt="" width={8} height={16} unoptimized />
-          </Button>
-          <Button variant="ghost" nativeButton={false} className="p-0 h-auto hover:bg-transparent hover:opacity-80" render={<a href="#" aria-label="Twitch" />}>
-            <Image src={imgTwitchLogo} alt="" width={16} height={17} unoptimized />
-          </Button>
-          <Button variant="ghost" nativeButton={false} className="p-0 h-auto hover:bg-transparent hover:opacity-80" render={<a href="#" aria-label="Discord" />}>
+          <Button
+            variant="ghost"
+            nativeButton={false}
+            className="p-0 h-auto hover:bg-transparent hover:opacity-80"
+            render={<a href={DISCORD_INVITE_URL} target="_blank" rel="noreferrer" aria-label="Discord" />}
+          >
             <Image src={imgDiscordLogo} alt="" width={19} height={15} unoptimized />
           </Button>
 
@@ -411,13 +409,14 @@ export function Navbar() {
 
               {/* Social Icons */}
               <div className="flex items-center gap-6 px-6 mt-6">
-                <a href="#" onClick={closeMobileMenu} aria-label="Facebook" className="hover:opacity-80 transition-opacity">
-                  <Image src={imgFacebookLogo} alt="" width={8} height={16} unoptimized />
-                </a>
-                <a href="#" onClick={closeMobileMenu} aria-label="Twitch" className="hover:opacity-80 transition-opacity">
-                  <Image src={imgTwitchLogo} alt="" width={16} height={17} unoptimized />
-                </a>
-                <a href="#" onClick={closeMobileMenu} aria-label="Discord" className="hover:opacity-80 transition-opacity">
+                <a
+                  href={DISCORD_INVITE_URL}
+                  target="_blank"
+                  rel="noreferrer"
+                  onClick={closeMobileMenu}
+                  aria-label="Discord"
+                  className="hover:opacity-80 transition-opacity"
+                >
                   <Image src={imgDiscordLogo} alt="" width={19} height={15} unoptimized />
                 </a>
               </div>

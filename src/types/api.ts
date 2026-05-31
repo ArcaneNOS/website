@@ -163,6 +163,11 @@ export interface ShopPackagesResponse {
   packages: CoinPackage[];
 }
 
+export interface CheckoutItem {
+  packageId: number;
+  quantity: number;
+}
+
 export interface CheckoutResponse {
   success: boolean;
   sessionId?: string;

@@ -16,8 +16,6 @@ export const imgButton = "/assets/button.webp";
 export const imgNewsButton = "/assets/news-button.webp";
 
 // Navbar icons (SVGs)
-export const imgFacebookLogo = "/assets/facebook-logo.svg";
-export const imgTwitchLogo = "/assets/twitch-logo.svg";
 export const imgDiscordLogo = "/assets/discord-logo.svg";
 export const imgWhiteLine = "/assets/white-line.svg";
 export const imgWebIcon = "/assets/web-icon.svg";

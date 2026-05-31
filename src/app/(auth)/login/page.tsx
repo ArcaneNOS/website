@@ -16,6 +16,7 @@ import { Field, FieldError } from "@/components/ui/field";
 import { useAuth } from "@/components/providers/auth-provider";
 import { inputClassName } from "@/lib/utils";
 import { buildRegisterHref, resolvePostLoginPath } from "@/lib/auth-redirect";
+import { DISCORD_INVITE_URL } from "@/lib/social-links";
 
 const TURNSTILE_SITE_KEY = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY || "1x00000000000000000000AA";
 
@@ -189,10 +190,7 @@ export default function LoginPage() {
 
         {/* Social section */}
         <div className="flex items-center gap-4">
-          <SocialIcon href="#" label="Facebook">
-            <svg width="10" height="18" viewBox="0 0 10 18" fill="none"><path d="M6.39 17.988V9.798h2.74l.41-3.18H6.39V4.577c0-.921.256-1.549 1.577-1.549h1.684V.127A22.547 22.547 0 0 0 7.194 0C4.738 0 3.078 1.474 3.078 4.18v2.438H.33v3.18h2.748v8.19h3.312Z" fill="#37467f"/></svg>
-          </SocialIcon>
-          <SocialIcon href="#" label="Discord">
+          <SocialIcon href={DISCORD_INVITE_URL} label="Discord">
             <svg width="22" height="16" viewBox="0 0 22 16" fill="none"><path d="M18.59 1.337A18.09 18.09 0 0 0 14.135 0a12.7 12.7 0 0 0-.576 1.178 16.83 16.83 0 0 0-5.02 0A12.6 12.6 0 0 0 7.964 0 18.05 18.05 0 0 0 3.507 1.34C.505 5.89-.31 10.327.098 14.704A18.22 18.22 0 0 0 5.651 16a13.73 13.73 0 0 0 1.206-1.96 11.83 11.83 0 0 1-1.9-.912c.159-.116.315-.237.466-.361a12.97 12.97 0 0 0 11.154 0c.152.128.308.249.466.361a11.87 11.87 0 0 1-1.904.914A13.64 13.64 0 0 0 16.345 16a18.19 18.19 0 0 0 5.557-1.296c.483-5.028-.815-9.424-3.413-13.367ZM7.352 12.039c-1.155 0-2.105-1.06-2.105-2.36 0-1.3.924-2.365 2.105-2.365 1.18 0 2.124 1.065 2.105 2.365-.02 1.3-.93 2.36-2.105 2.36Zm7.392 0c-1.155 0-2.1-1.06-2.1-2.36 0-1.3.924-2.365 2.1-2.365 1.176 0 2.12 1.065 2.1 2.365-.019 1.3-.928 2.36-2.1 2.36Z" fill="#37467f"/></svg>
           </SocialIcon>
         </div>

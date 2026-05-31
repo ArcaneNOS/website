@@ -9,6 +9,7 @@ import {
   imgRectangle2,
   imgRectangle3,
 } from "@/lib/assets";
+import { DISCORD_INVITE_URL } from "@/lib/social-links";
 
 function getPartners(t: (key: string) => string) {
   return [
@@ -18,6 +19,7 @@ function getPartners(t: (key: string) => string) {
       icon: imgDiscordIcon,
       iconW: 36,
       iconH: 36,
+      href: DISCORD_INVITE_URL,
     },
     {
       name: "ELITEPVPERS",
@@ -25,6 +27,7 @@ function getPartners(t: (key: string) => string) {
       icon: imgIcon2,
       iconW: 41,
       iconH: 36,
+      href: "#",
     },
     {
       name: "ELITEPVPERS",
@@ -32,6 +35,7 @@ function getPartners(t: (key: string) => string) {
       icon: imgRectangle1,
       iconW: 34,
       iconH: 34,
+      href: "#",
     },
     {
       name: "CHEAT-GAM3",
@@ -39,6 +43,7 @@ function getPartners(t: (key: string) => string) {
       icon: imgRectangle2,
       iconW: 35,
       iconH: 27,
+      href: "#",
     },
     {
       name: "RAGE ZONE",
@@ -46,6 +51,7 @@ function getPartners(t: (key: string) => string) {
       icon: imgRectangle3,
       iconW: 37,
       iconH: 38,
+      href: "#",
     },
   ];
 }
@@ -71,7 +77,9 @@ export async function Footer() {
           {partners.map((partner) => (
             <a
               key={`${partner.name}-${partner.icon}`}
-              href="#"
+              href={partner.href}
+              target={partner.href.startsWith("http") ? "_blank" : undefined}
+              rel={partner.href.startsWith("http") ? "noreferrer" : undefined}
               className="flex items-center gap-3 lg:gap-4 w-full lg:w-[205px] h-auto lg:h-[95px] py-3 lg:py-0 cursor-pointer hover:opacity-80 transition-opacity"
             >
               <Image

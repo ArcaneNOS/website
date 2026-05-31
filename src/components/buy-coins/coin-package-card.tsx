@@ -16,6 +16,9 @@ interface CoinPackageCardProps {
   pkg: CoinPackage;
   selected: boolean;
   onSelect: (id: number) => void;
+  quantity?: number;
+  onIncrement?: (id: number) => void;
+  onDecrement?: (id: number) => void;
   badge?: "popular" | "bestPrice" | null;
   artworkIndex?: number;
 }
@@ -101,6 +104,9 @@ export function CoinPackageCard({
   pkg,
   selected,
   onSelect,
+  quantity = 0,
+  onIncrement,
+  onDecrement,
   badge,
   artworkIndex = 0,
 }: CoinPackageCardProps) {
@@ -113,11 +119,18 @@ export function CoinPackageCard({
   const priceLabel = formatEuroPrice(pkg.priceCents);
 
   return (
-    <button
-      type="button"
+    <div
+      role="button"
+      tabIndex={0}
       onClick={() => onSelect(pkg.id)}
+      onKeyDown={(event) => {
+        if (event.key === "Enter" || event.key === " ") {
+          event.preventDefault();
+          onSelect(pkg.id);
+        }
+      }}
       className={cn(
-        "group relative h-[323px] w-[248px] shrink-0 cursor-pointer overflow-hidden p-[5px] text-left transition-[filter,opacity,transform]",
+        "group relative h-[323px] w-[248px] shrink-0 cursor-pointer overflow-hidden p-[5px] text-left outline-none transition-[filter,opacity,transform] focus-visible:drop-shadow-[0_0_14px_rgba(107,188,243,0.36)]",
         selected
           ? "brightness-110 drop-shadow-[0_0_14px_rgba(107,188,243,0.28)]"
           : "hover:brightness-110",
@@ -164,6 +177,7 @@ export function CoinPackageCard({
           <div
             className={cn(
               "absolute bottom-[10px] right-[10px] z-20 rounded-[7px] px-[11px] py-[3px] text-[10px] font-bold leading-none shadow-[0_5px_10px_rgba(0,0,0,0.25)]",
+              selected && "bottom-[52px]",
               badgeStyles[badge],
             )}
           >
@@ -218,7 +232,34 @@ export function CoinPackageCard({
             </span>
           </div>
         </div>
+
+        {selected && (
+          <div
+            className="absolute bottom-[15px] right-[12px] z-30 flex h-[30px] items-center rounded-full border border-[#6bbcf3] bg-[#06183a]/90 text-white shadow-[0_8px_16px_rgba(0,0,0,0.25)]"
+            onClick={(event) => event.stopPropagation()}
+          >
+            <button
+              type="button"
+              aria-label={t("decreaseQuantity")}
+              onClick={() => onDecrement?.(pkg.id)}
+              className="flex h-[28px] w-[30px] items-center justify-center rounded-l-full text-[18px] font-bold leading-none text-[#9cc7ff] transition-colors hover:bg-[#12336b]"
+            >
+              -
+            </button>
+            <span className="min-w-[34px] text-center text-[13px] font-bold leading-none text-white">
+              x{quantity}
+            </span>
+            <button
+              type="button"
+              aria-label={t("increaseQuantity")}
+              onClick={() => onIncrement?.(pkg.id)}
+              className="flex h-[28px] w-[30px] items-center justify-center rounded-r-full text-[18px] font-bold leading-none text-[#9cc7ff] transition-colors hover:bg-[#12336b]"
+            >
+              +
+            </button>
+          </div>
+        )}
       </div>
-    </button>
+    </div>
   );
 }
