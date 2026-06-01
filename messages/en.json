@@ -131,11 +131,11 @@
   },
   "dailyRewards": {
     "title": "Daily Rewards",
-    "subtitle": "Log in each day to claim your next reward and work toward the jackpot chest on day 30.",
+    "subtitle": "Claim every day to keep your streak going and unlock epic rewards!",
     "welcomeBack": "Welcome back, {name}",
     "currentDayLabel": "Ready to claim",
     "day": "Day {day}",
-    "streakLabel": "Current streak",
+    "streakLabel": "Current Streak",
     "streakValue": "{count} days",
     "claimedLabel": "Claimed",
     "claimedValue": "{count}/30 rewards",
@@ -178,7 +178,12 @@
     "rewardRuneFragments": "Rune Fragment Cache",
     "rewardJackpotBundle": "Celestial Jackpot Chest",
     "claimButton": "Claim",
-    "previewMode": "Preview mode"
+    "previewMode": "Preview mode",
+    "daysLabel": "Days",
+    "continueStreak": "Claim tomorrow to continue your streak!",
+    "trackHeading": "30 Day Rewards",
+    "resetTitle": "Rewards reset every day at 00:00 UTC.",
+    "resetBody": "Make sure to claim your reward before the timer resets!"
   },
   "footer": {
     "rights": "- All rights reserved.",
@@ -223,5 +228,91 @@
     "cartValidate": "VALIDATE PURCHASE",
     "cartValidating": "VALIDATING...",
     "cartButtonLabel": "Cart ({count})"
+  },
+  "wiki": {
+    "searchPlaceholder": "Search the wiki...",
+    "searchShortcut": "Ctrl K",
+    "sections": {
+      "gettingStarted": "GETTING STARTED",
+      "features": "FEATURES",
+      "developers": "DEVELOPERS"
+    },
+    "sidebar": {
+      "introduction": "Introduction",
+      "installation": "Installation",
+      "basicUsage": "Basic Usage",
+      "configuration": "Configuration",
+      "faq": "FAQ",
+      "overview": "Overview",
+      "modules": "Modules",
+      "commands": "Commands",
+      "permissions": "Permissions",
+      "webDashboard": "Web Dashboard",
+      "apiReference": "API Reference",
+      "events": "Events",
+      "hooks": "Hooks",
+      "scripting": "Scripting",
+      "database": "Database"
+    },
+    "changelog": {
+      "title": "Changelog",
+      "subtitle": "See what's new"
+    },
+    "breadcrumbLabel": "Breadcrumb",
+    "breadcrumbs": {
+      "gettingStarted": "Getting Started",
+      "introduction": "Introduction"
+    },
+    "title": "Introduction",
+    "intro": "Welcome to the",
+    "introStrong": "Arcane Wiki",
+    "introSuffix": "Here you'll find everything you need to know about Arcane.",
+    "callout": "Arcane is a powerful, modular server experience designed to enhance your adventure with advanced features, customization, and performance.",
+    "whatIsTitle": "What is Arcane?",
+    "whatIsBody": "Arcane is an all-in-one game server focused on simplicity, performance, and flexibility. Whether you're looking to manage your community, explore custom systems, or track every account feature, Arcane has you covered.",
+    "keyFeaturesTitle": "Key Features",
+    "features": {
+      "customizable": {
+        "title": "Highly Customizable",
+        "body": "Configure every part of Arcane to match the way you play."
+      },
+      "modular": {
+        "title": "Modular Design",
+        "body": "Learn each system by section and jump only to what you need."
+      },
+      "dashboard": {
+        "title": "Web Dashboard",
+        "body": "Manage your account, rewards, and settings from one place."
+      },
+      "developer": {
+        "title": "Developer Friendly",
+        "body": "Built with references for scripting, APIs, and integrations."
+      }
+    },
+    "gettingStartedTitle": "Getting Started",
+    "gettingStartedBody": "New to Arcane? Follow these steps to get started.",
+    "steps": {
+      "install": {
+        "title": "Install Arcane",
+        "body": "Learn how to install Arcane on your computer."
+      },
+      "configure": {
+        "title": "Configure Settings",
+        "body": "Set up the basic configuration."
+      },
+      "explore": {
+        "title": "Explore Features",
+        "body": "Discover what Arcane can do for you."
+      }
+    },
+    "previous": "Previous",
+    "next": "Next",
+    "tocTitle": "ON THIS PAGE",
+    "toc": {
+      "whatIsArcane": "What is Arcane?",
+      "keyFeatures": "Key Features",
+      "whatCanArcaneDo": "What can Arcane do?",
+      "communitySupport": "Community & Support"
+    }
   }
 }

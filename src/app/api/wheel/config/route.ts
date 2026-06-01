@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { authenticatedProxy } from "@/lib/api-proxy";
-import { normalizePrizes, normalizeWheelSlices } from "@/lib/wheel-utils";
+import { normalizePrizes } from "@/lib/wheel-utils";
 
 export async function GET() {
   try {
@@ -19,9 +19,8 @@ export async function GET() {
       // eslint-disable-next-line @typescript-eslint/no-explicit-any
       data.prizes = normalizePrizes(data.prizes as any[]);
     }
-    if (data.slices) {
-      // eslint-disable-next-line @typescript-eslint/no-explicit-any
-      data.slices = normalizeWheelSlices(data.slices as any[]);
+    if ("slices" in data) {
+      delete data.slices;
     }
     return NextResponse.json(data);
   } catch {

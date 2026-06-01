@@ -130,12 +130,12 @@
     "checkoutError": "Error al iniciar el pago. Por favor inténtalo de nuevo."
   },
   "dailyRewards": {
-    "title": "Daily Rewards",
-    "subtitle": "Log in each day to claim your next reward and work toward the jackpot chest on day 30.",
+    "title": "Recompensas diarias",
+    "subtitle": "Reclama una recompensa cada d?a para mantener tu racha y desbloquear recompensas ?picas.",
     "welcomeBack": "Welcome back, {name}",
     "currentDayLabel": "Ready to claim",
-    "day": "Day {day}",
-    "streakLabel": "Current streak",
+    "day": "D?a {day}",
+    "streakLabel": "Racha actual",
     "streakValue": "{count} days",
     "claimedLabel": "Claimed",
     "claimedValue": "{count}/30 rewards",
@@ -178,7 +178,12 @@
     "rewardRuneFragments": "Rune Fragment Cache",
     "rewardJackpotBundle": "Celestial Jackpot Chest",
     "claimButton": "Claim",
-    "previewMode": "Preview mode"
+    "previewMode": "Preview mode",
+    "daysLabel": "D?as",
+    "continueStreak": "?Reclama ma?ana para continuar tu racha!",
+    "trackHeading": "Recompensas de 30 d?as",
+    "resetTitle": "Las recompensas se reinician todos los d?as a las 00:00 UTC.",
+    "resetBody": "Aseg?rate de reclamar tu recompensa antes del reinicio."
   },
   "footer": {
     "rights": "- Todos los derechos reservados.",
@@ -223,5 +228,91 @@
     "cartValidate": "VALIDAR COMPRA",
     "cartValidating": "VALIDANDO...",
     "cartButtonLabel": "Carrito ({count})"
+  },
+  "wiki": {
+    "searchPlaceholder": "Buscar en la wiki...",
+    "searchShortcut": "Ctrl K",
+    "sections": {
+      "gettingStarted": "PRIMEROS PASOS",
+      "features": "FUNCIONES",
+      "developers": "DESARROLLADORES"
+    },
+    "sidebar": {
+      "introduction": "Introducci?n",
+      "installation": "Instalaci?n",
+      "basicUsage": "Uso b?sico",
+      "configuration": "Configuraci?n",
+      "faq": "FAQ",
+      "overview": "Resumen",
+      "modules": "M?dulos",
+      "commands": "Comandos",
+      "permissions": "Permisos",
+      "webDashboard": "Panel web",
+      "apiReference": "Referencia API",
+      "events": "Eventos",
+      "hooks": "Hooks",
+      "scripting": "Scripting",
+      "database": "Base de datos"
+    },
+    "changelog": {
+      "title": "Registro de cambios",
+      "subtitle": "Ver novedades"
+    },
+    "breadcrumbLabel": "Ruta de navegaci?n",
+    "breadcrumbs": {
+      "gettingStarted": "Primeros pasos",
+      "introduction": "Introducci?n"
+    },
+    "title": "Introducci?n",
+    "intro": "Bienvenido a la",
+    "introStrong": "Wiki de Arcane",
+    "introSuffix": "Aqu? encontrar?s todo lo que necesitas saber sobre Arcane.",
+    "callout": "Arcane es una experiencia de servidor potente y modular dise?ada para mejorar tu aventura con funciones avanzadas, personalizaci?n y rendimiento.",
+    "whatIsTitle": "?Qu? es Arcane?",
+    "whatIsBody": "Arcane es un servidor de juego todo en uno centrado en la simplicidad, el rendimiento y la flexibilidad. Ya quieras gestionar tu comunidad, explorar sistemas personalizados o seguir cada funci?n de la cuenta, Arcane te cubre.",
+    "keyFeaturesTitle": "Funciones clave",
+    "features": {
+      "customizable": {
+        "title": "Altamente personalizable",
+        "body": "Configura cada parte de Arcane para adaptarla a tu forma de jugar."
+      },
+      "modular": {
+        "title": "Dise?o modular",
+        "body": "Aprende cada sistema por secciones y salta solo a lo que necesitas."
+      },
+      "dashboard": {
+        "title": "Panel web",
+        "body": "Gestiona tu cuenta, recompensas y ajustes desde un solo lugar."
+      },
+      "developer": {
+        "title": "Amigable para desarrolladores",
+        "body": "Creado con referencias para scripts, API e integraciones."
+      }
+    },
+    "gettingStartedTitle": "Primeros pasos",
+    "gettingStartedBody": "?Nuevo en Arcane? Sigue estos pasos para empezar.",
+    "steps": {
+      "install": {
+        "title": "Instalar Arcane",
+        "body": "Aprende c?mo instalar Arcane en tu ordenador."
+      },
+      "configure": {
+        "title": "Configurar ajustes",
+        "body": "Configura los ajustes b?sicos."
+      },
+      "explore": {
+        "title": "Explorar funciones",
+        "body": "Descubre qu? puede hacer Arcane por ti."
+      }
+    },
+    "previous": "Anterior",
+    "next": "Siguiente",
+    "tocTitle": "EN ESTA P?GINA",
+    "toc": {
+      "whatIsArcane": "?Qu? es Arcane?",
+      "keyFeatures": "Funciones clave",
+      "whatCanArcaneDo": "?Qu? puede hacer Arcane?",
+      "communitySupport": "Comunidad y soporte"
+    }
   }
 }

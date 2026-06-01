@@ -1,0 +1,19 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
+
+test("ArcaneButton uses a pointer cursor while preserving disabled cursor state", async () => {
+  const source = await readFile(new URL("../src/components/ui/arcane-button.tsx", import.meta.url), "utf8");
+
+  assert.match(source, /cursor-pointer/);
+  assert.match(source, /disabled:cursor-default/);
+});
+
+test("account dropdown has a visible fallback panel before the background image loads", async () => {
+  const source = await readFile(new URL("../src/components/layout/navbar.tsx", import.meta.url), "utf8");
+
+  assert.match(source, /AccountDropdownContent/);
+  assert.match(source, /bg-\[linear-gradient\(180deg,rgba\(9,24,58,0\.98\)_0%,rgba\(5,15,37,0\.98\)_100%\)\]/);
+  assert.match(source, /border-\[rgba\(107,188,243,0\.28\)\]/);
+  assert.match(source, /shadow-\[0_18px_45px_rgba\(0,0,0,0\.28\)\]/);
+});

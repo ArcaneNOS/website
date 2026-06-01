@@ -130,12 +130,12 @@
     "checkoutError": "Nepodařilo se zahájit platbu. Zkuste to znovu."
   },
   "dailyRewards": {
-    "title": "Daily Rewards",
-    "subtitle": "Log in each day to claim your next reward and work toward the jackpot chest on day 30.",
+    "title": "Denn? odm?ny",
+    "subtitle": "Vyzvedni si odm?nu ka?d? den, udr? s?rii a odemkni epick? odm?ny!",
     "welcomeBack": "Welcome back, {name}",
     "currentDayLabel": "Ready to claim",
-    "day": "Day {day}",
-    "streakLabel": "Current streak",
+    "day": "Den {day}",
+    "streakLabel": "Aktu?ln? s?rie",
     "streakValue": "{count} days",
     "claimedLabel": "Claimed",
     "claimedValue": "{count}/30 rewards",
@@ -178,7 +178,12 @@
     "rewardRuneFragments": "Rune Fragment Cache",
     "rewardJackpotBundle": "Celestial Jackpot Chest",
     "claimButton": "Claim",
-    "previewMode": "Preview mode"
+    "previewMode": "Preview mode",
+    "daysLabel": "Dny",
+    "continueStreak": "Vyzvedni si odm?nu z?tra a pokra?uj v s?rii!",
+    "trackHeading": "Odm?ny na 30 dn?",
+    "resetTitle": "Odm?ny se resetuj? ka?d? den v 00:00 UTC.",
+    "resetBody": "Nezapome? si odm?nu vyzvednout p?ed resetem!"
   },
   "footer": {
     "rights": "- Všechna práva vyhrazena.",
@@ -223,5 +228,91 @@
     "cartValidate": "POTVRDIT N?KUP",
     "cartValidating": "POTVRZUJE SE...",
     "cartButtonLabel": "Ko??k ({count})"
+  },
+  "wiki": {
+    "searchPlaceholder": "Hledat ve wiki...",
+    "searchShortcut": "Ctrl K",
+    "sections": {
+      "gettingStarted": "ZA??N?ME",
+      "features": "FUNKCE",
+      "developers": "V?VOJ??I"
+    },
+    "sidebar": {
+      "introduction": "?vod",
+      "installation": "Instalace",
+      "basicUsage": "Z?kladn? pou?it?",
+      "configuration": "Konfigurace",
+      "faq": "FAQ",
+      "overview": "P?ehled",
+      "modules": "Moduly",
+      "commands": "P??kazy",
+      "permissions": "Opr?vn?n?",
+      "webDashboard": "Webov? panel",
+      "apiReference": "Reference API",
+      "events": "Ud?losti",
+      "hooks": "Hooky",
+      "scripting": "Skriptov?n?",
+      "database": "Datab?ze"
+    },
+    "changelog": {
+      "title": "Seznam zm?n",
+      "subtitle": "Pod?vat se, co je nov?"
+    },
+    "breadcrumbLabel": "Drobe?kov? navigace",
+    "breadcrumbs": {
+      "gettingStarted": "Za??n?me",
+      "introduction": "?vod"
+    },
+    "title": "?vod",
+    "intro": "V?tejte ve",
+    "introStrong": "Wiki Arcane",
+    "introSuffix": "Zde najdete v?e, co pot?ebujete v?d?t o Arcane.",
+    "callout": "Arcane je v?konn? modul?rn? serverov? z??itek navr?en? tak, aby vylep?il va?e dobrodru?stv? pokro?il?mi funkcemi, p?izp?soben?m a v?konem.",
+    "whatIsTitle": "Co je Arcane?",
+    "whatIsBody": "Arcane je hern? server v?e v jednom zam??en? na jednoduchost, v?kon a flexibilitu. A? u? chcete spravovat komunitu, prozkoum?vat vlastn? syst?my nebo sledovat ka?dou funkci ??tu, Arcane v?m pom??e.",
+    "keyFeaturesTitle": "Kl??ov? funkce",
+    "features": {
+      "customizable": {
+        "title": "Vysoce p?izp?sobiteln?",
+        "body": "Nastavte si ka?dou ??st Arcane podle sv?ho stylu hran?."
+      },
+      "modular": {
+        "title": "Modul?rn? design",
+        "body": "Pozn?vejte ka?d? syst?m po sekc?ch a p?ejd?te jen k tomu, co pot?ebujete."
+      },
+      "dashboard": {
+        "title": "Webov? panel",
+        "body": "Spravujte ??et, odm?ny a nastaven? z jednoho m?sta."
+      },
+      "developer": {
+        "title": "P??telsk? pro v?voj??e",
+        "body": "Vytvo?eno s odkazy pro skripty, API a integrace."
+      }
+    },
+    "gettingStartedTitle": "Za??n?me",
+    "gettingStartedBody": "Jste v Arcane nov?? Za?n?te podle t?chto krok?.",
+    "steps": {
+      "install": {
+        "title": "Nainstalovat Arcane",
+        "body": "Zjist?te, jak nainstalovat Arcane do po??ta?e."
+      },
+      "configure": {
+        "title": "Nastavit konfiguraci",
+        "body": "Nastavte z?kladn? konfiguraci."
+      },
+      "explore": {
+        "title": "Prozkoumat funkce",
+        "body": "Objevte, co pro v?s Arcane m??e ud?lat."
+      }
+    },
+    "previous": "P?edchoz?",
+    "next": "Dal??",
+    "tocTitle": "NA T?TO STR?NCE",
+    "toc": {
+      "whatIsArcane": "Co je Arcane?",
+      "keyFeatures": "Kl??ov? funkce",
+      "whatCanArcaneDo": "Co Arcane um??",
+      "communitySupport": "Komunita a podpora"
+    }
   }
 }

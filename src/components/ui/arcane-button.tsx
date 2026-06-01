@@ -6,7 +6,7 @@ import { cn } from "@/lib/utils"
 import { imgButton, imgNewsButton } from "@/lib/assets"
 
 const arcaneButtonVariants = cva(
-  "group/arcane-button relative inline-flex items-center justify-center overflow-hidden rounded-none border-none bg-transparent p-0 text-center whitespace-nowrap outline-none transition-opacity duration-200 ease-out disabled:cursor-default disabled:opacity-70",
+  "group/arcane-button relative inline-flex cursor-pointer items-center justify-center overflow-hidden rounded-none border-none bg-transparent p-0 text-center whitespace-nowrap outline-none transition-opacity duration-200 ease-out disabled:cursor-default disabled:opacity-70",
   {
     variants: {
       variant: {

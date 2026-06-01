@@ -22,6 +22,20 @@ const WHEEL_CENTER = WHEEL_VIEWBOX_SIZE / 2;
 const WHEEL_RADIUS = WHEEL_CENTER;
 const WHEEL_LINE_INNER_RADIUS = 62;
 const WHEEL_LINE_OUTER_RADIUS = WHEEL_RADIUS - 1;
+const JACKPOT_POINTER_LEFT_PERCENT = 40.26;
+const JACKPOT_POINTER_TOP_PERCENT = -1.41;
+const JACKPOT_POINTER_WIDTH_PERCENT = 19.91;
+const JACKPOT_POINTER_HEIGHT_PERCENT = 29.93;
+const JACKPOT_ICON_TOP_PERCENT = 43;
+const JACKPOT_ICON_SIZE_PERCENT = 34;
+const JACKPOT_ICON_CENTER_X_PERCENT = JACKPOT_POINTER_LEFT_PERCENT + JACKPOT_POINTER_WIDTH_PERCENT / 2;
+const JACKPOT_ICON_CENTER_Y_PERCENT =
+  JACKPOT_POINTER_TOP_PERCENT + (JACKPOT_POINTER_HEIGHT_PERCENT * JACKPOT_ICON_TOP_PERCENT) / 100;
+const REWARD_ICON_RADIUS_PERCENT = Math.hypot(
+  JACKPOT_ICON_CENTER_X_PERCENT - 50,
+  JACKPOT_ICON_CENTER_Y_PERCENT - 50,
+);
+const REWARD_ICON_SIZE_PERCENT = (JACKPOT_POINTER_WIDTH_PERCENT * JACKPOT_ICON_SIZE_PERCENT) / 100;
 
 function pointOnCircle(angle: number, radius: number) {
   const radians = ((angle - 90) * Math.PI) / 180;
@@ -29,6 +43,16 @@ function pointOnCircle(angle: number, radius: number) {
   return {
     x: WHEEL_CENTER + radius * Math.cos(radians),
     y: WHEEL_CENTER + radius * Math.sin(radians),
+  };
+}
+
+function getRewardIconPosition(index: number) {
+  const angle = index * WHEEL_SEGMENT_ANGLE;
+  const radians = ((angle - 90) * Math.PI) / 180;
+
+  return {
+    x: 50 + REWARD_ICON_RADIUS_PERCENT * Math.cos(radians),
+    y: 50 + REWARD_ICON_RADIUS_PERCENT * Math.sin(radians),
   };
 }
 
@@ -162,7 +186,7 @@ export function FortuneWheel({
               const icon = getPrizeIcon(slice.prize);
               if (!icon) return null;
 
-              const angle = slice.index * WHEEL_SEGMENT_ANGLE;
+              const position = getRewardIconPosition(slice.index);
 
               return (
                 <Image
@@ -172,9 +196,13 @@ export function FortuneWheel({
                   width={42}
                   height={42}
                   unoptimized
-                  className="absolute left-1/2 top-1/2 size-[clamp(24px,3vw,42px)] object-contain drop-shadow-[0_2px_4px_rgba(0,0,0,0.45)]"
+                  className="absolute object-contain drop-shadow-[0_2px_4px_rgba(0,0,0,0.45)]"
                   style={{
-                    transform: `translate(-50%, -50%) rotate(${angle}deg) translateY(clamp(-136px,-8.1vw,-88px)) rotate(${-angle}deg)`,
+                    left: `${position.x}%`,
+                    top: `${position.y}%`,
+                    width: `${REWARD_ICON_SIZE_PERCENT}%`,
+                    height: `${REWARD_ICON_SIZE_PERCENT}%`,
+                    transform: "translate(-50%, -50%)",
                   }}
                 />
               );
@@ -192,7 +220,15 @@ export function FortuneWheel({
         className="pointer-events-none z-10 scale-[1.025] object-contain"
       />
 
-      <div className="pointer-events-none absolute left-[40.26%] top-[-1.41%] z-30 h-[29.93%] w-[19.91%]">
+      <div
+        className="pointer-events-none absolute z-30"
+        style={{
+          left: `${JACKPOT_POINTER_LEFT_PERCENT}%`,
+          top: `${JACKPOT_POINTER_TOP_PERCENT}%`,
+          width: `${JACKPOT_POINTER_WIDTH_PERCENT}%`,
+          height: `${JACKPOT_POINTER_HEIGHT_PERCENT}%`,
+        }}
+      >
         <Image src={imgWheelPointer} alt="" fill unoptimized priority className="object-fill" />
         {jackpotSlice && jackpotIcon && (
           <Image
@@ -201,7 +237,12 @@ export function FortuneWheel({
             width={42}
             height={42}
             unoptimized
-            className="absolute left-1/2 top-[43%] size-[34%] -translate-x-1/2 -translate-y-1/2 object-contain drop-shadow-[0_2px_4px_rgba(0,0,0,0.45)]"
+            className="absolute left-1/2 -translate-x-1/2 -translate-y-1/2 object-contain drop-shadow-[0_2px_4px_rgba(0,0,0,0.45)]"
+            style={{
+              top: `${JACKPOT_ICON_TOP_PERCENT}%`,
+              width: `${JACKPOT_ICON_SIZE_PERCENT}%`,
+              height: `${JACKPOT_ICON_SIZE_PERCENT}%`,
+            }}
           />
         )}
       </div>

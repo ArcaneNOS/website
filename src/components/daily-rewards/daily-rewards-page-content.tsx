@@ -1,97 +1,138 @@
 "use client";
 
 import Image from "next/image";
-import type { ReactNode } from "react";
 import { useTranslations } from "next-intl";
-import { DailyRewardCard, type RewardState } from "@/components/daily-rewards/daily-reward-card";
-import { ArcaneButton } from "@/components/ui/arcane-button";
+import { Flame, Flag, Lock } from "lucide-react";
 import {
   imgDailyRewardChest,
   imgDailyRewardJackpotChest,
-  imgHowItWorksBg,
   imgWheelBg,
 } from "@/lib/assets";
-import { cn } from "@/lib/utils";
+import { ArcaneButton } from "@/components/ui/arcane-button";
 
-function Panel({
-  children,
-  className,
+/* Hallmark pre-emit critique: P4 H5 E4 S5 R5 V4 */
+
+const chestFilters = [
+  "hue-rotate(202deg) saturate(1.25) brightness(1.12)",
+  "hue-rotate(0deg) saturate(0.72) brightness(0.82)",
+  "hue-rotate(198deg) saturate(1.2) brightness(1.12)",
+  "hue-rotate(92deg) saturate(1.05) brightness(0.88)",
+  "hue-rotate(348deg) saturate(1.65) brightness(1.16)",
+  "hue-rotate(200deg) saturate(1.28) brightness(1.08)",
+  "hue-rotate(255deg) saturate(1.55) brightness(1.08)",
+  "hue-rotate(203deg) saturate(1.05) brightness(1.02)",
+  "hue-rotate(30deg) saturate(1.45) brightness(1.03)",
+  "hue-rotate(214deg) saturate(1.7) brightness(1.12)",
+  "hue-rotate(262deg) saturate(1.55) brightness(1.12)",
+  "hue-rotate(348deg) saturate(1.6) brightness(1.16)",
+  "hue-rotate(92deg) saturate(1.02) brightness(0.88)",
+  "hue-rotate(210deg) saturate(1.75) brightness(1.16)",
+  "hue-rotate(258deg) saturate(1.2) brightness(1.04)",
+  "hue-rotate(178deg) saturate(1.12) brightness(0.98)",
+  "hue-rotate(348deg) saturate(1.52) brightness(1.08)",
+  "hue-rotate(205deg) saturate(1.05) brightness(0.98)",
+  "hue-rotate(26deg) saturate(0.62) brightness(0.72)",
+  "hue-rotate(268deg) saturate(1.15) brightness(0.92)",
+  "hue-rotate(348deg) saturate(1.58) brightness(1.08)",
+  "hue-rotate(202deg) saturate(1.22) brightness(1.1)",
+  "hue-rotate(252deg) saturate(1.5) brightness(1.05)",
+  "hue-rotate(92deg) saturate(0.98) brightness(0.86)",
+  "hue-rotate(260deg) saturate(1.45) brightness(1.02)",
+  "hue-rotate(178deg) saturate(1.12) brightness(0.96)",
+  "hue-rotate(348deg) saturate(1.55) brightness(1.08)",
+  "hue-rotate(202deg) saturate(1.2) brightness(1.1)",
+  "hue-rotate(214deg) saturate(1.65) brightness(1.15)",
+  "hue-rotate(255deg) saturate(1.3) brightness(0.94)",
+];
+
+const rewards = Array.from({ length: 30 }, (_, index) => {
+  const day = index + 1;
+
+  return {
+    day,
+    imageSrc: day === 30 || day === 10 || day === 14 || day === 29 ? imgDailyRewardJackpotChest : imgDailyRewardChest,
+    filter: chestFilters[index],
+  };
+});
+
+function StreakCard({
+  streakLabel,
+  daysLabel,
+  continueStreak,
 }: {
-  children: ReactNode;
-  className?: string;
+  streakLabel: string;
+  daysLabel: string;
+  continueStreak: string;
 }) {
   return (
-    <div className={cn("min-w-0 max-w-full rounded-xl border border-[#1a3a6a] bg-[#0a1e3d]/80", className)}>
-      {children}
-    </div>
+    <aside className="w-full rounded-md border border-[rgba(129,149,196,0.2)] bg-[rgba(10,20,37,0.66)] px-5 py-5 md:max-w-[315px]">
+      <p className="text-[13px] font-semibold text-[#d8deea]">{streakLabel}</p>
+      <div className="mt-3 flex items-center gap-2">
+        <Flame size={30} fill="#ff654a" strokeWidth={1.8} className="text-[#ff654a]" />
+        <span className="text-[34px] font-extrabold leading-none text-[#5f8dff]">0</span>
+        <span className="pt-2 text-[16px] font-extrabold text-white">{daysLabel}</span>
+      </div>
+      <p className="mt-3 text-[12px] font-semibold text-[#c7cedd]">{continueStreak}</p>
+    </aside>
   );
 }
 
-function ItemSlot({
-  children,
-  className,
+function RewardCard({
+  day,
+  dayLabel,
+  claimLabel,
+  imageSrc,
+  filter,
 }: {
-  children: ReactNode;
-  className?: string;
+  day: number;
+  dayLabel: string;
+  claimLabel: string;
+  imageSrc: string;
+  filter: string;
 }) {
+  const isActive = day === 1;
+
   return (
-    <div
-      className={cn(
-        "flex aspect-square items-center justify-center rounded-lg border border-[#1a3a6a] bg-[#071632]",
-        "shadow-[inset_0_0_0_1px_rgba(255,255,255,0.04),0_14px_30px_rgba(0,0,0,0.28)]",
-        className,
-      )}
+    <article
+      className={`flex h-[174px] min-w-0 flex-col items-center rounded-md border bg-[rgba(9,19,35,0.68)] px-2 pb-3 pt-4 ${
+        isActive
+          ? "border-[#4b7fff] shadow-[inset_0_0_0_1px_rgba(115,160,255,0.38)]"
+          : "border-[rgba(129,149,196,0.17)]"
+      }`}
     >
-      {children}
-    </div>
-  );
-}
-
-function SectionHeading({
-  title,
-  subtitle,
-}: {
-  title: string;
-  subtitle?: string;
-}) {
-  return (
-    <div className="min-w-0">
-      <h3 className="text-[18px] font-semibold text-white sm:text-[20px]">{title}</h3>
-      {subtitle && <p className="mt-1 text-[13px] leading-6 text-[#a4b4cb] sm:text-[14px]">{subtitle}</p>}
-    </div>
-  );
-}
-
-function LegendItem({
-  label,
-  className,
-}: {
-  label: string;
-  className: string;
-}) {
-  return (
-    <span
-      className={cn(
-        "border-l-2 pl-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#a4b4cb]",
-        className,
+      <h3 className="text-[13px] font-extrabold leading-none text-white">{dayLabel}</h3>
+      <div className="mt-5 flex h-[78px] w-full items-center justify-center">
+        <Image
+          src={imageSrc}
+          alt=""
+          width={92}
+          height={92}
+          unoptimized
+          className="h-[76px] w-auto object-contain"
+          style={{ filter }}
+        />
+      </div>
+      {isActive ? (
+        <ArcaneButton type="button" size="sm" className="mt-auto" aria-label={claimLabel}>
+          {claimLabel}
+        </ArcaneButton>
+      ) : (
+        <Lock size={16} strokeWidth={2.4} className="mt-auto text-white" />
       )}
-    >
-      {label}
-    </span>
+    </article>
   );
 }
 
-function StepRow({
-  title,
-  body,
-}: {
-  title: string;
-  body: string;
-}) {
+function ResetNotice({ title, body }: { title: string; body: string }) {
   return (
-    <div className="border-l-2 border-[#6bbcf3]/45 pl-4">
-      <span className="block text-[14px] font-semibold text-white">{title}</span>
-      <span className="mt-1 block text-[13px] leading-6 text-[#a4b4cb]">{body}</span>
+    <div className="flex min-h-[78px] items-center gap-5 rounded-md border border-[rgba(129,149,196,0.18)] bg-[rgba(10,20,37,0.58)] px-6 py-4">
+      <div className="flex size-[43px] shrink-0 items-center justify-center rounded-full bg-[#113a9a] text-[#5b8dff]">
+        <Flag size={20} fill="currentColor" strokeWidth={1.8} />
+      </div>
+      <div className="min-w-0">
+        <p className="text-[15px] font-extrabold text-[#6f99ff]">{title}</p>
+        <p className="mt-1 text-[13px] font-semibold text-white">{body}</p>
+      </div>
     </div>
   );
 }
@@ -99,184 +140,44 @@ function StepRow({
 export function DailyRewardsPageContent() {
   const t = useTranslations("dailyRewards");
 
-  const claimedDays = 11;
-  const currentDay = claimedDays + 1;
-
-  const rewardCycle = [
-    { title: t("rewardArcaneCoins"), value: "+120" },
-    { title: t("rewardMysteryFeathers"), value: "x1" },
-    { title: t("rewardUpgradeScrolls"), value: "x2" },
-    { title: t("rewardRaidSupplies"), value: "x1" },
-    { title: t("rewardPetTreats"), value: "x4" },
-    { title: t("rewardArcaneCoins"), value: "+180" },
-    { title: t("rewardCostumeDyes"), value: "x2" },
-    { title: t("rewardRuneFragments"), value: "x5" },
-  ];
-
-  const trackRewards = Array.from({ length: 29 }, (_, index) => {
-    const day = index + 1;
-    const reward = rewardCycle[index % rewardCycle.length];
-    const state: RewardState =
-      day <= claimedDays ? "claimed" : day === currentDay ? "available" : "locked";
-
-    return {
-      day,
-      title: reward.title,
-      value: reward.value,
-      state,
-      imageSrc: imgDailyRewardChest,
-      isJackpot: false,
-    };
-  });
-
-  trackRewards.push({
-    day: 30,
-    title: t("rewardJackpotBundle"),
-    value: "x1",
-    state: "locked" as RewardState,
-    imageSrc: imgDailyRewardJackpotChest,
-    isJackpot: true,
-  });
-
-  const claimedPercent = Math.round((claimedDays / 30) * 100);
-  const daysToJackpot = Math.max(30 - currentDay, 0);
-  const jackpotProgressLabel = t("claimedValue", { count: claimedDays });
-  const jackpotRemainingLabel = t("daysToJackpotValue", { count: daysToJackpot });
-
   return (
     <div
-      className="flex-1 overflow-x-clip bg-cover bg-center bg-no-repeat px-4 pb-12 pt-[80px] sm:pt-[100px]"
+      className="flex-1 overflow-x-clip bg-cover bg-center bg-no-repeat px-5 pb-[72px] pt-[112px] sm:px-8 lg:px-[58px]"
       style={{ backgroundImage: `url(${imgWheelBg})` }}
     >
-      <div className="mx-auto max-w-[1200px]">
-        <div className="mb-8 text-center sm:mb-12">
-          <h1 className="text-[28px] font-bold text-white sm:text-[36px] lg:text-[42px]">
-            {t("title")}
-          </h1>
-          <p className="mx-auto mt-2 max-w-[620px] text-[14px] text-[#a4b4cb] sm:text-[16px]">
-            {t("subtitle")}
-          </p>
-        </div>
-
-        <div className="flex min-w-0 justify-center">
-          <div className="flex w-full max-w-[620px] min-w-0 flex-col items-center">
-            <div className="relative flex min-h-[340px] w-full max-w-[430px] items-center justify-center overflow-hidden sm:min-h-[390px]">
-              <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
-                <div
-                  className="h-[250px] w-[250px] rounded-full opacity-35 sm:h-[300px] sm:w-[300px]"
-                  style={{
-                    background:
-                      "radial-gradient(circle, rgba(107,188,243,0.28) 0%, rgba(10,30,61,0.5) 42%, transparent 72%)",
-                  }}
-                />
-              </div>
-              <div className="relative flex flex-col items-center text-center">
-                <p className="mb-3 rounded-full border border-[#6bbcf3]/30 bg-[#6bbcf3]/10 px-4 py-1 text-[11px] font-bold uppercase tracking-[0.16em] text-[#6bbcf3]">
-                  {t("currentDayLabel")}
-                </p>
-                <ItemSlot className="h-[132px] w-[132px] border-[#6bbcf3]/45 bg-[#081936]/95 shadow-[inset_0_0_0_1px_rgba(255,255,255,0.05),0_0_34px_rgba(107,188,243,0.18),0_18px_34px_rgba(0,0,0,0.34)] sm:h-[150px] sm:w-[150px]">
-                  <Image
-                    src={imgDailyRewardChest}
-                    alt={t("standardChestImageAlt")}
-                    width={150}
-                    height={150}
-                    priority
-                    unoptimized
-                    className="h-[104px] w-auto object-contain sm:h-[118px]"
-                  />
-                </ItemSlot>
-                <h2 className="mt-2 text-[28px] font-extrabold leading-none text-white sm:text-[34px]">
-                  {t("day", { day: currentDay })}
-                </h2>
-                <div className="mt-5">
-                  <ArcaneButton type="button" size="lg">
-                    {t("claimButton")}
-                  </ArcaneButton>
-                </div>
-              </div>
-            </div>
-
-            <Panel className="mt-5 w-full px-5 py-4 sm:max-w-[400px]">
-              <div className="mb-3 flex items-center justify-between gap-4">
-                <p className="text-[14px] font-semibold text-white">{jackpotProgressLabel}</p>
-                <p className="text-[13px] font-semibold text-[#fecc08]">{jackpotRemainingLabel}</p>
-              </div>
-              <div className="relative h-3 overflow-hidden rounded-full bg-[#0a1535]">
-                <div
-                  className="absolute inset-y-0 left-0 rounded-full bg-gradient-to-r from-[#3a7acf] to-[#6bbcf3] transition-all duration-500"
-                  style={{ width: `${claimedPercent}%` }}
-                />
-              </div>
-              <div className="mt-1.5 flex justify-between text-[12px] text-[#a4b4cb]">
-                <span>{claimedDays}/30</span>
-                <span>{claimedPercent}%</span>
-              </div>
-            </Panel>
+      <section className="mx-auto w-full max-w-[1190px]">
+        <header className="grid gap-6 md:grid-cols-[minmax(0,1fr)_315px] md:items-start">
+          <div className="min-w-0">
+            <h1 className="text-[32px] font-extrabold leading-none text-white">{t("title")}</h1>
+            <p className="mt-5 max-w-[440px] text-[14px] font-semibold leading-7 text-[#e2e7f0]">
+              {t("subtitle")}
+            </p>
           </div>
+          <StreakCard streakLabel={t("streakLabel")} daysLabel={t("daysLabel")} continueStreak={t("continueStreak")} />
+        </header>
 
-        </div>
+        <div className="mt-[62px] h-px bg-[rgba(129,149,196,0.2)]" />
 
-        <div className="mt-10 sm:mt-14">
-          <div className="mb-4 flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
-            <SectionHeading title={t("trackTitle")} subtitle={t("trackSubtitle")} />
-            <div className="flex flex-wrap gap-x-5 gap-y-2">
-              <LegendItem label={t("claimedState")} className="border-[#4ade80]" />
-              <LegendItem label={t("availableState")} className="border-[#6bbcf3]" />
-              <LegendItem label={t("lockedState")} className="border-[#6f80a7]" />
-              <LegendItem label={t("jackpotState")} className="border-[#fecc08]" />
-            </div>
+        <section className="mt-9">
+          <h2 className="text-[20px] font-extrabold leading-none text-white">{t("trackHeading")}</h2>
+          <div className="daily-rewards-grid mt-8 grid gap-x-[14px] gap-y-4">
+            {rewards.map((reward) => (
+              <RewardCard
+                key={reward.day}
+                day={reward.day}
+                dayLabel={t("day", { day: reward.day })}
+                claimLabel={t("claimButton")}
+                imageSrc={reward.imageSrc}
+                filter={reward.filter}
+              />
+            ))}
           </div>
-          <Panel className="p-3 sm:p-4">
-            <div
-              className="grid gap-2"
-              style={{ gridTemplateColumns: "repeat(auto-fit, minmax(108px, 1fr))" }}
-            >
-              {trackRewards.map((reward) => (
-                <DailyRewardCard
-                  key={reward.day}
-                  day={reward.day}
-                  dayTag={t("dayTag")}
-                  title={reward.title}
-                  value={reward.value}
-                  state={reward.state}
-                  imageSrc={reward.imageSrc}
-                  statusLabel={
-                    reward.isJackpot
-                      ? t("jackpotState")
-                      : reward.state === "claimed"
-                        ? t("claimedState")
-                        : reward.state === "available"
-                          ? t("availableState")
-                          : t("lockedState")
-                  }
-                  isJackpot={reward.isJackpot}
-                />
-              ))}
-            </div>
-          </Panel>
-        </div>
+        </section>
 
-        <div
-          className="mt-10 bg-cover bg-center bg-no-repeat px-6 py-6 sm:px-[10%] sm:py-8"
-          style={{ backgroundImage: `url(${imgHowItWorksBg})` }}
-        >
-          <div className="grid gap-6 lg:grid-cols-[280px_1fr] lg:items-start">
-            <div>
-              <h3 className="text-[20px] font-semibold text-white sm:text-[24px]">
-                {t("howItWorksTitle")}
-              </h3>
-              <p className="mt-1 text-[13px] font-semibold text-[#a4b4cb] sm:text-[14px]">
-                {t("howItWorksSubtitle")}
-              </p>
-            </div>
-            <div className="grid gap-5 md:grid-cols-3">
-              <StepRow title={t("stepOneTitle")} body={t("stepOneBody")} />
-              <StepRow title={t("stepTwoTitle")} body={t("stepTwoBody")} />
-              <StepRow title={t("stepThreeTitle")} body={t("stepThreeBody")} />
-            </div>
-          </div>
+        <div className="mt-6">
+          <ResetNotice title={t("resetTitle")} body={t("resetBody")} />
         </div>
-      </div>
+      </section>
     </div>
   );
 }

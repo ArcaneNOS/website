@@ -20,7 +20,6 @@ export function useWheelConfig() {
                 userSpinsRemaining: result.spinsRemaining,
                 pityCount: result.pityCount,
                 freeSpinAvailable: false,
-                slices: result.slices?.length > 0 ? result.slices : (prev.slices ?? []),
               }
             : prev,
         { revalidate: false },

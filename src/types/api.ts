@@ -129,7 +129,7 @@ export interface WheelSlice {
 
 export interface WheelConfigResponse {
   prizes: WheelPrize[];
-  slices: WheelSlice[];
+  slices?: WheelSlice[];
   spinCost: number;
   userSpinsRemaining: number;
   freeSpinAvailable: boolean;

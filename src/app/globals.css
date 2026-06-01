@@ -53,6 +53,17 @@
   --arcane-text-secondary: #a4b4cb;
   --arcane-online: #3DEF34;
   --arcane-offline: #EF3435;
+  --wiki-bg: #030b1a;
+  --wiki-bg-soft: #071121;
+  --wiki-panel: rgba(13, 21, 40, 0.84);
+  --wiki-panel-strong: rgba(18, 27, 50, 0.92);
+  --wiki-border: rgba(129, 149, 196, 0.2);
+  --wiki-border-soft: rgba(129, 149, 196, 0.14);
+  --wiki-text: #f4f7fb;
+  --wiki-muted: #b6bdcc;
+  --wiki-faint: #7f8aa4;
+  --wiki-purple: #a963ff;
+  --wiki-purple-soft: rgba(169, 99, 255, 0.14);
 
   --background: oklch(1 0 0);
   --foreground: oklch(0.141 0.005 285.823);
@@ -117,4 +128,29 @@
   html {
     @apply font-sans;
   }
+}
+
+@layer components {
+  .daily-rewards-grid {
+    grid-template-columns: repeat(1, minmax(0, 1fr));
+  }
+
+  @media (min-width: 560px) {
+    .daily-rewards-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 720px) {
+    .daily-rewards-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 900px) {
+    .daily-rewards-grid {
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+    }
+  }
+
 }

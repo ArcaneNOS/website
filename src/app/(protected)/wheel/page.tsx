@@ -60,6 +60,7 @@ export default function WheelPage() {
     setSpinning(true);
     setResultIndex(null);
     setSpinResult(null);
+    setSpinSlices([]);
 
     try {
       const useFreeSpin = config.freeSpinAvailable;
@@ -75,9 +76,7 @@ export default function WheelPage() {
       }
 
       const resultSlices = result.slices ?? [];
-      if (resultSlices.length > 0) {
-        setSpinSlices(resultSlices);
-      }
+      setSpinSlices(resultSlices);
       setResultIndex(Number.isInteger(result.landingSliceIndex) ? result.landingSliceIndex : 0);
       setSpinResult(result);
 
@@ -151,9 +150,15 @@ export default function WheelPage() {
             </div>
           </div>
 
-          <div className="order-1 flex flex-col items-center gap-8 lg:order-2 min-[1800px]:absolute min-[1800px]:left-[608px] min-[1800px]:top-[226px] min-[1800px]:w-[462px] min-[1800px]:gap-[67px]">
+          <div className="relative order-1 flex flex-col items-center gap-8 lg:order-2 min-[1800px]:absolute min-[1800px]:left-[608px] min-[1800px]:top-[226px] min-[1800px]:w-[462px] min-[1800px]:gap-[67px]">
+            {error && (
+              <div className="absolute bottom-[calc(100%+12px)] left-1/2 z-30 w-full max-w-[462px] -translate-x-1/2 rounded-[8px] border border-red-500/30 bg-red-500/10 px-4 py-2 text-center">
+                <span className="text-[13px] text-red-400">{error}</span>
+              </div>
+            )}
+
             <FortuneWheel
-              slices={spinSlices.length > 0 ? spinSlices : (config.slices ?? [])}
+              slices={spinSlices}
               spinning={spinning}
               onSpin={handleSpin}
               resultIndex={resultIndex}
@@ -162,12 +167,6 @@ export default function WheelPage() {
 
             <div className="flex flex-col items-center gap-3">
               <SpinsProgress pityCount={config.pityCount} pityThreshold={config.pityThreshold} />
-
-              {error && (
-                <div className="rounded-[8px] border border-red-500/30 bg-red-500/10 px-4 py-2">
-                  <span className="text-[13px] text-red-400">{error}</span>
-                </div>
-              )}
 
               {spinResult?.prize && !spinning && (
                 <div className="rounded-[10px] border border-[#fecc08]/30 bg-[#fecc08]/10 px-6 py-3 text-center">

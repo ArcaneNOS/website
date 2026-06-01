@@ -1,0 +1,29 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
+
+test("wheel config response does not expose selected slices before a spin", async () => {
+  const source = await readFile(new URL("../src/app/api/wheel/config/route.ts", import.meta.url), "utf8");
+
+  assert.doesNotMatch(source, /normalizeWheelSlices/);
+  assert.match(source, /delete data\.slices/);
+});
+
+test("wheel page renders spin-selected slices only after the spin response", async () => {
+  const source = await readFile(new URL("../src/app/(protected)/wheel/page.tsx", import.meta.url), "utf8");
+
+  assert.match(source, /setSpinSlices\(\[\]\)/);
+  assert.match(source, /slices=\{spinSlices\}/);
+  assert.doesNotMatch(source, /config\.slices/);
+});
+
+test("wheel errors render above the wheel", async () => {
+  const source = await readFile(new URL("../src/app/(protected)/wheel/page.tsx", import.meta.url), "utf8");
+
+  const errorIndex = source.indexOf("{error && (");
+  const wheelIndex = source.indexOf("<FortuneWheel");
+
+  assert.notEqual(errorIndex, -1);
+  assert.notEqual(wheelIndex, -1);
+  assert.ok(errorIndex < wheelIndex);
+});

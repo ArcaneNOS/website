@@ -227,7 +227,7 @@ function AccountMenuItems({
 
 function AccountDropdownContent({ t }: { t: (key: string) => string }) {
   return (
-    <div className="relative w-[320px] overflow-hidden rounded-lg">
+    <div className="relative w-[320px] overflow-hidden rounded-lg border border-[rgba(107,188,243,0.28)] bg-[linear-gradient(180deg,rgba(9,24,58,0.98)_0%,rgba(5,15,37,0.98)_100%)] shadow-[0_18px_45px_rgba(0,0,0,0.28)]">
       {/* Background image */}
       <div className="absolute inset-0 pointer-events-none">
         <Image
@@ -377,7 +377,7 @@ export function Navbar() {
             </SheetTrigger>
             <SheetContent
               side="right"
-              className="w-[300px] bg-[#0a1a3a] border-l-[#1a2d5a] p-0"
+              className="w-[300px] max-w-[calc(100vw-16px)] overflow-y-auto overscroll-contain bg-[#0a1a3a] border-l-[#1a2d5a] p-0"
             >
               <SheetHeader className="px-6 pt-6 pb-2">
                 <SheetTitle className="sr-only">Menu</SheetTitle>
@@ -430,7 +430,7 @@ export function Navbar() {
               <div className="mx-6 my-5 h-px bg-[rgba(255,255,255,0.15)]" />
 
               {/* Account section — reuse shared menu items */}
-              <div className="px-6 flex flex-col pb-6">
+              <div className="px-6 flex flex-col pb-[calc(1.5rem+env(safe-area-inset-bottom))]">
                 <AccountMenuItems t={t} gap="gap-4" onNavigate={closeMobileMenu} />
               </div>
             </SheetContent>
