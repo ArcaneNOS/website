@@ -80,6 +80,34 @@ function getNestedValue(source, path) {
   return path.split(".").reduce((current, key) => current?.[key], source);
 }
 
+function flattenStrings(source, prefix = "") {
+  return Object.entries(source).flatMap(([key, value]) => {
+    const path = prefix ? `${prefix}.${key}` : key;
+    if (value && typeof value === "object" && !Array.isArray(value)) {
+      return flattenStrings(value, path);
+    }
+    return typeof value === "string" ? [[path, value]] : [];
+  });
+}
+
+function hasReplacementQuestionMark(value) {
+  return /\?{2,}/.test(value)
+    || /(^|[^\s¿])\?(?=\p{L})/u.test(value)
+    || /\p{L}\?(?=\s+\p{Ll})/u.test(value);
+}
+
+const allowedQuestionMarkPaths = new Set([
+  "auth.noAccount",
+  "auth.cantSignIn",
+  "auth.hasAccount",
+  "auth.cantSignUp",
+  "buyCoins.needSupport",
+  "wiki.whatIsTitle",
+  "wiki.gettingStartedBody",
+  "wiki.toc.whatIsArcane",
+  "wiki.toc.whatCanArcaneDo",
+]);
+
 test("English wheel spin cost label includes spin cost", () => {
   assert.match(enMessages.wheel.spinsLeft, /\{cost\}/);
 });
@@ -101,4 +129,18 @@ test("daily rewards and wiki messages exist for every supported locale", async (
 test("daily rewards claim copy uses claim language instead of login language", () => {
   assert.match(enMessages.dailyRewards.continueStreak, /^Claim\b/);
   assert.doesNotMatch(enMessages.dailyRewards.continueStreak, /Log in/i);
+});
+
+test("localized messages do not contain replacement question marks", async () => {
+  for (const locale of locales.filter((entry) => entry !== "en")) {
+    const messages = JSON.parse(await readFile(new URL(`../messages/${locale}.json`, import.meta.url), "utf8"));
+    const corrupted = flattenStrings(messages)
+      .filter(([path, value]) => {
+        if (!value.includes("?")) return false;
+        return !allowedQuestionMarkPaths.has(path) || hasReplacementQuestionMark(value);
+      })
+      .map(([path, value]) => `${locale}.${path}: ${value}`);
+
+    assert.deepEqual(corrupted, []);
+  }
 });

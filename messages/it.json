@@ -208,7 +208,7 @@
     "privacyPolicy": "Informativa sulla Privacy",
     "totalAmount": "Importo totale",
     "addToCart": "AGGIUNGI AL CARRELLO",
-    "quantity": "Quantit?",
+    "quantity": "Quantità",
     "purchaseSuccess": "Acquisto completato!",
     "purchaseError": "Acquisto non riuscito. Riprova.",
     "insufficientCoins": "Monete insufficienti",
@@ -218,12 +218,12 @@
     "featured": "In evidenza",
     "cartTitle": "Carrello",
     "cartSubtitle": "Controlla gli oggetti prima di confermare l'acquisto.",
-    "cartEmpty": "Il carrello ? vuoto.",
+    "cartEmpty": "Il carrello è vuoto.",
     "cartNoCharacterSelected": "Nessun personaggio selezionato",
     "cartUnknownCharacter": "Personaggio sconosciuto",
     "cartCharacter": "{name} (Liv.{level})",
-    "cartDecreaseQuantity": "Diminuisci quantit? di {name}",
-    "cartIncreaseQuantity": "Aumenta quantit? di {name}",
+    "cartDecreaseQuantity": "Diminuisci quantità di {name}",
+    "cartIncreaseQuantity": "Aumenta quantità di {name}",
     "cartRemoveItem": "Rimuovi {name}",
     "cartValidate": "CONFERMA ACQUISTO",
     "cartValidating": "CONFERMA...",
@@ -234,7 +234,7 @@
     "searchShortcut": "Ctrl K",
     "sections": {
       "gettingStarted": "PER INIZIARE",
-      "features": "FUNZIONALIT?",
+      "features": "FUNZIONALITÀ",
       "developers": "SVILUPPATORI"
     },
     "sidebar": {
@@ -256,7 +256,7 @@
     },
     "changelog": {
       "title": "Registro modifiche",
-      "subtitle": "Scopri le novit?"
+      "subtitle": "Scopri le novità"
     },
     "breadcrumbLabel": "Percorso",
     "breadcrumbs": {
@@ -266,11 +266,11 @@
     "title": "Introduzione",
     "intro": "Benvenuto nel",
     "introStrong": "Wiki di Arcane",
-    "introSuffix": "Qui troverai tutto ci? che devi sapere su Arcane.",
-    "callout": "Arcane ? un?esperienza server potente e modulare, progettata per migliorare la tua avventura con funzionalit? avanzate, personalizzazione e prestazioni.",
-    "whatIsTitle": "Che cos?? Arcane?",
-    "whatIsBody": "Arcane ? un server di gioco tutto-in-uno incentrato su semplicit?, prestazioni e flessibilit?. Che tu voglia gestire la community, esplorare sistemi personalizzati o seguire ogni funzione dell?account, Arcane ti copre.",
-    "keyFeaturesTitle": "Funzionalit? principali",
+    "introSuffix": "Qui troverai tutto ciò che devi sapere su Arcane.",
+    "callout": "Arcane è un’esperienza server potente e modulare, progettata per migliorare la tua avventura con funzionalità avanzate, personalizzazione e prestazioni.",
+    "whatIsTitle": "Che cos’è Arcane?",
+    "whatIsBody": "Arcane è un server di gioco tutto-in-uno incentrato su semplicità, prestazioni e flessibilità. Che tu voglia gestire la community, esplorare sistemi personalizzati o seguire ogni funzione dell’account, Arcane ti copre.",
+    "keyFeaturesTitle": "Funzionalità principali",
     "features": {
       "customizable": {
         "title": "Altamente personalizzabile",
@@ -278,7 +278,7 @@
       },
       "modular": {
         "title": "Design modulare",
-        "body": "Impara ogni sistema per sezione e passa solo a ci? che ti serve."
+        "body": "Impara ogni sistema per sezione e passa solo a ciò che ti serve."
       },
       "dashboard": {
         "title": "Dashboard web",
@@ -301,17 +301,17 @@
         "body": "Imposta la configurazione di base."
       },
       "explore": {
-        "title": "Esplora le funzionalit?",
-        "body": "Scopri cosa pu? fare Arcane per te."
+        "title": "Esplora le funzionalità",
+        "body": "Scopri cosa può fare Arcane per te."
       }
     },
     "previous": "Precedente",
     "next": "Avanti",
     "tocTitle": "IN QUESTA PAGINA",
     "toc": {
-      "whatIsArcane": "Che cos?? Arcane?",
-      "keyFeatures": "Funzionalit? principali",
-      "whatCanArcaneDo": "Cosa pu? fare Arcane?",
+      "whatIsArcane": "Che cos’è Arcane?",
+      "keyFeatures": "Funzionalità principali",
+      "whatCanArcaneDo": "Cosa può fare Arcane?",
       "communitySupport": "Community e supporto"
     }
   }

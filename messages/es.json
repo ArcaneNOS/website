@@ -131,10 +131,10 @@
   },
   "dailyRewards": {
     "title": "Recompensas diarias",
-    "subtitle": "Reclama una recompensa cada d?a para mantener tu racha y desbloquear recompensas ?picas.",
+    "subtitle": "Reclama una recompensa cada día para mantener tu racha y desbloquear recompensas épicas.",
     "welcomeBack": "Welcome back, {name}",
     "currentDayLabel": "Ready to claim",
-    "day": "D?a {day}",
+    "day": "Día {day}",
     "streakLabel": "Racha actual",
     "streakValue": "{count} days",
     "claimedLabel": "Claimed",
@@ -179,11 +179,11 @@
     "rewardJackpotBundle": "Celestial Jackpot Chest",
     "claimButton": "Claim",
     "previewMode": "Preview mode",
-    "daysLabel": "D?as",
-    "continueStreak": "?Reclama ma?ana para continuar tu racha!",
-    "trackHeading": "Recompensas de 30 d?as",
-    "resetTitle": "Las recompensas se reinician todos los d?as a las 00:00 UTC.",
-    "resetBody": "Aseg?rate de reclamar tu recompensa antes del reinicio."
+    "daysLabel": "Días",
+    "continueStreak": "¡Reclama mañana para continuar tu racha!",
+    "trackHeading": "Recompensas de 30 días",
+    "resetTitle": "Las recompensas se reinician todos los días a las 00:00 UTC.",
+    "resetBody": "Asegúrate de reclamar tu recompensa antes del reinicio."
   },
   "footer": {
     "rights": "- Todos los derechos reservados.",
@@ -195,22 +195,22 @@
     "subtitle": "Desbloquea mejoras y skins exclusivos",
     "all": "Todo",
     "searchPlaceholder": "Buscar objetos...",
-    "allSubcategories": "Todas las subcategor?as",
+    "allSubcategories": "Todas las subcategorías",
     "sortBy": "Ordenar por",
     "bestMatch": "Mejor coincidencia",
     "priceLowHigh": "Precio: menor a mayor",
     "priceHighLow": "Precio: mayor a menor",
     "selectOne": "Seleccionar",
-    "couponPlaceholder": "C?digo de cup?n...",
-    "termsCheckbox": "He le?do y acepto los",
-    "termsOfService": "T?rminos de Servicio",
+    "couponPlaceholder": "Código de cupón...",
+    "termsCheckbox": "He leído y acepto los",
+    "termsOfService": "Términos de Servicio",
     "and": "y la",
-    "privacyPolicy": "Pol?tica de Privacidad",
+    "privacyPolicy": "Política de Privacidad",
     "totalAmount": "Importe total",
-    "addToCart": "A?ADIR AL CARRITO",
+    "addToCart": "AÑADIR AL CARRITO",
     "quantity": "Cantidad",
-    "purchaseSuccess": "?Compra realizada!",
-    "purchaseError": "No se pudo completar la compra. Int?ntalo de nuevo.",
+    "purchaseSuccess": "¡Compra realizada!",
+    "purchaseError": "No se pudo completar la compra. Inténtalo de nuevo.",
     "insufficientCoins": "Monedas insuficientes",
     "noCharacterSelected": "Selecciona un personaje",
     "loading": "Cargando...",
@@ -218,7 +218,7 @@
     "featured": "Destacado",
     "cartTitle": "Carrito",
     "cartSubtitle": "Revisa tus objetos antes de validar la compra.",
-    "cartEmpty": "Tu carrito est? vac?o.",
+    "cartEmpty": "Tu carrito está vacío.",
     "cartNoCharacterSelected": "No hay personaje seleccionado",
     "cartUnknownCharacter": "Personaje desconocido",
     "cartCharacter": "{name} (Nv.{level})",
@@ -238,13 +238,13 @@
       "developers": "DESARROLLADORES"
     },
     "sidebar": {
-      "introduction": "Introducci?n",
-      "installation": "Instalaci?n",
-      "basicUsage": "Uso b?sico",
-      "configuration": "Configuraci?n",
+      "introduction": "Introducción",
+      "installation": "Instalación",
+      "basicUsage": "Uso básico",
+      "configuration": "Configuración",
       "faq": "FAQ",
       "overview": "Resumen",
-      "modules": "M?dulos",
+      "modules": "Módulos",
       "commands": "Comandos",
       "permissions": "Permisos",
       "webDashboard": "Panel web",
@@ -258,18 +258,18 @@
       "title": "Registro de cambios",
       "subtitle": "Ver novedades"
     },
-    "breadcrumbLabel": "Ruta de navegaci?n",
+    "breadcrumbLabel": "Ruta de navegación",
     "breadcrumbs": {
       "gettingStarted": "Primeros pasos",
-      "introduction": "Introducci?n"
+      "introduction": "Introducción"
     },
-    "title": "Introducci?n",
+    "title": "Introducción",
     "intro": "Bienvenido a la",
     "introStrong": "Wiki de Arcane",
-    "introSuffix": "Aqu? encontrar?s todo lo que necesitas saber sobre Arcane.",
-    "callout": "Arcane es una experiencia de servidor potente y modular dise?ada para mejorar tu aventura con funciones avanzadas, personalizaci?n y rendimiento.",
-    "whatIsTitle": "?Qu? es Arcane?",
-    "whatIsBody": "Arcane es un servidor de juego todo en uno centrado en la simplicidad, el rendimiento y la flexibilidad. Ya quieras gestionar tu comunidad, explorar sistemas personalizados o seguir cada funci?n de la cuenta, Arcane te cubre.",
+    "introSuffix": "Aquí encontrarás todo lo que necesitas saber sobre Arcane.",
+    "callout": "Arcane es una experiencia de servidor potente y modular diseñada para mejorar tu aventura con funciones avanzadas, personalización y rendimiento.",
+    "whatIsTitle": "¿Qué es Arcane?",
+    "whatIsBody": "Arcane es un servidor de juego todo en uno centrado en la simplicidad, el rendimiento y la flexibilidad. Ya quieras gestionar tu comunidad, explorar sistemas personalizados o seguir cada función de la cuenta, Arcane te cubre.",
     "keyFeaturesTitle": "Funciones clave",
     "features": {
       "customizable": {
@@ -277,7 +277,7 @@
         "body": "Configura cada parte de Arcane para adaptarla a tu forma de jugar."
       },
       "modular": {
-        "title": "Dise?o modular",
+        "title": "Diseño modular",
         "body": "Aprende cada sistema por secciones y salta solo a lo que necesitas."
       },
       "dashboard": {
@@ -290,28 +290,28 @@
       }
     },
     "gettingStartedTitle": "Primeros pasos",
-    "gettingStartedBody": "?Nuevo en Arcane? Sigue estos pasos para empezar.",
+    "gettingStartedBody": "¿Nuevo en Arcane? Sigue estos pasos para empezar.",
     "steps": {
       "install": {
         "title": "Instalar Arcane",
-        "body": "Aprende c?mo instalar Arcane en tu ordenador."
+        "body": "Aprende cómo instalar Arcane en tu ordenador."
       },
       "configure": {
         "title": "Configurar ajustes",
-        "body": "Configura los ajustes b?sicos."
+        "body": "Configura los ajustes básicos."
       },
       "explore": {
         "title": "Explorar funciones",
-        "body": "Descubre qu? puede hacer Arcane por ti."
+        "body": "Descubre qué puede hacer Arcane por ti."
       }
     },
     "previous": "Anterior",
     "next": "Siguiente",
-    "tocTitle": "EN ESTA P?GINA",
+    "tocTitle": "EN ESTA PÁGINA",
     "toc": {
-      "whatIsArcane": "?Qu? es Arcane?",
+      "whatIsArcane": "¿Qué es Arcane?",
       "keyFeatures": "Funciones clave",
-      "whatCanArcaneDo": "?Qu? puede hacer Arcane?",
+      "whatCanArcaneDo": "¿Qué puede hacer Arcane?",
       "communitySupport": "Comunidad y soporte"
     }
   }

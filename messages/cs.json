@@ -130,12 +130,12 @@
     "checkoutError": "Nepodařilo se zahájit platbu. Zkuste to znovu."
   },
   "dailyRewards": {
-    "title": "Denn? odm?ny",
-    "subtitle": "Vyzvedni si odm?nu ka?d? den, udr? s?rii a odemkni epick? odm?ny!",
+    "title": "Denní odměny",
+    "subtitle": "Vyzvedni si odměnu každý den, udrž sérii a odemkni epické odměny!",
     "welcomeBack": "Welcome back, {name}",
     "currentDayLabel": "Ready to claim",
     "day": "Den {day}",
-    "streakLabel": "Aktu?ln? s?rie",
+    "streakLabel": "Aktuální série",
     "streakValue": "{count} days",
     "claimedLabel": "Claimed",
     "claimedValue": "{count}/30 rewards",
@@ -180,10 +180,10 @@
     "claimButton": "Claim",
     "previewMode": "Preview mode",
     "daysLabel": "Dny",
-    "continueStreak": "Vyzvedni si odm?nu z?tra a pokra?uj v s?rii!",
-    "trackHeading": "Odm?ny na 30 dn?",
-    "resetTitle": "Odm?ny se resetuj? ka?d? den v 00:00 UTC.",
-    "resetBody": "Nezapome? si odm?nu vyzvednout p?ed resetem!"
+    "continueStreak": "Vyzvedni si odměnu zítra a pokračuj v sérii!",
+    "trackHeading": "Odměny na 30 dní",
+    "resetTitle": "Odměny se resetují každý den v 00:00 UTC.",
+    "resetBody": "Nezapomeň si odměnu vyzvednout před resetem!"
   },
   "footer": {
     "rights": "- Všechna práva vyhrazena.",
@@ -192,126 +192,126 @@
   },
   "shop": {
     "title": "Obchod",
-    "subtitle": "Odemkn?te bonusy a exkluzivn? skiny",
-    "all": "V?e",
-    "searchPlaceholder": "Hledat p?edm?ty...",
-    "allSubcategories": "V?echny podkategorie",
-    "sortBy": "Se?adit podle",
-    "bestMatch": "Nejlep?? shoda",
-    "priceLowHigh": "Cena: od nejni???",
-    "priceHighLow": "Cena: od nejvy???",
+    "subtitle": "Odemkněte bonusy a exkluzivní skiny",
+    "all": "Vše",
+    "searchPlaceholder": "Hledat předměty...",
+    "allSubcategories": "Všechny podkategorie",
+    "sortBy": "Seřadit podle",
+    "bestMatch": "Nejlepší shoda",
+    "priceLowHigh": "Cena: od nejnižší",
+    "priceHighLow": "Cena: od nejvyšší",
     "selectOne": "Vybrat",
-    "couponPlaceholder": "K?d kup?nu...",
-    "termsCheckbox": "P?e?etl jsem si a souhlas?m s",
-    "termsOfService": "Podm?nkami slu?by",
+    "couponPlaceholder": "Kód kupónu...",
+    "termsCheckbox": "Přečetl jsem si a souhlasím s",
+    "termsOfService": "Podmínkami služby",
     "and": "a",
-    "privacyPolicy": "Z?sadami ochrany osobn?ch ?daj?",
-    "totalAmount": "Celkov? ??stka",
-    "addToCart": "P?IDAT DO KO??KU",
-    "quantity": "Mno?stv?",
-    "purchaseSuccess": "N?kup byl ?sp??n?!",
-    "purchaseError": "N?kup se nezda?il. Zkuste to znovu.",
-    "insufficientCoins": "Nedostatek minc?",
+    "privacyPolicy": "Zásadami ochrany osobních údajů",
+    "totalAmount": "Celková částka",
+    "addToCart": "PŘIDAT DO KOŠÍKU",
+    "quantity": "Množství",
+    "purchaseSuccess": "Nákup byl úspěšný!",
+    "purchaseError": "Nákup se nezdařil. Zkuste to znovu.",
+    "insufficientCoins": "Nedostatek mincí",
     "noCharacterSelected": "Vyberte postavu",
-    "loading": "Na??t?n?...",
-    "noItems": "Nebyly nalezeny ??dn? p?edm?ty",
-    "featured": "Doporu?en?",
-    "cartTitle": "Ko??k",
-    "cartSubtitle": "Zkontrolujte p?edm?ty p?ed potvrzen?m n?kupu.",
-    "cartEmpty": "Ko??k je pr?zdn?.",
-    "cartNoCharacterSelected": "Nen? vybr?na postava",
-    "cartUnknownCharacter": "Nezn?m? postava",
-    "cartCharacter": "{name} (?r.{level})",
-    "cartDecreaseQuantity": "Sn??it mno?stv? {name}",
-    "cartIncreaseQuantity": "Zv??it mno?stv? {name}",
+    "loading": "Načítání...",
+    "noItems": "Nebyly nalezeny žádné předměty",
+    "featured": "Doporučené",
+    "cartTitle": "Košík",
+    "cartSubtitle": "Zkontrolujte předměty před potvrzením nákupu.",
+    "cartEmpty": "Košík je prázdný.",
+    "cartNoCharacterSelected": "Není vybrána postava",
+    "cartUnknownCharacter": "Neznámá postava",
+    "cartCharacter": "{name} (úr. {level})",
+    "cartDecreaseQuantity": "Snížit množství {name}",
+    "cartIncreaseQuantity": "Zvýšit množství {name}",
     "cartRemoveItem": "Odebrat {name}",
-    "cartValidate": "POTVRDIT N?KUP",
+    "cartValidate": "POTVRDIT NÁKUP",
     "cartValidating": "POTVRZUJE SE...",
-    "cartButtonLabel": "Ko??k ({count})"
+    "cartButtonLabel": "Košík ({count})"
   },
   "wiki": {
     "searchPlaceholder": "Hledat ve wiki...",
     "searchShortcut": "Ctrl K",
     "sections": {
-      "gettingStarted": "ZA??N?ME",
+      "gettingStarted": "ZAČÍNÁME",
       "features": "FUNKCE",
-      "developers": "V?VOJ??I"
+      "developers": "VÝVOJÁŘI"
     },
     "sidebar": {
-      "introduction": "?vod",
+      "introduction": "Úvod",
       "installation": "Instalace",
-      "basicUsage": "Z?kladn? pou?it?",
+      "basicUsage": "Základní použití",
       "configuration": "Konfigurace",
       "faq": "FAQ",
-      "overview": "P?ehled",
+      "overview": "Přehled",
       "modules": "Moduly",
-      "commands": "P??kazy",
-      "permissions": "Opr?vn?n?",
-      "webDashboard": "Webov? panel",
+      "commands": "Příkazy",
+      "permissions": "Oprávnění",
+      "webDashboard": "Webový panel",
       "apiReference": "Reference API",
-      "events": "Ud?losti",
+      "events": "Události",
       "hooks": "Hooky",
-      "scripting": "Skriptov?n?",
-      "database": "Datab?ze"
+      "scripting": "Skriptování",
+      "database": "Databáze"
     },
     "changelog": {
-      "title": "Seznam zm?n",
-      "subtitle": "Pod?vat se, co je nov?"
+      "title": "Seznam změn",
+      "subtitle": "Podívat se, co je nové"
     },
-    "breadcrumbLabel": "Drobe?kov? navigace",
+    "breadcrumbLabel": "Drobečková navigace",
     "breadcrumbs": {
-      "gettingStarted": "Za??n?me",
-      "introduction": "?vod"
+      "gettingStarted": "Začínáme",
+      "introduction": "Úvod"
     },
-    "title": "?vod",
-    "intro": "V?tejte ve",
+    "title": "Úvod",
+    "intro": "Vítejte ve",
     "introStrong": "Wiki Arcane",
-    "introSuffix": "Zde najdete v?e, co pot?ebujete v?d?t o Arcane.",
-    "callout": "Arcane je v?konn? modul?rn? serverov? z??itek navr?en? tak, aby vylep?il va?e dobrodru?stv? pokro?il?mi funkcemi, p?izp?soben?m a v?konem.",
+    "introSuffix": "Zde najdete vše, co potřebujete vědět o Arcane.",
+    "callout": "Arcane je výkonný modulární serverový zážitek navržený tak, aby vylepšil vaše dobrodružství pokročilými funkcemi, přizpůsobením a výkonem.",
     "whatIsTitle": "Co je Arcane?",
-    "whatIsBody": "Arcane je hern? server v?e v jednom zam??en? na jednoduchost, v?kon a flexibilitu. A? u? chcete spravovat komunitu, prozkoum?vat vlastn? syst?my nebo sledovat ka?dou funkci ??tu, Arcane v?m pom??e.",
-    "keyFeaturesTitle": "Kl??ov? funkce",
+    "whatIsBody": "Arcane je herní server vše v jednom zaměřený na jednoduchost, výkon a flexibilitu. Ať už chcete spravovat komunitu, prozkoumávat vlastní systémy nebo sledovat každou funkci účtu, Arcane vám pomůže.",
+    "keyFeaturesTitle": "Klíčové funkce",
     "features": {
       "customizable": {
-        "title": "Vysoce p?izp?sobiteln?",
-        "body": "Nastavte si ka?dou ??st Arcane podle sv?ho stylu hran?."
+        "title": "Vysoce přizpůsobitelný",
+        "body": "Nastavte si každou část Arcane podle svého stylu hraní."
       },
       "modular": {
-        "title": "Modul?rn? design",
-        "body": "Pozn?vejte ka?d? syst?m po sekc?ch a p?ejd?te jen k tomu, co pot?ebujete."
+        "title": "Modulární design",
+        "body": "Poznávejte každý systém po sekcích a přejděte jen k tomu, co potřebujete."
       },
       "dashboard": {
-        "title": "Webov? panel",
-        "body": "Spravujte ??et, odm?ny a nastaven? z jednoho m?sta."
+        "title": "Webový panel",
+        "body": "Spravujte účet, odměny a nastavení z jednoho místa."
       },
       "developer": {
-        "title": "P??telsk? pro v?voj??e",
-        "body": "Vytvo?eno s odkazy pro skripty, API a integrace."
+        "title": "Přátelské pro vývojáře",
+        "body": "Vytvořeno s odkazy pro skripty, API a integrace."
       }
     },
-    "gettingStartedTitle": "Za??n?me",
-    "gettingStartedBody": "Jste v Arcane nov?? Za?n?te podle t?chto krok?.",
+    "gettingStartedTitle": "Začínáme",
+    "gettingStartedBody": "Jste v Arcane noví? Začněte podle těchto kroků.",
     "steps": {
       "install": {
         "title": "Nainstalovat Arcane",
-        "body": "Zjist?te, jak nainstalovat Arcane do po??ta?e."
+        "body": "Zjistěte, jak nainstalovat Arcane do počítače."
       },
       "configure": {
         "title": "Nastavit konfiguraci",
-        "body": "Nastavte z?kladn? konfiguraci."
+        "body": "Nastavte základní konfiguraci."
       },
       "explore": {
         "title": "Prozkoumat funkce",
-        "body": "Objevte, co pro v?s Arcane m??e ud?lat."
+        "body": "Objevte, co pro vás Arcane může udělat."
       }
     },
-    "previous": "P?edchoz?",
-    "next": "Dal??",
-    "tocTitle": "NA T?TO STR?NCE",
+    "previous": "Předchozí",
+    "next": "Další",
+    "tocTitle": "NA TÉTO STRÁNCE",
     "toc": {
       "whatIsArcane": "Co je Arcane?",
-      "keyFeatures": "Kl??ov? funkce",
-      "whatCanArcaneDo": "Co Arcane um??",
+      "keyFeatures": "Klíčové funkce",
+      "whatCanArcaneDo": "Co Arcane umí?",
       "communitySupport": "Komunita a podpora"
     }
   }

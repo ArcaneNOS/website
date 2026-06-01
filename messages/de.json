@@ -130,7 +130,7 @@
     "checkoutError": "Zahlung konnte nicht gestartet werden. Bitte versuchen Sie es erneut."
   },
   "dailyRewards": {
-    "title": "T?gliche Belohnungen",
+    "title": "Tägliche Belohnungen",
     "subtitle": "Fordere jeden Tag eine Belohnung ein, halte deine Serie aktiv und schalte epische Belohnungen frei!",
     "welcomeBack": "Welcome back, {name}",
     "currentDayLabel": "Ready to claim",
@@ -182,8 +182,8 @@
     "daysLabel": "Tage",
     "continueStreak": "Fordere morgen ein, um deine Serie fortzusetzen!",
     "trackHeading": "30-Tage-Belohnungen",
-    "resetTitle": "Die Belohnungen werden t?glich um 00:00 UTC zur?ckgesetzt.",
-    "resetBody": "Fordere deine Belohnung vor dem Zur?cksetzen ein!"
+    "resetTitle": "Die Belohnungen werden täglich um 00:00 UTC zurückgesetzt.",
+    "resetBody": "Fordere deine Belohnung vor dem Zurücksetzen ein!"
   },
   "footer": {
     "rights": "- Alle Rechte vorbehalten.",
@@ -200,33 +200,33 @@
     "bestMatch": "Beste Treffer",
     "priceLowHigh": "Preis: aufsteigend",
     "priceHighLow": "Preis: absteigend",
-    "selectOne": "Ausw?hlen",
+    "selectOne": "Auswählen",
     "couponPlaceholder": "Gutscheincode...",
     "termsCheckbox": "Ich habe die",
     "termsOfService": "Nutzungsbedingungen",
     "and": "und die",
-    "privacyPolicy": "Datenschutzerkl?rung gelesen und akzeptiere sie",
+    "privacyPolicy": "Datenschutzerklärung gelesen und akzeptiere sie",
     "totalAmount": "Gesamtbetrag",
     "addToCart": "IN DEN WARENKORB",
     "quantity": "Menge",
     "purchaseSuccess": "Kauf erfolgreich!",
     "purchaseError": "Kauf fehlgeschlagen. Bitte versuche es erneut.",
     "insufficientCoins": "Nicht genug Coins",
-    "noCharacterSelected": "Bitte w?hle einen Charakter",
-    "loading": "L?dt...",
+    "noCharacterSelected": "Bitte wähle einen Charakter",
+    "loading": "Lädt...",
     "noItems": "Keine Items gefunden",
     "featured": "Empfohlen",
     "cartTitle": "Warenkorb",
-    "cartSubtitle": "?berpr?fe deine Gegenst?nde, bevor du den Kauf best?tigst.",
+    "cartSubtitle": "Überprüfe deine Gegenstände, bevor du den Kauf bestätigst.",
     "cartEmpty": "Dein Warenkorb ist leer.",
-    "cartNoCharacterSelected": "Kein Charakter ausgew?hlt",
+    "cartNoCharacterSelected": "Kein Charakter ausgewählt",
     "cartUnknownCharacter": "Unbekannter Charakter",
     "cartCharacter": "{name} (Lv.{level})",
     "cartDecreaseQuantity": "Menge von {name} verringern",
-    "cartIncreaseQuantity": "Menge von {name} erh?hen",
+    "cartIncreaseQuantity": "Menge von {name} erhöhen",
     "cartRemoveItem": "{name} entfernen",
-    "cartValidate": "KAUF BEST?TIGEN",
-    "cartValidating": "WIRD BEST?TIGT...",
+    "cartValidate": "KAUF BESTÄTIGEN",
+    "cartValidating": "WIRD BESTÄTIGT...",
     "cartButtonLabel": "Warenkorb ({count})"
   },
   "wiki": {
@@ -238,12 +238,12 @@
       "developers": "ENTWICKLER"
     },
     "sidebar": {
-      "introduction": "Einf?hrung",
+      "introduction": "Einführung",
       "installation": "Installation",
       "basicUsage": "Grundlagen",
       "configuration": "Konfiguration",
       "faq": "FAQ",
-      "overview": "?bersicht",
+      "overview": "Übersicht",
       "modules": "Module",
       "commands": "Befehle",
       "permissions": "Berechtigungen",
@@ -255,21 +255,21 @@
       "database": "Datenbank"
     },
     "changelog": {
-      "title": "?nderungsprotokoll",
+      "title": "Änderungsprotokoll",
       "subtitle": "Neuigkeiten ansehen"
     },
     "breadcrumbLabel": "Breadcrumb",
     "breadcrumbs": {
       "gettingStarted": "Erste Schritte",
-      "introduction": "Einf?hrung"
+      "introduction": "Einführung"
     },
-    "title": "Einf?hrung",
+    "title": "Einführung",
     "intro": "Willkommen im",
     "introStrong": "Arcane Wiki",
-    "introSuffix": "Hier findest du alles, was du ?ber Arcane wissen musst.",
+    "introSuffix": "Hier findest du alles, was du über Arcane wissen musst.",
     "callout": "Arcane ist eine leistungsstarke, modulare Server-Erfahrung, die dein Abenteuer mit erweiterten Funktionen, Anpassung und Performance verbessert.",
     "whatIsTitle": "Was ist Arcane?",
-    "whatIsBody": "Arcane ist ein All-in-one-Spielserver mit Fokus auf Einfachheit, Performance und Flexibilit?t. Ob du deine Community verwalten, eigene Systeme erkunden oder jede Kontofunktion verfolgen m?chtest, Arcane deckt alles ab.",
+    "whatIsBody": "Arcane ist ein All-in-one-Spielserver mit Fokus auf Einfachheit, Performance und Flexibilität. Ob du deine Community verwalten, eigene Systeme erkunden oder jede Kontofunktion verfolgen möchtest, Arcane deckt alles ab.",
     "keyFeaturesTitle": "Wichtige Funktionen",
     "features": {
       "customizable": {
@@ -286,7 +286,7 @@
       },
       "developer": {
         "title": "Entwicklerfreundlich",
-        "body": "Mit Referenzen f?r Scripting, APIs und Integrationen entwickelt."
+        "body": "Mit Referenzen für Scripting, APIs und Integrationen entwickelt."
       }
     },
     "gettingStartedTitle": "Erste Schritte",
@@ -302,10 +302,10 @@
       },
       "explore": {
         "title": "Funktionen erkunden",
-        "body": "Entdecke, was Arcane f?r dich tun kann."
+        "body": "Entdecke, was Arcane für dich tun kann."
       }
     },
-    "previous": "Zur?ck",
+    "previous": "Zurück",
     "next": "Weiter",
     "tocTitle": "AUF DIESER SEITE",
     "toc": {

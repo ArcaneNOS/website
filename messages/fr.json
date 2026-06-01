@@ -130,12 +130,12 @@
     "checkoutError": "Échec de l'initialisation du paiement. Veuillez réessayer."
   },
   "dailyRewards": {
-    "title": "R?compenses quotidiennes",
-    "subtitle": "R?clamez une r?compense chaque jour pour garder votre s?rie et d?bloquer des r?compenses ?piques !",
+    "title": "Récompenses quotidiennes",
+    "subtitle": "Réclamez une récompense chaque jour pour garder votre série et débloquer des récompenses épiques !",
     "welcomeBack": "Welcome back, {name}",
     "currentDayLabel": "Ready to claim",
     "day": "Jour {day}",
-    "streakLabel": "S?rie actuelle",
+    "streakLabel": "Série actuelle",
     "streakValue": "{count} days",
     "claimedLabel": "Claimed",
     "claimedValue": "{count}/30 rewards",
@@ -180,10 +180,10 @@
     "claimButton": "Claim",
     "previewMode": "Preview mode",
     "daysLabel": "Jours",
-    "continueStreak": "R?clamez demain pour continuer votre s?rie !",
-    "trackHeading": "R?compenses sur 30 jours",
-    "resetTitle": "Les r?compenses se r?initialisent chaque jour ? 00:00 UTC.",
-    "resetBody": "Pensez ? r?clamer votre r?compense avant la r?initialisation !"
+    "continueStreak": "Réclamez demain pour continuer votre série !",
+    "trackHeading": "Récompenses sur 30 jours",
+    "resetTitle": "Les récompenses se réinitialisent chaque jour à 00:00 UTC.",
+    "resetBody": "Pensez à réclamer votre récompense avant la réinitialisation !"
   },
   "footer": {
     "rights": "- Tous droits réservés.",
@@ -192,38 +192,38 @@
   },
   "shop": {
     "title": "Boutique",
-    "subtitle": "D?bloquez des boosts et des skins exclusifs",
+    "subtitle": "Débloquez des boosts et des skins exclusifs",
     "all": "Tous",
     "searchPlaceholder": "Rechercher des objets...",
-    "allSubcategories": "Toutes les sous-cat?gories",
+    "allSubcategories": "Toutes les sous-catégories",
     "sortBy": "Trier par",
     "bestMatch": "Meilleure correspondance",
     "priceLowHigh": "Prix : croissant",
-    "priceHighLow": "Prix : d?croissant",
+    "priceHighLow": "Prix : décroissant",
     "selectOne": "Choisir",
     "couponPlaceholder": "Code promo...",
     "termsCheckbox": "J'ai lu et j'accepte les",
     "termsOfService": "Conditions d'utilisation",
     "and": "et",
-    "privacyPolicy": "Politique de confidentialit?",
+    "privacyPolicy": "Politique de confidentialité",
     "totalAmount": "Montant total",
     "addToCart": "AJOUTER AU PANIER",
-    "quantity": "Quantit?",
-    "purchaseSuccess": "Achat r?ussi !",
-    "purchaseError": "?chec de l'achat. Veuillez r?essayer.",
-    "insufficientCoins": "Pi?ces insuffisantes",
-    "noCharacterSelected": "Veuillez s?lectionner un personnage",
+    "quantity": "Quantité",
+    "purchaseSuccess": "Achat réussi !",
+    "purchaseError": "Échec de l'achat. Veuillez réessayer.",
+    "insufficientCoins": "Pièces insuffisantes",
+    "noCharacterSelected": "Veuillez sélectionner un personnage",
     "loading": "Chargement...",
-    "noItems": "Aucun objet trouv?",
+    "noItems": "Aucun objet trouvé",
     "featured": "Mis en avant",
     "cartTitle": "Panier",
-    "cartSubtitle": "V?rifiez vos objets avant de valider l'achat.",
+    "cartSubtitle": "Vérifiez vos objets avant de valider l'achat.",
     "cartEmpty": "Votre panier est vide.",
-    "cartNoCharacterSelected": "Aucun personnage s?lectionn?",
+    "cartNoCharacterSelected": "Aucun personnage sélectionné",
     "cartUnknownCharacter": "Personnage inconnu",
     "cartCharacter": "{name} (Niv.{level})",
-    "cartDecreaseQuantity": "Diminuer la quantit? de {name}",
-    "cartIncreaseQuantity": "Augmenter la quantit? de {name}",
+    "cartDecreaseQuantity": "Diminuer la quantité de {name}",
+    "cartIncreaseQuantity": "Augmenter la quantité de {name}",
     "cartRemoveItem": "Retirer {name}",
     "cartValidate": "VALIDER L'ACHAT",
     "cartValidating": "VALIDATION...",
@@ -233,9 +233,9 @@
     "searchPlaceholder": "Rechercher dans le wiki...",
     "searchShortcut": "Ctrl K",
     "sections": {
-      "gettingStarted": "D?MARRAGE",
-      "features": "FONCTIONNALIT?S",
-      "developers": "D?VELOPPEURS"
+      "gettingStarted": "DÉMARRAGE",
+      "features": "FONCTIONNALITÉS",
+      "developers": "DÉVELOPPEURS"
     },
     "sidebar": {
       "introduction": "Introduction",
@@ -243,76 +243,76 @@
       "basicUsage": "Utilisation de base",
       "configuration": "Configuration",
       "faq": "FAQ",
-      "overview": "Aper?u",
+      "overview": "Aperçu",
       "modules": "Modules",
       "commands": "Commandes",
       "permissions": "Permissions",
       "webDashboard": "Tableau de bord web",
-      "apiReference": "R?f?rence API",
-      "events": "?v?nements",
+      "apiReference": "Référence API",
+      "events": "Événements",
       "hooks": "Hooks",
       "scripting": "Scripts",
-      "database": "Base de donn?es"
+      "database": "Base de données"
     },
     "changelog": {
       "title": "Journal des changements",
-      "subtitle": "Voir les nouveaut?s"
+      "subtitle": "Voir les nouveautés"
     },
-    "breadcrumbLabel": "Fil d?Ariane",
+    "breadcrumbLabel": "Fil d’Ariane",
     "breadcrumbs": {
-      "gettingStarted": "D?marrage",
+      "gettingStarted": "Démarrage",
       "introduction": "Introduction"
     },
     "title": "Introduction",
     "intro": "Bienvenue sur le",
     "introStrong": "Wiki Arcane",
     "introSuffix": "Vous trouverez ici tout ce que vous devez savoir sur Arcane.",
-    "callout": "Arcane est une exp?rience serveur puissante et modulaire con?ue pour enrichir votre aventure avec des fonctionnalit?s avanc?es, de la personnalisation et des performances.",
-    "whatIsTitle": "Qu?est-ce qu?Arcane ?",
-    "whatIsBody": "Arcane est un serveur de jeu tout-en-un ax? sur la simplicit?, les performances et la flexibilit?. Que vous vouliez g?rer votre communaut?, explorer des syst?mes personnalis?s ou suivre chaque fonctionnalit? du compte, Arcane r?pond pr?sent.",
-    "keyFeaturesTitle": "Fonctionnalit?s cl?s",
+    "callout": "Arcane est une expérience serveur puissante et modulaire conçue pour enrichir votre aventure avec des fonctionnalités avancées, de la personnalisation et des performances.",
+    "whatIsTitle": "Qu’est-ce qu’Arcane ?",
+    "whatIsBody": "Arcane est un serveur de jeu tout-en-un axé sur la simplicité, les performances et la flexibilité. Que vous vouliez gérer votre communauté, explorer des systèmes personnalisés ou suivre chaque fonctionnalité du compte, Arcane répond présent.",
+    "keyFeaturesTitle": "Fonctionnalités clés",
     "features": {
       "customizable": {
         "title": "Hautement personnalisable",
-        "body": "Configurez chaque partie d?Arcane pour l?adapter ? votre fa?on de jouer."
+        "body": "Configurez chaque partie d’Arcane pour l’adapter à votre façon de jouer."
       },
       "modular": {
         "title": "Conception modulaire",
-        "body": "D?couvrez chaque syst?me par section et allez directement ? ce dont vous avez besoin."
+        "body": "Découvrez chaque système par section et allez directement à ce dont vous avez besoin."
       },
       "dashboard": {
         "title": "Tableau de bord web",
-        "body": "G?rez votre compte, vos r?compenses et vos param?tres depuis un seul endroit."
+        "body": "Gérez votre compte, vos récompenses et vos paramètres depuis un seul endroit."
       },
       "developer": {
-        "title": "Pens? pour les d?veloppeurs",
-        "body": "Construit avec des r?f?rences pour les scripts, les API et les int?grations."
+        "title": "Pensé pour les développeurs",
+        "body": "Construit avec des références pour les scripts, les API et les intégrations."
       }
     },
-    "gettingStartedTitle": "D?marrage",
+    "gettingStartedTitle": "Démarrage",
     "gettingStartedBody": "Nouveau sur Arcane ? Suivez ces ?tapes pour commencer.",
     "steps": {
       "install": {
         "title": "Installer Arcane",
-        "body": "D?couvrez comment installer Arcane sur votre ordinateur."
+        "body": "Découvrez comment installer Arcane sur votre ordinateur."
       },
       "configure": {
-        "title": "Configurer les param?tres",
+        "title": "Configurer les paramètres",
         "body": "Mettez en place la configuration de base."
       },
       "explore": {
-        "title": "Explorer les fonctionnalit?s",
-        "body": "D?couvrez ce qu?Arcane peut faire pour vous."
+        "title": "Explorer les fonctionnalités",
+        "body": "Découvrez ce qu’Arcane peut faire pour vous."
       }
     },
-    "previous": "Pr?c?dent",
+    "previous": "Précédent",
     "next": "Suivant",
     "tocTitle": "SUR CETTE PAGE",
     "toc": {
-      "whatIsArcane": "Qu?est-ce qu?Arcane ?",
-      "keyFeatures": "Fonctionnalit?s cl?s",
+      "whatIsArcane": "Qu’est-ce qu’Arcane ?",
+      "keyFeatures": "Fonctionnalités clés",
       "whatCanArcaneDo": "Que peut faire Arcane ?",
-      "communitySupport": "Communaut? et support"
+      "communitySupport": "Communauté et support"
     }
   }
 }

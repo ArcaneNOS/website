@@ -131,10 +131,10 @@
   },
   "dailyRewards": {
     "title": "Codzienne nagrody",
-    "subtitle": "Odbieraj nagrod? ka?dego dnia, utrzymuj seri? i odblokowuj epickie nagrody!",
+    "subtitle": "Odbieraj nagrodę każdego dnia, utrzymuj serię i odblokowuj epickie nagrody!",
     "welcomeBack": "Welcome back, {name}",
     "currentDayLabel": "Ready to claim",
-    "day": "Dzie? {day}",
+    "day": "Dzień {day}",
     "streakLabel": "Obecna seria",
     "streakValue": "{count} days",
     "claimedLabel": "Claimed",
@@ -180,10 +180,10 @@
     "claimButton": "Claim",
     "previewMode": "Preview mode",
     "daysLabel": "Dni",
-    "continueStreak": "Odbierz nagrod? jutro, aby kontynuowa? seri?!",
+    "continueStreak": "Odbierz nagrodę jutro, aby kontynuować serię!",
     "trackHeading": "Nagrody na 30 dni",
-    "resetTitle": "Nagrody resetuj? si? codziennie o 00:00 UTC.",
-    "resetBody": "Odbierz nagrod? przed resetem timera!"
+    "resetTitle": "Nagrody resetują się codziennie o 00:00 UTC.",
+    "resetBody": "Odbierz nagrodę przed resetem timera!"
   },
   "footer": {
     "rights": "- Wszelkie prawa zastrzeżone.",
@@ -192,40 +192,40 @@
   },
   "shop": {
     "title": "Sklep",
-    "subtitle": "Odblokuj wzmocnienia i ekskluzywne sk?rki",
+    "subtitle": "Odblokuj wzmocnienia i ekskluzywne skórki",
     "all": "Wszystko",
-    "searchPlaceholder": "Szukaj przedmiot?w...",
+    "searchPlaceholder": "Szukaj przedmiotów...",
     "allSubcategories": "Wszystkie podkategorie",
-    "sortBy": "Sortuj wed?ug",
+    "sortBy": "Sortuj według",
     "bestMatch": "Najlepsze dopasowanie",
-    "priceLowHigh": "Cena: od najni?szej",
-    "priceHighLow": "Cena: od najwy?szej",
+    "priceLowHigh": "Cena: od najniższej",
+    "priceHighLow": "Cena: od najwyższej",
     "selectOne": "Wybierz",
     "couponPlaceholder": "Kod kuponu...",
-    "termsCheckbox": "Przeczyta?em i akceptuj?",
+    "termsCheckbox": "Przeczytałem i akceptuję",
     "termsOfService": "Regulamin",
     "and": "oraz",
-    "privacyPolicy": "Polityk? Prywatno?ci",
-    "totalAmount": "??czna kwota",
+    "privacyPolicy": "Politykę Prywatności",
+    "totalAmount": "Łączna kwota",
     "addToCart": "DODAJ DO KOSZYKA",
-    "quantity": "Ilo??",
+    "quantity": "Ilość",
     "purchaseSuccess": "Zakup udany!",
-    "purchaseError": "Zakup nie powi?d? si?. Spr?buj ponownie.",
-    "insufficientCoins": "Za ma?o monet",
-    "noCharacterSelected": "Wybierz posta?",
-    "loading": "?adowanie...",
-    "noItems": "Nie znaleziono przedmiot?w",
+    "purchaseError": "Zakup nie powiódł się. Spróbuj ponownie.",
+    "insufficientCoins": "Za mało monet",
+    "noCharacterSelected": "Wybierz postać",
+    "loading": "Ładowanie...",
+    "noItems": "Nie znaleziono przedmiotów",
     "featured": "Polecane",
     "cartTitle": "Koszyk",
-    "cartSubtitle": "Sprawd? przedmioty przed zatwierdzeniem zakupu.",
-    "cartEmpty": "Tw?j koszyk jest pusty.",
+    "cartSubtitle": "Sprawdź przedmioty przed zatwierdzeniem zakupu.",
+    "cartEmpty": "Twój koszyk jest pusty.",
     "cartNoCharacterSelected": "Nie wybrano postaci",
-    "cartUnknownCharacter": "Nieznana posta?",
+    "cartUnknownCharacter": "Nieznana postać",
     "cartCharacter": "{name} (Poz.{level})",
-    "cartDecreaseQuantity": "Zmniejsz liczb? {name}",
-    "cartIncreaseQuantity": "Zwi?ksz liczb? {name}",
-    "cartRemoveItem": "Usu? {name}",
-    "cartValidate": "ZATWIERD? ZAKUP",
+    "cartDecreaseQuantity": "Zmniejsz liczbę {name}",
+    "cartIncreaseQuantity": "Zwiększ liczbę {name}",
+    "cartRemoveItem": "Usuń {name}",
+    "cartValidate": "ZATWIERDŹ ZAKUP",
     "cartValidating": "ZATWIERDZANIE...",
     "cartButtonLabel": "Koszyk ({count})"
   },
@@ -240,11 +240,11 @@
     "sidebar": {
       "introduction": "Wprowadzenie",
       "installation": "Instalacja",
-      "basicUsage": "Podstawy u?ycia",
+      "basicUsage": "Podstawy użycia",
       "configuration": "Konfiguracja",
       "faq": "FAQ",
-      "overview": "Przegl?d",
-      "modules": "Modu?y",
+      "overview": "Przegląd",
+      "modules": "Moduły",
       "commands": "Komendy",
       "permissions": "Uprawnienia",
       "webDashboard": "Panel web",
@@ -256,9 +256,9 @@
     },
     "changelog": {
       "title": "Lista zmian",
-      "subtitle": "Zobacz nowo?ci"
+      "subtitle": "Zobacz nowości"
     },
-    "breadcrumbLabel": "?cie?ka nawigacji",
+    "breadcrumbLabel": "Ścieżka nawigacji",
     "breadcrumbs": {
       "gettingStarted": "Pierwsze kroki",
       "introduction": "Wprowadzenie"
@@ -266,53 +266,53 @@
     "title": "Wprowadzenie",
     "intro": "Witamy w",
     "introStrong": "Wiki Arcane",
-    "introSuffix": "Tutaj znajdziesz wszystko, co musisz wiedzie? o Arcane.",
-    "callout": "Arcane to pot??ne, modu?owe do?wiadczenie serwera stworzone, aby ulepszy? twoj? przygod? dzi?ki zaawansowanym funkcjom, personalizacji i wydajno?ci.",
+    "introSuffix": "Tutaj znajdziesz wszystko, co musisz wiedzieć o Arcane.",
+    "callout": "Arcane to potężne, modułowe doświadczenie serwera stworzone, aby ulepszyć twoją przygodę dzięki zaawansowanym funkcjom, personalizacji i wydajności.",
     "whatIsTitle": "Czym jest Arcane?",
-    "whatIsBody": "Arcane to kompletny serwer gry skupiony na prostocie, wydajno?ci i elastyczno?ci. Niezale?nie od tego, czy chcesz zarz?dza? spo?eczno?ci?, poznawa? niestandardowe systemy czy ?ledzi? funkcje konta, Arcane ma to, czego potrzebujesz.",
+    "whatIsBody": "Arcane to kompletny serwer gry skupiony na prostocie, wydajności i elastyczności. Niezależnie od tego, czy chcesz zarządzać społecznością, poznawać niestandardowe systemy czy śledzić funkcje konta, Arcane ma to, czego potrzebujesz.",
     "keyFeaturesTitle": "Kluczowe funkcje",
     "features": {
       "customizable": {
         "title": "Wysoce konfigurowalny",
-        "body": "Dostosuj ka?d? cz??? Arcane do swojego stylu gry."
+        "body": "Dostosuj każdą część Arcane do swojego stylu gry."
       },
       "modular": {
-        "title": "Modu?owy projekt",
-        "body": "Poznawaj ka?dy system sekcjami i przechod? tylko do tego, czego potrzebujesz."
+        "title": "Modułowy projekt",
+        "body": "Poznawaj każdy system sekcjami i przechodź tylko do tego, czego potrzebujesz."
       },
       "dashboard": {
         "title": "Panel web",
-        "body": "Zarz?dzaj kontem, nagrodami i ustawieniami z jednego miejsca."
+        "body": "Zarządzaj kontem, nagrodami i ustawieniami z jednego miejsca."
       },
       "developer": {
         "title": "Przyjazny deweloperom",
-        "body": "Stworzony z odniesieniami dla skrypt?w, API i integracji."
+        "body": "Stworzony z odniesieniami dla skryptów, API i integracji."
       }
     },
     "gettingStartedTitle": "Pierwsze kroki",
-    "gettingStartedBody": "Nowy w Arcane? Wykonaj te kroki, aby zacz??.",
+    "gettingStartedBody": "Nowy w Arcane? Wykonaj te kroki, aby zacząć.",
     "steps": {
       "install": {
         "title": "Zainstaluj Arcane",
-        "body": "Dowiedz si?, jak zainstalowa? Arcane na komputerze."
+        "body": "Dowiedz się, jak zainstalować Arcane na komputerze."
       },
       "configure": {
         "title": "Skonfiguruj ustawienia",
-        "body": "Ustaw podstawow? konfiguracj?."
+        "body": "Ustaw podstawową konfigurację."
       },
       "explore": {
         "title": "Poznaj funkcje",
-        "body": "Odkryj, co Arcane mo?e dla ciebie zrobi?."
+        "body": "Odkryj, co Arcane może dla ciebie zrobić."
       }
     },
     "previous": "Poprzednie",
-    "next": "Nast?pne",
+    "next": "Następne",
     "tocTitle": "NA TEJ STRONIE",
     "toc": {
       "whatIsArcane": "Czym jest Arcane?",
       "keyFeatures": "Kluczowe funkcje",
       "whatCanArcaneDo": "Co potrafi Arcane?",
-      "communitySupport": "Spo?eczno?? i wsparcie"
+      "communitySupport": "Społeczność i wsparcie"
     }
   }
 }
