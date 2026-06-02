@@ -1,8 +1,7 @@
 import Image from "next/image";
-import Link from "next/link";
 import { getTranslations } from "next-intl/server";
 import { SectionTitle } from "@/components/shared/section-title";
-import { ArcaneButton } from "@/components/ui/arcane-button";
+import { ArcaneLinkButton } from "@/components/ui/arcane-button";
 import { Card, CardContent, CardFooter, CardHeader } from "@/components/ui/card";
 import {
   imgIcon4,
@@ -143,15 +142,14 @@ function NewsArticle({
                 Lorem ipsum , consectetur adipiscing elit.
               </p>
             </div>
-            <ArcaneButton
+            <ArcaneLinkButton
+              href={buildNewsHref(article.id)}
               variant="primary"
               size="sm"
               className="shrink-0 ml-auto"
-              nativeButton={false}
-              render={<Link href={buildNewsHref(article.id)} />}
             >
               {readMoreLabel}
-            </ArcaneButton>
+            </ArcaneLinkButton>
           </CardFooter>
         </div>
       </div>
@@ -185,14 +183,13 @@ export async function NewsSection() {
 
       {/* View All News Button */}
       <div className="flex justify-center mt-16">
-        <ArcaneButton
+        <ArcaneLinkButton
+          href="/news"
           variant="accent"
           size="xl"
-          nativeButton={false}
-          render={<Link href="/news" />}
         >
           {t("viewAll")}
-        </ArcaneButton>
+        </ArcaneLinkButton>
       </div>
     </section>
   );

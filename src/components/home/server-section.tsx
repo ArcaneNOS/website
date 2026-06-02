@@ -1,11 +1,10 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
 import { useTranslations } from "next-intl";
 import { ServerClock } from "@/components/home/server-clock";
 import { SectionTitle } from "@/components/shared/section-title";
-import { ArcaneButton } from "@/components/ui/arcane-button";
+import { ArcaneLinkButton } from "@/components/ui/arcane-button";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
 import { useServerStatus } from "@/hooks/use-server-status";
@@ -169,14 +168,13 @@ export function ServerSection() {
               <ServerClock />
             </div>
             <div className="absolute bottom-0 left-[50px]">
-              <ArcaneButton
+              <ArcaneLinkButton
+                href="/login"
                 variant="accent"
                 size="login"
-                nativeButton={false}
-                render={<Link href="/login" />}
               >
                 {t("login")}
-              </ArcaneButton>
+              </ArcaneLinkButton>
             </div>
           </div>
 
@@ -209,14 +207,13 @@ export function ServerSection() {
             {t("serverTime")}
           </p>
           <ServerClock />
-          <ArcaneButton
+          <ArcaneLinkButton
+            href="/login"
             variant="accent"
             size="login"
-            nativeButton={false}
-            render={<Link href="/login" />}
           >
             {t("login")}
-          </ArcaneButton>
+          </ArcaneLinkButton>
         </div>
 
         <div className="bg-[#0b1530] rounded-xl p-6 border border-[rgba(255,255,255,0.08)]">

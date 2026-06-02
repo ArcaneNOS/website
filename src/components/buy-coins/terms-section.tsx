@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useTranslations } from "next-intl";
 import { imgBuyCoinsLinkIcon } from "@/lib/assets";
+import { SUPPORT_URL } from "@/lib/social-links";
 
 interface TermsSectionProps {
   agreed: boolean;
@@ -57,7 +58,7 @@ export function TermsSection({ agreed, onChange }: TermsSectionProps) {
           {t("termsOfService")}
           <Image src={imgBuyCoinsLinkIcon} alt="" width={8} height={8} unoptimized className="h-[8px] w-[8px]" />
         </Link>
-        <a href="#" className="inline-flex items-center gap-[3px] text-[12px] font-semibold leading-[16px] text-[#9cc7ff] hover:underline">
+        <a href={SUPPORT_URL} target="_blank" rel="noreferrer" className="inline-flex items-center gap-[3px] text-[12px] font-semibold leading-[16px] text-[#9cc7ff] hover:underline">
           {t("needSupport").replace("?", "")}
           <Image src={imgBuyCoinsLinkIcon} alt="" width={8} height={8} unoptimized className="h-[8px] w-[8px]" />
         </a>

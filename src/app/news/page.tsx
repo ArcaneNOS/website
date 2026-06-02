@@ -5,7 +5,7 @@ import { getTranslations } from "next-intl/server";
 import { Navbar } from "@/components/layout/navbar";
 import { Footer } from "@/components/layout/footer";
 import { SectionTitle } from "@/components/shared/section-title";
-import { ArcaneButton } from "@/components/ui/arcane-button";
+import { ArcaneLinkButton } from "@/components/ui/arcane-button";
 import {
   imgIcon4,
   imgRectangle,
@@ -85,14 +85,13 @@ function NewsListCard({
         ) : null}
 
         <div className="mt-8 flex justify-start">
-          <ArcaneButton
+          <ArcaneLinkButton
+            href={buildNewsHref(article.id)}
             variant="primary"
             size="sm"
-            nativeButton={false}
-            render={<Link href={buildNewsHref(article.id)} />}
           >
             {readMoreLabel}
-          </ArcaneButton>
+          </ArcaneLinkButton>
         </div>
       </div>
     </article>
@@ -186,14 +185,13 @@ export default async function NewsIndexPage() {
 
               {featuredArticle ? (
                 <div className="mt-8 flex justify-start">
-                  <ArcaneButton
+                  <ArcaneLinkButton
+                    href={buildNewsHref(featuredArticle.id)}
                     variant="primary"
                     size="default"
-                    nativeButton={false}
-                    render={<Link href={buildNewsHref(featuredArticle.id)} />}
                   >
                     {t("readMore")}
-                  </ArcaneButton>
+                  </ArcaneLinkButton>
                 </div>
               ) : null}
             </div>

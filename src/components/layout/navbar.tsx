@@ -6,7 +6,6 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { Menu } from "lucide-react";
-import { Button } from "@/components/ui/button";
 import { ArcaneButton } from "@/components/ui/arcane-button";
 import { LanguageSelector } from "@/components/layout/language-selector";
 import {
@@ -39,7 +38,7 @@ import {
 } from "@/lib/assets";
 import { useAuth } from "@/components/providers/auth-provider";
 import { buildLoginHref } from "@/lib/auth-redirect";
-import { DISCORD_INVITE_URL } from "@/lib/social-links";
+import { DISCORD_INVITE_URL, SUPPORT_URL } from "@/lib/social-links";
 
 const navLinkKeys = [
   { key: "home" as const, href: "/", protected: false },
@@ -118,7 +117,7 @@ function AccountMenuItems({
               {t("accountSettings")}
             </span>
           </Link>
-          <a href="#" onClick={onNavigate} className="flex items-center gap-3 hover:opacity-80 transition-opacity">
+          <a href={SUPPORT_URL} target="_blank" rel="noreferrer" onClick={onNavigate} className="flex items-center gap-3 hover:opacity-80 transition-opacity">
             <Image src={imgIconSupport} alt="" width={20} height={20} unoptimized className="shrink-0" />
             <span className="font-semibold text-[14px] text-white whitespace-nowrap">
               {t("support")}
@@ -137,12 +136,12 @@ function AccountMenuItems({
               {t("buyCoinsMenu")}
             </span>
           </Link>
-          <a href="#" onClick={onNavigate} className="flex items-center gap-[17px] hover:opacity-80 transition-opacity">
+          <button type="button" onClick={onNavigate} className="flex items-center gap-[17px] text-left hover:opacity-80 transition-opacity">
             <Image src={imgIconDownloadArrow} alt="" width={14} height={18} unoptimized className="shrink-0 ml-[3px]" />
             <span className="font-semibold text-[14px] text-white whitespace-nowrap">
               {t("download")}
             </span>
-          </a>
+          </button>
         </div>
 
         {/* Separator */}
@@ -195,7 +194,7 @@ function AccountMenuItems({
             {t("signUp")}
           </span>
         </Link>
-        <a href="#" onClick={onNavigate} className="flex items-center gap-3 hover:opacity-80 transition-opacity">
+        <a href={SUPPORT_URL} target="_blank" rel="noreferrer" onClick={onNavigate} className="flex items-center gap-3 hover:opacity-80 transition-opacity">
           <Image src={imgIconSupport} alt="" width={20} height={20} unoptimized className="shrink-0" />
           <span className="font-semibold text-[14px] text-white whitespace-nowrap">
             {t("support")}
@@ -214,12 +213,12 @@ function AccountMenuItems({
             {t("buyCoinsMenu")}
           </span>
         </Link>
-        <a href="#" onClick={onNavigate} className="flex items-center gap-[17px] hover:opacity-80 transition-opacity">
+        <button type="button" onClick={onNavigate} className="flex items-center gap-[17px] text-left hover:opacity-80 transition-opacity">
           <Image src={imgIconDownloadArrow} alt="" width={14} height={18} unoptimized className="shrink-0 ml-[3px]" />
           <span className="font-semibold text-[14px] text-white whitespace-nowrap">
             {t("download")}
           </span>
-        </a>
+        </button>
       </div>
     </>
   );
@@ -318,14 +317,15 @@ export function Navbar() {
 
         {/* Right: Social + Account + Download (desktop only) */}
         <div className="hidden xl:flex items-center gap-5 2xl:gap-9">
-          <Button
-            variant="ghost"
-            nativeButton={false}
-            className="p-0 h-auto hover:bg-transparent hover:opacity-80"
-            render={<a href={DISCORD_INVITE_URL} target="_blank" rel="noreferrer" aria-label="Discord" />}
+          <a
+            href={DISCORD_INVITE_URL}
+            target="_blank"
+            rel="noreferrer"
+            aria-label="Discord"
+            className="inline-flex h-auto items-center justify-center p-0 transition-opacity hover:opacity-80"
           >
             <Image src={imgDiscordLogo} alt="" width={19} height={15} unoptimized />
-          </Button>
+          </a>
 
           <div className="w-px h-[19px] self-center bg-[rgba(255,255,255,0.82)]" />
 
@@ -361,7 +361,7 @@ export function Navbar() {
             <AccountButtonInner label={accountLabel} />
           )}
 
-          <ArcaneButton variant="primary" size="default">
+          <ArcaneButton type="button" variant="primary" size="default">
             {t("download")}
           </ArcaneButton>
         </div>

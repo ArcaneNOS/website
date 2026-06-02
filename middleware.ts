@@ -22,5 +22,6 @@ export const config = {
     "/buy-coins",
     "/shop",
     "/wheel",
+    "/wiki/:path*",
   ],
 };

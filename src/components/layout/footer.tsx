@@ -27,7 +27,7 @@ function getPartners(t: (key: string) => string) {
       icon: imgIcon2,
       iconW: 41,
       iconH: 36,
-      href: "#",
+      href: "https://www.elitepvpers.com/",
     },
     {
       name: "ELITEPVPERS",
@@ -35,7 +35,7 @@ function getPartners(t: (key: string) => string) {
       icon: imgRectangle1,
       iconW: 34,
       iconH: 34,
-      href: "#",
+      href: "https://www.elitepvpers.com/",
     },
     {
       name: "CHEAT-GAM3",
@@ -43,7 +43,7 @@ function getPartners(t: (key: string) => string) {
       icon: imgRectangle2,
       iconW: 35,
       iconH: 27,
-      href: "#",
+      href: "https://www.cheat-gam3.com/",
     },
     {
       name: "RAGE ZONE",
@@ -51,7 +51,7 @@ function getPartners(t: (key: string) => string) {
       icon: imgRectangle3,
       iconW: 37,
       iconH: 38,
-      href: "#",
+      href: "https://forum.ragezone.com/",
     },
   ];
 }

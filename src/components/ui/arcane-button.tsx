@@ -1,6 +1,8 @@
 import Image from "next/image"
+import Link from "next/link"
 import { Button as ButtonPrimitive } from "@base-ui/react/button"
 import { cva, type VariantProps } from "class-variance-authority"
+import type { ComponentProps, ReactNode } from "react"
 
 import { cn } from "@/lib/utils"
 import { imgButton, imgNewsButton } from "@/lib/assets"
@@ -37,16 +39,18 @@ interface ArcaneButtonProps
   extends ButtonPrimitive.Props,
     VariantProps<typeof arcaneButtonVariants> {}
 
-function ArcaneButton({
-  className,
-  variant = "primary",
-  tone = "default",
-  size = "default",
+function ArcaneButtonContent({
   children,
-  ...props
-}: ArcaneButtonProps) {
+  isDisabled,
+  tone,
+  variant,
+}: {
+  children: ReactNode
+  isDisabled: boolean
+  tone: NonNullable<ArcaneButtonProps["tone"]>
+  variant: NonNullable<ArcaneButtonProps["variant"]>
+}) {
   const bgImage = variant === "accent" ? imgNewsButton : imgButton
-  const isDisabled = Boolean(props.disabled)
   const textShadow =
     tone === "muted"
       ? "0px 2px 4px rgba(16,24,48,0.35)"
@@ -55,11 +59,7 @@ function ArcaneButton({
       : "0px 4px 4px rgba(50,58,169,0.7)"
 
   return (
-    <ButtonPrimitive
-      data-slot="arcane-button"
-      className={cn(arcaneButtonVariants({ variant, tone, size }), className)}
-      {...props}
-    >
+    <>
       <Image
         src={bgImage}
         alt=""
@@ -84,8 +84,67 @@ function ArcaneButton({
       >
         {children}
       </span>
+    </>
+  )
+}
+
+function ArcaneButton({
+  className,
+  variant = "primary",
+  tone = "default",
+  size = "default",
+  children,
+  ...props
+}: ArcaneButtonProps) {
+  const isDisabled = Boolean(props.disabled)
+  const resolvedTone = tone ?? "default"
+  const resolvedVariant = variant ?? "primary"
+
+  return (
+    <ButtonPrimitive
+      data-slot="arcane-button"
+      className={cn(arcaneButtonVariants({ variant, tone, size }), className)}
+      {...props}
+    >
+      <ArcaneButtonContent
+        isDisabled={isDisabled}
+        tone={resolvedTone}
+        variant={resolvedVariant}
+      >
+        {children}
+      </ArcaneButtonContent>
     </ButtonPrimitive>
   )
 }
 
-export { ArcaneButton, arcaneButtonVariants }
+interface ArcaneLinkButtonProps
+  extends Omit<ComponentProps<typeof Link>, "className">,
+    VariantProps<typeof arcaneButtonVariants> {
+  className?: string
+}
+
+function ArcaneLinkButton({
+  className,
+  variant = "primary",
+  tone = "default",
+  size = "default",
+  children,
+  ...props
+}: ArcaneLinkButtonProps) {
+  const resolvedTone = tone ?? "default"
+  const resolvedVariant = variant ?? "primary"
+
+  return (
+    <Link
+      data-slot="arcane-link-button"
+      className={cn(arcaneButtonVariants({ variant, tone, size }), className)}
+      {...props}
+    >
+      <ArcaneButtonContent isDisabled={false} tone={resolvedTone} variant={resolvedVariant}>
+        {children}
+      </ArcaneButtonContent>
+    </Link>
+  )
+}
+
+export { ArcaneButton, ArcaneLinkButton, arcaneButtonVariants }

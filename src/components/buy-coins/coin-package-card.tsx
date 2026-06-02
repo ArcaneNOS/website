@@ -119,147 +119,140 @@ export function CoinPackageCard({
   const priceLabel = formatEuroPrice(pkg.priceCents);
 
   return (
-    <div
-      role="button"
-      tabIndex={0}
-      onClick={() => onSelect(pkg.id)}
-      onKeyDown={(event) => {
-        if (event.key === "Enter" || event.key === " ") {
-          event.preventDefault();
-          onSelect(pkg.id);
-        }
-      }}
-      className={cn(
-        "group relative h-[323px] w-[248px] shrink-0 cursor-pointer overflow-hidden p-[5px] text-left outline-none transition-[filter,opacity,transform] focus-visible:drop-shadow-[0_0_14px_rgba(107,188,243,0.36)]",
-        selected
-          ? "brightness-110 drop-shadow-[0_0_14px_rgba(107,188,243,0.28)]"
-          : "hover:brightness-110",
-      )}
-    >
-      <Image
-        src={imgBuyCoinsCardBg}
-        alt=""
-        fill
-        sizes="248px"
-        unoptimized
-        className="pointer-events-none object-fill"
-      />
-
-      <div className="relative h-[159px] w-[238px] overflow-hidden rounded-t-[16px] border-[0.5px] border-[rgba(107,188,243,0.7)]">
+    <div className="relative h-[323px] w-[248px] shrink-0">
+      <button
+        type="button"
+        aria-pressed={selected}
+        onClick={() => onSelect(pkg.id)}
+        className={cn(
+          "group absolute inset-0 cursor-pointer overflow-hidden p-[5px] text-left outline-none transition-[filter,opacity,transform] focus-visible:drop-shadow-[0_0_14px_rgba(107,188,243,0.36)]",
+          selected
+            ? "brightness-110 drop-shadow-[0_0_14px_rgba(107,188,243,0.28)]"
+            : "hover:brightness-110",
+        )}
+      >
         <Image
-          src={imgBuyCoinsCardPanelBg}
+          src={imgBuyCoinsCardBg}
           alt=""
           fill
-          sizes="238px"
+          sizes="248px"
           unoptimized
           className="pointer-events-none object-fill"
         />
 
-        {badge === "popular" && (
-          <div
-            className={cn(
-              "absolute z-20 rounded-[7px] px-[13px] py-[3px] text-[10px] font-bold leading-none shadow-[0_5px_10px_rgba(0,0,0,0.25)]",
-              "left-[13px] top-[10px]",
-              badgeStyles[badge],
-            )}
-          >
-            {t(badge)}
-          </div>
-        )}
-
-        <SelectionMark selected={selected} />
-
-        <CoinArtwork variant={artworkIndex} />
-      </div>
-
-      <div className="relative h-[154px] w-[238px] overflow-hidden rounded-b-[16px] border-[0.5px] border-t-0 border-[rgba(107,188,243,0.7)]">
-        {badge === "bestPrice" && (
-          <div
-            className={cn(
-              "absolute bottom-[10px] right-[10px] z-20 rounded-[7px] px-[11px] py-[3px] text-[10px] font-bold leading-none shadow-[0_5px_10px_rgba(0,0,0,0.25)]",
-              selected && "bottom-[52px]",
-              badgeStyles[badge],
-            )}
-          >
-            {t(badge)}
-          </div>
-        )}
-
-        <div className="absolute left-[18px] top-[17px] flex flex-col items-start">
-          <div className="flex items-center gap-[8px]">
-            <Image
-              src={imgBuyCoinsCoinIcon}
-              alt=""
-              width={24}
-              height={24}
-              unoptimized
-              className="h-[24px] w-[24px]"
-            />
-            <span className="max-w-[180px] truncate text-[24px] font-semibold leading-[33px] text-white">
-              {t("coins", { amount })}
-            </span>
-          </div>
-
-          <span className="mt-[2px] min-h-[17px] max-w-[200px] truncate text-[12px] font-semibold leading-[17px] text-[#a4b4cb]">
-            {bonus > 0
-              ? `${baseAmount} ${t("bonus", {
-                  bonus: bonus.toLocaleString(),
-                  percent: bonusPercent,
-                })}`
-              : ""}
-          </span>
-
+        <div className="relative h-[159px] w-[238px] overflow-hidden rounded-t-[16px] border-[0.5px] border-[rgba(107,188,243,0.7)]">
           <Image
-            src={imgBuyCoinsCardSep}
+            src={imgBuyCoinsCardPanelBg}
             alt=""
-            width={90}
-            height={11}
+            fill
+            sizes="238px"
             unoptimized
-            className="mt-[10px] h-[11px] w-[90px]"
+            className="pointer-events-none object-fill"
           />
 
-          <div className="mt-[14px] flex items-center gap-[8px] py-[4px]">
-            <Image
-              src={imgBuyCoinsCoinIcon}
-              alt=""
-              width={16}
-              height={16}
-              unoptimized
-              className="h-[16px] w-[16px]"
-            />
-            <span className="text-[16px] font-semibold leading-[22px] text-[#9cc7ff]">
-              {priceLabel}
-            </span>
-          </div>
+          {badge === "popular" && (
+            <div
+              className={cn(
+                "absolute z-20 rounded-[7px] px-[13px] py-[3px] text-[10px] font-bold leading-none shadow-[0_5px_10px_rgba(0,0,0,0.25)]",
+                "left-[13px] top-[10px]",
+                badgeStyles[badge],
+              )}
+            >
+              {t(badge)}
+            </div>
+          )}
+
+          <SelectionMark selected={selected} />
+
+          <CoinArtwork variant={artworkIndex} />
         </div>
 
-        {selected && (
-          <div
-            className="absolute bottom-[15px] right-[12px] z-30 flex h-[30px] items-center rounded-full border border-[#6bbcf3] bg-[#06183a]/90 text-white shadow-[0_8px_16px_rgba(0,0,0,0.25)]"
-            onClick={(event) => event.stopPropagation()}
-          >
-            <button
-              type="button"
-              aria-label={t("decreaseQuantity")}
-              onClick={() => onDecrement?.(pkg.id)}
-              className="flex h-[28px] w-[30px] items-center justify-center rounded-l-full text-[18px] font-bold leading-none text-[#9cc7ff] transition-colors hover:bg-[#12336b]"
+        <div className="relative h-[154px] w-[238px] overflow-hidden rounded-b-[16px] border-[0.5px] border-t-0 border-[rgba(107,188,243,0.7)]">
+          {badge === "bestPrice" && (
+            <div
+              className={cn(
+                "absolute bottom-[10px] right-[10px] z-20 rounded-[7px] px-[11px] py-[3px] text-[10px] font-bold leading-none shadow-[0_5px_10px_rgba(0,0,0,0.25)]",
+                selected && "bottom-[52px]",
+                badgeStyles[badge],
+              )}
             >
-              -
-            </button>
-            <span className="min-w-[34px] text-center text-[13px] font-bold leading-none text-white">
-              x{quantity}
+              {t(badge)}
+            </div>
+          )}
+
+          <div className="absolute left-[18px] top-[17px] flex flex-col items-start">
+            <div className="flex items-center gap-[8px]">
+              <Image
+                src={imgBuyCoinsCoinIcon}
+                alt=""
+                width={24}
+                height={24}
+                unoptimized
+                className="h-[24px] w-[24px]"
+              />
+              <span className="max-w-[180px] truncate text-[24px] font-semibold leading-[33px] text-white">
+                {t("coins", { amount })}
+              </span>
+            </div>
+
+            <span className="mt-[2px] min-h-[17px] max-w-[200px] truncate text-[12px] font-semibold leading-[17px] text-[#a4b4cb]">
+              {bonus > 0
+                ? `${baseAmount} ${t("bonus", {
+                    bonus: bonus.toLocaleString(),
+                    percent: bonusPercent,
+                  })}`
+                : ""}
             </span>
-            <button
-              type="button"
-              aria-label={t("increaseQuantity")}
-              onClick={() => onIncrement?.(pkg.id)}
-              className="flex h-[28px] w-[30px] items-center justify-center rounded-r-full text-[18px] font-bold leading-none text-[#9cc7ff] transition-colors hover:bg-[#12336b]"
-            >
-              +
-            </button>
+
+            <Image
+              src={imgBuyCoinsCardSep}
+              alt=""
+              width={90}
+              height={11}
+              unoptimized
+              className="mt-[10px] h-[11px] w-[90px]"
+            />
+
+            <div className="mt-[14px] flex items-center gap-[8px] py-[4px]">
+              <Image
+                src={imgBuyCoinsCoinIcon}
+                alt=""
+                width={16}
+                height={16}
+                unoptimized
+                className="h-[16px] w-[16px]"
+              />
+              <span className="text-[16px] font-semibold leading-[22px] text-[#9cc7ff]">
+                {priceLabel}
+              </span>
+            </div>
           </div>
-        )}
-      </div>
+        </div>
+      </button>
+
+      {selected && (
+        <div className="absolute bottom-[15px] right-[12px] z-30 flex h-[30px] items-center rounded-full border border-[#6bbcf3] bg-[#06183a]/90 text-white shadow-[0_8px_16px_rgba(0,0,0,0.25)]">
+          <button
+            type="button"
+            aria-label={t("decreaseQuantity")}
+            onClick={() => onDecrement?.(pkg.id)}
+            className="flex h-[28px] w-[30px] items-center justify-center rounded-l-full text-[18px] font-bold leading-none text-[#9cc7ff] transition-colors hover:bg-[#12336b]"
+          >
+            -
+          </button>
+          <span className="min-w-[34px] text-center text-[13px] font-bold leading-none text-white">
+            x{quantity}
+          </span>
+          <button
+            type="button"
+            aria-label={t("increaseQuantity")}
+            onClick={() => onIncrement?.(pkg.id)}
+            className="flex h-[28px] w-[30px] items-center justify-center rounded-r-full text-[18px] font-bold leading-none text-[#9cc7ff] transition-colors hover:bg-[#12336b]"
+          >
+            +
+          </button>
+        </div>
+      )}
     </div>
   );
 }
