@@ -2,7 +2,6 @@
 
 import Image from "next/image";
 import { useMemo, useState } from "react";
-import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { Check, Flame, Flag, Lock } from "lucide-react";
 import {
@@ -10,10 +9,11 @@ import {
   imgDailyRewardJackpotChest,
   imgWheelBg,
 } from "@/lib/assets";
+import { ProtectedRouteFallback } from "@/components/layout/protected-route-fallback";
 import { ArcaneButton } from "@/components/ui/arcane-button";
 import { useAuth } from "@/components/providers/auth-provider";
-import { buildLoginHref } from "@/lib/auth-redirect";
 import { createPreviewDailyRewardsStatus } from "@/lib/daily-rewards";
+import { useAuthGuard } from "@/hooks/use-auth-guard";
 import { useDailyRewards } from "@/hooks/use-daily-rewards";
 import type { Character, DailyRewardEntry, DailyRewardState, DailyRewardTier } from "@/types/api";
 
@@ -210,8 +210,8 @@ function getRewardState(reward: DailyRewardEntry, isAuthenticated: boolean, hasS
 
 export function DailyRewardsPageContent() {
   const t = useTranslations("dailyRewards");
-  const router = useRouter();
-  const { user, refreshUser } = useAuth();
+  const { user } = useAuthGuard();
+  const { refreshUser } = useAuth();
   const isAuthenticated = Boolean(user);
   const characters = user?.characters ?? EMPTY_CHARACTERS;
   const [selectedCharacterId, setSelectedCharacterId] = useState<number | null>(null);
@@ -248,11 +248,6 @@ export function DailyRewardsPageContent() {
     setClaimError(null);
     setClaimMessage(null);
 
-    if (!user) {
-      router.push(buildLoginHref("/daily-rewards"));
-      return;
-    }
-
     if (!activeSelectedCharacterId) {
       setClaimError(t("selectCharacter"));
       return;
@@ -271,6 +266,8 @@ export function DailyRewardsPageContent() {
       setClaimError(t("claimError"));
     }
   }
+
+  if (!user) return <ProtectedRouteFallback />;
 
   return (
     <div

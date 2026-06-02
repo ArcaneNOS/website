@@ -11,8 +11,11 @@ test("daily rewards page content matches the 30-day grid layout", async () => {
 
   assert.match(source, /useTranslations\("dailyRewards"\)/);
   assert.match(source, /useDailyRewards/);
+  assert.match(source, /useAuthGuard/);
+  assert.match(source, /ProtectedRouteFallback/);
   assert.match(source, /useAuth/);
-  assert.match(source, /buildLoginHref/);
+  assert.match(source, /if \(!user\) return <ProtectedRouteFallback \/>;/);
+  assert.doesNotMatch(source, /buildLoginHref/);
   assert.match(source, /t\("title"\)/);
   assert.match(source, /t\("streakLabel"\)/);
   assert.match(source, /t\("continueStreak"\)/);
@@ -33,6 +36,15 @@ test("daily rewards page content matches the 30-day grid layout", async () => {
   assert.doesNotMatch(source, /aria-label="Breadcrumb"/);
   assert.match(css, /@media \(min-width: 900px\)[\s\S]*grid-template-columns: repeat\(5, minmax\(0, 1fr\)\);/);
   assert.doesNotMatch(css, /grid-template-columns: repeat\(10, minmax\(0, 1fr\)\);/);
+});
+
+test("daily rewards route is protected from unauthenticated navigation", async () => {
+  const navbarSource = await readFile(new URL("../src/components/layout/navbar.tsx", import.meta.url), "utf8");
+
+  assert.match(
+    navbarSource,
+    /\{ key: "dailyRewards" as const, href: "\/daily-rewards", protected: true \}/,
+  );
 });
 
 test("daily reward system wires status and claim APIs", async () => {

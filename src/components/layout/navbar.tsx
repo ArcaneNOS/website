@@ -45,7 +45,7 @@ const navLinkKeys = [
   { key: "home" as const, href: "/", protected: false },
   { key: "shop" as const, href: "/shop", protected: true },
   { key: "wheel" as const, href: "/wheel", protected: true },
-  { key: "dailyRewards" as const, href: "/daily-rewards", protected: false },
+  { key: "dailyRewards" as const, href: "/daily-rewards", protected: true },
   { key: "buyCoins" as const, href: "/buy-coins", protected: true },
 ];
 
