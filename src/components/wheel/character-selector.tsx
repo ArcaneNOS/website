@@ -24,6 +24,7 @@ export function CharacterSelector({ characters, selectedId, onSelect }: Characte
   const safeCharacters = characters ?? [];
   const selected = safeCharacters.find((c) => c.id === selectedId);
   const heroLevel = selected?.heroLevel ?? 0;
+  const selectedAccountLabel = selected?.accountName || (selected ? `#${selected.accountId}` : "");
 
   useEffect(() => {
     function handleClickOutside(e: MouseEvent) {
@@ -41,7 +42,7 @@ export function CharacterSelector({ characters, selectedId, onSelect }: Characte
 
       <button
         onClick={() => setOpen((current) => !current)}
-        className="absolute left-1/2 top-1/2 flex w-[calc(100%-2px)] max-w-[444px] -translate-x-1/2 -translate-y-1/2 items-center justify-center gap-3 px-5 outline-none"
+        className="absolute left-1/2 top-1/2 flex w-[calc(100%-2px)] max-w-[444px] -translate-x-1/2 -translate-y-1/2 cursor-pointer items-center justify-center gap-3 px-5 outline-none"
       >
         <div className="relative h-[41px] min-w-0 flex-1">
           <Image src={imgCharacterInputBg} alt="" fill unoptimized className="object-fill" />
@@ -65,8 +66,8 @@ export function CharacterSelector({ characters, selectedId, onSelect }: Characte
               </span>
             </div>
             {selected && (
-              <span className="shrink-0 text-[14px] font-semibold leading-normal text-[#323d68]">
-                {t("level")} {selected.level}
+              <span className="shrink-0 truncate text-[14px] font-semibold leading-normal text-[#323d68]">
+                {selectedAccountLabel}
               </span>
             )}
           </div>
@@ -95,12 +96,17 @@ export function CharacterSelector({ characters, selectedId, onSelect }: Characte
                   onSelect(char.id);
                   setOpen(false);
                 }}
-                className={`flex w-full items-center justify-between gap-3 px-4 py-3 text-left transition-colors hover:bg-[#132653] ${
+                className={`flex w-full cursor-pointer items-center justify-between gap-3 px-4 py-3 text-left transition-colors hover:bg-[#132653] ${
                   char.id === selectedId ? "bg-[#193869]" : ""
                 }`}
               >
-                <span className="min-w-0 truncate text-[14px] font-semibold text-white">
-                  {char.name}
+                <span className="min-w-0">
+                  <span className="block truncate text-[14px] font-semibold text-white">
+                    {char.name}
+                  </span>
+                  <span className="mt-0.5 block truncate text-[12px] font-semibold text-[#9cc7ff]">
+                    {char.accountName || `#${char.accountId}`}
+                  </span>
                 </span>
                 <span className="shrink-0 text-[13px] font-semibold text-[#9cc7ff]">
                   {t("level")} {char.level}

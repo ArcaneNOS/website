@@ -26,6 +26,11 @@ import {
 const coinAmountFormatter = new Intl.NumberFormat("fr-FR");
 const metadataSectionPattern = /^\[[^\]]+\]$/;
 
+function formatCharacterLabel(character: Character): string {
+  const accountLabel = character.accountName || `#${character.accountId}`;
+  return `${character.name} (${accountLabel}, Lv.${character.level})`;
+}
+
 function getDisplayDescriptionLines(description: string | null): string[] {
   const lines = (description || "")
     .replace(/\[n\]/gi, "\n")
@@ -140,7 +145,7 @@ export function ShopItemDialog({
                       );
 
                       return character
-                        ? `${character.name} (Lv.${character.level})`
+                        ? formatCharacterLabel(character)
                         : t("selectOne");
                     })()
                   : t("selectOne")}
@@ -149,7 +154,7 @@ export function ShopItemDialog({
             <SelectContent className="border-[#cad3e1] bg-white">
               {characters.map((character) => (
                 <SelectItem key={character.id} value={String(character.id)}>
-                  {character.name} (Lv.{character.level})
+                  {formatCharacterLabel(character)}
                 </SelectItem>
               ))}
             </SelectContent>

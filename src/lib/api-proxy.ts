@@ -8,6 +8,21 @@ interface ProxyResult {
   data: Record<string, unknown>;
 }
 
+function parseProxyData(text: string, res: Response): Record<string, unknown> {
+  if (!text.trim()) {
+    return {};
+  }
+
+  try {
+    const data: unknown = JSON.parse(text);
+    return data && typeof data === "object"
+      ? (data as Record<string, unknown>)
+      : { value: data };
+  } catch {
+    return { error: res.statusText || text };
+  }
+}
+
 export async function authenticatedProxy(
   method: "GET" | "POST" | "PUT" | "DELETE",
   backendPath: string,
@@ -33,6 +48,7 @@ export async function authenticatedProxy(
     signal: AbortSignal.timeout(AUTH_TIMEOUT_MS),
   });
 
-  const data = await res.json();
+  const text = await res.text();
+  const data = parseProxyData(text, res);
   return { res, data };
 }

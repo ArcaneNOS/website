@@ -152,8 +152,8 @@ export default function WheelPage() {
 
           <div className="relative order-1 flex flex-col items-center gap-8 lg:order-2 min-[1800px]:absolute min-[1800px]:left-[608px] min-[1800px]:top-[226px] min-[1800px]:w-[462px] min-[1800px]:gap-[67px]">
             {error && (
-              <div className="absolute bottom-[calc(100%+12px)] left-1/2 z-30 w-full max-w-[462px] -translate-x-1/2 rounded-[8px] border border-red-500/30 bg-red-500/10 px-4 py-2 text-center">
-                <span className="text-[13px] text-red-400">{error}</span>
+              <div className="z-30 w-full max-w-[min(100%,462px)] rounded-[8px] border border-red-500/30 bg-red-500/10 px-4 py-2 text-center">
+                <span className="block break-words text-[13px] leading-snug text-red-400">{error}</span>
               </div>
             )}
 
@@ -165,7 +165,7 @@ export default function WheelPage() {
               disabled={!effectiveCharacterId}
             />
 
-            <div className="flex flex-col items-center gap-3">
+            <div className="flex w-full flex-col items-center gap-3">
               <SpinsProgress pityCount={config.pityCount} pityThreshold={config.pityThreshold} />
 
               {spinResult?.prize && !spinning && (

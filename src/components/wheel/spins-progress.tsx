@@ -18,13 +18,13 @@ export function SpinsProgress({ pityCount, pityThreshold }: SpinsProgressProps) 
   const suffix = label.replace(String(spinsLeft), "").trim();
 
   return (
-    <div className="relative h-[131px] w-[348px] shrink-0 overflow-hidden">
+    <div className="relative h-[131px] w-full max-w-[348px] shrink-0 overflow-hidden">
       <div className="absolute inset-[1px]">
         <Image src={imgSpinsLeftBg} alt="" fill unoptimized className="object-fill" />
       </div>
 
-      <div className="absolute left-[22px] top-[29px] flex w-[304px] flex-col items-center gap-[22px]">
-        <p className="w-full text-center text-[14px] font-normal leading-normal text-[#3a73bf]">
+      <div className="absolute left-[22px] right-[22px] top-[29px] flex flex-col items-center gap-[18px]">
+        <p className="w-full break-words text-center text-[14px] font-normal leading-snug text-[#3a73bf]">
           <span className="text-white">{spinsLeft}</span> {suffix}
         </p>
 

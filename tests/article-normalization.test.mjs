@@ -59,6 +59,21 @@ test("normalizes user characters from backend values", () => {
         gender: null,
         heroLevel: "60",
         reputation: "1234",
+        accountId: "7",
+        accountName: "Admin",
+        isLinkedAccount: false,
+      },
+      {
+        id: "11",
+        name: "AltMage",
+        level: "80",
+        class: "Mage",
+        gender: null,
+        heroLevel: "20",
+        reputation: "400",
+        accountId: "8",
+        accountName: "AdminAlt",
+        isLinkedAccount: true,
       },
     ],
   });
@@ -66,4 +81,11 @@ test("normalizes user characters from backend values", () => {
   assert.equal(user?.characters[0]?.id, 10);
   assert.equal(user?.characters[0]?.level, 99);
   assert.equal(user?.characters[0]?.heroLevel, 60);
+  assert.equal(user?.characters[0]?.accountId, 7);
+  assert.equal(user?.characters[0]?.accountName, "Admin");
+  assert.equal(user?.characters[0]?.isLinkedAccount, false);
+  assert.equal(user?.characters[1]?.id, 11);
+  assert.equal(user?.characters[1]?.accountId, 8);
+  assert.equal(user?.characters[1]?.accountName, "AdminAlt");
+  assert.equal(user?.characters[1]?.isLinkedAccount, true);
 });

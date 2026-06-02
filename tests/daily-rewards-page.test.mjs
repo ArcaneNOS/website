@@ -10,21 +10,63 @@ test("daily rewards page content matches the 30-day grid layout", async () => {
   const css = await readFile(new URL("../src/app/globals.css", import.meta.url), "utf8");
 
   assert.match(source, /useTranslations\("dailyRewards"\)/);
+  assert.match(source, /useDailyRewards/);
+  assert.match(source, /useAuth/);
+  assert.match(source, /buildLoginHref/);
   assert.match(source, /t\("title"\)/);
   assert.match(source, /t\("streakLabel"\)/);
   assert.match(source, /t\("continueStreak"\)/);
   assert.match(source, /t\("trackHeading"\)/);
   assert.match(source, /t\("resetTitle"\)/);
   assert.match(source, /ArcaneButton/);
-  assert.match(source, /claimLabel=\{t\("claimButton"\)\}/);
-  assert.match(source, /isActive \? \(/);
+  assert.match(source, /claimLabel=\{isClaiming \? t\("claiming"\) : t\("claimButton"\)\}/);
+  assert.match(source, /onClaim=\{handleClaim\}/);
+  assert.doesNotMatch(source, /rewardLabel=\{/);
+  assert.doesNotMatch(source, /\{rewardLabel\}/);
+  assert.match(source, /state === "available" \? \(/);
+  assert.match(source, /<Check size=\{16\}/);
   assert.match(source, /<Lock size=\{16\}/);
   assert.doesNotMatch(source, /Log in tomorrow/);
   assert.doesNotMatch(source, /Log in every day/);
-  assert.match(source, /Array\.from\(\{ length: 30 \}/);
   assert.match(source, /daily-rewards-grid/);
   assert.doesNotMatch(source, /Breadcrumbs/);
   assert.doesNotMatch(source, /aria-label="Breadcrumb"/);
   assert.match(css, /@media \(min-width: 900px\)[\s\S]*grid-template-columns: repeat\(5, minmax\(0, 1fr\)\);/);
   assert.doesNotMatch(css, /grid-template-columns: repeat\(10, minmax\(0, 1fr\)\);/);
+});
+
+test("daily reward system wires status and claim APIs", async () => {
+  const serviceSource = await readFile(new URL("../src/services/daily-rewards.service.ts", import.meta.url), "utf8");
+  const hookSource = await readFile(new URL("../src/hooks/use-daily-rewards.ts", import.meta.url), "utf8");
+  const statusRoute = await readFile(new URL("../src/app/api/daily-rewards/status/route.ts", import.meta.url), "utf8");
+  const claimRoute = await readFile(new URL("../src/app/api/daily-rewards/claim/route.ts", import.meta.url), "utf8");
+  const pageSource = await readFile(
+    new URL("../src/components/daily-rewards/daily-rewards-page-content.tsx", import.meta.url),
+    "utf8",
+  );
+
+  assert.match(serviceSource, /fetchDailyRewardsStatus/);
+  assert.match(serviceSource, /claimDailyReward/);
+  assert.match(serviceSource, /characterId: number/);
+  assert.match(serviceSource, /\/api\/daily-rewards\/status\?characterId=\$\{characterId\}/);
+  assert.match(serviceSource, /JSON\.stringify\(\{ characterId \}\)/);
+  assert.match(hookSource, /useSWR/);
+  assert.match(hookSource, /useSWRMutation/);
+  assert.match(hookSource, /characterId/);
+  assert.match(statusRoute, /searchParams\.get\("characterId"\)/);
+  assert.match(statusRoute, /\/api\/daily-rewards\/status\?characterId=\$\{characterId\}/);
+  assert.match(claimRoute, /characterId/);
+  assert.match(claimRoute, /authenticatedProxy\("POST", "\/api\/daily-rewards\/claim"/);
+  assert.match(pageSource, /selectedCharacterId/);
+  assert.match(pageSource, /setSelectedCharacterId/);
+});
+
+test("daily reward definitions keep chest images while separating reward tiers", async () => {
+  const source = await readFile(new URL("../src/lib/daily-rewards.ts", import.meta.url), "utf8");
+
+  assert.match(source, /export type DailyRewardTier = "daily" \| "weekly" \| "monthly"/);
+  assert.match(source, /day % 30 === 0/);
+  assert.match(source, /day % 7 === 0/);
+  assert.match(source, /rewardMysteryFeathers/);
+  assert.match(source, /rewardJackpotBundle/);
 });

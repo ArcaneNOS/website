@@ -21,6 +21,9 @@ export function normalizeCharacter(value: unknown): Character {
 
   return {
     id: toNumber(character.id),
+    accountId: toNumber(character.accountId),
+    accountName: toStringValue(character.accountName),
+    isLinkedAccount: Boolean(character.isLinkedAccount),
     name: toStringValue(character.name),
     level: toNumber(character.level),
     class: toStringValue(character.class),

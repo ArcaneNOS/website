@@ -44,9 +44,10 @@ function getCharacterName(
   if (!characterId) return t("cartNoCharacterSelected");
 
   const character = characters.find((entry) => entry.id === characterId);
-  return character
-    ? t("cartCharacter", { name: character.name, level: character.level })
-    : t("cartUnknownCharacter");
+  if (!character) return t("cartUnknownCharacter");
+
+  const accountLabel = character.accountName || `#${character.accountId}`;
+  return `${t("cartCharacter", { name: character.name, level: character.level })} - ${accountLabel}`;
 }
 
 export function ShopCartDialog({

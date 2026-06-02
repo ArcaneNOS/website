@@ -27,3 +27,19 @@ test("wheel errors render above the wheel", async () => {
   assert.notEqual(wheelIndex, -1);
   assert.ok(errorIndex < wheelIndex);
 });
+
+test("wheel error reserves mobile layout space instead of overlapping header copy", async () => {
+  const source = await readFile(new URL("../src/app/(protected)/wheel/page.tsx", import.meta.url), "utf8");
+
+  assert.doesNotMatch(source, /absolute bottom-\[calc\(100%\+12px\)\]/);
+  assert.match(source, /max-w-\[min\(100%,462px\)\]/);
+});
+
+test("wheel spins progress uses responsive widths on mobile", async () => {
+  const source = await readFile(new URL("../src/components/wheel/spins-progress.tsx", import.meta.url), "utf8");
+
+  assert.match(source, /w-full max-w-\[348px\]/);
+  assert.match(source, /left-\[22px\] right-\[22px\]/);
+  assert.doesNotMatch(source, /h-\[131px\] w-\[348px\]/);
+  assert.doesNotMatch(source, /flex w-\[304px\]/);
+});
