@@ -23,3 +23,17 @@ test("wiki article no longer renders top breadcrumbs", async () => {
   assert.doesNotMatch(source, /<Breadcrumbs\b/);
   assert.doesNotMatch(source, /breadcrumbLabel/);
 });
+
+test("wiki sidebar collapses into a compact mobile disclosure", async () => {
+  const source = await readFile(new URL("../src/components/wiki/wiki-sidebar.tsx", import.meta.url), "utf8");
+
+  assert.match(source, /const \[mobileMenuOpen, setMobileMenuOpen\] = useState\(false\)/);
+  assert.match(source, /const showMobilePanel = mobileMenuOpen \|\| normalizedQuery\.length > 0/);
+  assert.match(source, /type="button"/);
+  assert.match(source, /aria-expanded=\{showMobilePanel\}/);
+  assert.match(source, /onClick=\{\(\) => setMobileMenuOpen\(\(open\) => !open\)\}/);
+  assert.match(source, /lg:hidden/);
+  assert.match(source, /hidden lg:block/);
+  assert.doesNotMatch(source, /overflow-x-auto/);
+  assert.doesNotMatch(source, /\[scrollbar-width:none\]/);
+});

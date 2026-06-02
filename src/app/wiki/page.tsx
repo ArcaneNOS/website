@@ -191,8 +191,8 @@ function PageNavigation({
         href="/wiki"
         className="flex min-h-[64px] items-center gap-3 rounded-md border border-[color:var(--wiki-border-soft)] bg-[color:var(--wiki-panel)] px-5 transition-colors hover:border-[color:var(--wiki-purple)]"
       >
-        <ArrowLeft size={16} strokeWidth={1.8} className="text-[color:var(--wiki-muted)]" />
-        <span>
+        <ArrowLeft size={16} strokeWidth={1.8} className="shrink-0 text-[color:var(--wiki-muted)]" />
+        <span className="min-w-0">
           <span className="block text-[13px] font-semibold text-[color:var(--wiki-muted)]">{previous}</span>
           <span className="block text-[15px] font-extrabold text-[color:var(--wiki-text)]">{gettingStarted}</span>
         </span>
@@ -202,11 +202,11 @@ function PageNavigation({
         href="/wiki"
         className="flex min-h-[64px] items-center justify-end gap-3 rounded-md border border-[color:var(--wiki-border-soft)] bg-[color:var(--wiki-panel)] px-5 text-right transition-colors hover:border-[color:var(--wiki-purple)]"
       >
-        <span>
+        <span className="min-w-0">
           <span className="block text-[13px] font-semibold text-[color:var(--wiki-muted)]">{next}</span>
           <span className="block text-[15px] font-extrabold text-[color:var(--wiki-text)]">{installation}</span>
         </span>
-        <ArrowRight size={16} strokeWidth={1.8} className="text-[color:var(--wiki-muted)]" />
+        <ArrowRight size={16} strokeWidth={1.8} className="shrink-0 text-[color:var(--wiki-muted)]" />
       </Link>
     </div>
   );
@@ -243,7 +243,7 @@ export default async function WikiPage() {
     >
       <Navbar />
 
-      <section className="mx-auto grid w-full max-w-[1396px] grid-cols-1 gap-8 px-5 pb-12 pt-[88px] sm:px-8 lg:grid-cols-[260px_minmax(0,680px)] lg:gap-10 lg:pb-[48px] lg:pt-[103px] xl:grid-cols-[260px_minmax(0,704px)_220px] xl:gap-12">
+      <section className="mx-auto grid w-full max-w-[1396px] grid-cols-1 gap-6 px-4 pb-10 pt-20 sm:px-6 lg:grid-cols-[260px_minmax(0,680px)] lg:items-start lg:gap-10 lg:pb-[48px] lg:pt-[103px] xl:grid-cols-[260px_minmax(0,704px)_220px] xl:gap-12">
         <WikiSidebar
           sections={sidebarSections}
           searchPlaceholder={t("searchPlaceholder")}
@@ -254,7 +254,7 @@ export default async function WikiPage() {
 
         <article className="min-w-0 lg:max-w-[568px]">
           <header>
-            <h1 className="text-[36px] font-extrabold leading-[1.08] text-[color:var(--wiki-text)] sm:text-[40px]">
+            <h1 className="text-[30px] font-extrabold leading-[1.08] text-[color:var(--wiki-text)] sm:text-[40px]">
               {t("title")}
             </h1>
             <p className="mt-4 max-w-[575px] text-[16px] font-semibold leading-7 text-[color:var(--wiki-muted)]">
@@ -262,9 +262,9 @@ export default async function WikiPage() {
             </p>
           </header>
 
-          <div className="mt-6 grid min-h-[112px] grid-cols-[64px_minmax(0,1fr)] items-center gap-6 rounded-md border border-[color:var(--wiki-border)] bg-[color:var(--wiki-panel)] px-6 py-5">
-            <div className="flex size-[56px] items-center justify-center rounded-full bg-[color:var(--wiki-purple-soft)] text-[color:var(--wiki-purple)]">
-              <Sparkles size={32} strokeWidth={2} />
+          <div className="mt-6 grid min-h-[112px] grid-cols-[48px_minmax(0,1fr)] items-center gap-4 rounded-md border border-[color:var(--wiki-border)] bg-[color:var(--wiki-panel)] px-4 py-5 sm:grid-cols-[64px_minmax(0,1fr)] sm:gap-6 sm:px-6">
+            <div className="flex size-[44px] items-center justify-center rounded-full bg-[color:var(--wiki-purple-soft)] text-[color:var(--wiki-purple)] sm:size-[56px]">
+              <Sparkles size={28} strokeWidth={2} className="sm:size-8" />
             </div>
             <p className="max-w-[480px] text-[15px] font-semibold leading-7 text-[color:var(--wiki-muted)]">
               {t("callout")}
