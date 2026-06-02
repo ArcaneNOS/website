@@ -6,40 +6,19 @@ import {
   ArrowRight,
   Box,
   ChevronRight,
-  CircleHelp,
   Code2,
-  Cog,
-  Database,
-  Gauge,
-  Home,
-  KeyRound,
   LayoutDashboard,
-  PackageOpen,
-  Search,
   Settings,
-  ShieldCheck,
   Sparkles,
-  TerminalSquare,
-  Webhook,
-  Wrench,
 } from "lucide-react";
 import { Navbar } from "@/components/layout/navbar";
 import { Footer } from "@/components/layout/footer";
+import { WikiSidebar, type WikiSidebarSection } from "@/components/wiki/wiki-sidebar";
+import { imgWheelBg } from "@/lib/assets";
 
 /* Hallmark pre-emit critique: P4 H5 E4 S5 R4 V4 */
 
 type WikiTranslator = (key: string) => string;
-
-type SidebarItem = {
-  label: string;
-  icon: LucideIcon;
-  active?: boolean;
-};
-
-type SidebarSection = {
-  title: string;
-  items: SidebarItem[];
-};
 
 type FeatureCard = {
   title: string;
@@ -58,36 +37,36 @@ type TocItem = {
   href: string;
 };
 
-function buildSidebarSections(t: WikiTranslator): SidebarSection[] {
+function buildSidebarSections(t: WikiTranslator): WikiSidebarSection[] {
   return [
     {
       title: t("sections.gettingStarted"),
       items: [
-        { label: t("sidebar.introduction"), icon: Home, active: true },
-        { label: t("sidebar.installation"), icon: PackageOpen },
-        { label: t("sidebar.basicUsage"), icon: KeyRound },
-        { label: t("sidebar.configuration"), icon: Cog },
-        { label: t("sidebar.faq"), icon: CircleHelp },
+        { label: t("sidebar.introduction"), icon: "home", active: true },
+        { label: t("sidebar.installation"), icon: "package-open" },
+        { label: t("sidebar.basicUsage"), icon: "key-round" },
+        { label: t("sidebar.configuration"), icon: "cog" },
+        { label: t("sidebar.faq"), icon: "circle-help" },
       ],
     },
     {
       title: t("sections.features"),
       items: [
-        { label: t("sidebar.overview"), icon: Sparkles },
-        { label: t("sidebar.modules"), icon: Box },
-        { label: t("sidebar.commands"), icon: TerminalSquare },
-        { label: t("sidebar.permissions"), icon: ShieldCheck },
-        { label: t("sidebar.webDashboard"), icon: LayoutDashboard },
+        { label: t("sidebar.overview"), icon: "sparkles" },
+        { label: t("sidebar.modules"), icon: "box" },
+        { label: t("sidebar.commands"), icon: "terminal-square" },
+        { label: t("sidebar.permissions"), icon: "shield-check" },
+        { label: t("sidebar.webDashboard"), icon: "layout-dashboard" },
       ],
     },
     {
       title: t("sections.developers"),
       items: [
-        { label: t("sidebar.apiReference"), icon: Code2 },
-        { label: t("sidebar.events"), icon: Gauge },
-        { label: t("sidebar.hooks"), icon: Webhook },
-        { label: t("sidebar.scripting"), icon: Wrench },
-        { label: t("sidebar.database"), icon: Database },
+        { label: t("sidebar.apiReference"), icon: "code-2" },
+        { label: t("sidebar.events"), icon: "gauge" },
+        { label: t("sidebar.hooks"), icon: "webhook" },
+        { label: t("sidebar.scripting"), icon: "wrench" },
+        { label: t("sidebar.database"), icon: "database" },
       ],
     },
   ];
@@ -145,110 +124,6 @@ function buildTocItems(t: WikiTranslator): TocItem[] {
     { label: t("toc.whatCanArcaneDo"), href: "#getting-started" },
     { label: t("toc.communitySupport"), href: "#community-support" },
   ];
-}
-
-function SidebarLink({ item }: { item: SidebarItem }) {
-  const Icon = item.icon;
-
-  return (
-    <Link
-      href="/wiki"
-      aria-current={item.active ? "page" : undefined}
-      className={`group flex h-9 max-w-[235px] items-center gap-3 rounded-md px-4 text-[14px] font-semibold transition-colors ${
-        item.active
-          ? "border-l-2 border-[color:var(--wiki-purple)] bg-[color:var(--wiki-purple-soft)] text-[color:var(--wiki-text)]"
-          : "text-[color:var(--wiki-muted)] hover:bg-[color:var(--wiki-panel)] hover:text-[color:var(--wiki-text)]"
-      }`}
-    >
-      <Icon
-        size={15}
-        strokeWidth={1.9}
-        className={item.active ? "text-[color:var(--wiki-purple)]" : "text-[color:var(--wiki-faint)] group-hover:text-[color:var(--wiki-purple)]"}
-      />
-      <span>{item.label}</span>
-    </Link>
-  );
-}
-
-function WikiSidebar({
-  sections,
-  searchPlaceholder,
-  searchShortcut,
-  changelogTitle,
-  changelogSubtitle,
-}: {
-  sections: SidebarSection[];
-  searchPlaceholder: string;
-  searchShortcut: string;
-  changelogTitle: string;
-  changelogSubtitle: string;
-}) {
-  return (
-    <aside className="min-w-0 lg:border-r lg:border-[color:var(--wiki-border)] lg:pr-6">
-      <div className="lg:sticky lg:top-[98px]">
-        <label className="mb-7 flex h-[42px] max-w-[235px] items-center gap-3 rounded-md border border-[color:var(--wiki-border)] bg-[color:var(--wiki-panel)] px-4 text-[13px] text-[color:var(--wiki-muted)]">
-          <Search size={18} strokeWidth={1.8} className="text-[color:var(--wiki-muted)]" />
-          <span className="min-w-0 flex-1">{searchPlaceholder}</span>
-          <kbd className="rounded bg-[color:var(--wiki-panel-strong)] px-2 py-1 text-[11px] font-semibold text-[color:var(--wiki-faint)]">
-            {searchShortcut}
-          </kbd>
-        </label>
-
-        <div className="space-y-8">
-          {sections.map((section) => (
-            <section key={section.title}>
-              <h2 className="mb-3 px-4 text-[13px] font-extrabold text-[color:var(--wiki-muted)]">
-                {section.title}
-              </h2>
-              <div className="space-y-1">
-                {section.items.map((item) => (
-                  <SidebarLink key={item.label} item={item} />
-                ))}
-              </div>
-            </section>
-          ))}
-        </div>
-
-        <Link
-          href="/wiki"
-          className="mt-8 flex h-[61px] max-w-[235px] items-center justify-between rounded-md border border-[color:var(--wiki-border)] bg-[color:var(--wiki-panel)] px-4 transition-colors hover:border-[color:var(--wiki-purple)]"
-        >
-          <span className="flex items-center gap-3">
-            <span className="flex size-[20px] items-center justify-center rounded-[5px] bg-[color:var(--wiki-purple-soft)] text-[color:var(--wiki-purple)]">
-              <PackageOpen size={14} strokeWidth={2} />
-            </span>
-            <span className="flex flex-col">
-              <span className="text-[13px] font-extrabold text-[color:var(--wiki-text)]">{changelogTitle}</span>
-              <span className="text-[12px] font-semibold text-[color:var(--wiki-faint)]">{changelogSubtitle}</span>
-            </span>
-          </span>
-          <ChevronRight size={17} strokeWidth={1.9} className="text-[color:var(--wiki-muted)]" />
-        </Link>
-      </div>
-    </aside>
-  );
-}
-
-function Breadcrumbs({
-  label,
-  gettingStarted,
-  introduction,
-}: {
-  label: string;
-  gettingStarted: string;
-  introduction: string;
-}) {
-  return (
-    <nav className="mb-6 flex flex-wrap items-center gap-3 text-[13px] font-semibold text-[color:var(--wiki-faint)]" aria-label={label}>
-      <Home size={15} fill="currentColor" strokeWidth={0} className="text-[color:var(--wiki-text)]" />
-      <ChevronRight size={14} />
-      <Link href="/wiki" className="hover:text-[color:var(--wiki-text)]">
-        {gettingStarted}
-      </Link>
-      <ChevronRight size={14} />
-      <span className="text-[color:var(--wiki-text)]">{introduction}</span>
-    </nav>
-  );
 }
 
 function FeatureGrid({ features }: { features: FeatureCard[] }) {
@@ -362,7 +237,10 @@ export default async function WikiPage() {
   const tocItems = buildTocItems(t);
 
   return (
-    <main className="min-h-screen overflow-x-clip bg-[color:var(--wiki-bg)] text-[color:var(--wiki-text)]">
+    <main
+      className="min-h-screen overflow-x-clip bg-[#001030] bg-cover bg-top bg-no-repeat text-[color:var(--wiki-text)]"
+      style={{ backgroundImage: `url(${imgWheelBg})` }}
+    >
       <Navbar />
 
       <section className="mx-auto grid w-full max-w-[1396px] grid-cols-1 gap-8 px-5 pb-12 pt-[88px] sm:px-8 lg:grid-cols-[260px_minmax(0,680px)] lg:gap-10 lg:pb-[48px] lg:pt-[103px] xl:grid-cols-[260px_minmax(0,704px)_220px] xl:gap-12">
@@ -375,8 +253,6 @@ export default async function WikiPage() {
         />
 
         <article className="min-w-0 lg:max-w-[568px]">
-          <Breadcrumbs label={t("breadcrumbLabel")} gettingStarted={t("breadcrumbs.gettingStarted")} introduction={t("breadcrumbs.introduction")} />
-
           <header>
             <h1 className="text-[36px] font-extrabold leading-[1.08] text-[color:var(--wiki-text)] sm:text-[40px]">
               {t("title")}

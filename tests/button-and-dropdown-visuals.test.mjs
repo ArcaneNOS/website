@@ -17,3 +17,10 @@ test("account dropdown has a visible fallback panel before the background image 
   assert.match(source, /border-\[rgba\(107,188,243,0\.28\)\]/);
   assert.match(source, /shadow-\[0_18px_45px_rgba\(0,0,0,0\.28\)\]/);
 });
+
+test("footer has a visible top separation from page content", async () => {
+  const source = await readFile(new URL("../src/components/layout/footer.tsx", import.meta.url), "utf8");
+
+  assert.match(source, /border-t border-\[rgba\(129,149,196,0\.18\)\]/);
+  assert.match(source, /shadow-\[0_-4px_14px_rgba\(0,0,0,0\.14\)\]/);
+});

@@ -61,7 +61,7 @@ export async function Footer() {
   const partners = getPartners(t);
 
   return (
-    <footer className="relative overflow-hidden">
+    <footer className="relative overflow-hidden border-t border-[rgba(129,149,196,0.18)] bg-[#001030] shadow-[0_-4px_14px_rgba(0,0,0,0.14)]">
       <div className="relative pt-2 pb-12 px-4 sm:px-8 md:px-16 lg:px-[100px] xl:px-[200px] 2xl:px-[315px]">
         {/* Background */}
         <Image

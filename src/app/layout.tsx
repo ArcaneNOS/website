@@ -18,7 +18,6 @@ const openSans = Open_Sans({
 const siteUrl = "https://arcanegn.com";
 const siteTitle = "Arcane - NosTale Private Server";
 const siteDescription = "Arcane is a NosTale private server with classic MMORPG progression, raids, PvP, custom systems, daily rewards and an active community.";
-const sitePreviewImage = "/assets/elitepvpers-nostale/01-arcane-nostale-hero.png";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -48,20 +47,11 @@ export const metadata: Metadata = {
     siteName: "Arcane",
     type: "website",
     locale: "en_US",
-    images: [
-      {
-        url: sitePreviewImage,
-        width: 1200,
-        height: 1500,
-        alt: "Arcane NosTale private server",
-      },
-    ],
   },
   twitter: {
-    card: "summary_large_image",
+    card: "summary",
     title: siteTitle,
     description: siteDescription,
-    images: [sitePreviewImage],
   },
   robots: {
     index: true,

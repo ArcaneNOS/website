@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 
-test("root metadata targets NosTale private server search and rich embeds", async () => {
+test("root metadata targets NosTale private server search and text-only embeds", async () => {
   const source = await readFile(new URL("../src/app/layout.tsx", import.meta.url), "utf8");
 
   assert.match(source, /const siteTitle = "Arcane - NosTale Private Server";/);
@@ -14,7 +14,8 @@ test("root metadata targets NosTale private server search and rich embeds", asyn
   assert.match(source, /"ArcaneGN"/);
   assert.match(source, /openGraph:/);
   assert.match(source, /twitter:/);
-  assert.match(source, /summary_large_image/);
-  assert.match(source, /\/assets\/elitepvpers-nostale\/01-arcane-nostale-hero\.png/);
+  assert.match(source, /card: "summary"/);
+  assert.doesNotMatch(source, /sitePreviewImage/);
+  assert.doesNotMatch(source, /\/assets\/elitepvpers-nostale\/01-arcane-nostale-hero\.png/);
   assert.doesNotMatch(source, /Arcane - Game Server/);
 });

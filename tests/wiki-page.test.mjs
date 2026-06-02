@@ -7,6 +7,8 @@ test("wiki route includes the reference documentation layout sections", async ()
 
   assert.match(source, /<Navbar \/>/);
   assert.match(source, /<Footer \/>/);
+  assert.match(source, /imgWheelBg/);
+  assert.match(source, /backgroundImage: `url\(\$\{imgWheelBg\}\)`/);
   assert.match(source, /getTranslations\("wiki"\)/);
   assert.match(source, /t\("title"\)/);
   assert.match(source, /t\("intro"\)/);
