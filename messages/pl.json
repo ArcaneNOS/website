@@ -3,6 +3,7 @@
     "home": "Strona Główna",
     "shop": "Sklep",
     "wheel": "Koło Fortuny",
+    "quests": "Misje",
     "dailyRewards": "Rewards",
     "buyCoins": "Kup Monety",
     "account": "Konto",
@@ -101,6 +102,30 @@
     "jackpotWon": "JACKPOT!",
     "useFreeSpin": "Użyj darmowego obrotu",
     "level": "Poz."
+  },
+  "quests": {
+    "title": "Misje",
+    "subtitle": "Przeglądaj główną linię misji według postaci. Rozdziały o wyższym poziomie pozostają zablokowane, dopóki wybrana postać nie osiągnie wymaganego poziomu.",
+    "selectCharacter": "Wybierz postać",
+    "noCharacters": "Nie znaleziono postaci na tym koncie.",
+    "selectedCharacter": "Wybrana postać",
+    "characterLevel": "Poziom",
+    "unlockedCount": "Odblokowane",
+    "lockedCount": "Zablokowane",
+    "allUnlocked": "Wszystkie rozdziały głównej misji są odblokowane dla tej postaci.",
+    "lockedNotice": "Rozdziały powyżej poziomu wybranej postaci są zablokowane.",
+    "mainLine": "Główna linia misji",
+    "requiredLevel": "Wymagany poziom",
+    "npc": "NPC",
+    "map": "Mapa",
+    "objectives": "Cele",
+    "rewards": "Nagrody",
+    "lockedQuest": "Zablokowana misja",
+    "lockedDescription": "Osiągnij poziom {level} tą postacią, aby uzyskać dostęp do tego rozdziału misji.",
+    "noUnlocked": "Ta postać nie spełnia jeszcze wymaganego poziomu dla żadnego rozdziału misji.",
+    "unknownNpc": "Nieznany NPC",
+    "unknownReward": "Nieznana nagroda",
+    "rawData": "Surowe dane"
   },
   "buyCoins": {
     "title": "Kup monety Arcane",
@@ -255,6 +280,7 @@
       "configuration": "Konfiguracja",
       "faq": "FAQ",
       "overview": "Przegląd",
+      "quests": "Misje",
       "modules": "Moduły",
       "commands": "Komendy",
       "permissions": "Uprawnienia",
@@ -268,6 +294,11 @@
     "changelog": {
       "title": "Lista zmian",
       "subtitle": "Zobacz nowości"
+    },
+    "questsCard": {
+      "title": "Przewodnik po misjach",
+      "body": "Przeglądaj główną linię misji według poziomu postaci, NPC, celów i nagród.",
+      "action": "Otwórz przewodnik"
     },
     "breadcrumbLabel": "Ścieżka nawigacji",
     "breadcrumbs": {

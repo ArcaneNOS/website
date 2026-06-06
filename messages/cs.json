@@ -3,6 +3,7 @@
     "home": "Domů",
     "shop": "Obchod",
     "wheel": "Kolo Štěstí",
+    "quests": "Úkoly",
     "dailyRewards": "Rewards",
     "buyCoins": "Koupit Mince",
     "account": "Účet",
@@ -101,6 +102,30 @@
     "jackpotWon": "JACKPOT!",
     "useFreeSpin": "Použít zatočení zdarma",
     "level": "Úr."
+  },
+  "quests": {
+    "title": "Úkoly",
+    "subtitle": "Procházejte hlavní řadu úkolů podle postavy. Kapitoly s vyšší úrovní zůstanou zamčené, dokud vybraná postava nedosáhne požadované úrovně.",
+    "selectCharacter": "Vybrat postavu",
+    "noCharacters": "Na tomto účtu nebyly nalezeny žádné postavy.",
+    "selectedCharacter": "Vybraná postava",
+    "characterLevel": "Úroveň",
+    "unlockedCount": "Odemčeno",
+    "lockedCount": "Zamčeno",
+    "allUnlocked": "Všechny kapitoly hlavní řady úkolů jsou pro tuto postavu odemčené.",
+    "lockedNotice": "Kapitoly nad úrovní vybrané postavy jsou zamčené.",
+    "mainLine": "Hlavní řada úkolů",
+    "requiredLevel": "Požadovaná úroveň",
+    "npc": "NPC",
+    "map": "Mapa",
+    "objectives": "Cíle",
+    "rewards": "Odměny",
+    "lockedQuest": "Zamčený úkol",
+    "lockedDescription": "Dosáhněte s touto postavou úrovně {level}, abyste získali přístup k této kapitole úkolů.",
+    "noUnlocked": "Tato postava zatím nesplňuje požadovanou úroveň pro žádnou kapitolu úkolů.",
+    "unknownNpc": "Neznámý NPC",
+    "unknownReward": "Neznámá odměna",
+    "rawData": "Surová data"
   },
   "buyCoins": {
     "title": "Koupit mince Arcane",
@@ -255,6 +280,7 @@
       "configuration": "Konfigurace",
       "faq": "FAQ",
       "overview": "Přehled",
+      "quests": "Úkoly",
       "modules": "Moduly",
       "commands": "Příkazy",
       "permissions": "Oprávnění",
@@ -268,6 +294,11 @@
     "changelog": {
       "title": "Seznam změn",
       "subtitle": "Podívat se, co je nové"
+    },
+    "questsCard": {
+      "title": "Průvodce úkoly",
+      "body": "Procházejte hlavní řadu podle úrovně postavy, NPC, cílů a odměn.",
+      "action": "Otevřít průvodce"
     },
     "breadcrumbLabel": "Drobečková navigace",
     "breadcrumbs": {

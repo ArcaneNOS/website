@@ -20,6 +20,7 @@ export const config = {
   matcher: [
     "/account-settings",
     "/buy-coins",
+    "/quests",
     "/shop",
     "/wheel",
     "/wiki/:path*",

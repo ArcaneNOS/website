@@ -3,6 +3,7 @@
     "home": "Inicio",
     "shop": "Tienda",
     "wheel": "Ruleta",
+    "quests": "Misiones",
     "dailyRewards": "Rewards",
     "buyCoins": "Comprar Monedas",
     "account": "Cuenta",
@@ -101,6 +102,30 @@
     "jackpotWon": "¡JACKPOT!",
     "useFreeSpin": "Usar giro gratuito",
     "level": "Nv."
+  },
+  "quests": {
+    "title": "Misiones",
+    "subtitle": "Explora la línea principal de misiones por personaje. Los capítulos de nivel superior permanecen bloqueados hasta que el personaje seleccionado alcance el nivel requerido.",
+    "selectCharacter": "Seleccionar personaje",
+    "noCharacters": "No se encontraron personajes en esta cuenta.",
+    "selectedCharacter": "Personaje seleccionado",
+    "characterLevel": "Nivel",
+    "unlockedCount": "Desbloqueados",
+    "lockedCount": "Bloqueados",
+    "allUnlocked": "Todos los capítulos de la misión principal están desbloqueados para este personaje.",
+    "lockedNotice": "Los capítulos por encima del nivel del personaje seleccionado están bloqueados.",
+    "mainLine": "Línea principal de misiones",
+    "requiredLevel": "Nivel requerido",
+    "npc": "NPC",
+    "map": "Mapa",
+    "objectives": "Objetivos",
+    "rewards": "Recompensas",
+    "lockedQuest": "Misión bloqueada",
+    "lockedDescription": "Alcanza el nivel {level} con este personaje para acceder a este capítulo de misión.",
+    "noUnlocked": "Este personaje aún no cumple el nivel requerido para ningún capítulo de misión.",
+    "unknownNpc": "NPC desconocido",
+    "unknownReward": "Recompensa desconocida",
+    "rawData": "Datos sin procesar"
   },
   "buyCoins": {
     "title": "Comprar monedas Arcane",
@@ -255,6 +280,7 @@
       "configuration": "Configuración",
       "faq": "FAQ",
       "overview": "Resumen",
+      "quests": "Misiones",
       "modules": "Módulos",
       "commands": "Comandos",
       "permissions": "Permisos",
@@ -268,6 +294,11 @@
     "changelog": {
       "title": "Registro de cambios",
       "subtitle": "Ver novedades"
+    },
+    "questsCard": {
+      "title": "Guía de misiones",
+      "body": "Explora la línea principal por nivel de personaje, NPC, objetivos y recompensas.",
+      "action": "Abrir guía de misiones"
     },
     "breadcrumbLabel": "Ruta de navegación",
     "breadcrumbs": {

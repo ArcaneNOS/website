@@ -3,6 +3,7 @@
     "home": "Home",
     "shop": "Shop",
     "wheel": "Wheel",
+    "quests": "Quests",
     "dailyRewards": "Rewards",
     "buyCoins": "Buy Coins",
     "account": "Account",
@@ -101,6 +102,30 @@
     "jackpotWon": "JACKPOT!",
     "useFreeSpin": "Use Free Spin",
     "level": "Lv."
+  },
+  "quests": {
+    "title": "Quests",
+    "subtitle": "Browse the main quest line by character. Higher-level quest chapters stay locked until the selected character reaches the required level.",
+    "selectCharacter": "Select Character",
+    "noCharacters": "No characters found on this account.",
+    "selectedCharacter": "Selected Character",
+    "characterLevel": "Level",
+    "unlockedCount": "Unlocked",
+    "lockedCount": "Locked",
+    "allUnlocked": "All main quest chapters are unlocked for this character.",
+    "lockedNotice": "Quest chapters above the selected character's level are locked.",
+    "mainLine": "Main Quest Line",
+    "requiredLevel": "Required Level",
+    "npc": "NPC",
+    "map": "Map",
+    "objectives": "Objectives",
+    "rewards": "Rewards",
+    "lockedQuest": "Locked Quest",
+    "lockedDescription": "Reach level {level} with this character to access this quest chapter.",
+    "noUnlocked": "This character does not meet the level requirement for any quest chapter yet.",
+    "unknownNpc": "Unknown NPC",
+    "unknownReward": "Unknown Reward",
+    "rawData": "Raw data"
   },
   "buyCoins": {
     "title": "Purchase Arcane Coins",
@@ -255,6 +280,7 @@
       "configuration": "Configuration",
       "faq": "FAQ",
       "overview": "Overview",
+      "quests": "Quests",
       "modules": "Modules",
       "commands": "Commands",
       "permissions": "Permissions",
@@ -268,6 +294,11 @@
     "changelog": {
       "title": "Changelog",
       "subtitle": "See what's new"
+    },
+    "questsCard": {
+      "title": "Quest Guide",
+      "body": "Browse the main quest line by character level, NPC, objectives, and rewards.",
+      "action": "Open quest guide"
     },
     "breadcrumbLabel": "Breadcrumb",
     "breadcrumbs": {

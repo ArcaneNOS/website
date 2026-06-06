@@ -3,6 +3,7 @@
     "home": "Accueil",
     "shop": "Boutique",
     "wheel": "Roue",
+    "quests": "Quêtes",
     "dailyRewards": "Rewards",
     "buyCoins": "Acheter des pièces",
     "account": "Compte",
@@ -101,6 +102,30 @@
     "jackpotWon": "JACKPOT !",
     "useFreeSpin": "Utiliser le tour gratuit",
     "level": "Nv."
+  },
+  "quests": {
+    "title": "Quêtes",
+    "subtitle": "Parcourez la quête principale par personnage. Les chapitres de niveau supérieur restent verrouillés jusqu'à ce que le personnage sélectionné atteigne le niveau requis.",
+    "selectCharacter": "Sélectionner un personnage",
+    "noCharacters": "Aucun personnage trouvé sur ce compte.",
+    "selectedCharacter": "Personnage sélectionné",
+    "characterLevel": "Niveau",
+    "unlockedCount": "Débloqués",
+    "lockedCount": "Verrouillés",
+    "allUnlocked": "Tous les chapitres de la quête principale sont débloqués pour ce personnage.",
+    "lockedNotice": "Les chapitres au-dessus du niveau du personnage sélectionné sont verrouillés.",
+    "mainLine": "Quête principale",
+    "requiredLevel": "Niveau requis",
+    "npc": "PNJ",
+    "map": "Carte",
+    "objectives": "Objectifs",
+    "rewards": "Récompenses",
+    "lockedQuest": "Quête verrouillée",
+    "lockedDescription": "Atteignez le niveau {level} avec ce personnage pour accéder à ce chapitre de quête.",
+    "noUnlocked": "Ce personnage ne remplit pas encore le niveau requis pour un chapitre de quête.",
+    "unknownNpc": "PNJ inconnu",
+    "unknownReward": "Récompense inconnue",
+    "rawData": "Données brutes"
   },
   "buyCoins": {
     "title": "Acheter des pièces Arcane",
@@ -255,6 +280,7 @@
       "configuration": "Configuration",
       "faq": "FAQ",
       "overview": "Aperçu",
+      "quests": "Quêtes",
       "modules": "Modules",
       "commands": "Commandes",
       "permissions": "Permissions",
@@ -268,6 +294,11 @@
     "changelog": {
       "title": "Journal des changements",
       "subtitle": "Voir les nouveautés"
+    },
+    "questsCard": {
+      "title": "Guide des quêtes",
+      "body": "Parcourez la quête principale par niveau de personnage, PNJ, objectifs et récompenses.",
+      "action": "Ouvrir le guide des quêtes"
     },
     "breadcrumbLabel": "Fil d’Ariane",
     "breadcrumbs": {

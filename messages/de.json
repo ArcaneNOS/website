@@ -3,6 +3,7 @@
     "home": "Startseite",
     "shop": "Shop",
     "wheel": "Glücksrad",
+    "quests": "Quests",
     "dailyRewards": "Rewards",
     "buyCoins": "Münzen Kaufen",
     "account": "Konto",
@@ -101,6 +102,30 @@
     "jackpotWon": "JACKPOT!",
     "useFreeSpin": "Kostenlose Drehung nutzen",
     "level": "Lv."
+  },
+  "quests": {
+    "title": "Quests",
+    "subtitle": "Durchsuche die Hauptquestreihe pro Charakter. Questkapitel mit höherem Level bleiben gesperrt, bis der ausgewählte Charakter das erforderliche Level erreicht.",
+    "selectCharacter": "Charakter auswählen",
+    "noCharacters": "Auf diesem Konto wurden keine Charaktere gefunden.",
+    "selectedCharacter": "Ausgewählter Charakter",
+    "characterLevel": "Level",
+    "unlockedCount": "Freigeschaltet",
+    "lockedCount": "Gesperrt",
+    "allUnlocked": "Alle Hauptquestkapitel sind für diesen Charakter freigeschaltet.",
+    "lockedNotice": "Questkapitel über dem Level des ausgewählten Charakters sind gesperrt.",
+    "mainLine": "Hauptquestreihe",
+    "requiredLevel": "Erforderliches Level",
+    "npc": "NPC",
+    "map": "Karte",
+    "objectives": "Ziele",
+    "rewards": "Belohnungen",
+    "lockedQuest": "Gesperrte Quest",
+    "lockedDescription": "Erreiche Level {level} mit diesem Charakter, um dieses Questkapitel zu öffnen.",
+    "noUnlocked": "Dieser Charakter erfüllt noch nicht die Levelanforderung für ein Questkapitel.",
+    "unknownNpc": "Unbekannter NPC",
+    "unknownReward": "Unbekannte Belohnung",
+    "rawData": "Rohdaten"
   },
   "buyCoins": {
     "title": "Arcane-Münzen kaufen",
@@ -255,6 +280,7 @@
       "configuration": "Konfiguration",
       "faq": "FAQ",
       "overview": "Übersicht",
+      "quests": "Quests",
       "modules": "Module",
       "commands": "Befehle",
       "permissions": "Berechtigungen",
@@ -268,6 +294,11 @@
     "changelog": {
       "title": "Änderungsprotokoll",
       "subtitle": "Neuigkeiten ansehen"
+    },
+    "questsCard": {
+      "title": "Quest-Guide",
+      "body": "Durchsuche die Hauptquestreihe nach Charakterlevel, NPC, Zielen und Belohnungen.",
+      "action": "Quest-Guide öffnen"
     },
     "breadcrumbLabel": "Breadcrumb",
     "breadcrumbs": {

@@ -49,6 +49,7 @@ const wikiKeys = [
   "sidebar.configuration",
   "sidebar.faq",
   "sidebar.overview",
+  "sidebar.quests",
   "sidebar.modules",
   "sidebar.commands",
   "sidebar.permissions",
@@ -94,6 +95,34 @@ const wikiKeys = [
   "toc.keyFeatures",
   "toc.whatCanArcaneDo",
   "toc.communitySupport",
+  "questsCard.title",
+  "questsCard.body",
+  "questsCard.action",
+];
+
+const questKeys = [
+  "title",
+  "subtitle",
+  "selectCharacter",
+  "noCharacters",
+  "selectedCharacter",
+  "characterLevel",
+  "unlockedCount",
+  "lockedCount",
+  "allUnlocked",
+  "lockedNotice",
+  "mainLine",
+  "requiredLevel",
+  "npc",
+  "map",
+  "objectives",
+  "rewards",
+  "lockedQuest",
+  "lockedDescription",
+  "noUnlocked",
+  "unknownNpc",
+  "unknownReward",
+  "rawData",
 ];
 
 function getNestedValue(source, path) {
@@ -136,12 +165,18 @@ test("daily rewards and wiki messages exist for every supported locale", async (
   for (const locale of locales) {
     const messages = JSON.parse(await readFile(new URL(`../messages/${locale}.json`, import.meta.url), "utf8"));
 
+    assert.equal(typeof messages.nav.quests, "string", `${locale} nav.quests`);
+
     for (const key of dailyRewardPageKeys) {
       assert.equal(typeof getNestedValue(messages.dailyRewards, key), "string", `${locale} dailyRewards.${key}`);
     }
 
     for (const key of wikiKeys) {
       assert.equal(typeof getNestedValue(messages.wiki, key), "string", `${locale} wiki.${key}`);
+    }
+
+    for (const key of questKeys) {
+      assert.equal(typeof getNestedValue(messages.quests, key), "string", `${locale} quests.${key}`);
     }
   }
 });

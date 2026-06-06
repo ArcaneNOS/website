@@ -10,11 +10,13 @@ import {
   LayoutDashboard,
   Settings,
   Sparkles,
+  ScrollText,
 } from "lucide-react";
 import { Navbar } from "@/components/layout/navbar";
 import { Footer } from "@/components/layout/footer";
-import { WikiSidebar, type WikiSidebarSection } from "@/components/wiki/wiki-sidebar";
+import { WikiSidebar } from "@/components/wiki/wiki-sidebar";
 import { imgWheelBg } from "@/lib/assets";
+import { buildWikiSidebarSections } from "@/lib/wiki-sidebar-sections";
 
 /* Hallmark pre-emit critique: P4 H5 E4 S5 R4 V4 */
 
@@ -36,41 +38,6 @@ type TocItem = {
   label: string;
   href: string;
 };
-
-function buildSidebarSections(t: WikiTranslator): WikiSidebarSection[] {
-  return [
-    {
-      title: t("sections.gettingStarted"),
-      items: [
-        { label: t("sidebar.introduction"), icon: "home", active: true },
-        { label: t("sidebar.installation"), icon: "package-open" },
-        { label: t("sidebar.basicUsage"), icon: "key-round" },
-        { label: t("sidebar.configuration"), icon: "cog" },
-        { label: t("sidebar.faq"), icon: "circle-help" },
-      ],
-    },
-    {
-      title: t("sections.features"),
-      items: [
-        { label: t("sidebar.overview"), icon: "sparkles" },
-        { label: t("sidebar.modules"), icon: "box" },
-        { label: t("sidebar.commands"), icon: "terminal-square" },
-        { label: t("sidebar.permissions"), icon: "shield-check" },
-        { label: t("sidebar.webDashboard"), icon: "layout-dashboard" },
-      ],
-    },
-    {
-      title: t("sections.developers"),
-      items: [
-        { label: t("sidebar.apiReference"), icon: "code-2" },
-        { label: t("sidebar.events"), icon: "gauge" },
-        { label: t("sidebar.hooks"), icon: "webhook" },
-        { label: t("sidebar.scripting"), icon: "wrench" },
-        { label: t("sidebar.database"), icon: "database" },
-      ],
-    },
-  ];
-}
 
 function buildFeatureCards(t: WikiTranslator): FeatureCard[] {
   return [
@@ -174,6 +141,33 @@ function GettingStartedList({ steps }: { steps: GettingStartedStep[] }) {
   );
 }
 
+function WikiQuestCard({
+  title,
+  body,
+  action,
+}: {
+  title: string;
+  body: string;
+  action: string;
+}) {
+  return (
+    <Link
+      href="/quests"
+      className="grid min-h-[92px] grid-cols-[48px_minmax(0,1fr)_24px] items-center gap-4 rounded-md border border-[color:var(--wiki-border)] bg-[color:var(--wiki-panel)] px-4 py-5 transition-colors hover:border-[color:var(--wiki-purple)] hover:bg-[color:var(--wiki-panel-strong)] sm:grid-cols-[56px_minmax(0,1fr)_24px] sm:px-5"
+    >
+      <span className="flex size-[42px] items-center justify-center rounded-md bg-[color:var(--wiki-purple-soft)] text-[color:var(--wiki-purple)]">
+        <ScrollText size={24} strokeWidth={2.1} />
+      </span>
+      <span className="min-w-0">
+        <span className="block text-[16px] font-extrabold leading-5 text-[color:var(--wiki-text)]">{title}</span>
+        <span className="mt-2 block text-[13px] font-semibold leading-5 text-[color:var(--wiki-muted)]">{body}</span>
+        <span className="mt-3 block text-[12px] font-extrabold text-[color:var(--wiki-purple)]">{action}</span>
+      </span>
+      <ChevronRight size={20} strokeWidth={2} className="text-[color:var(--wiki-muted)]" />
+    </Link>
+  );
+}
+
 function PageNavigation({
   previous,
   next,
@@ -231,7 +225,7 @@ function TableOfContents({ title, items }: { title: string; items: TocItem[] }) 
 
 export default async function WikiPage() {
   const t = await getTranslations("wiki");
-  const sidebarSections = buildSidebarSections(t);
+  const sidebarSections = buildWikiSidebarSections(t, "introduction");
   const featureCards = buildFeatureCards(t);
   const gettingStartedSteps = buildGettingStartedSteps(t);
   const tocItems = buildTocItems(t);
@@ -291,6 +285,14 @@ export default async function WikiPage() {
               {t("gettingStartedBody")}
             </p>
             <GettingStartedList steps={gettingStartedSteps} />
+          </section>
+
+          <section id="quest-library" className="mt-6 scroll-mt-28">
+            <WikiQuestCard
+              title={t("questsCard.title")}
+              body={t("questsCard.body")}
+              action={t("questsCard.action")}
+            />
           </section>
 
           <section id="community-support" className="mt-3 scroll-mt-28">

@@ -3,6 +3,7 @@
     "home": "Home",
     "shop": "Negozio",
     "wheel": "Ruota",
+    "quests": "Missioni",
     "dailyRewards": "Rewards",
     "buyCoins": "Acquista Monete",
     "account": "Account",
@@ -101,6 +102,30 @@
     "jackpotWon": "JACKPOT!",
     "useFreeSpin": "Usa giro gratuito",
     "level": "Lv."
+  },
+  "quests": {
+    "title": "Missioni",
+    "subtitle": "Sfoglia la missione principale per personaggio. I capitoli di livello più alto restano bloccati finché il personaggio selezionato non raggiunge il livello richiesto.",
+    "selectCharacter": "Seleziona personaggio",
+    "noCharacters": "Nessun personaggio trovato su questo account.",
+    "selectedCharacter": "Personaggio selezionato",
+    "characterLevel": "Livello",
+    "unlockedCount": "Sbloccati",
+    "lockedCount": "Bloccati",
+    "allUnlocked": "Tutti i capitoli della missione principale sono sbloccati per questo personaggio.",
+    "lockedNotice": "I capitoli sopra il livello del personaggio selezionato sono bloccati.",
+    "mainLine": "Missione principale",
+    "requiredLevel": "Livello richiesto",
+    "npc": "NPC",
+    "map": "Mappa",
+    "objectives": "Obiettivi",
+    "rewards": "Ricompense",
+    "lockedQuest": "Missione bloccata",
+    "lockedDescription": "Raggiungi il livello {level} con questo personaggio per accedere a questo capitolo di missione.",
+    "noUnlocked": "Questo personaggio non soddisfa ancora il livello richiesto per alcun capitolo di missione.",
+    "unknownNpc": "NPC sconosciuto",
+    "unknownReward": "Ricompensa sconosciuta",
+    "rawData": "Dati grezzi"
   },
   "buyCoins": {
     "title": "Acquista monete Arcane",
@@ -255,6 +280,7 @@
       "configuration": "Configurazione",
       "faq": "FAQ",
       "overview": "Panoramica",
+      "quests": "Missioni",
       "modules": "Moduli",
       "commands": "Comandi",
       "permissions": "Permessi",
@@ -268,6 +294,11 @@
     "changelog": {
       "title": "Registro modifiche",
       "subtitle": "Scopri le novità"
+    },
+    "questsCard": {
+      "title": "Guida missioni",
+      "body": "Sfoglia la missione principale per livello del personaggio, NPC, obiettivi e ricompense.",
+      "action": "Apri guida missioni"
     },
     "breadcrumbLabel": "Percorso",
     "breadcrumbs": {

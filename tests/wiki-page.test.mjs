@@ -10,6 +10,8 @@ test("wiki route includes the reference documentation layout sections", async ()
   assert.match(source, /imgWheelBg/);
   assert.match(source, /backgroundImage: `url\(\$\{imgWheelBg\}\)`/);
   assert.match(source, /getTranslations\("wiki"\)/);
+  assert.match(source, /buildWikiSidebarSections\(t, "introduction"\)/);
+  assert.doesNotMatch(source, /function buildSidebarSections/);
   assert.match(source, /t\("title"\)/);
   assert.match(source, /t\("intro"\)/);
   assert.match(source, /t\("whatIsTitle"\)/);
@@ -17,4 +19,19 @@ test("wiki route includes the reference documentation layout sections", async ()
   assert.doesNotMatch(source, />Introduction</);
   assert.doesNotMatch(source, /Welcome to the/);
   assert.doesNotMatch(source, /wiki-purple-glow/);
+});
+
+test("wiki content and sidebar link to quests", async () => {
+  const pageSource = await readFile(new URL("../src/app/wiki/page.tsx", import.meta.url), "utf8");
+  const sidebarSource = await readFile(new URL("../src/components/wiki/wiki-sidebar.tsx", import.meta.url), "utf8");
+  const sidebarSectionsSource = await readFile(new URL("../src/lib/wiki-sidebar-sections.ts", import.meta.url), "utf8");
+
+  assert.match(pageSource, /href="\/quests"/);
+  assert.match(sidebarSectionsSource, /label: t\("sidebar\.quests"\)/);
+  assert.match(sidebarSectionsSource, /href: "\/quests"/);
+  assert.match(pageSource, /t\("questsCard\.title"\)/);
+  assert.match(pageSource, /t\("questsCard\.body"\)/);
+  assert.match(pageSource, /t\("questsCard\.action"\)/);
+  assert.match(sidebarSource, /href\?: string/);
+  assert.match(sidebarSource, /href=\{item\.href \?\? "\/wiki"\}/);
 });

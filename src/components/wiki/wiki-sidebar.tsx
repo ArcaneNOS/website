@@ -18,6 +18,7 @@ import {
   Search,
   ShieldCheck,
   Sparkles,
+  ScrollText,
   TerminalSquare,
   Webhook,
   Wrench,
@@ -34,6 +35,7 @@ export type WikiIconName =
   | "key-round"
   | "layout-dashboard"
   | "package-open"
+  | "scroll-text"
   | "shield-check"
   | "sparkles"
   | "terminal-square"
@@ -43,6 +45,7 @@ export type WikiIconName =
 export type WikiSidebarItem = {
   label: string;
   icon: WikiIconName;
+  href?: string;
   active?: boolean;
 };
 
@@ -62,6 +65,7 @@ const icons: Record<WikiIconName, LucideIcon> = {
   "key-round": KeyRound,
   "layout-dashboard": LayoutDashboard,
   "package-open": PackageOpen,
+  "scroll-text": ScrollText,
   "shield-check": ShieldCheck,
   sparkles: Sparkles,
   "terminal-square": TerminalSquare,
@@ -74,7 +78,7 @@ function SidebarLink({ item }: { item: WikiSidebarItem }) {
 
   return (
     <Link
-      href="/wiki"
+      href={item.href ?? "/wiki"}
       aria-current={item.active ? "page" : undefined}
       className={`group flex h-10 w-full items-center gap-3 rounded-md border px-3 text-[13px] font-semibold transition-colors lg:h-9 lg:max-w-[235px] lg:border-0 lg:px-4 lg:text-[14px] ${
         item.active
