@@ -1,6 +1,7 @@
 {
   "nav": {
     "home": "Главная",
+    "wiki": "Вики",
     "shop": "Магазин",
     "wheel": "Колесо",
     "quests": "Квесты",
@@ -138,6 +139,8 @@
     "termsOfService": "Условия использования",
     "needSupport": "Нужна помощь?",
     "proceedToPayment": "Перейти к оплате",
+    "payWithStripe": "Оплатить через Stripe",
+    "payWithPaypal": "Оплатить через PayPal",
     "cartTitle": "Order summary",
     "cartEmpty": "Select one or more packages to build your cart.",
     "cartItemCount": "{count} package(s) selected",

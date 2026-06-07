@@ -9,3 +9,11 @@ test("mobile navbar sheet scrolls and preserves bottom safe-area padding", async
   assert.match(source, /overscroll-contain/);
   assert.match(source, /pb-\[calc\(1\.5rem\+env\(safe-area-inset-bottom\)\)\]/);
 });
+
+test("navbar exposes wiki navigation in source and locales", async () => {
+  const source = await readFile(new URL("../src/components/layout/navbar.tsx", import.meta.url), "utf8");
+  const messages = JSON.parse(await readFile(new URL("../messages/en.json", import.meta.url), "utf8"));
+
+  assert.match(source, /key: "wiki" as const, href: "\/wiki"/);
+  assert.equal(messages.nav.wiki, "Wiki");
+});

@@ -1,6 +1,7 @@
 {
   "nav": {
     "home": "Startseite",
+    "wiki": "Wiki",
     "shop": "Shop",
     "wheel": "Glücksrad",
     "quests": "Quests",
@@ -138,6 +139,8 @@
     "termsOfService": "Nutzungsbedingungen",
     "needSupport": "Hilfe benötigt?",
     "proceedToPayment": "Zur Zahlung",
+    "payWithStripe": "Mit Stripe bezahlen",
+    "payWithPaypal": "Mit PayPal bezahlen",
     "cartTitle": "Order summary",
     "cartEmpty": "Select one or more packages to build your cart.",
     "cartItemCount": "{count} package(s) selected",

@@ -1,6 +1,7 @@
 {
   "nav": {
     "home": "Strona Główna",
+    "wiki": "Wiki",
     "shop": "Sklep",
     "wheel": "Koło Fortuny",
     "quests": "Misje",
@@ -138,6 +139,8 @@
     "termsOfService": "Regulamin",
     "needSupport": "Potrzebujesz pomocy?",
     "proceedToPayment": "Przejdź do płatności",
+    "payWithStripe": "Zapłać przez Stripe",
+    "payWithPaypal": "Zapłać przez PayPal",
     "cartTitle": "Order summary",
     "cartEmpty": "Select one or more packages to build your cart.",
     "cartItemCount": "{count} package(s) selected",

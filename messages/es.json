@@ -1,6 +1,7 @@
 {
   "nav": {
     "home": "Inicio",
+    "wiki": "Wiki",
     "shop": "Tienda",
     "wheel": "Ruleta",
     "quests": "Misiones",
@@ -138,6 +139,8 @@
     "termsOfService": "Términos de servicio",
     "needSupport": "¿Necesitas ayuda?",
     "proceedToPayment": "Proceder al pago",
+    "payWithStripe": "Pagar con Stripe",
+    "payWithPaypal": "Pagar con PayPal",
     "cartTitle": "Order summary",
     "cartEmpty": "Select one or more packages to build your cart.",
     "cartItemCount": "{count} package(s) selected",

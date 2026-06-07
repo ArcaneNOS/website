@@ -1,6 +1,7 @@
 {
   "nav": {
     "home": "Domů",
+    "wiki": "Wiki",
     "shop": "Obchod",
     "wheel": "Kolo Štěstí",
     "quests": "Úkoly",
@@ -138,6 +139,8 @@
     "termsOfService": "Podmínky služby",
     "needSupport": "Potřebujete pomoc?",
     "proceedToPayment": "Pokračovat k platbě",
+    "payWithStripe": "Zaplatit přes Stripe",
+    "payWithPaypal": "Zaplatit přes PayPal",
     "cartTitle": "Order summary",
     "cartEmpty": "Select one or more packages to build your cart.",
     "cartItemCount": "{count} package(s) selected",
