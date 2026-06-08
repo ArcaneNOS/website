@@ -45,6 +45,16 @@ test("Act 4 rework wiki page presents only the server crafting exchanges", async
   assert.match(source, /Kill Angel faction players in Act 4/);
   assert.match(source, /Kill Demon faction players in Act 4/);
   assert.ok(source.indexOf("Angel Side") < source.indexOf("Demon Side"), "Angel crafting should render before Demon crafting");
+
+  const angelSideHeader = source.match(/side: "Angel Side"[\s\S]*?recipes:/)?.[0] ?? "";
+  const demonSideHeader = source.match(/side: "Demon Side"[\s\S]*?recipes:/)?.[0] ?? "";
+  assert.match(angelSideHeader, /materialName: "Demon's Lingering Soul"/);
+  assert.match(angelSideHeader, /materialIconId: 30024/);
+  assert.match(angelSideHeader, /acquisition: "Kill Demon faction players in Act 4\."/);
+  assert.match(demonSideHeader, /materialName: "Angel's Lingering Soul"/);
+  assert.match(demonSideHeader, /materialIconId: 30023/);
+  assert.match(demonSideHeader, /acquisition: "Kill Angel faction players in Act 4\."/);
+
   assert.doesNotMatch(source, /A4_REWORK_OVERVIEW/);
   assert.doesNotMatch(source, /POINT_GENERATION/);
   assert.doesNotMatch(source, /ITEM_REWORK/);
