@@ -33,8 +33,8 @@ const akamurNpcPlacement: AkamurNpcPlacement = {
   npcDisplayName: "Akamur",
   imageUrl: "/assets/wiki/akamur-coupons/akamur-npc.png",
   mapName: "Desert Eagle City",
-  posX: 123,
-  posY: 171,
+  posX: 54,
+  posY: 160,
 };
 
 const akamurCouponItem: AkamurCouponItem = {

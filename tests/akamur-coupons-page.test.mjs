@@ -18,8 +18,8 @@ test("akamur coupons wiki page presents player-facing NPC and recipe data", asyn
   assert.match(source, /buildWikiSidebarSections\(wikiT, "akamurCoupons"\)/);
   assert.match(source, /npcDisplayName: "Akamur"/);
   assert.match(source, /mapName: "Desert Eagle City"/);
-  assert.match(source, /posX: 123/);
-  assert.match(source, /posY: 171/);
+  assert.match(source, /posX: 54/);
+  assert.match(source, /posY: 160/);
   assert.match(source, /inputItemName: "Akamur Coupon"/);
   assert.match(source, /inputIconUrl: "\/assets\/img\/items\/2450\.webp"/);
   assert.match(source, /akamurCouponRecipes/);
