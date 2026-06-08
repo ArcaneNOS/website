@@ -510,9 +510,9 @@
     "npcLabel": "NPC de crafteo",
     "mapLabel": "Map",
     "positionLabel": "Posicion",
+    "acquisitionLabel": "Como obtenerlo",
     "materialLabel": "Objeto requerido",
     "outputLabel": "Objeto fabricado",
-    "quantityLabel": "Recipes",
     "backLabel": "Back to",
     "toc": {
       "crafting": "Crafteo"

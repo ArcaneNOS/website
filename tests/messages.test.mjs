@@ -167,9 +167,9 @@ const act4ReworkGuideKeys = [
   "npcLabel",
   "mapLabel",
   "positionLabel",
+  "acquisitionLabel",
   "materialLabel",
   "outputLabel",
-  "quantityLabel",
   "backLabel",
   "toc.crafting",
 ];
@@ -263,6 +263,7 @@ const removedAct4ReworkGuideKeys = [
   "toc.items",
   "toc.ranking",
   "toc.effects",
+  "quantityLabel",
 ];
 
 const questKeys = [

@@ -510,9 +510,9 @@
     "npcLabel": "Crafting-NPC",
     "mapLabel": "Map",
     "positionLabel": "Position",
+    "acquisitionLabel": "Fundort",
     "materialLabel": "Benoetigtes Item",
     "outputLabel": "Erstelltes Item",
-    "quantityLabel": "Recipes",
     "backLabel": "Back to",
     "toc": {
       "crafting": "Crafting"

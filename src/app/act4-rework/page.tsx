@@ -26,6 +26,7 @@ type CraftingSide = {
   position: string;
   materialName: string;
   materialIconId: number;
+  acquisition: string;
   recipes: CraftingRecipe[];
 };
 
@@ -37,16 +38,17 @@ const ACT4_CRAFTING_SIDES: CraftingSide[] = [
     position: "X 40 / Y 49",
     materialName: "Angel's Lingering Soul",
     materialIconId: 30023,
+    acquisition: "Kill Angel faction players in Act 4.",
     recipes: [
       { materialName: "Angel's Lingering Soul", materialIconId: 30023, materialQuantity: 1, outputName: "Angel Wings", outputIconId: 1685, outputQuantity: 1 },
       { materialName: "Angel's Lingering Soul", materialIconId: 30023, materialQuantity: 3, outputName: "Archangel Wings", outputIconId: 2650, outputQuantity: 1 },
-      { materialName: "Angel's Lingering Soul", materialIconId: 30023, materialQuantity: 3, outputName: "Ice Flower", outputIconId: 5911, outputQuantity: 5 },
-      { materialName: "Angel's Lingering Soul", materialIconId: 30023, materialQuantity: 5, outputName: "Dragon Health Potion", outputQuantity: 10 },
-      { materialName: "Angel's Lingering Soul", materialIconId: 30023, materialQuantity: 10, outputName: "White Act 4 wing item", outputQuantity: 1 },
-      { materialName: "Angel's Lingering Soul", materialIconId: 30023, materialQuantity: 50, outputName: "Golden equipment box", outputIconId: 5815, outputQuantity: 1 },
-      { materialName: "Angel's Lingering Soul", materialIconId: 30023, materialQuantity: 50, outputName: "Blue equipment box", outputIconId: 5823, outputQuantity: 1 },
-      { materialName: "Angel's Lingering Soul", materialIconId: 30023, materialQuantity: 100, outputName: "Horn material", outputIconId: 2611, outputQuantity: 1 },
-      { materialName: "Angel's Lingering Soul", materialIconId: 30023, materialQuantity: 999, outputName: "New Title - Skytaker", outputQuantity: 1 },
+      { materialName: "Angel's Lingering Soul", materialIconId: 30023, materialQuantity: 3, outputName: "Ice Flower", outputIconId: 2451, outputQuantity: 5 },
+      { materialName: "Angel's Lingering Soul", materialIconId: 30023, materialQuantity: 5, outputName: "Dragon Health Potion", outputIconId: 4607, outputQuantity: 10 },
+      { materialName: "Angel's Lingering Soul", materialIconId: 30023, materialQuantity: 10, outputName: "Golden Wings", outputIconId: 2730, outputQuantity: 1 },
+      { materialName: "Angel's Lingering Soul", materialIconId: 30023, materialQuantity: 50, outputName: "Tattoo Safeguard Scroll", outputIconId: 4274, outputQuantity: 1 },
+      { materialName: "Angel's Lingering Soul", materialIconId: 30023, materialQuantity: 50, outputName: "Rune of Fortune Scroll", outputIconId: 4278, outputQuantity: 1 },
+      { materialName: "Angel's Lingering Soul", materialIconId: 30023, materialQuantity: 100, outputName: "Fafnir's Bugle", outputIconId: 2914, outputQuantity: 1 },
+      { materialName: "Angel's Lingering Soul", materialIconId: 30023, materialQuantity: 999, outputName: "Skytaker Title", outputQuantity: 1 },
     ],
   },
   {
@@ -56,16 +58,17 @@ const ACT4_CRAFTING_SIDES: CraftingSide[] = [
     position: "X 40 / Y 49",
     materialName: "Demon's Lingering Soul",
     materialIconId: 30024,
+    acquisition: "Kill Demon faction players in Act 4.",
     recipes: [
       { materialName: "Demon's Lingering Soul", materialIconId: 30024, materialQuantity: 1, outputName: "Devil Wings", outputIconId: 1686, outputQuantity: 1 },
       { materialName: "Demon's Lingering Soul", materialIconId: 30024, materialQuantity: 3, outputName: "Archdaemon Wings", outputIconId: 2651, outputQuantity: 1 },
-      { materialName: "Demon's Lingering Soul", materialIconId: 30024, materialQuantity: 3, outputName: "Ice Flower", outputIconId: 5911, outputQuantity: 5 },
-      { materialName: "Demon's Lingering Soul", materialIconId: 30024, materialQuantity: 5, outputName: "Dragon Health Potion", outputQuantity: 10 },
-      { materialName: "Demon's Lingering Soul", materialIconId: 30024, materialQuantity: 10, outputName: "Dark Act 4 wing item", outputQuantity: 1 },
-      { materialName: "Demon's Lingering Soul", materialIconId: 30024, materialQuantity: 50, outputName: "Golden equipment box", outputIconId: 5815, outputQuantity: 1 },
-      { materialName: "Demon's Lingering Soul", materialIconId: 30024, materialQuantity: 50, outputName: "Blue equipment box", outputIconId: 5823, outputQuantity: 1 },
-      { materialName: "Demon's Lingering Soul", materialIconId: 30024, materialQuantity: 100, outputName: "Horn material", outputIconId: 2611, outputQuantity: 1 },
-      { materialName: "Demon's Lingering Soul", materialIconId: 30024, materialQuantity: 999, outputName: "New Title - Helltaker", outputQuantity: 1 },
+      { materialName: "Demon's Lingering Soul", materialIconId: 30024, materialQuantity: 3, outputName: "Ice Flower", outputIconId: 2451, outputQuantity: 5 },
+      { materialName: "Demon's Lingering Soul", materialIconId: 30024, materialQuantity: 5, outputName: "Dragon Health Potion", outputIconId: 4607, outputQuantity: 10 },
+      { materialName: "Demon's Lingering Soul", materialIconId: 30024, materialQuantity: 10, outputName: "Onyx Wings", outputIconId: 2731, outputQuantity: 1 },
+      { materialName: "Demon's Lingering Soul", materialIconId: 30024, materialQuantity: 50, outputName: "Tattoo Safeguard Scroll", outputIconId: 4274, outputQuantity: 1 },
+      { materialName: "Demon's Lingering Soul", materialIconId: 30024, materialQuantity: 50, outputName: "Rune of Fortune Scroll", outputIconId: 4278, outputQuantity: 1 },
+      { materialName: "Demon's Lingering Soul", materialIconId: 30024, materialQuantity: 100, outputName: "Fafnir's Bugle", outputIconId: 2914, outputQuantity: 1 },
+      { materialName: "Demon's Lingering Soul", materialIconId: 30024, materialQuantity: 999, outputName: "Helltaker Title", outputQuantity: 1 },
     ],
   },
 ];
@@ -156,9 +159,9 @@ function CraftingSideCard({
     npcLabel: string;
     mapLabel: string;
     positionLabel: string;
+    acquisitionLabel: string;
     materialLabel: string;
     outputLabel: string;
-    quantityLabel: string;
   };
 }) {
   return (
@@ -171,6 +174,9 @@ function CraftingSideCard({
           <h3 className="mt-3 break-words text-[24px] font-extrabold leading-tight text-[color:var(--wiki-text)]">
             {side.materialName}
           </h3>
+          <p className="mt-3 rounded-md bg-[color:var(--wiki-purple-soft)] px-3 py-2 text-[12px] font-extrabold leading-5 text-[color:var(--wiki-purple)]">
+            {labels.acquisitionLabel}: {side.acquisition}
+          </p>
         </div>
         <div className="grid gap-2 sm:grid-cols-3 lg:w-[520px]">
           <InfoPill icon={UserRound} label={labels.npcLabel} value={side.craftingNpc} />
@@ -203,10 +209,6 @@ function CraftingSideCard({
           </div>
         ))}
       </div>
-
-      <p className="mt-4 rounded-md bg-[color:var(--wiki-purple-soft)] px-3 py-2 text-[12px] font-extrabold text-[color:var(--wiki-purple)]">
-        {labels.quantityLabel}: {side.recipes.length}
-      </p>
     </article>
   );
 }
@@ -271,9 +273,9 @@ export default async function Act4ReworkPage() {
                     npcLabel: t("npcLabel"),
                     mapLabel: t("mapLabel"),
                     positionLabel: t("positionLabel"),
+                    acquisitionLabel: t("acquisitionLabel"),
                     materialLabel: t("materialLabel"),
                     outputLabel: t("outputLabel"),
-                    quantityLabel: t("quantityLabel"),
                   }}
                 />
               ))}

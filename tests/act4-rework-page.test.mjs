@@ -26,15 +26,24 @@ test("Act 4 rework wiki page presents only the server crafting exchanges", async
   assert.match(source, /Archangel Wings/);
   assert.match(source, /Archdaemon Wings/);
   assert.match(source, /Ice Flower/);
+  assert.match(source, /outputIconId: 2451/);
   assert.match(source, /Dragon Health Potion/);
-  assert.match(source, /White Act 4 wing item/);
-  assert.match(source, /Dark Act 4 wing item/);
-  assert.match(source, /Golden equipment box/);
-  assert.match(source, /Blue equipment box/);
-  assert.match(source, /Horn material/);
-  assert.match(source, /New Title - Skytaker/);
-  assert.match(source, /New Title - Helltaker/);
+  assert.match(source, /outputIconId: 4607/);
+  assert.match(source, /Golden Wings/);
+  assert.match(source, /outputIconId: 2730/);
+  assert.match(source, /Onyx Wings/);
+  assert.match(source, /outputIconId: 2731/);
+  assert.match(source, /Tattoo Safeguard Scroll/);
+  assert.match(source, /outputIconId: 4274/);
+  assert.match(source, /Rune of Fortune Scroll/);
+  assert.match(source, /outputIconId: 4278/);
+  assert.match(source, /Fafnir's Bugle/);
+  assert.match(source, /outputIconId: 2914/);
+  assert.match(source, /Skytaker Title/);
+  assert.match(source, /Helltaker Title/);
   assert.match(source, /materialQuantity: 999/);
+  assert.match(source, /Kill Angel faction players in Act 4/);
+  assert.match(source, /Kill Demon faction players in Act 4/);
   assert.ok(source.indexOf("Angel Side") < source.indexOf("Demon Side"), "Angel crafting should render before Demon crafting");
   assert.doesNotMatch(source, /A4_REWORK_OVERVIEW/);
   assert.doesNotMatch(source, /POINT_GENERATION/);
@@ -51,6 +60,13 @@ test("Act 4 rework wiki page presents only the server crafting exchanges", async
   assert.doesNotMatch(source, /8774/);
   assert.doesNotMatch(source, /Berios/);
   assert.doesNotMatch(source, /Morcos/);
+  assert.doesNotMatch(source, /Golden equipment box/);
+  assert.doesNotMatch(source, /Blue equipment box/);
+  assert.doesNotMatch(source, /Horn material/);
+  assert.doesNotMatch(source, /White Act 4 wing item/);
+  assert.doesNotMatch(source, /Dark Act 4 wing item/);
+  assert.doesNotMatch(source, /labels\.quantityLabel/);
+  assert.doesNotMatch(source, /side\.recipes\.length/);
   assert.doesNotMatch(source, /Raw data/);
 });
 
@@ -76,9 +92,9 @@ test("Act 4 rework is linked from the wiki sidebar, protected, and translated", 
     assert.equal(typeof messages.act4ReworkGuide.npcLabel, "string", `${locale} act4ReworkGuide.npcLabel`);
     assert.equal(typeof messages.act4ReworkGuide.mapLabel, "string", `${locale} act4ReworkGuide.mapLabel`);
     assert.equal(typeof messages.act4ReworkGuide.positionLabel, "string", `${locale} act4ReworkGuide.positionLabel`);
+    assert.equal(typeof messages.act4ReworkGuide.acquisitionLabel, "string", `${locale} act4ReworkGuide.acquisitionLabel`);
     assert.equal(typeof messages.act4ReworkGuide.materialLabel, "string", `${locale} act4ReworkGuide.materialLabel`);
     assert.equal(typeof messages.act4ReworkGuide.outputLabel, "string", `${locale} act4ReworkGuide.outputLabel`);
-    assert.equal(typeof messages.act4ReworkGuide.quantityLabel, "string", `${locale} act4ReworkGuide.quantityLabel`);
     assert.equal(typeof messages.act4ReworkGuide.backLabel, "string", `${locale} act4ReworkGuide.backLabel`);
     assert.equal(typeof messages.act4ReworkGuide.toc.crafting, "string", `${locale} act4ReworkGuide.toc.crafting`);
     assert.equal(messages.act4ReworkGuide.overviewTitle, undefined, `${locale} act4ReworkGuide.overviewTitle should not be used`);
@@ -86,5 +102,6 @@ test("Act 4 rework is linked from the wiki sidebar, protected, and translated", 
     assert.equal(messages.act4ReworkGuide.itemsTitle, undefined, `${locale} act4ReworkGuide.itemsTitle should not be used`);
     assert.equal(messages.act4ReworkGuide.rankingTitle, undefined, `${locale} act4ReworkGuide.rankingTitle should not be used`);
     assert.equal(messages.act4ReworkGuide.effectsTitle, undefined, `${locale} act4ReworkGuide.effectsTitle should not be used`);
+    assert.equal(messages.act4ReworkGuide.quantityLabel, undefined, `${locale} act4ReworkGuide.quantityLabel should not be used`);
   }
 });

@@ -510,9 +510,9 @@
     "npcLabel": "NPC krafta",
     "mapLabel": "Map",
     "positionLabel": "Poziciya",
+    "acquisitionLabel": "Kak poluchit",
     "materialLabel": "Nuzhnyi predmet",
     "outputLabel": "Sozdannyi predmet",
-    "quantityLabel": "Recipes",
     "backLabel": "Back to",
     "toc": {
       "crafting": "Kraft"

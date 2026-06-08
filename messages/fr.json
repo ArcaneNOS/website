@@ -510,9 +510,9 @@
     "npcLabel": "PNJ de craft",
     "mapLabel": "Map",
     "positionLabel": "Position",
+    "acquisitionLabel": "Obtention",
     "materialLabel": "Objet requis",
     "outputLabel": "Objet fabrique",
-    "quantityLabel": "Recipes",
     "backLabel": "Back to",
     "toc": {
       "crafting": "Craft"

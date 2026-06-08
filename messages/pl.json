@@ -510,9 +510,9 @@
     "npcLabel": "NPC craftingu",
     "mapLabel": "Map",
     "positionLabel": "Position",
+    "acquisitionLabel": "Jak zdobyc",
     "materialLabel": "Wymagany przedmiot",
     "outputLabel": "Tworzony przedmiot",
-    "quantityLabel": "Recipes",
     "backLabel": "Back to",
     "toc": {
       "crafting": "Crafting"

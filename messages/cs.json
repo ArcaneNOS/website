@@ -510,9 +510,9 @@
     "npcLabel": "Craft NPC",
     "mapLabel": "Map",
     "positionLabel": "Pozice",
+    "acquisitionLabel": "Jak ziskat",
     "materialLabel": "Potrebny predmet",
     "outputLabel": "Vytvoreny predmet",
-    "quantityLabel": "Recipes",
     "backLabel": "Back to",
     "toc": {
       "crafting": "Craft"
