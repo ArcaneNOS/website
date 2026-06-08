@@ -108,6 +108,30 @@ test("Act 4 dungeon boxes keep shells but do not include equipment drops", async
   assert.equal(data.some((box) => box.rewards.some((reward) => reward.itemName === "Luminiel's Shining Crossbow")), false);
 });
 
+test("Erenia and Zenas raid boxes include Antique Mask at one percent", async () => {
+  const data = JSON.parse(await readFile(new URL("../src/data/raid-boxes.json", import.meta.url), "utf8"));
+  const yaml = await readFile(officialRaidBoxesYamlPath, "utf8");
+  const ereniaAndZenasBoxVnums = [9845, 13709, 9844, 13708];
+
+  for (const boxVnum of ereniaAndZenasBoxVnums) {
+    const box = data.find((entry) => entry.boxVnum === boxVnum);
+    assert.ok(box, `expected generated Erenia/Zenas box ${boxVnum}`);
+
+    const antiqueMask = box.rewards.find((reward) => reward.itemVnum === 4927);
+    assert.ok(antiqueMask, `${box.boxName} should include Antique Mask`);
+    assert.equal(antiqueMask.itemName, "Antique Mask");
+    assert.equal(antiqueMask.quantity, 1);
+    assert.equal(antiqueMask.chanceBasisPoints, 100);
+    assert.equal(antiqueMask.chancePercent, "1.00%");
+    assert.equal(antiqueMask.categoryChance, 100);
+    assert.equal(antiqueMask.categorySize, 1);
+    assert.equal(antiqueMask.iconUrl, "/assets/img/items/2427.webp");
+
+    const yamlBlock = extractYamlBoxBlock(yaml, boxVnum);
+    assert.match(yamlBlock, /- chance: 100\r?\n    items:\r?\n    - item_vnum: 4927 # Antique Mask\r?\n      quantity: 1/);
+  }
+});
+
 test("raid boxes wiki page uses the wiki layout and renders generated rewards", async () => {
   const source = await readFile(new URL("../src/app/raid-boxes/page.tsx", import.meta.url), "utf8");
   const liveSearchSource = await readFile(new URL("../src/components/wiki/wiki-live-search-input.tsx", import.meta.url), "utf8");
