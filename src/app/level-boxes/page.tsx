@@ -1,11 +1,11 @@
 import Image from "next/image";
-import type { ReactNode } from "react";
 import { getTranslations } from "next-intl/server";
 import type { LucideIcon } from "lucide-react";
-import { Boxes, ChevronRight, Gauge, ScrollText, Sparkles } from "lucide-react";
+import { Boxes, ChevronRight, Gauge, ScrollText } from "lucide-react";
 import { Footer } from "@/components/layout/footer";
 import { Navbar } from "@/components/layout/navbar";
 import { WikiSidebar } from "@/components/wiki/wiki-sidebar";
+import { WikiShellPopover } from "@/components/wiki/wiki-shell-popover";
 import { imgWheelBg } from "@/lib/assets";
 import { getItemIconUrl } from "@/lib/item-icons";
 import { requireServerAuth } from "@/lib/require-server-auth";
@@ -56,6 +56,8 @@ type ScalingEntry = {
     stats: string[];
   }>;
 };
+
+const MAGE_MAIN_WEAPON_SHELL_RULE = "Wands receive Anti Magic Disorder instead of critical damage";
 
 const LEVEL_BOXES: LevelBox[] = [
   {
@@ -150,7 +152,6 @@ const LEVEL_BOX_SHELLS: ShellGroup[] = [
     title: "Main weapon",
     items: [
       "Critical Damage +45%",
-      "Wands receive Anti Magic Disorder instead of critical damage",
       "Enhanced Damage +120",
       "SL Property +11",
       "SL Damage +11",
@@ -176,14 +177,23 @@ const LEVEL_BOX_SHELLS: ShellGroup[] = [
   },
 ];
 
-function getShellGroup(kind: ShellKind) {
+function getShellGroup(kind: ShellKind, includeMageWandRule = false) {
   const indexByKind: Record<ShellKind, number> = {
     main: 0,
     secondary: 1,
     armor: 2,
   };
 
-  return LEVEL_BOX_SHELLS[indexByKind[kind]];
+  const shellGroup = LEVEL_BOX_SHELLS[indexByKind[kind]];
+
+  if (kind !== "main" || !includeMageWandRule) {
+    return shellGroup;
+  }
+
+  return {
+    ...shellGroup,
+    items: [shellGroup.items[0], MAGE_MAIN_WEAPON_SHELL_RULE, ...shellGroup.items.slice(1)],
+  };
 }
 
 const EQUIPMENT_SCALING = {
@@ -253,30 +263,6 @@ function ItemIcon({ item, size = 42 }: { item: GuideItem; size?: number }) {
   );
 }
 
-function ShellPopover({ group, shellLabel, children }: { group: ShellGroup; shellLabel: string; children: ReactNode }) {
-  return (
-    <details className="group/shell relative min-w-0">
-      <summary
-        aria-label={shellLabel}
-        className="block cursor-pointer list-none rounded-md border border-[color:var(--wiki-border-soft)] bg-[color:var(--wiki-panel)] px-3 py-2 transition-colors hover:border-[color:var(--wiki-purple)] [&::-webkit-details-marker]:hidden"
-      >
-        {children}
-      </summary>
-      <div className="absolute left-0 top-[calc(100%+8px)] z-30 hidden w-[min(320px,calc(100vw-64px))] rounded-md border border-[color:var(--wiki-border)] bg-[#08172e] p-3 shadow-[0_18px_45px_rgba(0,0,0,0.45)] group-open/shell:block">
-        <p className="text-[12px] font-extrabold uppercase tracking-[0.06em] text-[color:var(--wiki-purple)]">{group.title}</p>
-        <ul className="mt-3 grid gap-2">
-          {group.items.map((item) => (
-            <li key={item} className="flex gap-2 text-[12px] font-semibold leading-5 text-[color:var(--wiki-muted)]">
-              <Sparkles size={14} strokeWidth={2} className="mt-0.5 shrink-0 text-[color:var(--wiki-purple)]" />
-              <span>{item}</span>
-            </li>
-          ))}
-        </ul>
-      </div>
-    </details>
-  );
-}
-
 function SmallItemCard({ item, shellGroup, shellLabel }: { item: GuideItem; shellGroup?: ShellGroup; shellLabel?: string }) {
   const content = (
     <div className="flex min-w-0 items-center gap-3">
@@ -289,9 +275,9 @@ function SmallItemCard({ item, shellGroup, shellLabel }: { item: GuideItem; shel
 
   if (shellGroup && shellLabel) {
     return (
-      <ShellPopover group={shellGroup} shellLabel={shellLabel}>
+      <WikiShellPopover group={shellGroup} shellLabel={shellLabel}>
         {content}
-      </ShellPopover>
+      </WikiShellPopover>
     );
   }
 
@@ -309,7 +295,7 @@ function GearSetGrid({ gear, shellLabel }: { gear: ClassGearSet[]; shellLabel: s
         <article key={set.className} className="rounded-md border border-[color:var(--wiki-border-soft)] bg-[color:var(--wiki-panel-strong)] p-3">
           <h3 className="text-[13px] font-extrabold uppercase tracking-[0.05em] text-[color:var(--wiki-purple)]">{set.className}</h3>
           <div className="mt-3 grid gap-2 sm:grid-cols-3">
-            <SmallItemCard item={set.main} shellGroup={getShellGroup("main")} shellLabel={shellLabel} />
+            <SmallItemCard item={set.main} shellGroup={getShellGroup("main", set.className === "Mage")} shellLabel={shellLabel} />
             <SmallItemCard item={set.secondary} shellGroup={getShellGroup("secondary")} shellLabel={shellLabel} />
             <SmallItemCard item={set.armor} shellGroup={getShellGroup("armor")} shellLabel={shellLabel} />
           </div>
@@ -475,8 +461,8 @@ function TableOfContents({
   ] as const;
 
   return (
-    <aside className="hidden xl:block xl:border-l xl:border-[color:var(--wiki-border)] xl:pl-8">
-      <div className="sticky top-[102px] pt-[2px]">
+    <aside className="hidden xl:sticky xl:top-[102px] xl:block xl:max-h-[calc(100dvh-130px)] xl:self-start xl:overflow-y-auto xl:border-l xl:border-[color:var(--wiki-border)] xl:pl-8">
+      <div className="pt-[2px]">
         <h2 className="mb-7 text-[12px] font-extrabold text-[color:var(--wiki-muted)]">{title}</h2>
         <nav className="space-y-5 text-[13px] font-semibold text-[color:var(--wiki-muted)]">
           {items.map(([href, label]) => (
@@ -509,8 +495,6 @@ export default async function LevelBoxesPage() {
           sections={sidebarSections}
           searchPlaceholder={wikiT("searchPlaceholder")}
           searchShortcut={wikiT("searchShortcut")}
-          changelogTitle={wikiT("changelog.title")}
-          changelogSubtitle={wikiT("changelog.subtitle")}
         />
 
         <article className="min-w-0">

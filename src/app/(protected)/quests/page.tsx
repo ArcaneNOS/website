@@ -377,8 +377,6 @@ export default function QuestsPage() {
           sections={sidebarSections}
           searchPlaceholder={wikiT("searchPlaceholder")}
           searchShortcut={wikiT("searchShortcut")}
-          changelogTitle={wikiT("changelog.title")}
-          changelogSubtitle={wikiT("changelog.subtitle")}
         />
 
         <article className="min-w-0">

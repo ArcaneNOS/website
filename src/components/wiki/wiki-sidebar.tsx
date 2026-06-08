@@ -106,14 +106,10 @@ export function WikiSidebar({
   sections,
   searchPlaceholder,
   searchShortcut,
-  changelogTitle,
-  changelogSubtitle,
 }: {
   sections: WikiSidebarSection[];
   searchPlaceholder: string;
   searchShortcut: string;
-  changelogTitle: string;
-  changelogSubtitle: string;
 }) {
   const [query, setQuery] = useState("");
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -154,8 +150,8 @@ export function WikiSidebar({
   }, []);
 
   return (
-    <aside className="min-w-0 lg:border-r lg:border-[color:var(--wiki-border)] lg:pr-6">
-      <div className="lg:sticky lg:top-[98px]">
+    <aside className="min-w-0 lg:sticky lg:top-[98px] lg:max-h-[calc(100dvh-122px)] lg:self-start lg:overflow-y-auto lg:border-r lg:border-[color:var(--wiki-border)] lg:pr-6">
+      <div>
         <label className="mb-4 flex h-[42px] w-full max-w-none items-center gap-3 rounded-md border border-[color:var(--wiki-border)] bg-[color:var(--wiki-panel)] px-4 text-[13px] text-[color:var(--wiki-muted)] lg:mb-7 lg:max-w-[235px]">
           <Search size={18} strokeWidth={1.8} className="shrink-0 text-[color:var(--wiki-muted)]" />
           <input
@@ -219,22 +215,6 @@ export function WikiSidebar({
             </section>
           ))}
         </div>
-
-        <Link
-          href="/wiki"
-          className="mt-8 hidden h-[61px] max-w-[235px] items-center justify-between rounded-md border border-[color:var(--wiki-border)] bg-[color:var(--wiki-panel)] px-4 transition-colors hover:border-[color:var(--wiki-purple)] lg:flex"
-        >
-          <span className="flex items-center gap-3">
-            <span className="flex size-[20px] items-center justify-center rounded-[5px] bg-[color:var(--wiki-purple-soft)] text-[color:var(--wiki-purple)]">
-              <PackageOpen size={14} strokeWidth={2} />
-            </span>
-            <span className="flex flex-col">
-              <span className="text-[13px] font-extrabold text-[color:var(--wiki-text)]">{changelogTitle}</span>
-              <span className="text-[12px] font-semibold text-[color:var(--wiki-faint)]">{changelogSubtitle}</span>
-            </span>
-          </span>
-          <ChevronRight size={17} strokeWidth={1.9} className="text-[color:var(--wiki-muted)]" />
-        </Link>
       </div>
     </aside>
   );

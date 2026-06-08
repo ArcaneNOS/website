@@ -331,7 +331,8 @@
       "communityQuests": "Misiones de comunidad",
       "akamurCoupons": "Cupones de Akamur",
       "goldEater": "Gold Eater",
-      "act4Rework": "Rework Acto 4",
+      "accessories": "Accessories",
+      "act4Rework": "Crafteo Acto 4",
       "levelBoxes": "Cajas de nivel"
     },
     "changelog": {
@@ -486,24 +487,35 @@
       "partner": "Crusader partner"
     }
   },
+  "accessoriesGuide": {
+    "eyebrow": "Arcane Wiki",
+    "title": "Accessory Choice Guide",
+    "subtitle": "Compare the accessory updates, buffs, PvP effects, resistance changes, and acquisition notes before choosing what to use.",
+    "searchPlaceholder": "Search accessories, buffs, or effects...",
+    "noSearchResults": "No accessory matches this search.",
+    "effectsTitle": "Effects",
+    "changesTitle": "Changes",
+    "bestForLabel": "Best for",
+    "buffLabel": "Buff",
+    "levelLabel": "Required",
+    "acquisitionLabel": "Acquisition",
+    "itemsLabel": "items",
+    "backLabel": "Back to"
+  },
   "act4ReworkGuide": {
-    "eyebrow": "Wiki Arcane",
-    "title": "Rework Acto 4",
-    "subtitle": "Cambios del Acto 4 para progresion en Glacernon, puntos de faccion, fabricacion con almas, recompensas de ranking y efectos mensuales temporales.",
-    "overviewTitle": "Cambios principales",
-    "pointsTitle": "Puntos de faccion",
-    "itemsTitle": "Objetos y almas",
-    "craftingTitle": "Fabricacion con almas",
-    "rankingTitle": "Recompensas de ranking",
-    "effectsTitle": "Efectos mensuales",
-    "backLabel": "Volver a",
+    "eyebrow": "Arcane Wiki",
+    "title": "Crafteo Acto 4",
+    "subtitle": "Intercambios Angel y Demon con almas requeridas, NPC de crafteo y objetos obtenidos.",
+    "craftingTitle": "Intercambios de crafteo",
+    "npcLabel": "NPC de crafteo",
+    "mapLabel": "Map",
+    "positionLabel": "Posicion",
+    "materialLabel": "Objeto requerido",
+    "outputLabel": "Objeto fabricado",
+    "quantityLabel": "Recipes",
+    "backLabel": "Back to",
     "toc": {
-      "overview": "Cambios",
-      "points": "Puntos",
-      "items": "Objetos",
-      "crafting": "Fabricacion",
-      "ranking": "Ranking",
-      "effects": "Efectos"
+      "crafting": "Crafteo"
     }
   },
   "levelBoxesGuide": {

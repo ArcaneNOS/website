@@ -331,7 +331,8 @@
       "communityQuests": "Komunitni ukoly",
       "akamurCoupons": "Akamur kupony",
       "goldEater": "Gold Eater",
-      "act4Rework": "Rework Aktu 4",
+      "accessories": "Accessories",
+      "act4Rework": "Craft Aktu 4",
       "levelBoxes": "Level boxy"
     },
     "changelog": {
@@ -486,24 +487,35 @@
       "partner": "Crusader partner"
     }
   },
+  "accessoriesGuide": {
+    "eyebrow": "Arcane Wiki",
+    "title": "Accessory Choice Guide",
+    "subtitle": "Compare the accessory updates, buffs, PvP effects, resistance changes, and acquisition notes before choosing what to use.",
+    "searchPlaceholder": "Search accessories, buffs, or effects...",
+    "noSearchResults": "No accessory matches this search.",
+    "effectsTitle": "Effects",
+    "changesTitle": "Changes",
+    "bestForLabel": "Best for",
+    "buffLabel": "Buff",
+    "levelLabel": "Required",
+    "acquisitionLabel": "Acquisition",
+    "itemsLabel": "items",
+    "backLabel": "Back to"
+  },
   "act4ReworkGuide": {
-    "eyebrow": "Wiki Arcane",
-    "title": "Rework Aktu 4",
-    "subtitle": "Zmeny Aktu 4 pro postup v Glacernonu, body frakci, vyrobu dusi, rankingove odmeny a docasne mesicni efekty.",
-    "overviewTitle": "Hlavni zmeny",
-    "pointsTitle": "Body frakci",
-    "itemsTitle": "Predmety a duse",
-    "craftingTitle": "Vyroba dusi",
-    "rankingTitle": "Rankingove odmeny",
-    "effectsTitle": "Mesicni efekty",
-    "backLabel": "Zpet na",
+    "eyebrow": "Arcane Wiki",
+    "title": "Craft Aktu 4",
+    "subtitle": "Vymeny Angel a Demon s potrebnymi dusemi, craft NPC a vytvorenymi predmety.",
+    "craftingTitle": "Craft vymeny",
+    "npcLabel": "Craft NPC",
+    "mapLabel": "Map",
+    "positionLabel": "Pozice",
+    "materialLabel": "Potrebny predmet",
+    "outputLabel": "Vytvoreny predmet",
+    "quantityLabel": "Recipes",
+    "backLabel": "Back to",
     "toc": {
-      "overview": "Zmeny",
-      "points": "Body",
-      "items": "Predmety",
-      "crafting": "Vyroba",
-      "ranking": "Ranking",
-      "effects": "Efekty"
+      "crafting": "Craft"
     }
   },
   "levelBoxesGuide": {

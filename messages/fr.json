@@ -331,7 +331,8 @@
       "communityQuests": "Quetes communautaires",
       "akamurCoupons": "Coupons Akamur",
       "goldEater": "Gold Eater",
-      "act4Rework": "Rework Acte 4",
+      "accessories": "Accessories",
+      "act4Rework": "Craft Acte 4",
       "levelBoxes": "Boites de niveau"
     },
     "changelog": {
@@ -486,24 +487,35 @@
       "partner": "Crusader partner"
     }
   },
+  "accessoriesGuide": {
+    "eyebrow": "Arcane Wiki",
+    "title": "Accessory Choice Guide",
+    "subtitle": "Compare the accessory updates, buffs, PvP effects, resistance changes, and acquisition notes before choosing what to use.",
+    "searchPlaceholder": "Search accessories, buffs, or effects...",
+    "noSearchResults": "No accessory matches this search.",
+    "effectsTitle": "Effects",
+    "changesTitle": "Changes",
+    "bestForLabel": "Best for",
+    "buffLabel": "Buff",
+    "levelLabel": "Required",
+    "acquisitionLabel": "Acquisition",
+    "itemsLabel": "items",
+    "backLabel": "Back to"
+  },
   "act4ReworkGuide": {
-    "eyebrow": "Wiki Arcane",
-    "title": "Rework Acte 4",
-    "subtitle": "Changements Acte 4 pour la progression Glacernon, les points de faction, le craft des ames, les recompenses de classement et les effets mensuels temporaires.",
-    "overviewTitle": "Changements principaux",
-    "pointsTitle": "Points de faction",
-    "itemsTitle": "Objets et ames",
-    "craftingTitle": "Craft des ames",
-    "rankingTitle": "Recompenses de classement",
-    "effectsTitle": "Effets mensuels",
-    "backLabel": "Retour a",
+    "eyebrow": "Arcane Wiki",
+    "title": "Craft Acte 4",
+    "subtitle": "Echanges Angel et Demon avec l'ame requise, le PNJ de craft et les objets obtenus.",
+    "craftingTitle": "Echanges de craft",
+    "npcLabel": "PNJ de craft",
+    "mapLabel": "Map",
+    "positionLabel": "Position",
+    "materialLabel": "Objet requis",
+    "outputLabel": "Objet fabrique",
+    "quantityLabel": "Recipes",
+    "backLabel": "Back to",
     "toc": {
-      "overview": "Changements",
-      "points": "Points",
-      "items": "Objets",
-      "crafting": "Craft",
-      "ranking": "Classement",
-      "effects": "Effets"
+      "crafting": "Craft"
     }
   },
   "levelBoxesGuide": {

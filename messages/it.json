@@ -331,7 +331,8 @@
       "communityQuests": "Missioni community",
       "akamurCoupons": "Coupon Akamur",
       "goldEater": "Gold Eater",
-      "act4Rework": "Rework Atto 4",
+      "accessories": "Accessories",
+      "act4Rework": "Craft Atto 4",
       "levelBoxes": "Box livello"
     },
     "changelog": {
@@ -486,24 +487,35 @@
       "partner": "Crusader partner"
     }
   },
+  "accessoriesGuide": {
+    "eyebrow": "Arcane Wiki",
+    "title": "Accessory Choice Guide",
+    "subtitle": "Compare the accessory updates, buffs, PvP effects, resistance changes, and acquisition notes before choosing what to use.",
+    "searchPlaceholder": "Search accessories, buffs, or effects...",
+    "noSearchResults": "No accessory matches this search.",
+    "effectsTitle": "Effects",
+    "changesTitle": "Changes",
+    "bestForLabel": "Best for",
+    "buffLabel": "Buff",
+    "levelLabel": "Required",
+    "acquisitionLabel": "Acquisition",
+    "itemsLabel": "items",
+    "backLabel": "Back to"
+  },
   "act4ReworkGuide": {
-    "eyebrow": "Wiki Arcane",
-    "title": "Rework Atto 4",
-    "subtitle": "Modifiche Atto 4 per progressione Glacernon, punti fazione, crafting delle anime, ricompense ranking ed effetti mensili temporanei.",
-    "overviewTitle": "Modifiche principali",
-    "pointsTitle": "Punti fazione",
-    "itemsTitle": "Oggetti e anime",
-    "craftingTitle": "Craft delle anime",
-    "rankingTitle": "Ricompense ranking",
-    "effectsTitle": "Effetti mensili",
-    "backLabel": "Torna a",
+    "eyebrow": "Arcane Wiki",
+    "title": "Craft Atto 4",
+    "subtitle": "Scambi Angel e Demon con anime richieste, NPC di crafting e oggetti ottenuti.",
+    "craftingTitle": "Scambi di craft",
+    "npcLabel": "NPC di craft",
+    "mapLabel": "Map",
+    "positionLabel": "Position",
+    "materialLabel": "Oggetto richiesto",
+    "outputLabel": "Oggetto creato",
+    "quantityLabel": "Recipes",
+    "backLabel": "Back to",
     "toc": {
-      "overview": "Modifiche",
-      "points": "Punti",
-      "items": "Oggetti",
-      "crafting": "Craft",
-      "ranking": "Ranking",
-      "effects": "Effetti"
+      "crafting": "Craft"
     }
   },
   "levelBoxesGuide": {

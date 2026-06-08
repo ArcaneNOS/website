@@ -221,8 +221,8 @@ function TableOfContents({
   };
 }) {
   return (
-    <aside className="hidden xl:block xl:border-l xl:border-[color:var(--wiki-border)] xl:pl-8">
-      <div className="sticky top-[102px] max-h-[calc(100vh-130px)] overflow-y-auto pt-[2px]">
+    <aside className="hidden xl:sticky xl:top-[102px] xl:block xl:max-h-[calc(100dvh-130px)] xl:self-start xl:overflow-y-auto xl:border-l xl:border-[color:var(--wiki-border)] xl:pl-8">
+      <div className="pt-[2px]">
         <h2 className="mb-6 text-[12px] font-extrabold text-[color:var(--wiki-muted)]">{title}</h2>
         <nav className="space-y-4 text-[13px] font-semibold text-[color:var(--wiki-muted)]">
           {groups.map((group) => (
@@ -279,8 +279,6 @@ export default async function SealMechanicsPage({ searchParams }: SealMechanicsP
           sections={sidebarSections}
           searchPlaceholder={wikiT("searchPlaceholder")}
           searchShortcut={wikiT("searchShortcut")}
-          changelogTitle={wikiT("changelog.title")}
-          changelogSubtitle={wikiT("changelog.subtitle")}
         />
 
         <article className="min-w-0">

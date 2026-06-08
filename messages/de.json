@@ -331,7 +331,8 @@
       "communityQuests": "Community-Quests",
       "akamurCoupons": "Akamur-Coupons",
       "goldEater": "Gold Eater",
-      "act4Rework": "Akt 4 Rework",
+      "accessories": "Accessories",
+      "act4Rework": "Akt 4 Crafting",
       "levelBoxes": "Levelboxen"
     },
     "changelog": {
@@ -486,24 +487,35 @@
       "partner": "Crusader partner"
     }
   },
+  "accessoriesGuide": {
+    "eyebrow": "Arcane Wiki",
+    "title": "Accessory Choice Guide",
+    "subtitle": "Compare the accessory updates, buffs, PvP effects, resistance changes, and acquisition notes before choosing what to use.",
+    "searchPlaceholder": "Search accessories, buffs, or effects...",
+    "noSearchResults": "No accessory matches this search.",
+    "effectsTitle": "Effects",
+    "changesTitle": "Changes",
+    "bestForLabel": "Best for",
+    "buffLabel": "Buff",
+    "levelLabel": "Required",
+    "acquisitionLabel": "Acquisition",
+    "itemsLabel": "items",
+    "backLabel": "Back to"
+  },
   "act4ReworkGuide": {
     "eyebrow": "Arcane Wiki",
-    "title": "Akt 4 Rework",
-    "subtitle": "Akt-4-Aenderungen fuer Glacernon-Fortschritt, Fraktionspunkte, Seelen-Crafting, Ranking-Belohnungen und temporaere Monatseffekte.",
-    "overviewTitle": "Kernaenderungen",
-    "pointsTitle": "Fraktionspunkte",
-    "itemsTitle": "Items und Seelen",
-    "craftingTitle": "Seelen-Crafting",
-    "rankingTitle": "Ranking-Belohnungen",
-    "effectsTitle": "Monatseffekte",
-    "backLabel": "Zurueck zu",
+    "title": "Akt 4 Crafting",
+    "subtitle": "Angel- und Demon-Seelenwechsel mit benoetigten Items, Crafting-NPC und erstellten Belohnungen.",
+    "craftingTitle": "Crafting-Wechsel",
+    "npcLabel": "Crafting-NPC",
+    "mapLabel": "Map",
+    "positionLabel": "Position",
+    "materialLabel": "Benoetigtes Item",
+    "outputLabel": "Erstelltes Item",
+    "quantityLabel": "Recipes",
+    "backLabel": "Back to",
     "toc": {
-      "overview": "Aenderungen",
-      "points": "Punkte",
-      "items": "Items",
-      "crafting": "Crafting",
-      "ranking": "Ranking",
-      "effects": "Effekte"
+      "crafting": "Crafting"
     }
   },
   "levelBoxesGuide": {

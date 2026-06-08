@@ -19,6 +19,8 @@ export function middleware(request: NextRequest) {
 export const config = {
   matcher: [
     "/account-settings",
+    "/accessories",
+    "/accessories/:path*",
     "/act4-rework",
     "/act4-rework/:path*",
     "/akamur-coupons",

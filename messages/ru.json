@@ -331,7 +331,8 @@
       "communityQuests": "Community Quests",
       "akamurCoupons": "Akamur Coupons",
       "goldEater": "Gold Eater",
-      "act4Rework": "Pererabotka Akta 4",
+      "accessories": "Accessories",
+      "act4Rework": "Kraft Akta 4",
       "levelBoxes": "Level Boxes"
     },
     "changelog": {
@@ -486,24 +487,35 @@
       "partner": "Crusader partner"
     }
   },
+  "accessoriesGuide": {
+    "eyebrow": "Arcane Wiki",
+    "title": "Accessory Choice Guide",
+    "subtitle": "Compare the accessory updates, buffs, PvP effects, resistance changes, and acquisition notes before choosing what to use.",
+    "searchPlaceholder": "Search accessories, buffs, or effects...",
+    "noSearchResults": "No accessory matches this search.",
+    "effectsTitle": "Effects",
+    "changesTitle": "Changes",
+    "bestForLabel": "Best for",
+    "buffLabel": "Buff",
+    "levelLabel": "Required",
+    "acquisitionLabel": "Acquisition",
+    "itemsLabel": "items",
+    "backLabel": "Back to"
+  },
   "act4ReworkGuide": {
-    "eyebrow": "Wiki Arcane",
-    "title": "Pererabotka Akta 4",
-    "subtitle": "Izmeneniya Akta 4 dlya progressa Glacernon, ochkov frakcii, krafta dush, nagrad reitinga i vremennyh mesyachnyh effektov.",
-    "overviewTitle": "Osnovnye izmeneniya",
-    "pointsTitle": "Ochki frakcii",
-    "itemsTitle": "Predmety i dushi",
-    "craftingTitle": "Kraft dush",
-    "rankingTitle": "Nagrady reitinga",
-    "effectsTitle": "Mesyachnye effekty",
-    "backLabel": "Nazad k",
+    "eyebrow": "Arcane Wiki",
+    "title": "Kraft Akta 4",
+    "subtitle": "Obmeny Angel i Demon s nuzhnymi dushami, NPC dlya krafta i poluchaemymi predmetami.",
+    "craftingTitle": "Obmeny krafta",
+    "npcLabel": "NPC krafta",
+    "mapLabel": "Map",
+    "positionLabel": "Poziciya",
+    "materialLabel": "Nuzhnyi predmet",
+    "outputLabel": "Sozdannyi predmet",
+    "quantityLabel": "Recipes",
+    "backLabel": "Back to",
     "toc": {
-      "overview": "Izmeneniya",
-      "points": "Ochki",
-      "items": "Predmety",
-      "crafting": "Kraft",
-      "ranking": "Reiting",
-      "effects": "Effekty"
+      "crafting": "Kraft"
     }
   },
   "levelBoxesGuide": {

@@ -14,17 +14,15 @@ test("level boxes wiki page documents level box quest gates and equipment scalin
   assert.match(source, /requireServerAuth\("\/level-boxes"\)/);
   assert.match(source, /getTranslations\("levelBoxesGuide"\)/);
   assert.match(source, /buildWikiSidebarSections\(wikiT, "levelBoxes"\)/);
+  assert.match(source, /WikiShellPopover/);
   assert.match(source, /LEVEL_BOX_SHELLS/);
   assert.match(source, /EQUIPMENT_SCALING/);
-  assert.match(source, /ShellPopover/);
-  assert.match(source, /<details/);
-  assert.match(source, /<summary/);
-  assert.match(source, /aria-label=\{shellLabel\}/);
-  assert.match(source, /block cursor-pointer list-none/);
-  assert.match(source, /group-open\/shell/);
-  assert.match(source, /getShellGroup\("main"\)/);
   assert.match(source, /getShellGroup\("secondary"\)/);
   assert.match(source, /getShellGroup\("armor"\)/);
+  assert.doesNotMatch(
+    source.slice(source.indexOf("const LEVEL_BOX_SHELLS"), source.indexOf("function getShellGroup")),
+    /Wands receive Anti Magic Disorder/,
+  );
   assert.ok(
     source.indexOf('<SectionHeading icon={Gauge} title={t("scalingTitle")} />') < source.indexOf('<section id="level-boxes"'),
     "equipment scaling should render before level boxes",
@@ -44,6 +42,9 @@ test("level boxes wiki page documents level box quest gates and equipment scalin
   assert.match(source, /Tell Graham the result/);
   assert.match(source, /Conversation with Crusader Graham/);
   assert.match(source, /Anti Magic Disorder/);
+  assert.match(source, /MAGE_MAIN_WEAPON_SHELL_RULE/);
+  assert.match(source, /includeMageWandRule/);
+  assert.match(source, /getShellGroup\("main", set\.className === "Mage"\)/);
   assert.match(source, /capLevel: 74/);
   assert.match(source, /Great Leader's Cut Sword/);
   assert.match(source, /Orc Warchief's Sword/);
@@ -59,12 +60,33 @@ test("level boxes wiki page documents level box quest gates and equipment scalin
   assert.doesNotMatch(source, /Critical Damage \+35%/);
   assert.doesNotMatch(source, /id="shell-presets"/);
   assert.doesNotMatch(source, /ShellPresetCard/);
+  assert.doesNotMatch(source, /function ShellPopover/);
+  assert.doesNotMatch(source, /ReactNode/);
   assert.doesNotMatch(source, /t\("shellsTitle"\)/);
   assert.doesNotMatch(source, /toc\.shells/);
   assert.doesNotMatch(source, /group-hover\/shell/);
   assert.doesNotMatch(source, /<Sparkles size=\{13\}/);
   assert.doesNotMatch(source, /source/i);
   assert.doesNotMatch(source, /Raw data/);
+});
+
+test("shell popover closes on outside click and when another popover opens", async () => {
+  const source = await readFile(new URL("../src/components/wiki/wiki-shell-popover.tsx", import.meta.url), "utf8");
+
+  assert.match(source, /"use client"/);
+  assert.match(source, /SHELL_POPOVER_SELECTOR/);
+  assert.match(source, /<details/);
+  assert.match(source, /<summary/);
+  assert.match(source, /aria-label=\{shellLabel\}/);
+  assert.match(source, /block cursor-pointer list-none/);
+  assert.match(source, /group-open\/shell/);
+  assert.match(source, /data-shell-popover="level-box-shell"/);
+  assert.match(source, /document\.addEventListener\("pointerdown"/);
+  assert.match(source, /document\.removeEventListener\("pointerdown"/);
+  assert.match(source, /!details\.contains\(event\.target\)/);
+  assert.match(source, /details\.open = false/);
+  assert.match(source, /querySelectorAll<HTMLDetailsElement>\(SHELL_POPOVER_SELECTOR\)/);
+  assert.match(source, /onToggle=\{closeOtherPopovers\}/);
 });
 
 test("level boxes are linked from the wiki sidebar, protected, and translated", async () => {

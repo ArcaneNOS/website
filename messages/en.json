@@ -331,7 +331,8 @@
       "communityQuests": "Community Quests",
       "akamurCoupons": "Akamur Coupons",
       "goldEater": "Gold Eater",
-      "act4Rework": "Act 4 Rework",
+      "accessories": "Accessories",
+      "act4Rework": "Act 4 Crafting",
       "levelBoxes": "Level Boxes"
     },
     "changelog": {
@@ -486,24 +487,35 @@
       "partner": "Crusader partner"
     }
   },
+  "accessoriesGuide": {
+    "eyebrow": "Arcane Wiki",
+    "title": "Accessory Choice Guide",
+    "subtitle": "Compare the accessory updates, buffs, PvP effects, resistance changes, and acquisition notes before choosing what to use.",
+    "searchPlaceholder": "Search accessories, buffs, or effects...",
+    "noSearchResults": "No accessory matches this search.",
+    "effectsTitle": "Effects",
+    "changesTitle": "Changes",
+    "bestForLabel": "Best for",
+    "buffLabel": "Buff",
+    "levelLabel": "Required",
+    "acquisitionLabel": "Acquisition",
+    "itemsLabel": "items",
+    "backLabel": "Back to"
+  },
   "act4ReworkGuide": {
     "eyebrow": "Arcane Wiki",
-    "title": "Act 4 Rework",
-    "subtitle": "Act 4 changes for Glacernon progression, faction points, soul crafting, ranking rewards, and temporary monthly effects.",
-    "overviewTitle": "Core changes",
-    "pointsTitle": "Faction points",
-    "itemsTitle": "Items and souls",
-    "craftingTitle": "Soul crafting",
-    "rankingTitle": "Ranking rewards",
-    "effectsTitle": "Monthly effects",
+    "title": "Act 4 Crafting",
+    "subtitle": "Angel and Demon soul exchanges, the NPC that crafts them, and the items required for each reward.",
+    "craftingTitle": "Crafting exchanges",
+    "npcLabel": "Crafting NPC",
+    "mapLabel": "Map",
+    "positionLabel": "Position",
+    "materialLabel": "Needed item",
+    "outputLabel": "Crafted item",
+    "quantityLabel": "Recipes",
     "backLabel": "Back to",
     "toc": {
-      "overview": "Core changes",
-      "points": "Faction points",
-      "items": "Items and souls",
-      "crafting": "Soul crafting",
-      "ranking": "Ranking rewards",
-      "effects": "Monthly effects"
+      "crafting": "Crafting"
     }
   },
   "levelBoxesGuide": {

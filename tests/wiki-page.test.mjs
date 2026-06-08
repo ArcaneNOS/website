@@ -36,3 +36,31 @@ test("wiki content and sidebar link to quests", async () => {
   assert.match(sidebarSource, /href\?: string/);
   assert.match(sidebarSource, /href=\{item\.href \?\? "\/wiki"\}/);
 });
+
+test("wiki sidebar omits overview, placeholder docs, developer links, and changelog card", async () => {
+  const sidebarSource = await readFile(new URL("../src/components/wiki/wiki-sidebar.tsx", import.meta.url), "utf8");
+  const sidebarSectionsSource = await readFile(new URL("../src/lib/wiki-sidebar-sections.ts", import.meta.url), "utf8");
+  const removedSidebarKeys = [
+    "overview",
+    "basicUsage",
+    "configuration",
+    "faq",
+    "modules",
+    "commands",
+    "permissions",
+    "webDashboard",
+    "apiReference",
+    "events",
+    "hooks",
+    "scripting",
+    "database",
+  ];
+
+  for (const key of removedSidebarKeys) {
+    assert.doesNotMatch(sidebarSectionsSource, new RegExp(`sidebar\\.${key}`));
+  }
+
+  assert.doesNotMatch(sidebarSectionsSource, /sections\.developers/);
+  assert.doesNotMatch(sidebarSource, /changelogTitle/);
+  assert.doesNotMatch(sidebarSource, /changelogSubtitle/);
+});

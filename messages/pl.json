@@ -331,7 +331,8 @@
       "communityQuests": "Misje spolecznosciowe",
       "akamurCoupons": "Kupony Akamur",
       "goldEater": "Gold Eater",
-      "act4Rework": "Rework Aktu 4",
+      "accessories": "Accessories",
+      "act4Rework": "Crafting Aktu 4",
       "levelBoxes": "Skrzynie poziomu"
     },
     "changelog": {
@@ -486,24 +487,35 @@
       "partner": "Crusader partner"
     }
   },
+  "accessoriesGuide": {
+    "eyebrow": "Arcane Wiki",
+    "title": "Accessory Choice Guide",
+    "subtitle": "Compare the accessory updates, buffs, PvP effects, resistance changes, and acquisition notes before choosing what to use.",
+    "searchPlaceholder": "Search accessories, buffs, or effects...",
+    "noSearchResults": "No accessory matches this search.",
+    "effectsTitle": "Effects",
+    "changesTitle": "Changes",
+    "bestForLabel": "Best for",
+    "buffLabel": "Buff",
+    "levelLabel": "Required",
+    "acquisitionLabel": "Acquisition",
+    "itemsLabel": "items",
+    "backLabel": "Back to"
+  },
   "act4ReworkGuide": {
-    "eyebrow": "Wiki Arcane",
-    "title": "Rework Aktu 4",
-    "subtitle": "Zmiany Aktu 4 dla progresji Glacernon, punktow frakcji, craftingu dusz, nagrod rankingowych i tymczasowych efektow miesiecznych.",
-    "overviewTitle": "Glowne zmiany",
-    "pointsTitle": "Punkty frakcji",
-    "itemsTitle": "Przedmioty i dusze",
-    "craftingTitle": "Crafting dusz",
-    "rankingTitle": "Nagrody rankingowe",
-    "effectsTitle": "Efekty miesieczne",
-    "backLabel": "Wroc do",
+    "eyebrow": "Arcane Wiki",
+    "title": "Crafting Aktu 4",
+    "subtitle": "Wymiany Angel i Demon z wymaganymi duszami, NPC craftingu i tworzonymi przedmiotami.",
+    "craftingTitle": "Wymiany craftingu",
+    "npcLabel": "NPC craftingu",
+    "mapLabel": "Map",
+    "positionLabel": "Position",
+    "materialLabel": "Wymagany przedmiot",
+    "outputLabel": "Tworzony przedmiot",
+    "quantityLabel": "Recipes",
+    "backLabel": "Back to",
     "toc": {
-      "overview": "Zmiany",
-      "points": "Punkty",
-      "items": "Przedmioty",
-      "crafting": "Crafting",
-      "ranking": "Ranking",
-      "effects": "Efekty"
+      "crafting": "Crafting"
     }
   },
   "levelBoxesGuide": {

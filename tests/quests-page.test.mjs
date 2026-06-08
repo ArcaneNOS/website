@@ -196,7 +196,7 @@ test("quests page uses protected wiki layout, search, and locked quest states wi
   assert.match(source, /imgWheelBg/);
   assert.match(source, /WikiSidebar/);
   assert.match(source, /buildWikiSidebarSections\(wikiT, "quests"\)/);
-  assert.match(source, /changelogTitle=\{wikiT\("changelog\.title"\)\}/);
+  assert.doesNotMatch(source, /changelogTitle=\{wikiT\("changelog\.title"\)\}/);
   assert.match(source, /lg:grid-cols-\[260px_minmax\(0,1fr\)\]/);
   assert.match(source, /text-\[color:var\(--wiki-text\)\]/);
   assert.match(source, /border-\[color:var\(--wiki-border/);
