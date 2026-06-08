@@ -106,15 +106,15 @@
   },
   "quests": {
     "title": "Квесты",
-    "subtitle": "Просматривайте основную цепочку квестов по персонажу. Главы более высокого уровня остаются закрытыми, пока выбранный персонаж не достигнет нужного уровня.",
+    "subtitle": "Просматривайте основную цепочку заданий по уровню аккаунта. Главы выше уровня самого сильного персонажа остаются закрытыми.",
     "selectCharacter": "Выбрать персонажа",
     "noCharacters": "На этом аккаунте персонажи не найдены.",
     "selectedCharacter": "Выбранный персонаж",
     "characterLevel": "Уровень",
     "unlockedCount": "Открыто",
     "lockedCount": "Закрыто",
-    "allUnlocked": "Все главы основной цепочки квестов открыты для этого персонажа.",
-    "lockedNotice": "Главы квестов выше уровня выбранного персонажа закрыты.",
+    "allUnlocked": "Все главы основной цепочки заданий открыты для этого аккаунта.",
+    "lockedNotice": "Главы выше уровня самого сильного персонажа закрыты.",
     "mainLine": "Основная цепочка квестов",
     "requiredLevel": "Требуемый уровень",
     "npc": "NPC",
@@ -122,11 +122,43 @@
     "objectives": "Цели",
     "rewards": "Награды",
     "lockedQuest": "Закрытый квест",
-    "lockedDescription": "Достигните уровня {level} этим персонажем, чтобы открыть эту главу квестов.",
-    "noUnlocked": "Этот персонаж пока не соответствует требуемому уровню ни для одной главы квестов.",
+    "lockedDescription": "Достигните уровня {level} одним персонажем, чтобы открыть эту главу заданий.",
+    "noUnlocked": "Этот аккаунт пока не соответствует уровню ни одной главы заданий.",
     "unknownNpc": "Неизвестный NPC",
     "unknownReward": "Неизвестная награда",
-    "rawData": "Сырые данные"
+    "rawData": "Сырые данные",
+    "searchPlaceholder": "Поиск по названию или описанию задания...",
+    "noSearchResults": "Нет заданий, подходящих под этот поиск."
+  },
+  "passivesGuide": {
+    "eyebrow": "Wiki Arcane",
+    "title": "Пассивные усиления",
+    "subtitle": "Создайте первые книги Pact with the devil и посмотрите точного NPC, материалы и постоянные эффекты.",
+    "npcTitle": "NPC для создания",
+    "npcBody": "Devil's Envoy находится в NosVille на X {x}, Y {y}. NPC смотрит в направлении {facing} и создает первые книги Pact with the devil.",
+    "mapCaption": "Позиция {map}: X {x}, Y {y}",
+    "materialsTitle": "Материалы",
+    "effectsTitle": "Эффекты",
+    "backLabel": "Назад к",
+    "toc": {
+      "npc": "NPC для создания"
+    }
+  },
+  "raidBoxesGuide": {
+    "eyebrow": "Arcane Wiki",
+    "title": "Рейдовые сундуки",
+    "subtitle": "Посмотрите все награды официальных рейдовых сундуков и итоговый шанс за бросок, который использует сервер.",
+    "overviewTitle": "Отслеживается рейдовых сундуков: {count}",
+    "overviewBody": "Шансы считаются из серверных категорий наград: сундук выбирает взвешенную категорию, затем одну награду внутри этой категории.",
+    "normalBox": "Обычный сундук",
+    "legendaryBox": "Легендарный сундук",
+    "rewardsTitle": "Награды",
+    "chanceLabel": "Шанс",
+    "rollsLabel": "Броски",
+    "categoryLabel": "Группа",
+    "backLabel": "Назад к",
+    "searchPlaceholder": "Искать рейдовый сундук по названию...",
+    "noSearchResults": "Ни один рейдовый сундук не совпадает с этим поиском."
   },
   "buyCoins": {
     "title": "Купить монеты Arcane",
@@ -284,6 +316,8 @@
       "faq": "FAQ",
       "overview": "Обзор",
       "quests": "Квесты",
+      "passives": "Пассивы",
+      "raidBoxes": "Рейдовые сундуки",
       "modules": "Модули",
       "commands": "Команды",
       "permissions": "Права",
@@ -292,7 +326,13 @@
       "events": "События",
       "hooks": "Хуки",
       "scripting": "Скрипты",
-      "database": "База данных"
+      "database": "База данных",
+      "sealMechanics": "Механика печатей",
+      "communityQuests": "Community Quests",
+      "akamurCoupons": "Akamur Coupons",
+      "goldEater": "Gold Eater",
+      "act4Rework": "Pererabotka Akta 4",
+      "levelBoxes": "Level Boxes"
     },
     "changelog": {
       "title": "Список изменений",
@@ -358,6 +398,135 @@
       "keyFeatures": "Ключевые возможности",
       "whatCanArcaneDo": "Что может Arcane?",
       "communitySupport": "Сообщество и поддержка"
+    }
+  },
+  "sealMechanicsGuide": {
+    "eyebrow": "Вики Arcane",
+    "title": "Механика печатей",
+    "subtitle": "Узнай, как появляются боссы печатей рейда, как работает счетчик 60 убийств на карте и какую печать дает каждый босс.",
+    "sealBossesTitle": "Доступные боссы печатей",
+    "bossLabel": "Босс печати",
+    "mapLabel": "Карта",
+    "positionLabel": "Позиция",
+    "killsLabel": "Убийства",
+    "dropLabel": "Дроп",
+    "chanceLabel": "Шанс",
+    "guaranteedLabel": "Гарантировано",
+    "mapPreviewLabel": "предпросмотр карты",
+    "backLabel": "Назад к",
+    "groups": {
+      "early": "Ранние рейдовые печати",
+      "kertos": "Карты печати Kertos",
+      "valakus": "Карты печати Valakus",
+      "grenigas": "Карта печати Grenigas"
+    },
+    "toc": {
+      "sealBosses": "Боссы печатей"
+    },
+    "bossDescription": "{boss} появляется на {map}, когда счетчик убийств на карте достигает {count}.",
+    "searchPlaceholder": "Искать рейдовую печать по названию...",
+    "noSearchResults": "Ни одна рейдовая печать не совпадает с этим поиском."
+  },
+  "communityQuestsGuide": {
+    "eyebrow": "Arcane Wiki",
+    "title": "Global Community Quests",
+    "subtitle": "Track the server-wide objectives, reward buffs, and contribution rules for the daily community quest system.",
+    "goalsTitle": "Global objectives",
+    "targetLabel": "Target",
+    "rewardLabel": "Reward",
+    "interfaceTitle": "Progress window",
+    "interfaceHeading": "Community quest status button",
+    "interfaceBody": "Use the community quest button to open a window where players can check global progress and whether a buff is already active.",
+    "buttonBaseAlt": "Community quest button base",
+    "buttonBaseCaption": "Button base from the implementation note",
+    "contributionTitle": "Contribution rules",
+    "backLabel": "Back to",
+    "toc": {
+      "goals": "Global objectives",
+      "interface": "Progress window",
+      "contribution": "Contribution rules"
+    }
+  },
+  "akamurCouponsGuide": {
+    "eyebrow": "Arcane Wiki",
+    "title": "Akamur Coupons NPC",
+    "subtitle": "Find Akamur and check every coupon exchange reward.",
+    "npcTitle": "NPC location",
+    "craftingTitle": "Coupon crafting",
+    "craftingBody": "Every exchange consumes Akamur Coupon and gives one reward.",
+    "couponCostLabel": "Coupon cost",
+    "durationLabel": "Duration",
+    "outputLabel": "Output",
+    "backLabel": "Back to",
+    "toc": {
+      "npc": "NPC changes",
+      "crafting": "Coupon crafting"
+    }
+  },
+  "goldEaterGuide": {
+    "eyebrow": "Wiki Arcane",
+    "title": "Gold Eater Wheel",
+    "subtitle": "Track the Gold Eater spin cost, reward tiers, configured rewards, and the Crusader Partner jackpot note.",
+    "wheelTitle": "Wheel rules",
+    "rewardsTitle": "Reward table",
+    "partnerTitle": "Crusader partner",
+    "effectsTitle": "Partner effects",
+    "spinCostLabel": "Spin cost",
+    "jackpotChanceLabel": "Jackpot chance",
+    "normalRewardsLabel": "Normal rewards",
+    "semiJackpotLabel": "Semi Jackpot",
+    "jackpotLabel": "Jackpot",
+    "amountLabel": "Amount",
+    "chanceLabel": "Chance",
+    "partnerBody": "The jackpot partner entry awards Seina Reiya as a Crusader Partner and uses the Crusader model shown in the design note.",
+    "backLabel": "Back to",
+    "toc": {
+      "wheel": "Wheel rules",
+      "rewards": "Reward table",
+      "partner": "Crusader partner"
+    }
+  },
+  "act4ReworkGuide": {
+    "eyebrow": "Wiki Arcane",
+    "title": "Pererabotka Akta 4",
+    "subtitle": "Izmeneniya Akta 4 dlya progressa Glacernon, ochkov frakcii, krafta dush, nagrad reitinga i vremennyh mesyachnyh effektov.",
+    "overviewTitle": "Osnovnye izmeneniya",
+    "pointsTitle": "Ochki frakcii",
+    "itemsTitle": "Predmety i dushi",
+    "craftingTitle": "Kraft dush",
+    "rankingTitle": "Nagrady reitinga",
+    "effectsTitle": "Mesyachnye effekty",
+    "backLabel": "Nazad k",
+    "toc": {
+      "overview": "Izmeneniya",
+      "points": "Ochki",
+      "items": "Predmety",
+      "crafting": "Kraft",
+      "ranking": "Reiting",
+      "effects": "Effekty"
+    }
+  },
+  "levelBoxesGuide": {
+    "eyebrow": "Wiki Arcane",
+    "title": "Level boxy i scaling ekipirovki",
+    "subtitle": "Glacernon i Graham level boxy, trebovaniya kvestov, fiksirovannye shelly i scaling normalnoi ekipirovki do 74 urovnya.",
+    "boxesTitle": "Level boxy",
+    "questTitle": "Nuzhnyi kvest",
+    "questObjectiveLabel": "Cel",
+    "questRewardLabel": "Nagrada",
+    "shellsTitle": "Fiksirovannye shelly",
+    "scalingTitle": "Scaling ekipirovki",
+    "boxesBody": "Kazhdai predmet ekipirovki sozdaiotsya kak R6+8.",
+    "scalingBody": "Ukazannaya normalnaya ekipirovka scaleitsya ot minimalnogo urovnya do 74. Rate primenyaetsya za raznicu urovnei i okruglyaetsya v finalnuyu stat.",
+    "classLabel": "Klass",
+    "gearLabel": "Ekipirovka",
+    "shellLabel": "Shell",
+    "rateLabel": "Rate",
+    "backLabel": "Nazad k",
+    "toc": {
+      "boxes": "Level boxy",
+      "shells": "Fiksirovannye shelly",
+      "scaling": "Scaling ekipirovki"
     }
   }
 }

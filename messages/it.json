@@ -106,15 +106,15 @@
   },
   "quests": {
     "title": "Missioni",
-    "subtitle": "Sfoglia la missione principale per personaggio. I capitoli di livello più alto restano bloccati finché il personaggio selezionato non raggiunge il livello richiesto.",
+    "subtitle": "Consulta la missione principale in base al livello dell'account. I capitoli sopra il livello del tuo personaggio piu alto restano bloccati.",
     "selectCharacter": "Seleziona personaggio",
     "noCharacters": "Nessun personaggio trovato su questo account.",
     "selectedCharacter": "Personaggio selezionato",
     "characterLevel": "Livello",
     "unlockedCount": "Sbloccati",
     "lockedCount": "Bloccati",
-    "allUnlocked": "Tutti i capitoli della missione principale sono sbloccati per questo personaggio.",
-    "lockedNotice": "I capitoli sopra il livello del personaggio selezionato sono bloccati.",
+    "allUnlocked": "Tutti i capitoli della missione principale sono sbloccati per questo account.",
+    "lockedNotice": "I capitoli sopra il livello del tuo personaggio piu alto sono bloccati.",
     "mainLine": "Missione principale",
     "requiredLevel": "Livello richiesto",
     "npc": "NPC",
@@ -122,11 +122,43 @@
     "objectives": "Obiettivi",
     "rewards": "Ricompense",
     "lockedQuest": "Missione bloccata",
-    "lockedDescription": "Raggiungi il livello {level} con questo personaggio per accedere a questo capitolo di missione.",
-    "noUnlocked": "Questo personaggio non soddisfa ancora il livello richiesto per alcun capitolo di missione.",
+    "lockedDescription": "Raggiungi il livello {level} con un personaggio per accedere a questo capitolo di missione.",
+    "noUnlocked": "Questo account non raggiunge ancora il livello richiesto per alcun capitolo di missione.",
     "unknownNpc": "NPC sconosciuto",
     "unknownReward": "Ricompensa sconosciuta",
-    "rawData": "Dati grezzi"
+    "rawData": "Dati grezzi",
+    "searchPlaceholder": "Cerca titolo o descrizione della missione...",
+    "noSearchResults": "Nessuna missione corrisponde a questa ricerca."
+  },
+  "passivesGuide": {
+    "eyebrow": "Wiki Arcane",
+    "title": "Forze passive",
+    "subtitle": "Crea i primi libri Pact with the devil e consulta NPC, materiali ed effetti permanenti esatti.",
+    "npcTitle": "NPC di creazione",
+    "npcBody": "Trova Devil's Envoy a NosVille in X {x}, Y {y}. L'NPC guarda in direzione {facing} e crea i primi libri Pact with the devil.",
+    "mapCaption": "Posizione {map}: X {x}, Y {y}",
+    "materialsTitle": "Materiali",
+    "effectsTitle": "Effetti",
+    "backLabel": "Torna a",
+    "toc": {
+      "npc": "NPC di creazione"
+    }
+  },
+  "raidBoxesGuide": {
+    "eyebrow": "Wiki Arcane",
+    "title": "Scrigni raid",
+    "subtitle": "Vedi tutte le ricompense degli scrigni raid ufficiali e la probabilita finale per estrazione usata dal server.",
+    "overviewTitle": "{count} scrigni raid tracciati",
+    "overviewBody": "Le probabilita sono calcolate dalle categorie ricompensa del server: lo scrigno estrae una categoria pesata, poi sceglie una ricompensa in quella categoria.",
+    "normalBox": "Scrigno normale",
+    "legendaryBox": "Scrigno leggendario",
+    "rewardsTitle": "Ricompense",
+    "chanceLabel": "Probabilita",
+    "rollsLabel": "Estrazioni",
+    "categoryLabel": "Gruppo",
+    "backLabel": "Torna a",
+    "searchPlaceholder": "Cerca una scatola raid per nome...",
+    "noSearchResults": "Nessuna scatola raid corrisponde a questa ricerca."
   },
   "buyCoins": {
     "title": "Acquista monete Arcane",
@@ -284,6 +316,8 @@
       "faq": "FAQ",
       "overview": "Panoramica",
       "quests": "Missioni",
+      "passives": "Passivi",
+      "raidBoxes": "Scrigni raid",
       "modules": "Moduli",
       "commands": "Comandi",
       "permissions": "Permessi",
@@ -292,7 +326,13 @@
       "events": "Eventi",
       "hooks": "Hook",
       "scripting": "Scripting",
-      "database": "Database"
+      "database": "Database",
+      "sealMechanics": "Meccaniche dei sigilli",
+      "communityQuests": "Missioni community",
+      "akamurCoupons": "Coupon Akamur",
+      "goldEater": "Gold Eater",
+      "act4Rework": "Rework Atto 4",
+      "levelBoxes": "Box livello"
     },
     "changelog": {
       "title": "Registro modifiche",
@@ -358,6 +398,135 @@
       "keyFeatures": "Funzionalità principali",
       "whatCanArcaneDo": "Cosa può fare Arcane?",
       "communitySupport": "Community e supporto"
+    }
+  },
+  "sealMechanicsGuide": {
+    "eyebrow": "Wiki Arcane",
+    "title": "Meccaniche dei sigilli",
+    "subtitle": "Scopri come compaiono i boss dei sigilli raid, come funziona il contatore da 60 uccisioni e quale sigillo lascia ogni boss.",
+    "sealBossesTitle": "Boss dei sigilli disponibili",
+    "bossLabel": "Boss sigillo",
+    "mapLabel": "Mappa",
+    "positionLabel": "Posizione",
+    "killsLabel": "Uccisioni",
+    "dropLabel": "Drop",
+    "chanceLabel": "Probabilita",
+    "guaranteedLabel": "Garantito",
+    "mapPreviewLabel": "anteprima mappa",
+    "backLabel": "Torna a",
+    "groups": {
+      "early": "Sigilli dei primi raid",
+      "kertos": "Mappe del sigillo di Kertos",
+      "valakus": "Mappe del sigillo di Valakus",
+      "grenigas": "Mappa del sigillo di Grenigas"
+    },
+    "toc": {
+      "sealBosses": "Boss sigillo"
+    },
+    "bossDescription": "{boss} appare su {map} quando il contatore di uccisioni della mappa raggiunge {count}.",
+    "searchPlaceholder": "Cerca un sigillo raid per nome...",
+    "noSearchResults": "Nessun sigillo raid corrisponde a questa ricerca."
+  },
+  "communityQuestsGuide": {
+    "eyebrow": "Arcane Wiki",
+    "title": "Global Community Quests",
+    "subtitle": "Track the server-wide objectives, reward buffs, and contribution rules for the daily community quest system.",
+    "goalsTitle": "Global objectives",
+    "targetLabel": "Target",
+    "rewardLabel": "Reward",
+    "interfaceTitle": "Progress window",
+    "interfaceHeading": "Community quest status button",
+    "interfaceBody": "Use the community quest button to open a window where players can check global progress and whether a buff is already active.",
+    "buttonBaseAlt": "Community quest button base",
+    "buttonBaseCaption": "Button base from the implementation note",
+    "contributionTitle": "Contribution rules",
+    "backLabel": "Back to",
+    "toc": {
+      "goals": "Global objectives",
+      "interface": "Progress window",
+      "contribution": "Contribution rules"
+    }
+  },
+  "akamurCouponsGuide": {
+    "eyebrow": "Arcane Wiki",
+    "title": "Akamur Coupons NPC",
+    "subtitle": "Find Akamur and check every coupon exchange reward.",
+    "npcTitle": "NPC location",
+    "craftingTitle": "Coupon crafting",
+    "craftingBody": "Every exchange consumes Akamur Coupon and gives one reward.",
+    "couponCostLabel": "Coupon cost",
+    "durationLabel": "Duration",
+    "outputLabel": "Output",
+    "backLabel": "Back to",
+    "toc": {
+      "npc": "NPC changes",
+      "crafting": "Coupon crafting"
+    }
+  },
+  "goldEaterGuide": {
+    "eyebrow": "Wiki Arcane",
+    "title": "Gold Eater Wheel",
+    "subtitle": "Track the Gold Eater spin cost, reward tiers, configured rewards, and the Crusader Partner jackpot note.",
+    "wheelTitle": "Wheel rules",
+    "rewardsTitle": "Reward table",
+    "partnerTitle": "Crusader partner",
+    "effectsTitle": "Partner effects",
+    "spinCostLabel": "Spin cost",
+    "jackpotChanceLabel": "Jackpot chance",
+    "normalRewardsLabel": "Normal rewards",
+    "semiJackpotLabel": "Semi Jackpot",
+    "jackpotLabel": "Jackpot",
+    "amountLabel": "Amount",
+    "chanceLabel": "Chance",
+    "partnerBody": "The jackpot partner entry awards Seina Reiya as a Crusader Partner and uses the Crusader model shown in the design note.",
+    "backLabel": "Back to",
+    "toc": {
+      "wheel": "Wheel rules",
+      "rewards": "Reward table",
+      "partner": "Crusader partner"
+    }
+  },
+  "act4ReworkGuide": {
+    "eyebrow": "Wiki Arcane",
+    "title": "Rework Atto 4",
+    "subtitle": "Modifiche Atto 4 per progressione Glacernon, punti fazione, crafting delle anime, ricompense ranking ed effetti mensili temporanei.",
+    "overviewTitle": "Modifiche principali",
+    "pointsTitle": "Punti fazione",
+    "itemsTitle": "Oggetti e anime",
+    "craftingTitle": "Craft delle anime",
+    "rankingTitle": "Ricompense ranking",
+    "effectsTitle": "Effetti mensili",
+    "backLabel": "Torna a",
+    "toc": {
+      "overview": "Modifiche",
+      "points": "Punti",
+      "items": "Oggetti",
+      "crafting": "Craft",
+      "ranking": "Ranking",
+      "effects": "Effetti"
+    }
+  },
+  "levelBoxesGuide": {
+    "eyebrow": "Wiki Arcane",
+    "title": "Box livello e scaling equipaggiamento",
+    "subtitle": "Box Glacernon e Graham, missioni richieste, shell fisse e scaling dell'equipaggiamento normale fino al livello 74.",
+    "boxesTitle": "Box livello",
+    "questTitle": "Missione richiesta",
+    "questObjectiveLabel": "Obiettivo",
+    "questRewardLabel": "Ricompensa",
+    "shellsTitle": "Shell fisse",
+    "scalingTitle": "Scaling equipaggiamento",
+    "boxesBody": "Ogni oggetto equipaggiamento viene creato come R6+8.",
+    "scalingBody": "L'equipaggiamento normale elencato scala dal suo livello minimo fino al livello 74. Il tasso viene applicato per differenza di livello e poi arrotondato alla statistica finale.",
+    "classLabel": "Classe",
+    "gearLabel": "Equipaggiamento",
+    "shellLabel": "Shell",
+    "rateLabel": "Tassi",
+    "backLabel": "Torna a",
+    "toc": {
+      "boxes": "Box livello",
+      "shells": "Shell fisse",
+      "scaling": "Scaling equipaggiamento"
     }
   }
 }

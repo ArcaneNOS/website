@@ -106,15 +106,15 @@
   },
   "quests": {
     "title": "Misje",
-    "subtitle": "Przeglądaj główną linię misji według postaci. Rozdziały o wyższym poziomie pozostają zablokowane, dopóki wybrana postać nie osiągnie wymaganego poziomu.",
+    "subtitle": "Przegladaj glowna linie zadan wedlug poziomu konta. Rozdzialy powyzej poziomu najwyzszej postaci pozostaja zablokowane.",
     "selectCharacter": "Wybierz postać",
     "noCharacters": "Nie znaleziono postaci na tym koncie.",
     "selectedCharacter": "Wybrana postać",
     "characterLevel": "Poziom",
     "unlockedCount": "Odblokowane",
     "lockedCount": "Zablokowane",
-    "allUnlocked": "Wszystkie rozdziały głównej misji są odblokowane dla tej postaci.",
-    "lockedNotice": "Rozdziały powyżej poziomu wybranej postaci są zablokowane.",
+    "allUnlocked": "Wszystkie rozdzialy glownej linii zadan sa odblokowane dla tego konta.",
+    "lockedNotice": "Rozdzialy powyzej poziomu najwyzszej postaci sa zablokowane.",
     "mainLine": "Główna linia misji",
     "requiredLevel": "Wymagany poziom",
     "npc": "NPC",
@@ -122,11 +122,43 @@
     "objectives": "Cele",
     "rewards": "Nagrody",
     "lockedQuest": "Zablokowana misja",
-    "lockedDescription": "Osiągnij poziom {level} tą postacią, aby uzyskać dostęp do tego rozdziału misji.",
-    "noUnlocked": "Ta postać nie spełnia jeszcze wymaganego poziomu dla żadnego rozdziału misji.",
+    "lockedDescription": "Osiagnij poziom {level} jedna postacia, aby uzyskac dostep do tego rozdzialu zadan.",
+    "noUnlocked": "To konto nie spelnia jeszcze wymaganego poziomu dla zadnego rozdzialu zadan.",
     "unknownNpc": "Nieznany NPC",
     "unknownReward": "Nieznana nagroda",
-    "rawData": "Surowe dane"
+    "rawData": "Surowe dane",
+    "searchPlaceholder": "Szukaj tytulu lub opisu zadania...",
+    "noSearchResults": "Zadne zadanie nie pasuje do tego wyszukiwania."
+  },
+  "passivesGuide": {
+    "eyebrow": "Wiki Arcane",
+    "title": "Pasywne siły",
+    "subtitle": "Wytwórz pierwsze księgi Pact with the devil i sprawdź dokładnego NPC, materiały oraz stałe efekty.",
+    "npcTitle": "NPC wytwarzania",
+    "npcBody": "Znajdziesz Devil's Envoy w NosVille na X {x}, Y {y}. NPC patrzy w kierunku {facing} i wytwarza pierwsze księgi Pact with the devil.",
+    "mapCaption": "Pozycja {map}: X {x}, Y {y}",
+    "materialsTitle": "Materiały",
+    "effectsTitle": "Efekty",
+    "backLabel": "Wróć do",
+    "toc": {
+      "npc": "NPC wytwarzania"
+    }
+  },
+  "raidBoxesGuide": {
+    "eyebrow": "Wiki Arcane",
+    "title": "Skrzynie rajdow",
+    "subtitle": "Zobacz wszystkie nagrody oficjalnych skrzyn rajdowych i koncowa szanse na losowanie uzywana przez serwer.",
+    "overviewTitle": "Sledzone skrzynie rajdowe: {count}",
+    "overviewBody": "Szanse sa liczone z kategorii nagrod serwera: skrzynia losuje wazona kategorie, a potem jedna nagrode z tej kategorii.",
+    "normalBox": "Skrzynia zwykla",
+    "legendaryBox": "Skrzynia legendarna",
+    "rewardsTitle": "Nagrody",
+    "chanceLabel": "Szansa",
+    "rollsLabel": "Losowania",
+    "categoryLabel": "Grupa",
+    "backLabel": "Powrot do",
+    "searchPlaceholder": "Szukaj skrzyni rajdu po nazwie...",
+    "noSearchResults": "Zadna skrzynia rajdu nie pasuje do tego wyszukiwania."
   },
   "buyCoins": {
     "title": "Kup monety Arcane",
@@ -284,6 +316,8 @@
       "faq": "FAQ",
       "overview": "Przegląd",
       "quests": "Misje",
+      "passives": "Pasywy",
+      "raidBoxes": "Skrzynie rajdow",
       "modules": "Moduły",
       "commands": "Komendy",
       "permissions": "Uprawnienia",
@@ -292,7 +326,13 @@
       "events": "Wydarzenia",
       "hooks": "Hooki",
       "scripting": "Skrypty",
-      "database": "Baza danych"
+      "database": "Baza danych",
+      "sealMechanics": "Mechanika pieczeci",
+      "communityQuests": "Misje spolecznosciowe",
+      "akamurCoupons": "Kupony Akamur",
+      "goldEater": "Gold Eater",
+      "act4Rework": "Rework Aktu 4",
+      "levelBoxes": "Skrzynie poziomu"
     },
     "changelog": {
       "title": "Lista zmian",
@@ -358,6 +398,135 @@
       "keyFeatures": "Kluczowe funkcje",
       "whatCanArcaneDo": "Co potrafi Arcane?",
       "communitySupport": "Społeczność i wsparcie"
+    }
+  },
+  "sealMechanicsGuide": {
+    "eyebrow": "Wiki Arcane",
+    "title": "Mechanika pieczeci",
+    "subtitle": "Zobacz, jak pojawiaja sie bossowie pieczeci rajdowych, jak dziala licznik 60 zabic na mapie i jaka pieczec wypada z kazdego bossa.",
+    "sealBossesTitle": "Dostepni bossowie pieczeci",
+    "bossLabel": "Boss pieczeci",
+    "mapLabel": "Mapa",
+    "positionLabel": "Pozycja",
+    "killsLabel": "Zabicia",
+    "dropLabel": "Drop",
+    "chanceLabel": "Szansa",
+    "guaranteedLabel": "Gwarantowane",
+    "mapPreviewLabel": "podglad mapy",
+    "backLabel": "Wroc do",
+    "groups": {
+      "early": "Wczesne pieczecie rajdowe",
+      "kertos": "Mapy pieczeci Kertosa",
+      "valakus": "Mapy pieczeci Valakusa",
+      "grenigas": "Mapa pieczeci Grenigasa"
+    },
+    "toc": {
+      "sealBosses": "Bossowie pieczeci"
+    },
+    "bossDescription": "{boss} pojawia sie na {map}, gdy licznik zabic na mapie osiagnie {count}.",
+    "searchPlaceholder": "Szukaj pieczeci rajdu po nazwie...",
+    "noSearchResults": "Zadna pieczec rajdu nie pasuje do tego wyszukiwania."
+  },
+  "communityQuestsGuide": {
+    "eyebrow": "Arcane Wiki",
+    "title": "Global Community Quests",
+    "subtitle": "Track the server-wide objectives, reward buffs, and contribution rules for the daily community quest system.",
+    "goalsTitle": "Global objectives",
+    "targetLabel": "Target",
+    "rewardLabel": "Reward",
+    "interfaceTitle": "Progress window",
+    "interfaceHeading": "Community quest status button",
+    "interfaceBody": "Use the community quest button to open a window where players can check global progress and whether a buff is already active.",
+    "buttonBaseAlt": "Community quest button base",
+    "buttonBaseCaption": "Button base from the implementation note",
+    "contributionTitle": "Contribution rules",
+    "backLabel": "Back to",
+    "toc": {
+      "goals": "Global objectives",
+      "interface": "Progress window",
+      "contribution": "Contribution rules"
+    }
+  },
+  "akamurCouponsGuide": {
+    "eyebrow": "Arcane Wiki",
+    "title": "Akamur Coupons NPC",
+    "subtitle": "Find Akamur and check every coupon exchange reward.",
+    "npcTitle": "NPC location",
+    "craftingTitle": "Coupon crafting",
+    "craftingBody": "Every exchange consumes Akamur Coupon and gives one reward.",
+    "couponCostLabel": "Coupon cost",
+    "durationLabel": "Duration",
+    "outputLabel": "Output",
+    "backLabel": "Back to",
+    "toc": {
+      "npc": "NPC changes",
+      "crafting": "Coupon crafting"
+    }
+  },
+  "goldEaterGuide": {
+    "eyebrow": "Wiki Arcane",
+    "title": "Gold Eater Wheel",
+    "subtitle": "Track the Gold Eater spin cost, reward tiers, configured rewards, and the Crusader Partner jackpot note.",
+    "wheelTitle": "Wheel rules",
+    "rewardsTitle": "Reward table",
+    "partnerTitle": "Crusader partner",
+    "effectsTitle": "Partner effects",
+    "spinCostLabel": "Spin cost",
+    "jackpotChanceLabel": "Jackpot chance",
+    "normalRewardsLabel": "Normal rewards",
+    "semiJackpotLabel": "Semi Jackpot",
+    "jackpotLabel": "Jackpot",
+    "amountLabel": "Amount",
+    "chanceLabel": "Chance",
+    "partnerBody": "The jackpot partner entry awards Seina Reiya as a Crusader Partner and uses the Crusader model shown in the design note.",
+    "backLabel": "Back to",
+    "toc": {
+      "wheel": "Wheel rules",
+      "rewards": "Reward table",
+      "partner": "Crusader partner"
+    }
+  },
+  "act4ReworkGuide": {
+    "eyebrow": "Wiki Arcane",
+    "title": "Rework Aktu 4",
+    "subtitle": "Zmiany Aktu 4 dla progresji Glacernon, punktow frakcji, craftingu dusz, nagrod rankingowych i tymczasowych efektow miesiecznych.",
+    "overviewTitle": "Glowne zmiany",
+    "pointsTitle": "Punkty frakcji",
+    "itemsTitle": "Przedmioty i dusze",
+    "craftingTitle": "Crafting dusz",
+    "rankingTitle": "Nagrody rankingowe",
+    "effectsTitle": "Efekty miesieczne",
+    "backLabel": "Wroc do",
+    "toc": {
+      "overview": "Zmiany",
+      "points": "Punkty",
+      "items": "Przedmioty",
+      "crafting": "Crafting",
+      "ranking": "Ranking",
+      "effects": "Efekty"
+    }
+  },
+  "levelBoxesGuide": {
+    "eyebrow": "Wiki Arcane",
+    "title": "Skrzynie poziomu i skalowanie ekwipunku",
+    "subtitle": "Skrzynie Glacernon i Graham, wymagane misje, stale shelle oraz skalowanie normalnego ekwipunku do poziomu 74.",
+    "boxesTitle": "Skrzynie poziomu",
+    "questTitle": "Wymagana misja",
+    "questObjectiveLabel": "Cel",
+    "questRewardLabel": "Nagroda",
+    "shellsTitle": "Stale shelle",
+    "scalingTitle": "Skalowanie ekwipunku",
+    "boxesBody": "Kazdy element ekwipunku jest tworzony jako R6+8.",
+    "scalingBody": "Wymieniony normalny ekwipunek skaluje sie od poziomu minimalnego do poziomu 74. Wspolczynnik jest stosowany za roznice poziomow, a potem zaokraglany do koncowej statystyki.",
+    "classLabel": "Klasa",
+    "gearLabel": "Ekwipunek",
+    "shellLabel": "Shell",
+    "rateLabel": "Wspolczynniki",
+    "backLabel": "Powrot do",
+    "toc": {
+      "boxes": "Skrzynie poziomu",
+      "shells": "Stale shelle",
+      "scaling": "Skalowanie ekwipunku"
     }
   }
 }

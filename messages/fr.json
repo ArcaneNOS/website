@@ -106,15 +106,15 @@
   },
   "quests": {
     "title": "Quêtes",
-    "subtitle": "Parcourez la quête principale par personnage. Les chapitres de niveau supérieur restent verrouillés jusqu'à ce que le personnage sélectionné atteigne le niveau requis.",
+    "subtitle": "Parcourez la quete principale selon le niveau du compte. Les chapitres au-dessus du niveau de votre meilleur personnage restent verrouilles.",
     "selectCharacter": "Sélectionner un personnage",
     "noCharacters": "Aucun personnage trouvé sur ce compte.",
     "selectedCharacter": "Personnage sélectionné",
     "characterLevel": "Niveau",
     "unlockedCount": "Débloqués",
     "lockedCount": "Verrouillés",
-    "allUnlocked": "Tous les chapitres de la quête principale sont débloqués pour ce personnage.",
-    "lockedNotice": "Les chapitres au-dessus du niveau du personnage sélectionné sont verrouillés.",
+    "allUnlocked": "Tous les chapitres de quete principale sont debloques pour ce compte.",
+    "lockedNotice": "Les chapitres au-dessus du niveau de votre meilleur personnage sont verrouilles.",
     "mainLine": "Quête principale",
     "requiredLevel": "Niveau requis",
     "npc": "PNJ",
@@ -122,11 +122,43 @@
     "objectives": "Objectifs",
     "rewards": "Récompenses",
     "lockedQuest": "Quête verrouillée",
-    "lockedDescription": "Atteignez le niveau {level} avec ce personnage pour accéder à ce chapitre de quête.",
-    "noUnlocked": "Ce personnage ne remplit pas encore le niveau requis pour un chapitre de quête.",
+    "lockedDescription": "Atteignez le niveau {level} avec un personnage pour acceder a ce chapitre de quete.",
+    "noUnlocked": "Ce compte ne remplit encore le niveau requis pour aucun chapitre de quete.",
     "unknownNpc": "PNJ inconnu",
     "unknownReward": "Récompense inconnue",
-    "rawData": "Données brutes"
+    "rawData": "Données brutes",
+    "searchPlaceholder": "Rechercher un titre ou une description de quete...",
+    "noSearchResults": "Aucune quete ne correspond a cette recherche."
+  },
+  "passivesGuide": {
+    "eyebrow": "Wiki Arcane",
+    "title": "Forces passives",
+    "subtitle": "Fabriquez les premiers livres Pacte avec le diable et voyez exactement le PNJ, les matériaux et les effets permanents requis.",
+    "npcTitle": "PNJ de fabrication",
+    "npcBody": "Trouvez Devil's Envoy à NosVille en X {x}, Y {y}. Le PNJ regarde dans la direction {facing} et fabrique les premiers livres Pacte avec le diable.",
+    "mapCaption": "Position {map} : X {x}, Y {y}",
+    "materialsTitle": "Matériaux",
+    "effectsTitle": "Effets",
+    "backLabel": "Retour à",
+    "toc": {
+      "npc": "PNJ de fabrication"
+    }
+  },
+  "raidBoxesGuide": {
+    "eyebrow": "Wiki Arcane",
+    "title": "Boites de raid",
+    "subtitle": "Consultez chaque recompense des boites de raid officielles et la chance finale par tirage utilisee par le serveur.",
+    "overviewTitle": "{count} boites de raid suivies",
+    "overviewBody": "Les chances sont calculees depuis les categories de recompenses du serveur : la boite tire une categorie ponderee, puis choisit une recompense dans cette categorie.",
+    "normalBox": "Boite normale",
+    "legendaryBox": "Boite legendaire",
+    "rewardsTitle": "Recompenses",
+    "chanceLabel": "Chance",
+    "rollsLabel": "Tirages",
+    "categoryLabel": "Groupe",
+    "backLabel": "Retour a",
+    "searchPlaceholder": "Rechercher une boite de raid par nom...",
+    "noSearchResults": "Aucune boite de raid ne correspond a cette recherche."
   },
   "buyCoins": {
     "title": "Acheter des pièces Arcane",
@@ -284,6 +316,8 @@
       "faq": "FAQ",
       "overview": "Aperçu",
       "quests": "Quêtes",
+      "passives": "Passifs",
+      "raidBoxes": "Boites de raid",
       "modules": "Modules",
       "commands": "Commandes",
       "permissions": "Permissions",
@@ -292,7 +326,13 @@
       "events": "Événements",
       "hooks": "Hooks",
       "scripting": "Scripts",
-      "database": "Base de données"
+      "database": "Base de données",
+      "sealMechanics": "Mecanique des sceaux",
+      "communityQuests": "Quetes communautaires",
+      "akamurCoupons": "Coupons Akamur",
+      "goldEater": "Gold Eater",
+      "act4Rework": "Rework Acte 4",
+      "levelBoxes": "Boites de niveau"
     },
     "changelog": {
       "title": "Journal des changements",
@@ -358,6 +398,135 @@
       "keyFeatures": "Fonctionnalités clés",
       "whatCanArcaneDo": "Que peut faire Arcane ?",
       "communitySupport": "Communauté et support"
+    }
+  },
+  "sealMechanicsGuide": {
+    "eyebrow": "Wiki Arcane",
+    "title": "Mecanique des sceaux",
+    "subtitle": "Comprends comment les boss de sceau apparaissent, comment fonctionne le compteur de 60 monstres et quel sceau chaque boss donne.",
+    "sealBossesTitle": "Boss de sceau disponibles",
+    "bossLabel": "Boss de sceau",
+    "mapLabel": "Carte",
+    "positionLabel": "Position",
+    "killsLabel": "Monstres",
+    "dropLabel": "Drop",
+    "chanceLabel": "Chance",
+    "guaranteedLabel": "Garanti",
+    "mapPreviewLabel": "apercu de carte",
+    "backLabel": "Retour a",
+    "groups": {
+      "early": "Sceaux des premiers raids",
+      "kertos": "Cartes du sceau de Kertos",
+      "valakus": "Cartes du sceau de Valakus",
+      "grenigas": "Carte du sceau de Grenigas"
+    },
+    "toc": {
+      "sealBosses": "Boss de sceau"
+    },
+    "bossDescription": "{boss} apparait sur {map} quand le compteur de monstres de la carte atteint {count}.",
+    "searchPlaceholder": "Rechercher un sceau de raid par nom...",
+    "noSearchResults": "Aucun sceau de raid ne correspond a cette recherche."
+  },
+  "communityQuestsGuide": {
+    "eyebrow": "Arcane Wiki",
+    "title": "Global Community Quests",
+    "subtitle": "Track the server-wide objectives, reward buffs, and contribution rules for the daily community quest system.",
+    "goalsTitle": "Global objectives",
+    "targetLabel": "Target",
+    "rewardLabel": "Reward",
+    "interfaceTitle": "Progress window",
+    "interfaceHeading": "Community quest status button",
+    "interfaceBody": "Use the community quest button to open a window where players can check global progress and whether a buff is already active.",
+    "buttonBaseAlt": "Community quest button base",
+    "buttonBaseCaption": "Button base from the implementation note",
+    "contributionTitle": "Contribution rules",
+    "backLabel": "Back to",
+    "toc": {
+      "goals": "Global objectives",
+      "interface": "Progress window",
+      "contribution": "Contribution rules"
+    }
+  },
+  "akamurCouponsGuide": {
+    "eyebrow": "Arcane Wiki",
+    "title": "Akamur Coupons NPC",
+    "subtitle": "Find Akamur and check every coupon exchange reward.",
+    "npcTitle": "NPC location",
+    "craftingTitle": "Coupon crafting",
+    "craftingBody": "Every exchange consumes Akamur Coupon and gives one reward.",
+    "couponCostLabel": "Coupon cost",
+    "durationLabel": "Duration",
+    "outputLabel": "Output",
+    "backLabel": "Back to",
+    "toc": {
+      "npc": "NPC changes",
+      "crafting": "Coupon crafting"
+    }
+  },
+  "goldEaterGuide": {
+    "eyebrow": "Wiki Arcane",
+    "title": "Gold Eater Wheel",
+    "subtitle": "Track the Gold Eater spin cost, reward tiers, configured rewards, and the Crusader Partner jackpot note.",
+    "wheelTitle": "Wheel rules",
+    "rewardsTitle": "Reward table",
+    "partnerTitle": "Crusader partner",
+    "effectsTitle": "Partner effects",
+    "spinCostLabel": "Spin cost",
+    "jackpotChanceLabel": "Jackpot chance",
+    "normalRewardsLabel": "Normal rewards",
+    "semiJackpotLabel": "Semi Jackpot",
+    "jackpotLabel": "Jackpot",
+    "amountLabel": "Amount",
+    "chanceLabel": "Chance",
+    "partnerBody": "The jackpot partner entry awards Seina Reiya as a Crusader Partner and uses the Crusader model shown in the design note.",
+    "backLabel": "Back to",
+    "toc": {
+      "wheel": "Wheel rules",
+      "rewards": "Reward table",
+      "partner": "Crusader partner"
+    }
+  },
+  "act4ReworkGuide": {
+    "eyebrow": "Wiki Arcane",
+    "title": "Rework Acte 4",
+    "subtitle": "Changements Acte 4 pour la progression Glacernon, les points de faction, le craft des ames, les recompenses de classement et les effets mensuels temporaires.",
+    "overviewTitle": "Changements principaux",
+    "pointsTitle": "Points de faction",
+    "itemsTitle": "Objets et ames",
+    "craftingTitle": "Craft des ames",
+    "rankingTitle": "Recompenses de classement",
+    "effectsTitle": "Effets mensuels",
+    "backLabel": "Retour a",
+    "toc": {
+      "overview": "Changements",
+      "points": "Points",
+      "items": "Objets",
+      "crafting": "Craft",
+      "ranking": "Classement",
+      "effects": "Effets"
+    }
+  },
+  "levelBoxesGuide": {
+    "eyebrow": "Wiki Arcane",
+    "title": "Boites de niveau et scaling equipement",
+    "subtitle": "Boites Glacernon et Graham, quetes requises, shells fixes et scaling de l'equipement normal jusqu'au niveau 74.",
+    "boxesTitle": "Boites de niveau",
+    "questTitle": "Quete requise",
+    "questObjectiveLabel": "Objectif",
+    "questRewardLabel": "Recompense",
+    "shellsTitle": "Shells fixes",
+    "scalingTitle": "Scaling equipement",
+    "boxesBody": "Chaque piece d'equipement est creee en R6+8.",
+    "scalingBody": "L'equipement normal liste scale depuis son niveau minimum jusqu'au niveau 74. Le taux est applique par ecart de niveau, puis arrondi en stat finale.",
+    "classLabel": "Classe",
+    "gearLabel": "Equipement",
+    "shellLabel": "Shell",
+    "rateLabel": "Taux",
+    "backLabel": "Retour a",
+    "toc": {
+      "boxes": "Boites de niveau",
+      "shells": "Shells fixes",
+      "scaling": "Scaling equipement"
     }
   }
 }

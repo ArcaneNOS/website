@@ -1,0 +1,205 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { access, readFile } from "node:fs/promises";
+
+const localeFiles = ["cs", "de", "en", "es", "fr", "it", "pl", "ru"];
+const officialRaidBoxesYamlPath = "C:/Users/Erwann/Documents/server-files/random_boxes/raid_boxes/official_raid_boxes.yaml";
+
+function extractYamlBoxBlock(yaml, boxVnum) {
+  const match = yaml.match(new RegExp(`(?:^|\\r?\\n)- item_vnum: ${boxVnum}\\r?\\n[\\s\\S]*?(?=\\r?\\n- item_vnum: |$)`));
+  assert.ok(match, `expected YAML box ${boxVnum}`);
+  return match[0];
+}
+
+test("raid box data is generated from server reward boxes with item-level chances", async () => {
+  const data = JSON.parse(await readFile(new URL("../src/data/raid-boxes.json", import.meta.url), "utf8"));
+
+  assert.ok(Array.isArray(data));
+  assert.ok(data.length >= 40, "expected the official raid box list");
+
+  const chickenBox = data.find((box) => box.boxVnum === 9864);
+  assert.ok(chickenBox, "expected Chicken King raid box");
+  assert.equal(chickenBox.raidName, "Chicken King");
+  assert.equal(chickenBox.boxType, "Normal");
+  assert.equal(chickenBox.boxName, "Raid Box of Chicken King");
+  assert.equal(chickenBox.minRewards, 1);
+  assert.equal(chickenBox.maxRewards, 1);
+  assert.equal(chickenBox.totalCategoryWeight, 10000);
+  assert.equal(chickenBox.iconUrl, "/assets/img/items/4746.webp");
+  await access(new URL("../public/assets/img/items/4746.webp", import.meta.url));
+
+  const littleChickenKing = chickenBox.rewards.find((reward) => reward.itemVnum === 31000);
+  assert.ok(littleChickenKing, "expected Little Chicken King reward");
+  assert.equal(littleChickenKing.itemName, "Little Chicken King");
+  assert.equal(littleChickenKing.quantity, 1);
+  assert.equal(littleChickenKing.chanceBasisPoints, 50);
+  assert.equal(littleChickenKing.chancePercent, "0.50%");
+  assert.equal(littleChickenKing.categoryChance, 50);
+  assert.equal(littleChickenKing.categorySize, 1);
+  assert.equal(littleChickenKing.iconUrl, "/assets/img/items/31041.webp");
+  await access(new URL("../public/assets/img/items/31041.webp", import.meta.url));
+
+  const cubyBox = data.find((box) => box.boxVnum === 9833);
+  assert.ok(cubyBox, "expected Cuby raid box");
+  assert.equal(cubyBox.raidName, "Mother Cuby");
+  assert.equal(cubyBox.boxType, "Normal");
+  assert.equal(cubyBox.boxName, "Simple Raid Box of Mother Cuby");
+  assert.ok(cubyBox.rewards.some((reward) => reward.itemName === "Little Cuby" && reward.chancePercent === "0.50%"));
+  assert.ok(cubyBox.rewards.some((reward) => reward.itemName === "Flame Gloves" && reward.chanceBasisPoints === 1106));
+
+  for (const box of data) {
+    assert.equal(typeof box.raidName, "string");
+    assert.equal(typeof box.boxName, "string");
+    assert.ok(["Normal", "Legendary"].includes(box.boxType));
+    assert.ok(Array.isArray(box.rewards));
+    assert.ok(box.rewards.length > 0);
+
+    const totalChance = box.rewards.reduce((sum, reward) => sum + reward.chanceBasisPoints, 0);
+    assert.ok(totalChance >= 9900 && totalChance <= 10100, `${box.boxName} chances should total close to 100%`);
+
+    for (const reward of box.rewards) {
+      assert.equal(typeof reward.itemName, "string");
+      assert.equal(typeof reward.chancePercent, "string");
+      assert.match(reward.chancePercent, /^\d+(?:\.\d{2})?%$/);
+      assert.ok(reward.chanceBasisPoints > 0);
+      assert.match(reward.iconUrl, /^\/assets\/img\/items\/\d+\.webp$/);
+    }
+  }
+});
+
+test("Act 4 dungeon boxes keep shells but do not include equipment drops", async () => {
+  const data = JSON.parse(await readFile(new URL("../src/data/raid-boxes.json", import.meta.url), "utf8"));
+  const yaml = await readFile(officialRaidBoxesYamlPath, "utf8");
+  const dungeonBoxVnums = [9877, 9878, 9879, 9880, 13758, 13759, 13760, 13761];
+  const shellVnums = [565, 568, 571, 574, 577, 580, 583, 586];
+  const equipmentDropVnums = [4762, 4978, 4979, 4984, 4986];
+
+  for (const boxVnum of dungeonBoxVnums) {
+    const box = data.find((entry) => entry.boxVnum === boxVnum);
+    assert.ok(box, `expected generated dungeon box ${boxVnum}`);
+    const yamlBlock = extractYamlBoxBlock(yaml, boxVnum);
+
+    for (const itemVnum of shellVnums) {
+      assert.equal(
+        box.rewards.some((reward) => reward.itemVnum === itemVnum),
+        true,
+        `${box.boxName} should keep shell reward ${itemVnum}`
+      );
+      assert.match(yamlBlock, new RegExp(`item_vnum: ${itemVnum}\\b`), `YAML box ${boxVnum} should keep shell reward ${itemVnum}`);
+    }
+
+    for (const itemVnum of equipmentDropVnums) {
+      assert.equal(
+        box.rewards.some((reward) => reward.itemVnum === itemVnum),
+        false,
+        `${box.boxName} should not include equipment drop ${itemVnum}`
+      );
+      assert.doesNotMatch(yamlBlock, new RegExp(`item_vnum: ${itemVnum}\\b`), `YAML box ${boxVnum} should not include equipment drop ${itemVnum}`);
+    }
+  }
+
+  assert.equal(
+    data
+      .filter((box) => dungeonBoxVnums.includes(box.boxVnum))
+      .some((box) => box.rewards.some((reward) => ["Two-Horse Silver Token", "Abyssal Lorten's Spell Gun", "Luminiel's Shining Crossbow", "Brave Shares' Heavy Armour", "Leather Armour of Silver Soul Glacernon"].includes(reward.itemName))),
+    false
+  );
+  assert.equal(data.some((box) => box.rewards.some((reward) => reward.itemName === "Abyssal Lorten's Spell Gun")), false);
+  assert.equal(data.some((box) => box.rewards.some((reward) => reward.itemName === "Luminiel's Shining Crossbow")), false);
+});
+
+test("raid boxes wiki page uses the wiki layout and renders generated rewards", async () => {
+  const source = await readFile(new URL("../src/app/raid-boxes/page.tsx", import.meta.url), "utf8");
+  const liveSearchSource = await readFile(new URL("../src/components/wiki/wiki-live-search-input.tsx", import.meta.url), "utf8");
+
+  assert.match(source, /<Navbar \/>/);
+  assert.match(source, /<Footer \/>/);
+  assert.match(source, /imgWheelBg/);
+  assert.match(source, /WikiSidebar/);
+  assert.match(source, /requireServerAuth\("\/raid-boxes"\)/);
+  assert.match(source, /getTranslations\("raidBoxesGuide"\)/);
+  assert.match(source, /buildWikiSidebarSections\(wikiT, "raidBoxes"\)/);
+  assert.match(source, /RAID_BOXES/);
+  assert.match(source, /chancePercent/);
+  assert.match(source, /itemName/);
+  assert.match(source, /boxName/);
+  assert.match(source, /raidName/);
+  assert.match(source, /minRewards/);
+  assert.match(source, /maxRewards/);
+  assert.match(source, /grid-cols-\[repeat\(auto-fit,minmax\(220px,1fr\)\)\]/);
+  assert.match(source, /function TableOfContents/);
+  assert.match(source, /RAID_BOX_CONTENT_GROUPS/);
+  assert.match(source, /filterRaidBoxGroups/);
+  assert.match(source, /resolveSearchQuery/);
+  assert.match(source, /WikiLiveSearchInput/);
+  assert.match(source, /initialValue=\{searchQuery\}/);
+  assert.match(source, /t\("searchPlaceholder"\)/);
+  assert.match(source, /t\("noSearchResults"\)/);
+  assert.match(source, /HIDDEN_RAID_BOX_LABELS/);
+  assert.match(source, /const RAID_BOX_CONTENT_GROUPS = RAID_BOX_GROUPS\.filter/);
+  assert.match(source, /visibleGroups\.map\(\(group\) =>/);
+  assert.match(source, /<TableOfContents title=\{wikiT\("tocTitle"\)\} groups=\{visibleGroups\} \/>/);
+  assert.doesNotMatch(source, /t\("searchButton"\)/);
+  assert.doesNotMatch(source, /type="submit"/);
+  assert.match(liveSearchSource, /"use client"/);
+  assert.match(liveSearchSource, /useRouter/);
+  assert.match(liveSearchSource, /useSearchParams/);
+  assert.match(liveSearchSource, /router\.replace/);
+  assert.match(liveSearchSource, /onChange=\{handleChange\}/);
+  assert.match(liveSearchSource, /type="search"/);
+  assert.match(liveSearchSource, /name=\{paramName\}/);
+  assert.doesNotMatch(liveSearchSource, /<button/);
+  assert.doesNotMatch(source, /RAID_BOX_GROUPS\.map\(\(group\) =>/);
+  assert.doesNotMatch(source, /RAID_BOX_CONTENT_COUNT/);
+  assert.doesNotMatch(source, /overviewTitle/);
+  assert.doesNotMatch(source, /overviewBody/);
+  assert.match(source, /xl:grid-cols-\[260px_minmax\(0,860px\)_220px\]/);
+  assert.doesNotMatch(source, /categoryLabel/);
+  assert.doesNotMatch(source, /reward\.categoryChance/);
+  assert.doesNotMatch(source, /reward\.categorySize/);
+  for (const hiddenLabel of [
+    "Arma",
+    "Belial",
+    "Carno",
+    "Kirollas",
+    "Legendary Raid Box of Ice Dragon Alzanor",
+    "Legendary Raid Box of Zombie Dragon Valehir",
+    "Overlord Paimon",
+    "Pollutus",
+    "Revenant Paimon",
+    "Simple Raid Box of Valehir",
+  ]) {
+    assert.match(source, new RegExp(JSON.stringify(hiddenLabel).slice(1, -1)));
+  }
+  assert.doesNotMatch(source, /Raw data/);
+  assert.doesNotMatch(source, /source/i);
+});
+
+test("raid boxes are linked from the wiki sidebar, protected, and translated", async () => {
+  const sidebarSectionsSource = await readFile(new URL("../src/lib/wiki-sidebar-sections.ts", import.meta.url), "utf8");
+  const middlewareSource = await readFile(new URL("../middleware.ts", import.meta.url), "utf8");
+
+  assert.match(sidebarSectionsSource, /WikiSidebarActiveItem = "introduction" \| "quests" \| "passives" \| "raidBoxes"/);
+  assert.match(sidebarSectionsSource, /label: t\("sidebar\.raidBoxes"\)/);
+  assert.match(sidebarSectionsSource, /href: "\/raid-boxes"/);
+  assert.match(sidebarSectionsSource, /active: activeItem === "raidBoxes"/);
+  assert.match(middlewareSource, /matcher:\s*\[[\s\S]*"\/raid-boxes"/);
+  assert.match(middlewareSource, /matcher:\s*\[[\s\S]*"\/raid-boxes\/:path\*"/);
+
+  for (const locale of localeFiles) {
+    const messages = JSON.parse(await readFile(new URL(`../messages/${locale}.json`, import.meta.url), "utf8"));
+
+    assert.equal(typeof messages.wiki.sidebar.raidBoxes, "string", `${locale} wiki.sidebar.raidBoxes`);
+    assert.ok(messages.wiki.sidebar.raidBoxes.length > 0, `${locale} wiki.sidebar.raidBoxes is empty`);
+    assert.equal(typeof messages.raidBoxesGuide.title, "string", `${locale} raidBoxesGuide.title`);
+    assert.equal(typeof messages.raidBoxesGuide.subtitle, "string", `${locale} raidBoxesGuide.subtitle`);
+    assert.equal(typeof messages.raidBoxesGuide.normalBox, "string", `${locale} raidBoxesGuide.normalBox`);
+    assert.equal(typeof messages.raidBoxesGuide.legendaryBox, "string", `${locale} raidBoxesGuide.legendaryBox`);
+    assert.equal(typeof messages.raidBoxesGuide.chanceLabel, "string", `${locale} raidBoxesGuide.chanceLabel`);
+    assert.equal(typeof messages.raidBoxesGuide.rollsLabel, "string", `${locale} raidBoxesGuide.rollsLabel`);
+    assert.equal(typeof messages.raidBoxesGuide.searchPlaceholder, "string", `${locale} raidBoxesGuide.searchPlaceholder`);
+    assert.equal(messages.raidBoxesGuide.searchButton, undefined, `${locale} raidBoxesGuide.searchButton should not be used`);
+    assert.equal(typeof messages.raidBoxesGuide.noSearchResults, "string", `${locale} raidBoxesGuide.noSearchResults`);
+    assert.equal(typeof messages.raidBoxesGuide.backLabel, "string", `${locale} raidBoxesGuide.backLabel`);
+  }
+});

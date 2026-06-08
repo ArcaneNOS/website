@@ -5,6 +5,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import type { LucideIcon } from "lucide-react";
 import {
   Box,
+  BookOpen,
   ChevronRight,
   CircleHelp,
   Code2,
@@ -20,12 +21,14 @@ import {
   Sparkles,
   ScrollText,
   TerminalSquare,
+  Ticket,
   Webhook,
   Wrench,
 } from "lucide-react";
 
 export type WikiIconName =
   | "box"
+  | "book-open"
   | "circle-help"
   | "code-2"
   | "cog"
@@ -39,6 +42,7 @@ export type WikiIconName =
   | "shield-check"
   | "sparkles"
   | "terminal-square"
+  | "ticket"
   | "webhook"
   | "wrench";
 
@@ -56,6 +60,7 @@ export type WikiSidebarSection = {
 
 const icons: Record<WikiIconName, LucideIcon> = {
   box: Box,
+  "book-open": BookOpen,
   "circle-help": CircleHelp,
   "code-2": Code2,
   cog: Cog,
@@ -69,6 +74,7 @@ const icons: Record<WikiIconName, LucideIcon> = {
   "shield-check": ShieldCheck,
   sparkles: Sparkles,
   "terminal-square": TerminalSquare,
+  ticket: Ticket,
   webhook: Webhook,
   wrench: Wrench,
 };

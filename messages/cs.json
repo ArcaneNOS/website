@@ -106,15 +106,15 @@
   },
   "quests": {
     "title": "Úkoly",
-    "subtitle": "Procházejte hlavní řadu úkolů podle postavy. Kapitoly s vyšší úrovní zůstanou zamčené, dokud vybraná postava nedosáhne požadované úrovně.",
+    "subtitle": "Prochazej hlavni linii ukolu podle urovne uctu. Kapitoly nad urovni tve nejvyssi postavy zustanou zamcene.",
     "selectCharacter": "Vybrat postavu",
     "noCharacters": "Na tomto účtu nebyly nalezeny žádné postavy.",
     "selectedCharacter": "Vybraná postava",
     "characterLevel": "Úroveň",
     "unlockedCount": "Odemčeno",
     "lockedCount": "Zamčeno",
-    "allUnlocked": "Všechny kapitoly hlavní řady úkolů jsou pro tuto postavu odemčené.",
-    "lockedNotice": "Kapitoly nad úrovní vybrané postavy jsou zamčené.",
+    "allUnlocked": "Vsechny kapitoly hlavni linie ukolu jsou pro tento ucet odemcene.",
+    "lockedNotice": "Kapitoly nad urovni tve nejvyssi postavy jsou zamcene.",
     "mainLine": "Hlavní řada úkolů",
     "requiredLevel": "Požadovaná úroveň",
     "npc": "NPC",
@@ -122,11 +122,43 @@
     "objectives": "Cíle",
     "rewards": "Odměny",
     "lockedQuest": "Zamčený úkol",
-    "lockedDescription": "Dosáhněte s touto postavou úrovně {level}, abyste získali přístup k této kapitole úkolů.",
-    "noUnlocked": "Tato postava zatím nesplňuje požadovanou úroveň pro žádnou kapitolu úkolů.",
+    "lockedDescription": "Dosahni urovne {level} s jednou postavou, abys ziskal pristup k teto kapitole ukolu.",
+    "noUnlocked": "Tento ucet zatim nesplnuje pozadovanou uroven pro zadnou kapitolu ukolu.",
     "unknownNpc": "Neznámý NPC",
     "unknownReward": "Neznámá odměna",
-    "rawData": "Surová data"
+    "rawData": "Surová data",
+    "searchPlaceholder": "Hledat nazev nebo popis ukolu...",
+    "noSearchResults": "Zadny ukol neodpovida tomuto hledani."
+  },
+  "passivesGuide": {
+    "eyebrow": "Wiki Arcane",
+    "title": "Pasivní síly",
+    "subtitle": "Vyrobte první knihy Pact with the devil a zjistěte přesné NPC, materiály a trvalé efekty.",
+    "npcTitle": "Výrobní NPC",
+    "npcBody": "Devil's Envoy najdete v NosVille na X {x}, Y {y}. NPC je otočeno směrem {facing} a vyrábí první knihy Pact with the devil.",
+    "mapCaption": "Pozice {map}: X {x}, Y {y}",
+    "materialsTitle": "Materiály",
+    "effectsTitle": "Efekty",
+    "backLabel": "Zpět na",
+    "toc": {
+      "npc": "Výrobní NPC"
+    }
+  },
+  "raidBoxesGuide": {
+    "eyebrow": "Wiki Arcane",
+    "title": "Raid boxy",
+    "subtitle": "Zobrazte vsechny odmeny oficialnich raid boxu a konecnou sanci na losovani, kterou pouziva server.",
+    "overviewTitle": "Sledovanych raid boxu: {count}",
+    "overviewBody": "Sance se pocitaji z kategorii odmen serveru: box vybere vazenou kategorii a potom jednu odmenu uvnitr teto kategorie.",
+    "normalBox": "Normalni box",
+    "legendaryBox": "Legendarni box",
+    "rewardsTitle": "Odmeny",
+    "chanceLabel": "Sance",
+    "rollsLabel": "Losovani",
+    "categoryLabel": "Skupina",
+    "backLabel": "Zpet na",
+    "searchPlaceholder": "Hledat raid box podle nazvu...",
+    "noSearchResults": "Zadny raid box neodpovida tomuto hledani."
   },
   "buyCoins": {
     "title": "Koupit mince Arcane",
@@ -284,6 +316,8 @@
       "faq": "FAQ",
       "overview": "Přehled",
       "quests": "Úkoly",
+      "passives": "Pasivy",
+      "raidBoxes": "Raid boxy",
       "modules": "Moduly",
       "commands": "Příkazy",
       "permissions": "Oprávnění",
@@ -292,7 +326,13 @@
       "events": "Události",
       "hooks": "Hooky",
       "scripting": "Skriptování",
-      "database": "Databáze"
+      "database": "Databáze",
+      "sealMechanics": "Mechanika peceti",
+      "communityQuests": "Komunitni ukoly",
+      "akamurCoupons": "Akamur kupony",
+      "goldEater": "Gold Eater",
+      "act4Rework": "Rework Aktu 4",
+      "levelBoxes": "Level boxy"
     },
     "changelog": {
       "title": "Seznam změn",
@@ -358,6 +398,135 @@
       "keyFeatures": "Klíčové funkce",
       "whatCanArcaneDo": "Co Arcane umí?",
       "communitySupport": "Komunita a podpora"
+    }
+  },
+  "sealMechanicsGuide": {
+    "eyebrow": "Wiki Arcane",
+    "title": "Mechanika peceti",
+    "subtitle": "Zjisti, jak se objevuji bossove raidovych peceti, jak funguje citac 60 zabiti na mape a jakou pecet kazdy boss pousti.",
+    "sealBossesTitle": "Dostupni bossove peceti",
+    "bossLabel": "Boss peceti",
+    "mapLabel": "Mapa",
+    "positionLabel": "Pozice",
+    "killsLabel": "Zabiti",
+    "dropLabel": "Drop",
+    "chanceLabel": "Sance",
+    "guaranteedLabel": "Zarucene",
+    "mapPreviewLabel": "nahled mapy",
+    "backLabel": "Zpet na",
+    "groups": {
+      "early": "Rane raidove peceti",
+      "kertos": "Mapy peceti Kertose",
+      "valakus": "Mapy peceti Valakuse",
+      "grenigas": "Mapa peceti Grenigase"
+    },
+    "toc": {
+      "sealBosses": "Bossove peceti"
+    },
+    "bossDescription": "{boss} se objevi na {map}, kdyz citac zabiti na mape dosahne {count}.",
+    "searchPlaceholder": "Hledat raidovou pecet podle nazvu...",
+    "noSearchResults": "Zadna raidova pecet neodpovida tomuto hledani."
+  },
+  "communityQuestsGuide": {
+    "eyebrow": "Arcane Wiki",
+    "title": "Global Community Quests",
+    "subtitle": "Track the server-wide objectives, reward buffs, and contribution rules for the daily community quest system.",
+    "goalsTitle": "Global objectives",
+    "targetLabel": "Target",
+    "rewardLabel": "Reward",
+    "interfaceTitle": "Progress window",
+    "interfaceHeading": "Community quest status button",
+    "interfaceBody": "Use the community quest button to open a window where players can check global progress and whether a buff is already active.",
+    "buttonBaseAlt": "Community quest button base",
+    "buttonBaseCaption": "Button base from the implementation note",
+    "contributionTitle": "Contribution rules",
+    "backLabel": "Back to",
+    "toc": {
+      "goals": "Global objectives",
+      "interface": "Progress window",
+      "contribution": "Contribution rules"
+    }
+  },
+  "akamurCouponsGuide": {
+    "eyebrow": "Arcane Wiki",
+    "title": "Akamur Coupons NPC",
+    "subtitle": "Find Akamur and check every coupon exchange reward.",
+    "npcTitle": "NPC location",
+    "craftingTitle": "Coupon crafting",
+    "craftingBody": "Every exchange consumes Akamur Coupon and gives one reward.",
+    "couponCostLabel": "Coupon cost",
+    "durationLabel": "Duration",
+    "outputLabel": "Output",
+    "backLabel": "Back to",
+    "toc": {
+      "npc": "NPC changes",
+      "crafting": "Coupon crafting"
+    }
+  },
+  "goldEaterGuide": {
+    "eyebrow": "Wiki Arcane",
+    "title": "Gold Eater Wheel",
+    "subtitle": "Track the Gold Eater spin cost, reward tiers, configured rewards, and the Crusader Partner jackpot note.",
+    "wheelTitle": "Wheel rules",
+    "rewardsTitle": "Reward table",
+    "partnerTitle": "Crusader partner",
+    "effectsTitle": "Partner effects",
+    "spinCostLabel": "Spin cost",
+    "jackpotChanceLabel": "Jackpot chance",
+    "normalRewardsLabel": "Normal rewards",
+    "semiJackpotLabel": "Semi Jackpot",
+    "jackpotLabel": "Jackpot",
+    "amountLabel": "Amount",
+    "chanceLabel": "Chance",
+    "partnerBody": "The jackpot partner entry awards Seina Reiya as a Crusader Partner and uses the Crusader model shown in the design note.",
+    "backLabel": "Back to",
+    "toc": {
+      "wheel": "Wheel rules",
+      "rewards": "Reward table",
+      "partner": "Crusader partner"
+    }
+  },
+  "act4ReworkGuide": {
+    "eyebrow": "Wiki Arcane",
+    "title": "Rework Aktu 4",
+    "subtitle": "Zmeny Aktu 4 pro postup v Glacernonu, body frakci, vyrobu dusi, rankingove odmeny a docasne mesicni efekty.",
+    "overviewTitle": "Hlavni zmeny",
+    "pointsTitle": "Body frakci",
+    "itemsTitle": "Predmety a duse",
+    "craftingTitle": "Vyroba dusi",
+    "rankingTitle": "Rankingove odmeny",
+    "effectsTitle": "Mesicni efekty",
+    "backLabel": "Zpet na",
+    "toc": {
+      "overview": "Zmeny",
+      "points": "Body",
+      "items": "Predmety",
+      "crafting": "Vyroba",
+      "ranking": "Ranking",
+      "effects": "Efekty"
+    }
+  },
+  "levelBoxesGuide": {
+    "eyebrow": "Wiki Arcane",
+    "title": "Level boxy a scaling vybavy",
+    "subtitle": "Glacernon a Graham level boxy, pozadovane questy, pevne shelly a scaling normalni vybavy do levelu 74.",
+    "boxesTitle": "Level boxy",
+    "questTitle": "Pozadovany quest",
+    "questObjectiveLabel": "Cil",
+    "questRewardLabel": "Odmena",
+    "shellsTitle": "Pevne shelly",
+    "scalingTitle": "Scaling vybavy",
+    "boxesBody": "Kazdy kus vybavy je vytvoren jako R6+8.",
+    "scalingBody": "Uvedena normalni vybava se scaleuje od minimalniho levelu do levelu 74. Rate se aplikuje za levelovy rozdil a potom se zaokrouhli na finalni stat.",
+    "classLabel": "Trida",
+    "gearLabel": "Vybava",
+    "shellLabel": "Shell",
+    "rateLabel": "Rate",
+    "backLabel": "Zpet na",
+    "toc": {
+      "boxes": "Level boxy",
+      "shells": "Pevne shelly",
+      "scaling": "Scaling vybavy"
     }
   }
 }

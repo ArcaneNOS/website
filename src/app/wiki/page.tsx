@@ -16,6 +16,7 @@ import { Navbar } from "@/components/layout/navbar";
 import { Footer } from "@/components/layout/footer";
 import { WikiSidebar } from "@/components/wiki/wiki-sidebar";
 import { imgWheelBg } from "@/lib/assets";
+import { requireServerAuth } from "@/lib/require-server-auth";
 import { buildWikiSidebarSections } from "@/lib/wiki-sidebar-sections";
 
 /* Hallmark pre-emit critique: P4 H5 E4 S5 R4 V4 */
@@ -224,6 +225,8 @@ function TableOfContents({ title, items }: { title: string; items: TocItem[] }) 
 }
 
 export default async function WikiPage() {
+  await requireServerAuth("/wiki");
+
   const t = await getTranslations("wiki");
   const sidebarSections = buildWikiSidebarSections(t, "introduction");
   const featureCards = buildFeatureCards(t);

@@ -4,12 +4,60 @@ import { readFile } from "node:fs/promises";
 
 test("wiki is protected by the auth middleware", async () => {
   const source = await readFile(new URL("../middleware.ts", import.meta.url), "utf8");
+  const pageSource = await readFile(new URL("../src/app/wiki/page.tsx", import.meta.url), "utf8");
 
+  assert.match(source, /matcher:\s*\[[\s\S]*"\/wiki"/);
   assert.match(source, /matcher:\s*\[[\s\S]*"\/wiki\/:path\*"/);
+  assert.match(pageSource, /requireServerAuth\("\/wiki"\)/);
+});
+
+test("passives is protected by the auth middleware", async () => {
+  const source = await readFile(new URL("../middleware.ts", import.meta.url), "utf8");
+  const pageSource = await readFile(new URL("../src/app/passives/page.tsx", import.meta.url), "utf8");
+
+  assert.match(source, /matcher:\s*\[[\s\S]*"\/passives"/);
+  assert.match(source, /matcher:\s*\[[\s\S]*"\/passives\/:path\*"/);
+  assert.match(pageSource, /requireServerAuth\("\/passives"\)/);
 });
 
 test("quests is protected by the auth middleware", async () => {
   const source = await readFile(new URL("../middleware.ts", import.meta.url), "utf8");
 
   assert.match(source, /matcher:\s*\[[\s\S]*"\/quests"/);
+});
+
+test("raid boxes are protected by the auth middleware", async () => {
+  const source = await readFile(new URL("../middleware.ts", import.meta.url), "utf8");
+  const pageSource = await readFile(new URL("../src/app/raid-boxes/page.tsx", import.meta.url), "utf8");
+
+  assert.match(source, /matcher:\s*\[[\s\S]*"\/raid-boxes"/);
+  assert.match(source, /matcher:\s*\[[\s\S]*"\/raid-boxes\/:path\*"/);
+  assert.match(pageSource, /requireServerAuth\("\/raid-boxes"\)/);
+});
+
+test("seal mechanics are protected by the auth middleware", async () => {
+  const source = await readFile(new URL("../middleware.ts", import.meta.url), "utf8");
+  const pageSource = await readFile(new URL("../src/app/seal-mechanics/page.tsx", import.meta.url), "utf8");
+
+  assert.match(source, /matcher:\s*\[[\s\S]*"\/seal-mechanics"/);
+  assert.match(source, /matcher:\s*\[[\s\S]*"\/seal-mechanics\/:path\*"/);
+  assert.match(pageSource, /requireServerAuth\("\/seal-mechanics"\)/);
+});
+
+test("Act 4 rework is protected by the auth middleware", async () => {
+  const source = await readFile(new URL("../middleware.ts", import.meta.url), "utf8");
+  const pageSource = await readFile(new URL("../src/app/act4-rework/page.tsx", import.meta.url), "utf8");
+
+  assert.match(source, /matcher:\s*\[[\s\S]*"\/act4-rework"/);
+  assert.match(source, /matcher:\s*\[[\s\S]*"\/act4-rework\/:path\*"/);
+  assert.match(pageSource, /requireServerAuth\("\/act4-rework"\)/);
+});
+
+test("level boxes are protected by the auth middleware", async () => {
+  const source = await readFile(new URL("../middleware.ts", import.meta.url), "utf8");
+  const pageSource = await readFile(new URL("../src/app/level-boxes/page.tsx", import.meta.url), "utf8");
+
+  assert.match(source, /matcher:\s*\[[\s\S]*"\/level-boxes"/);
+  assert.match(source, /matcher:\s*\[[\s\S]*"\/level-boxes\/:path\*"/);
+  assert.match(pageSource, /requireServerAuth\("\/level-boxes"\)/);
 });

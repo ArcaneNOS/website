@@ -106,15 +106,15 @@
   },
   "quests": {
     "title": "Quests",
-    "subtitle": "Browse the main quest line by character. Higher-level quest chapters stay locked until the selected character reaches the required level.",
+    "subtitle": "Browse the main quest line by account level. Quest chapters above your highest character level stay locked.",
     "selectCharacter": "Select Character",
     "noCharacters": "No characters found on this account.",
     "selectedCharacter": "Selected Character",
     "characterLevel": "Level",
     "unlockedCount": "Unlocked",
     "lockedCount": "Locked",
-    "allUnlocked": "All main quest chapters are unlocked for this character.",
-    "lockedNotice": "Quest chapters above the selected character's level are locked.",
+    "allUnlocked": "All main quest chapters are unlocked for this account.",
+    "lockedNotice": "Quest chapters above your highest character level are locked.",
     "mainLine": "Main Quest Line",
     "requiredLevel": "Required Level",
     "npc": "NPC",
@@ -122,11 +122,43 @@
     "objectives": "Objectives",
     "rewards": "Rewards",
     "lockedQuest": "Locked Quest",
-    "lockedDescription": "Reach level {level} with this character to access this quest chapter.",
-    "noUnlocked": "This character does not meet the level requirement for any quest chapter yet.",
+    "lockedDescription": "Reach level {level} with one character to access this quest chapter.",
+    "noUnlocked": "This account does not meet the level requirement for any quest chapter yet.",
     "unknownNpc": "Unknown NPC",
     "unknownReward": "Unknown Reward",
-    "rawData": "Raw data"
+    "rawData": "Raw data",
+    "searchPlaceholder": "Search quest title or description...",
+    "noSearchResults": "No quest matches this search."
+  },
+  "passivesGuide": {
+    "eyebrow": "Arcane Wiki",
+    "title": "Passive Strengths",
+    "subtitle": "Craft the first Pact with the devil books and see exactly which NPC, materials, and permanent effects are involved.",
+    "npcTitle": "Crafting NPC",
+    "npcBody": "Find Devil's Envoy in NosVille at X {x}, Y {y}. The NPC faces direction {facing} and crafts the first Pact with the devil books.",
+    "mapCaption": "{map} position: X {x}, Y {y}",
+    "materialsTitle": "Materials",
+    "effectsTitle": "Effects",
+    "backLabel": "Back to",
+    "toc": {
+      "npc": "Crafting NPC"
+    }
+  },
+  "raidBoxesGuide": {
+    "eyebrow": "Arcane Wiki",
+    "title": "Raid Boxes",
+    "subtitle": "See every official raid box reward and the final per-draw chance used by the server.",
+    "overviewTitle": "{count} raid boxes tracked",
+    "overviewBody": "Chances are computed from the server reward categories: the box rolls a weighted category, then picks one reward inside that category.",
+    "normalBox": "Normal Box",
+    "legendaryBox": "Legendary Box",
+    "rewardsTitle": "Rewards",
+    "chanceLabel": "Chance",
+    "rollsLabel": "Rolls",
+    "categoryLabel": "Pool",
+    "backLabel": "Back to",
+    "searchPlaceholder": "Search raid box by name...",
+    "noSearchResults": "No raid box matches this search."
   },
   "buyCoins": {
     "title": "Purchase Arcane Coins",
@@ -284,6 +316,8 @@
       "faq": "FAQ",
       "overview": "Overview",
       "quests": "Quests",
+      "passives": "Passives",
+      "raidBoxes": "Raid Boxes",
       "modules": "Modules",
       "commands": "Commands",
       "permissions": "Permissions",
@@ -292,7 +326,13 @@
       "events": "Events",
       "hooks": "Hooks",
       "scripting": "Scripting",
-      "database": "Database"
+      "database": "Database",
+      "sealMechanics": "Seal Mechanics",
+      "communityQuests": "Community Quests",
+      "akamurCoupons": "Akamur Coupons",
+      "goldEater": "Gold Eater",
+      "act4Rework": "Act 4 Rework",
+      "levelBoxes": "Level Boxes"
     },
     "changelog": {
       "title": "Changelog",
@@ -358,6 +398,135 @@
       "keyFeatures": "Key Features",
       "whatCanArcaneDo": "What can Arcane do?",
       "communitySupport": "Community & Support"
+    }
+  },
+  "sealMechanicsGuide": {
+    "eyebrow": "Arcane Wiki",
+    "title": "Seal Mechanics",
+    "subtitle": "Learn how raid seal bosses spawn, how the 60-kill map counter works, and which seal each boss drops.",
+    "sealBossesTitle": "Available seal bosses",
+    "bossLabel": "Seal boss",
+    "mapLabel": "Map",
+    "positionLabel": "Position",
+    "killsLabel": "Kills",
+    "dropLabel": "Drop",
+    "chanceLabel": "Chance",
+    "guaranteedLabel": "Guaranteed",
+    "mapPreviewLabel": "map preview",
+    "backLabel": "Back to",
+    "groups": {
+      "early": "Early raid seals",
+      "kertos": "Kertos seal maps",
+      "valakus": "Valakus seal maps",
+      "grenigas": "Grenigas seal map"
+    },
+    "toc": {
+      "sealBosses": "Seal bosses"
+    },
+    "bossDescription": "{boss} spawns on {map} after the map kill counter reaches {count}.",
+    "searchPlaceholder": "Search raid seal by name...",
+    "noSearchResults": "No raid seal matches this search."
+  },
+  "communityQuestsGuide": {
+    "eyebrow": "Arcane Wiki",
+    "title": "Global Community Quests",
+    "subtitle": "Track the server-wide objectives, reward buffs, and contribution rules for the daily community quest system.",
+    "goalsTitle": "Global objectives",
+    "targetLabel": "Target",
+    "rewardLabel": "Reward",
+    "interfaceTitle": "Progress window",
+    "interfaceHeading": "Community quest status button",
+    "interfaceBody": "Use the community quest button to open a window where players can check global progress and whether a buff is already active.",
+    "buttonBaseAlt": "Community quest button base",
+    "buttonBaseCaption": "Button base from the implementation note",
+    "contributionTitle": "Contribution rules",
+    "backLabel": "Back to",
+    "toc": {
+      "goals": "Global objectives",
+      "interface": "Progress window",
+      "contribution": "Contribution rules"
+    }
+  },
+  "akamurCouponsGuide": {
+    "eyebrow": "Arcane Wiki",
+    "title": "Akamur Coupons NPC",
+    "subtitle": "Find Akamur and check every coupon exchange reward.",
+    "npcTitle": "NPC location",
+    "craftingTitle": "Coupon crafting",
+    "craftingBody": "Every exchange consumes Akamur Coupon and gives one reward.",
+    "couponCostLabel": "Coupon cost",
+    "durationLabel": "Duration",
+    "outputLabel": "Output",
+    "backLabel": "Back to",
+    "toc": {
+      "npc": "NPC changes",
+      "crafting": "Coupon crafting"
+    }
+  },
+  "goldEaterGuide": {
+    "eyebrow": "Arcane Wiki",
+    "title": "Gold Eater Wheel",
+    "subtitle": "Track the Gold Eater spin cost, reward tiers, configured rewards, and the Crusader Partner jackpot note.",
+    "wheelTitle": "Wheel rules",
+    "rewardsTitle": "Reward table",
+    "partnerTitle": "Crusader partner",
+    "effectsTitle": "Partner effects",
+    "spinCostLabel": "Spin cost",
+    "jackpotChanceLabel": "Jackpot chance",
+    "normalRewardsLabel": "Normal rewards",
+    "semiJackpotLabel": "Semi Jackpot",
+    "jackpotLabel": "Jackpot",
+    "amountLabel": "Amount",
+    "chanceLabel": "Chance",
+    "partnerBody": "The jackpot partner entry awards Seina Reiya as a Crusader Partner and uses the Crusader model shown in the design note.",
+    "backLabel": "Back to",
+    "toc": {
+      "wheel": "Wheel rules",
+      "rewards": "Reward table",
+      "partner": "Crusader partner"
+    }
+  },
+  "act4ReworkGuide": {
+    "eyebrow": "Arcane Wiki",
+    "title": "Act 4 Rework",
+    "subtitle": "Act 4 changes for Glacernon progression, faction points, soul crafting, ranking rewards, and temporary monthly effects.",
+    "overviewTitle": "Core changes",
+    "pointsTitle": "Faction points",
+    "itemsTitle": "Items and souls",
+    "craftingTitle": "Soul crafting",
+    "rankingTitle": "Ranking rewards",
+    "effectsTitle": "Monthly effects",
+    "backLabel": "Back to",
+    "toc": {
+      "overview": "Core changes",
+      "points": "Faction points",
+      "items": "Items and souls",
+      "crafting": "Soul crafting",
+      "ranking": "Ranking rewards",
+      "effects": "Monthly effects"
+    }
+  },
+  "levelBoxesGuide": {
+    "eyebrow": "Arcane Wiki",
+    "title": "Level Boxes & Equipment Scaling",
+    "subtitle": "Glacernon and Graham level boxes, quest requirements, fixed shell presets, and normal equipment scaling up to level 74.",
+    "boxesTitle": "Level boxes",
+    "questTitle": "Required quest",
+    "questObjectiveLabel": "Objective",
+    "questRewardLabel": "Reward",
+    "shellsTitle": "Shell presets",
+    "scalingTitle": "Equipment scaling",
+    "boxesBody": "Each equipment item is created as R6+8.",
+    "scalingBody": "Listed normal equipment scales from its minimum level until level 74. The rate is applied per level gap, then rounded to the nearest final stat.",
+    "classLabel": "Class",
+    "gearLabel": "Gear",
+    "shellLabel": "Shell",
+    "rateLabel": "Rates",
+    "backLabel": "Back to",
+    "toc": {
+      "boxes": "Level boxes",
+      "shells": "Shell presets",
+      "scaling": "Equipment scaling"
     }
   }
 }

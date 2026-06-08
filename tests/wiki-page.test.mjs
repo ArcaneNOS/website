@@ -9,6 +9,7 @@ test("wiki route includes the reference documentation layout sections", async ()
   assert.match(source, /<Footer \/>/);
   assert.match(source, /imgWheelBg/);
   assert.match(source, /backgroundImage: `url\(\$\{imgWheelBg\}\)`/);
+  assert.match(source, /requireServerAuth\("\/wiki"\)/);
   assert.match(source, /getTranslations\("wiki"\)/);
   assert.match(source, /buildWikiSidebarSections\(t, "introduction"\)/);
   assert.doesNotMatch(source, /function buildSidebarSections/);

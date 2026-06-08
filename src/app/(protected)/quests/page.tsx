@@ -3,14 +3,13 @@
 import { useMemo, useState } from "react";
 import Image from "next/image";
 import { useTranslations } from "next-intl";
-import { Award, CheckCircle2, Lock, MapPin, Package, ScrollText, Sparkles, Star, TrendingUp, UserRound, type LucideIcon } from "lucide-react";
+import { Award, Lock, MapPin, Package, ScrollText, Search, Sparkles, Star, TrendingUp, UserRound, type LucideIcon } from "lucide-react";
 import { ProtectedRouteFallback } from "@/components/layout/protected-route-fallback";
 import { WikiSidebar } from "@/components/wiki/wiki-sidebar";
 import { useAuthGuard } from "@/hooks/use-auth-guard";
 import { imgWheelBg } from "@/lib/assets";
 import { getQuestAccessSummary, MAIN_QUEST_CHAPTERS } from "@/lib/quests";
 import { buildWikiSidebarSections } from "@/lib/wiki-sidebar-sections";
-import type { Character } from "@/types/api";
 import type { MainQuestChapter, MainQuestStep, QuestMap, QuestReward } from "@/types/quests";
 
 const EMPTY_REWARDS: QuestReward[] = [];
@@ -81,49 +80,6 @@ function NpcPortrait({ chapter, unknownLabel }: { chapter: MainQuestChapter; unk
   return (
     <div className="flex size-[72px] shrink-0 items-center justify-center rounded-md border border-[color:var(--wiki-border)] bg-[color:var(--wiki-panel-strong)] text-[22px] font-extrabold text-[color:var(--wiki-purple)]">
       {initials || "?"}
-    </div>
-  );
-}
-
-function QuestCharacterPicker({
-  characters,
-  selectedId,
-  onSelect,
-}: {
-  characters: Character[];
-  selectedId: number | null;
-  onSelect: (characterId: number) => void;
-}) {
-  return (
-    <div className="grid gap-2 sm:grid-cols-2 xl:grid-cols-4">
-      {characters.map((character) => {
-        const selected = character.id === selectedId;
-
-        return (
-          <button
-            key={character.id}
-            type="button"
-            onClick={() => onSelect(character.id)}
-            className={`min-w-0 rounded-md border px-4 py-3 text-left transition-colors ${
-              selected
-                ? "border-[color:var(--wiki-purple)] bg-[color:var(--wiki-purple-soft)] text-[color:var(--wiki-text)]"
-                : "border-[color:var(--wiki-border-soft)] bg-[color:var(--wiki-panel)] text-[color:var(--wiki-muted)] hover:border-[color:var(--wiki-purple)] hover:bg-[color:var(--wiki-panel-strong)]"
-            }`}
-          >
-            <span className="flex min-w-0 items-center justify-between gap-3">
-              <span className="min-w-0">
-                <span className="block truncate text-[14px] font-extrabold">{character.name}</span>
-                <span className="mt-1 block truncate text-[12px] font-semibold text-[color:var(--wiki-faint)]">
-                  {character.accountName || `#${character.accountId}`}
-                </span>
-              </span>
-              <span className="shrink-0 rounded-md border border-[color:var(--wiki-border-soft)] bg-[color:var(--wiki-panel-strong)] px-2.5 py-1 text-[12px] font-extrabold text-[color:var(--wiki-purple)]">
-                Lv. {character.level}
-              </span>
-            </span>
-          </button>
-        );
-      })}
     </div>
   );
 }
@@ -361,19 +317,53 @@ function LockedChapterCard({
   );
 }
 
+function getHighestCharacterLevel(characters: Array<{ level: number }>) {
+  return characters.reduce((highestCharacterLevel, character) => Math.max(highestCharacterLevel, character.level), 0);
+}
+
+function questMatchesSearch(chapter: MainQuestChapter, quest: MainQuestStep, searchQuery: string) {
+  if (!searchQuery) return true;
+
+  return [chapter.title, quest.title, quest.description]
+    .join(" ")
+    .toLowerCase()
+    .includes(searchQuery);
+}
+
+function filterChaptersBySearch(chapters: MainQuestChapter[], searchQuery: string) {
+  if (!searchQuery) return chapters;
+
+  return chapters
+    .map((chapter) => ({
+      ...chapter,
+      quests: chapter.quests.filter((quest) => questMatchesSearch(chapter, quest, searchQuery)),
+    }))
+    .filter((chapter) => chapter.quests.length > 0);
+}
+
 export default function QuestsPage() {
   const t = useTranslations("quests");
   const wikiT = useTranslations("wiki");
   const { user } = useAuthGuard();
   const characters = user?.characters ?? [];
-  const [selectedCharacterId, setSelectedCharacterId] = useState<number | null>(null);
-  const selectedCharacter = characters.find((character) => character.id === selectedCharacterId) ?? characters[0] ?? null;
+  const [searchQuery, setSearchQuery] = useState("");
+  const normalizedSearchQuery = searchQuery.trim().toLowerCase();
+  const highestCharacterLevel = getHighestCharacterLevel(characters);
   const sidebarSections = buildWikiSidebarSections(wikiT, "quests");
 
   const { unlockedChapters, lockedChapters } = useMemo(
-    () => getQuestAccessSummary(MAIN_QUEST_CHAPTERS, selectedCharacter?.level),
-    [selectedCharacter?.level],
+    () => getQuestAccessSummary(MAIN_QUEST_CHAPTERS, highestCharacterLevel || null),
+    [highestCharacterLevel],
   );
+  const filteredUnlockedChapters = useMemo(
+    () => filterChaptersBySearch(unlockedChapters, normalizedSearchQuery),
+    [normalizedSearchQuery, unlockedChapters],
+  );
+  const filteredLockedChapters = useMemo(
+    () => filterChaptersBySearch(lockedChapters, normalizedSearchQuery),
+    [normalizedSearchQuery, lockedChapters],
+  );
+  const hasSearchResults = filteredUnlockedChapters.length > 0 || filteredLockedChapters.length > 0;
 
   if (!user) return <ProtectedRouteFallback />;
 
@@ -392,90 +382,91 @@ export default function QuestsPage() {
         />
 
         <article className="min-w-0">
-        <header>
-          <div className="min-w-0">
-            <p className="text-[12px] font-extrabold uppercase tracking-[0.08em] text-[color:var(--wiki-purple)]">
-              Arcane Wiki
-            </p>
-            <h1 className="mt-3 text-[34px] font-extrabold leading-tight text-[color:var(--wiki-text)] sm:text-[42px]">
-              {t("title")}
-            </h1>
-            <p className="mt-3 max-w-[620px] text-[15px] font-semibold leading-7 text-[color:var(--wiki-muted)]">
-              {t("subtitle")}
-            </p>
-          </div>
-        </header>
+          <header>
+            <div className="min-w-0">
+              <p className="text-[12px] font-extrabold uppercase tracking-[0.08em] text-[color:var(--wiki-purple)]">
+                Arcane Wiki
+              </p>
+              <h1 className="mt-3 text-[34px] font-extrabold leading-tight text-[color:var(--wiki-text)] sm:text-[42px]">
+                {t("title")}
+              </h1>
+              <p className="mt-3 max-w-[620px] text-[15px] font-semibold leading-7 text-[color:var(--wiki-muted)]">
+                {t("subtitle")}
+              </p>
+            </div>
+          </header>
 
-        <section className="mt-8 rounded-md border border-[color:var(--wiki-border)] bg-[color:var(--wiki-panel)] p-4 sm:p-5">
-          <p className="mb-3 text-[12px] font-extrabold uppercase tracking-[0.08em] text-[color:var(--wiki-purple)]">
-            {t("selectCharacter")}
-          </p>
-          {characters.length > 0 ? (
-            <QuestCharacterPicker
-              characters={characters}
-              selectedId={selectedCharacter?.id ?? null}
-              onSelect={setSelectedCharacterId}
-            />
-          ) : (
-            <div className="rounded-md border border-[color:var(--wiki-border-soft)] bg-[color:var(--wiki-panel-strong)] px-4 py-3 text-[13px] font-semibold text-[color:var(--wiki-muted)]">
-              {t("noCharacters")}
+          <section className="mt-8 rounded-md border border-[color:var(--wiki-border)] bg-[color:var(--wiki-panel)] p-3">
+            <label htmlFor="quest-search" className="sr-only">
+              {t("searchPlaceholder")}
+            </label>
+            <div className="flex min-h-[46px] items-center gap-3 rounded-md border border-[color:var(--wiki-border-soft)] bg-[color:var(--wiki-panel-strong)] px-3">
+              <Search size={18} strokeWidth={1.8} className="shrink-0 text-[color:var(--wiki-muted)]" />
+              <input
+                id="quest-search"
+                type="search"
+                value={searchQuery}
+                onChange={(event) => setSearchQuery(event.target.value)}
+                placeholder={t("searchPlaceholder")}
+                className="h-11 min-w-0 flex-1 bg-transparent text-[13px] font-semibold text-[color:var(--wiki-text)] outline-none placeholder:text-[color:var(--wiki-faint)]"
+              />
+            </div>
+          </section>
+
+          <div className="my-10 h-px bg-[color:var(--wiki-border-soft)]" />
+
+          {lockedChapters.length > 0 && (
+            <div className="mb-6 rounded-md border border-[color:var(--wiki-border)] bg-[color:var(--wiki-panel)] px-4 py-3 text-[13px] font-semibold leading-6 text-[color:var(--wiki-muted)]">
+              {t("lockedNotice")}
             </div>
           )}
-        </section>
 
-        <div className="my-10 h-px bg-[color:var(--wiki-border-soft)]" />
+          <section>
+            <h2 className="text-[24px] font-extrabold leading-tight text-[color:var(--wiki-text)]">{t("mainLine")}</h2>
 
-        {lockedChapters.length > 0 ? (
-          <div className="mb-6 rounded-md border border-[color:var(--wiki-border)] bg-[color:var(--wiki-panel)] px-4 py-3 text-[13px] font-semibold leading-6 text-[color:var(--wiki-muted)]">
-            {t("lockedNotice")}
-          </div>
-        ) : (
-          <div className="mb-6 flex items-center gap-2 rounded-md border border-emerald-400/25 bg-emerald-400/10 px-4 py-3 text-[13px] font-semibold text-emerald-100">
-            <CheckCircle2 size={17} />
-            {t("allUnlocked")}
-          </div>
-        )}
+            {normalizedSearchQuery && !hasSearchResults && (
+              <p className="mt-4 rounded-md border border-[color:var(--wiki-border)] bg-[color:var(--wiki-panel)] px-4 py-3 text-[13px] font-semibold text-[color:var(--wiki-muted)]">
+                {t("noSearchResults")}
+              </p>
+            )}
 
-        <section>
-          <h2 className="text-[24px] font-extrabold leading-tight text-[color:var(--wiki-text)]">{t("mainLine")}</h2>
+            {!normalizedSearchQuery && filteredUnlockedChapters.length === 0 && (
+              <p className="mt-4 rounded-md border border-[color:var(--wiki-border)] bg-[color:var(--wiki-panel)] px-4 py-3 text-[13px] font-semibold text-[color:var(--wiki-muted)]">
+                {t("noUnlocked")}
+              </p>
+            )}
 
-          {unlockedChapters.length === 0 && (
-            <p className="mt-4 rounded-md border border-[color:var(--wiki-border)] bg-[color:var(--wiki-panel)] px-4 py-3 text-[13px] font-semibold text-[color:var(--wiki-muted)]">
-              {t("noUnlocked")}
-            </p>
-          )}
-
-          <div className="mt-6 grid gap-6">
-            {unlockedChapters.map((chapter) => (
-              <QuestChapterCard
-                key={chapter.scriptId}
-                chapter={chapter}
-                labels={{
-                  npc: t("npc"),
-                  map: t("map"),
-                  objectives: t("objectives"),
+            <div className="mt-6 grid gap-6">
+              {filteredUnlockedChapters.map((chapter) => (
+                <QuestChapterCard
+                  key={chapter.scriptId}
+                  chapter={chapter}
+                  labels={{
+                    npc: t("npc"),
+                    map: t("map"),
+                    objectives: t("objectives"),
                     rewards: t("rewards"),
                     unknownNpc: t("unknownNpc"),
                     unknownReward: t("unknownReward"),
                   }}
                 />
               ))}
-          </div>
-
-          {lockedChapters.length > 0 && (
-            <div className="mt-8 grid gap-3 lg:grid-cols-2">
-              {lockedChapters.map((chapter) => (
-                <LockedChapterCard
-                  key={chapter.scriptId}
-                  chapter={chapter}
-                  lockedQuest={t("lockedQuest")}
-                  lockedDescription={t("lockedDescription", { level: chapter.requiredLevel })}
-                  requiredLevel={t("requiredLevel")}
-                />
-              ))}
             </div>
-          )}
-        </section>
+
+            {filteredLockedChapters.length > 0 && (
+              <div className="mt-8 grid gap-3 lg:grid-cols-2">
+                {filteredLockedChapters.map((chapter) => (
+                  <LockedChapterCard
+                    key={chapter.scriptId}
+                    chapter={chapter}
+                    lockedQuest={t("lockedQuest")}
+                    lockedDescription={t("lockedDescription", { level: chapter.requiredLevel })}
+                    requiredLevel={t("requiredLevel")}
+                  />
+                ))}
+              </div>
+            )}
+          </section>
         </article>
       </section>
     </div>

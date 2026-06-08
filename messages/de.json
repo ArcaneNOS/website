@@ -106,15 +106,15 @@
   },
   "quests": {
     "title": "Quests",
-    "subtitle": "Durchsuche die Hauptquestreihe pro Charakter. Questkapitel mit höherem Level bleiben gesperrt, bis der ausgewählte Charakter das erforderliche Level erreicht.",
+    "subtitle": "Durchsuche die Hauptquestreihe nach Account-Level. Kapitel oberhalb des Levels deines hochsten Charakters bleiben gesperrt.",
     "selectCharacter": "Charakter auswählen",
     "noCharacters": "Auf diesem Konto wurden keine Charaktere gefunden.",
     "selectedCharacter": "Ausgewählter Charakter",
     "characterLevel": "Level",
     "unlockedCount": "Freigeschaltet",
     "lockedCount": "Gesperrt",
-    "allUnlocked": "Alle Hauptquestkapitel sind für diesen Charakter freigeschaltet.",
-    "lockedNotice": "Questkapitel über dem Level des ausgewählten Charakters sind gesperrt.",
+    "allUnlocked": "Alle Hauptquestkapitel sind fur diesen Account freigeschaltet.",
+    "lockedNotice": "Questkapitel oberhalb des Levels deines hochsten Charakters sind gesperrt.",
     "mainLine": "Hauptquestreihe",
     "requiredLevel": "Erforderliches Level",
     "npc": "NPC",
@@ -122,11 +122,43 @@
     "objectives": "Ziele",
     "rewards": "Belohnungen",
     "lockedQuest": "Gesperrte Quest",
-    "lockedDescription": "Erreiche Level {level} mit diesem Charakter, um dieses Questkapitel zu öffnen.",
-    "noUnlocked": "Dieser Charakter erfüllt noch nicht die Levelanforderung für ein Questkapitel.",
+    "lockedDescription": "Erreiche Level {level} mit einem Charakter, um dieses Questkapitel zu offnen.",
+    "noUnlocked": "Dieser Account erfullt noch nicht die Levelanforderung fur ein Questkapitel.",
     "unknownNpc": "Unbekannter NPC",
     "unknownReward": "Unbekannte Belohnung",
-    "rawData": "Rohdaten"
+    "rawData": "Rohdaten",
+    "searchPlaceholder": "Questtitel oder Beschreibung suchen...",
+    "noSearchResults": "Keine Quest passt zu dieser Suche."
+  },
+  "passivesGuide": {
+    "eyebrow": "Arcane Wiki",
+    "title": "Passive Stärken",
+    "subtitle": "Stelle die ersten Pact with the devil Bücher her und sieh genau, welches NPC, welche Materialien und welche permanenten Effekte dazugehören.",
+    "npcTitle": "Herstellungs-NPC",
+    "npcBody": "Du findest Devil's Envoy in NosVille bei X {x}, Y {y}. Das NPC schaut in Richtung {facing} und stellt die ersten Pact with the devil Bücher her.",
+    "mapCaption": "{map} Position: X {x}, Y {y}",
+    "materialsTitle": "Materialien",
+    "effectsTitle": "Effekte",
+    "backLabel": "Zurück zu",
+    "toc": {
+      "npc": "Herstellungs-NPC"
+    }
+  },
+  "raidBoxesGuide": {
+    "eyebrow": "Arcane Wiki",
+    "title": "Raidboxen",
+    "subtitle": "Sieh jede Belohnung der offiziellen Raidboxen und die finale Chance pro Wurf, die der Server nutzt.",
+    "overviewTitle": "{count} Raidboxen erfasst",
+    "overviewBody": "Die Chancen werden aus den Belohnungskategorien des Servers berechnet: Die Box zieht eine gewichtete Kategorie und danach eine Belohnung aus dieser Kategorie.",
+    "normalBox": "Normale Box",
+    "legendaryBox": "Legendare Box",
+    "rewardsTitle": "Belohnungen",
+    "chanceLabel": "Chance",
+    "rollsLabel": "Wurfe",
+    "categoryLabel": "Gruppe",
+    "backLabel": "Zuruck zu",
+    "searchPlaceholder": "Raidbox nach Name suchen...",
+    "noSearchResults": "Keine Raidbox passt zu dieser Suche."
   },
   "buyCoins": {
     "title": "Arcane-Münzen kaufen",
@@ -284,6 +316,8 @@
       "faq": "FAQ",
       "overview": "Übersicht",
       "quests": "Quests",
+      "passives": "Passive",
+      "raidBoxes": "Raidboxen",
       "modules": "Module",
       "commands": "Befehle",
       "permissions": "Berechtigungen",
@@ -292,7 +326,13 @@
       "events": "Events",
       "hooks": "Hooks",
       "scripting": "Scripting",
-      "database": "Datenbank"
+      "database": "Datenbank",
+      "sealMechanics": "Siegelmechanik",
+      "communityQuests": "Community-Quests",
+      "akamurCoupons": "Akamur-Coupons",
+      "goldEater": "Gold Eater",
+      "act4Rework": "Akt 4 Rework",
+      "levelBoxes": "Levelboxen"
     },
     "changelog": {
       "title": "Änderungsprotokoll",
@@ -358,6 +398,135 @@
       "keyFeatures": "Wichtige Funktionen",
       "whatCanArcaneDo": "Was kann Arcane?",
       "communitySupport": "Community & Support"
+    }
+  },
+  "sealMechanicsGuide": {
+    "eyebrow": "Arcane Wiki",
+    "title": "Siegelmechanik",
+    "subtitle": "Erfahre, wie Raid-Siegelbosse erscheinen, wie der Kartenzaehler mit 60 Kills funktioniert und welches Siegel jeder Boss fallen laesst.",
+    "sealBossesTitle": "Verfuegbare Siegelbosse",
+    "bossLabel": "Siegelboss",
+    "mapLabel": "Karte",
+    "positionLabel": "Position",
+    "killsLabel": "Kills",
+    "dropLabel": "Drop",
+    "chanceLabel": "Chance",
+    "guaranteedLabel": "Garantiert",
+    "mapPreviewLabel": "Kartenvorschau",
+    "backLabel": "Zurueck zu",
+    "groups": {
+      "early": "Fruehe Raid-Siegel",
+      "kertos": "Kertos-Siegelkarten",
+      "valakus": "Valakus-Siegelkarten",
+      "grenigas": "Grenigas-Siegelkarte"
+    },
+    "toc": {
+      "sealBosses": "Siegelbosse"
+    },
+    "bossDescription": "{boss} erscheint auf {map}, sobald der Karten-Killzaehler {count} erreicht.",
+    "searchPlaceholder": "Raid-Siegel nach Name suchen...",
+    "noSearchResults": "Kein Raid-Siegel passt zu dieser Suche."
+  },
+  "communityQuestsGuide": {
+    "eyebrow": "Arcane Wiki",
+    "title": "Global Community Quests",
+    "subtitle": "Track the server-wide objectives, reward buffs, and contribution rules for the daily community quest system.",
+    "goalsTitle": "Global objectives",
+    "targetLabel": "Target",
+    "rewardLabel": "Reward",
+    "interfaceTitle": "Progress window",
+    "interfaceHeading": "Community quest status button",
+    "interfaceBody": "Use the community quest button to open a window where players can check global progress and whether a buff is already active.",
+    "buttonBaseAlt": "Community quest button base",
+    "buttonBaseCaption": "Button base from the implementation note",
+    "contributionTitle": "Contribution rules",
+    "backLabel": "Back to",
+    "toc": {
+      "goals": "Global objectives",
+      "interface": "Progress window",
+      "contribution": "Contribution rules"
+    }
+  },
+  "akamurCouponsGuide": {
+    "eyebrow": "Arcane Wiki",
+    "title": "Akamur Coupons NPC",
+    "subtitle": "Find Akamur and check every coupon exchange reward.",
+    "npcTitle": "NPC location",
+    "craftingTitle": "Coupon crafting",
+    "craftingBody": "Every exchange consumes Akamur Coupon and gives one reward.",
+    "couponCostLabel": "Coupon cost",
+    "durationLabel": "Duration",
+    "outputLabel": "Output",
+    "backLabel": "Back to",
+    "toc": {
+      "npc": "NPC changes",
+      "crafting": "Coupon crafting"
+    }
+  },
+  "goldEaterGuide": {
+    "eyebrow": "Arcane Wiki",
+    "title": "Gold Eater Wheel",
+    "subtitle": "Track the Gold Eater spin cost, reward tiers, configured rewards, and the Crusader Partner jackpot note.",
+    "wheelTitle": "Wheel rules",
+    "rewardsTitle": "Reward table",
+    "partnerTitle": "Crusader partner",
+    "effectsTitle": "Partner effects",
+    "spinCostLabel": "Spin cost",
+    "jackpotChanceLabel": "Jackpot chance",
+    "normalRewardsLabel": "Normal rewards",
+    "semiJackpotLabel": "Semi Jackpot",
+    "jackpotLabel": "Jackpot",
+    "amountLabel": "Amount",
+    "chanceLabel": "Chance",
+    "partnerBody": "The jackpot partner entry awards Seina Reiya as a Crusader Partner and uses the Crusader model shown in the design note.",
+    "backLabel": "Back to",
+    "toc": {
+      "wheel": "Wheel rules",
+      "rewards": "Reward table",
+      "partner": "Crusader partner"
+    }
+  },
+  "act4ReworkGuide": {
+    "eyebrow": "Arcane Wiki",
+    "title": "Akt 4 Rework",
+    "subtitle": "Akt-4-Aenderungen fuer Glacernon-Fortschritt, Fraktionspunkte, Seelen-Crafting, Ranking-Belohnungen und temporaere Monatseffekte.",
+    "overviewTitle": "Kernaenderungen",
+    "pointsTitle": "Fraktionspunkte",
+    "itemsTitle": "Items und Seelen",
+    "craftingTitle": "Seelen-Crafting",
+    "rankingTitle": "Ranking-Belohnungen",
+    "effectsTitle": "Monatseffekte",
+    "backLabel": "Zurueck zu",
+    "toc": {
+      "overview": "Aenderungen",
+      "points": "Punkte",
+      "items": "Items",
+      "crafting": "Crafting",
+      "ranking": "Ranking",
+      "effects": "Effekte"
+    }
+  },
+  "levelBoxesGuide": {
+    "eyebrow": "Arcane Wiki",
+    "title": "Levelboxen und Ausruestungs-Scaling",
+    "subtitle": "Glacernon- und Graham-Levelboxen, benoetigte Quests, feste Shells und normales Ausruestungs-Scaling bis Level 74.",
+    "boxesTitle": "Levelboxen",
+    "questTitle": "Benoetigte Quest",
+    "questObjectiveLabel": "Ziel",
+    "questRewardLabel": "Belohnung",
+    "shellsTitle": "Feste Shells",
+    "scalingTitle": "Ausruestungs-Scaling",
+    "boxesBody": "Jedes Ausruestungsteil wird als R6+8 erstellt.",
+    "scalingBody": "Gelistete normale Ausruestung skaliert vom Mindestlevel bis Level 74. Die Rate wird pro Level-Abstand angewendet und danach auf den finalen Wert gerundet.",
+    "classLabel": "Klasse",
+    "gearLabel": "Ausruestung",
+    "shellLabel": "Shell",
+    "rateLabel": "Raten",
+    "backLabel": "Zurueck zu",
+    "toc": {
+      "boxes": "Levelboxen",
+      "shells": "Feste Shells",
+      "scaling": "Ausruestungs-Scaling"
     }
   }
 }

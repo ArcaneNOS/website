@@ -176,7 +176,7 @@ test("main quest data is generated with level gates and display details", async 
   assert.equal(rewardLabels.some((label) => /^\d+ normal\/job level$/.test(label)), false);
 });
 
-test("quest gating is based on the selected character level", async () => {
+test("quest gating is based on a character level", async () => {
   const source = await readFile(new URL("../src/lib/quests.ts", import.meta.url), "utf8");
 
   assert.match(source, /export function isQuestChapterUnlocked/);
@@ -185,7 +185,7 @@ test("quest gating is based on the selected character level", async () => {
   assert.match(source, /locked/);
 });
 
-test("quests page uses protected layout, wheel background, character picker, and locked quest states", async () => {
+test("quests page uses protected wiki layout, search, and locked quest states without a picker", async () => {
   const source = await readFile(new URL("../src/app/(protected)/quests/page.tsx", import.meta.url), "utf8");
   const navbar = await readFile(new URL("../src/components/layout/navbar.tsx", import.meta.url), "utf8");
 
@@ -202,7 +202,6 @@ test("quests page uses protected layout, wheel background, character picker, and
   assert.match(source, /border-\[color:var\(--wiki-border/);
   assert.match(source, /bg-\[color:var\(--wiki-panel/);
   assert.match(source, /MAIN_QUEST_CHAPTERS/);
-  assert.match(source, /QuestCharacterPicker/);
   assert.match(source, /chapter\.npc\.imageUrl/);
   assert.match(source, /overflow-hidden/);
   assert.match(source, /h-\[64px\]/);
@@ -211,12 +210,23 @@ test("quests page uses protected layout, wheel background, character picker, and
   assert.doesNotMatch(source, /overflow-visible/);
   assert.doesNotMatch(source, /h-\[82px\]/);
   assert.doesNotMatch(source, /max-w-\[70px\]/);
-  assert.match(source, /selectedCharacterId/);
-  assert.match(source, /selectedCharacter\?\.level/);
+  assert.match(source, /highestCharacterLevel/);
   assert.match(source, /getQuestAccessSummary/);
   assert.match(source, /lockedChapters/);
+  assert.match(source, /type="search"/);
+  assert.match(source, /searchQuery/);
+  assert.match(source, /setSearchQuery/);
+  assert.match(source, /filteredUnlockedChapters/);
+  assert.match(source, /filteredLockedChapters/);
+  assert.match(source, /quest\.title/);
+  assert.match(source, /quest\.description/);
+  assert.match(source, /chapter\.title/);
+  assert.match(source, /t\("searchPlaceholder"\)/);
+  assert.match(source, /t\("noSearchResults"\)/);
   assert.match(source, /t\("lockedQuest"\)/);
   assert.match(source, /t\("requiredLevel"/);
+  assert.doesNotMatch(source, /t\("allUnlocked"\)/);
+  assert.doesNotMatch(source, /emerald-400\/25/);
   assert.match(source, /getRewardDisplayTitle/);
   assert.match(source, /getRewardDisplaySubtitle/);
   assert.match(source, /getRewardFallbackIcon/);
@@ -233,6 +243,12 @@ test("quests page uses protected layout, wheel background, character picker, and
   assert.match(source, /itemIconUrl/);
   assert.match(source, /reward\.itemName/);
   assert.match(source, /whitespace-normal/);
+  assert.doesNotMatch(source, /QuestCharacterPicker/);
+  assert.doesNotMatch(source, /selectedCharacterId/);
+  assert.doesNotMatch(source, /selectedCharacter\?\.level/);
+  assert.doesNotMatch(source, /setSelectedCharacterId/);
+  assert.doesNotMatch(source, /t\("selectCharacter"\)/);
+  assert.doesNotMatch(source, /t\("noCharacters"\)/);
   assert.doesNotMatch(source, /t\("selectedCharacter"\)/);
   assert.doesNotMatch(source, /t\("unlockedCount"\)/);
   assert.doesNotMatch(source, /t\("lockedCount"\)/);

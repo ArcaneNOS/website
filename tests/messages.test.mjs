@@ -50,6 +50,12 @@ const wikiKeys = [
   "sidebar.faq",
   "sidebar.overview",
   "sidebar.quests",
+  "sidebar.passives",
+  "sidebar.raidBoxes",
+  "sidebar.sealMechanics",
+  "sidebar.goldEater",
+  "sidebar.act4Rework",
+  "sidebar.levelBoxes",
   "sidebar.modules",
   "sidebar.commands",
   "sidebar.permissions",
@@ -100,15 +106,144 @@ const wikiKeys = [
   "questsCard.action",
 ];
 
+const passivesGuideKeys = [
+  "eyebrow",
+  "title",
+  "subtitle",
+  "npcTitle",
+  "npcBody",
+  "mapCaption",
+  "materialsTitle",
+  "effectsTitle",
+  "backLabel",
+  "toc.npc",
+];
+
+const raidBoxesGuideKeys = [
+  "eyebrow",
+  "title",
+  "subtitle",
+  "normalBox",
+  "legendaryBox",
+  "rewardsTitle",
+  "chanceLabel",
+  "rollsLabel",
+  "categoryLabel",
+  "searchPlaceholder",
+  "noSearchResults",
+  "backLabel",
+];
+
+const sealMechanicsGuideKeys = [
+  "eyebrow",
+  "title",
+  "subtitle",
+  "sealBossesTitle",
+  "bossLabel",
+  "bossDescription",
+  "mapLabel",
+  "positionLabel",
+  "killsLabel",
+  "dropLabel",
+  "chanceLabel",
+  "guaranteedLabel",
+  "mapPreviewLabel",
+  "searchPlaceholder",
+  "noSearchResults",
+  "backLabel",
+  "groups.early",
+  "groups.kertos",
+  "groups.valakus",
+  "groups.grenigas",
+  "toc.sealBosses",
+];
+
+const act4ReworkGuideKeys = [
+  "eyebrow",
+  "title",
+  "subtitle",
+  "overviewTitle",
+  "pointsTitle",
+  "itemsTitle",
+  "craftingTitle",
+  "rankingTitle",
+  "effectsTitle",
+  "backLabel",
+  "toc.overview",
+  "toc.points",
+  "toc.items",
+  "toc.crafting",
+  "toc.ranking",
+  "toc.effects",
+];
+
+const levelBoxesGuideKeys = [
+  "eyebrow",
+  "title",
+  "subtitle",
+  "boxesTitle",
+  "questTitle",
+  "questObjectiveLabel",
+  "questRewardLabel",
+  "shellsTitle",
+  "scalingTitle",
+  "boxesBody",
+  "scalingBody",
+  "classLabel",
+  "gearLabel",
+  "shellLabel",
+  "rateLabel",
+  "backLabel",
+  "toc.boxes",
+  "toc.shells",
+  "toc.scaling",
+];
+
+const goldEaterGuideKeys = [
+  "eyebrow",
+  "title",
+  "subtitle",
+  "wheelTitle",
+  "rewardsTitle",
+  "partnerTitle",
+  "effectsTitle",
+  "spinCostLabel",
+  "jackpotChanceLabel",
+  "normalRewardsLabel",
+  "semiJackpotLabel",
+  "jackpotLabel",
+  "amountLabel",
+  "chanceLabel",
+  "partnerBody",
+  "backLabel",
+  "toc.wheel",
+  "toc.rewards",
+  "toc.partner",
+];
+
+const removedSealMechanicsGuideKeys = [
+  "overviewTitle",
+  "overviewBody",
+  "counterTitle",
+  "counterBody",
+  "dropTitle",
+  "dropBody",
+  "visibilityTitle",
+  "visibilityBody",
+  "raidInsideTitle",
+  "raidInsideBody",
+  "oldDropsRemovedLabel",
+  "overrideDropLabel",
+  "toc.overview",
+  "toc.raidInside",
+  "searchButton",
+];
+
 const questKeys = [
   "title",
   "subtitle",
-  "selectCharacter",
-  "noCharacters",
-  "selectedCharacter",
-  "characterLevel",
-  "unlockedCount",
-  "lockedCount",
+  "searchPlaceholder",
+  "noSearchResults",
   "allUnlocked",
   "lockedNotice",
   "mainLine",
@@ -173,6 +308,36 @@ test("daily rewards and wiki messages exist for every supported locale", async (
 
     for (const key of wikiKeys) {
       assert.equal(typeof getNestedValue(messages.wiki, key), "string", `${locale} wiki.${key}`);
+    }
+
+    for (const key of passivesGuideKeys) {
+      assert.equal(typeof getNestedValue(messages.passivesGuide, key), "string", `${locale} passivesGuide.${key}`);
+    }
+
+    for (const key of raidBoxesGuideKeys) {
+      assert.equal(typeof getNestedValue(messages.raidBoxesGuide, key), "string", `${locale} raidBoxesGuide.${key}`);
+    }
+
+    assert.equal(messages.raidBoxesGuide.searchButton, undefined, `${locale} raidBoxesGuide.searchButton should not be used`);
+
+    for (const key of sealMechanicsGuideKeys) {
+      assert.equal(typeof getNestedValue(messages.sealMechanicsGuide, key), "string", `${locale} sealMechanicsGuide.${key}`);
+    }
+
+    for (const key of removedSealMechanicsGuideKeys) {
+      assert.equal(getNestedValue(messages.sealMechanicsGuide, key), undefined, `${locale} sealMechanicsGuide.${key} should not be used`);
+    }
+
+    for (const key of act4ReworkGuideKeys) {
+      assert.equal(typeof getNestedValue(messages.act4ReworkGuide, key), "string", `${locale} act4ReworkGuide.${key}`);
+    }
+
+    for (const key of levelBoxesGuideKeys) {
+      assert.equal(typeof getNestedValue(messages.levelBoxesGuide, key), "string", `${locale} levelBoxesGuide.${key}`);
+    }
+
+    for (const key of goldEaterGuideKeys) {
+      assert.equal(typeof getNestedValue(messages.goldEaterGuide, key), "string", `${locale} goldEaterGuide.${key}`);
     }
 
     for (const key of questKeys) {
