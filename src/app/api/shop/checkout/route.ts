@@ -5,6 +5,7 @@ export async function POST(request: Request) {
   let body: {
     packageId?: number;
     items?: Array<{ packageId?: number; quantity?: number }>;
+    provider?: string;
   };
   try {
     body = await request.json();
@@ -17,6 +18,16 @@ export async function POST(request: Request) {
 
   const hasLegacyPackage = typeof body.packageId === "number" && body.packageId > 0;
   const hasCartItems = Array.isArray(body.items) && body.items.length > 0;
+  const provider = typeof body.provider === "string"
+    ? body.provider.trim().toLowerCase()
+    : "stripe";
+
+  if (provider !== "stripe" && provider !== "paypal") {
+    return NextResponse.json(
+      { success: false, error: "Invalid payment provider" },
+      { status: 400 },
+    );
+  }
 
   if (!hasLegacyPackage && !hasCartItems) {
     return NextResponse.json(
@@ -43,7 +54,10 @@ export async function POST(request: Request) {
   }
 
   try {
-    const result = await authenticatedProxy("POST", "/api/shop/checkout", body);
+    const result = await authenticatedProxy("POST", "/api/shop/checkout", {
+      ...body,
+      provider,
+    });
     if (result instanceof NextResponse) return result;
     const { res, data } = result;
 

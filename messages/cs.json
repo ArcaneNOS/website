@@ -330,8 +330,9 @@
       "sealMechanics": "Mechanika peceti",
       "communityQuests": "Komunitni ukoly",
       "akamurCoupons": "Akamur kupony",
-      "goldEater": "Gold Eater",
+      "goldEater": "Fortuna's wheel",
       "accessories": "Accessories",
+      "jewels": "Klenoty",
       "act4Rework": "Craft Aktu 4",
       "levelBoxes": "Level boxy"
     },
@@ -466,8 +467,8 @@
   },
   "goldEaterGuide": {
     "eyebrow": "Wiki Arcane",
-    "title": "Gold Eater Wheel",
-    "subtitle": "Track the Gold Eater spin cost, reward tiers, configured rewards, and the Crusader Partner jackpot note.",
+    "title": "Fortuna's wheel",
+    "subtitle": "Track Fortuna's wheel spin cost, reward tiers, configured rewards, and the Crusader Partner jackpot note.",
     "wheelTitle": "Wheel rules",
     "rewardsTitle": "Reward table",
     "partnerTitle": "Crusader partner",
@@ -501,6 +502,24 @@
     "acquisitionLabel": "Acquisition",
     "itemsLabel": "items",
     "backLabel": "Back to"
+  },
+  "jewelsGuide": {
+    "eyebrow": "Wiki Arcane",
+    "title": "Klenoty pod C30",
+    "subtitle": "Porovnej klenoty pod C30, jejich aktualni efekty a mista dropu.",
+    "searchPlaceholder": "Hledat klenoty, efekty nebo mista dropu...",
+    "noSearchResults": "Zadny klenot neodpovida hledani.",
+    "itemsLabel": "klenoty",
+    "levelLabel": "Vyzadovano",
+    "typeLabel": "Typ",
+    "dropsTitle": "Dropy",
+    "effectsTitle": "Efekty",
+    "notesTitle": "Poznamky",
+    "backLabel": "Zpet na",
+    "toc": {
+      "ancient": "Set Ancient Diamond",
+      "kertos": "Set Kertos Akt 5"
+    }
   },
   "act4ReworkGuide": {
     "eyebrow": "Arcane Wiki",

@@ -163,6 +163,8 @@ export interface SpinResponse {
 }
 
 // Shop / Buy Coins
+export type CheckoutProvider = "stripe" | "paypal";
+
 export interface CoinPackage {
   id: number;
   baseCoins?: number;
@@ -182,6 +184,7 @@ export interface CheckoutItem {
 
 export interface CheckoutResponse {
   success: boolean;
+  provider?: CheckoutProvider;
   sessionId?: string;
   url?: string;
   error?: string;

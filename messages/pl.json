@@ -330,8 +330,9 @@
       "sealMechanics": "Mechanika pieczeci",
       "communityQuests": "Misje spolecznosciowe",
       "akamurCoupons": "Kupony Akamur",
-      "goldEater": "Gold Eater",
+      "goldEater": "Fortuna's wheel",
       "accessories": "Accessories",
+      "jewels": "Klejnoty",
       "act4Rework": "Crafting Aktu 4",
       "levelBoxes": "Skrzynie poziomu"
     },
@@ -466,8 +467,8 @@
   },
   "goldEaterGuide": {
     "eyebrow": "Wiki Arcane",
-    "title": "Gold Eater Wheel",
-    "subtitle": "Track the Gold Eater spin cost, reward tiers, configured rewards, and the Crusader Partner jackpot note.",
+    "title": "Fortuna's wheel",
+    "subtitle": "Track Fortuna's wheel spin cost, reward tiers, configured rewards, and the Crusader Partner jackpot note.",
     "wheelTitle": "Wheel rules",
     "rewardsTitle": "Reward table",
     "partnerTitle": "Crusader partner",
@@ -501,6 +502,24 @@
     "acquisitionLabel": "Acquisition",
     "itemsLabel": "items",
     "backLabel": "Back to"
+  },
+  "jewelsGuide": {
+    "eyebrow": "Wiki Arcane",
+    "title": "Klejnoty ponizej C30",
+    "subtitle": "Porownaj klejnoty ponizej C30, ich aktualne efekty i miejsca dropu.",
+    "searchPlaceholder": "Szukaj klejnotow, efektow lub miejsc dropu...",
+    "noSearchResults": "Zaden klejnot nie pasuje do wyszukiwania.",
+    "itemsLabel": "klejnoty",
+    "levelLabel": "Wymagane",
+    "typeLabel": "Typ",
+    "dropsTitle": "Drop",
+    "effectsTitle": "Efekty",
+    "notesTitle": "Notatki",
+    "backLabel": "Wroc do",
+    "toc": {
+      "ancient": "Set Ancient Diamond",
+      "kertos": "Set Kertos Akt 5"
+    }
   },
   "act4ReworkGuide": {
     "eyebrow": "Arcane Wiki",

@@ -330,8 +330,9 @@
       "sealMechanics": "Siegelmechanik",
       "communityQuests": "Community-Quests",
       "akamurCoupons": "Akamur-Coupons",
-      "goldEater": "Gold Eater",
+      "goldEater": "Fortuna's wheel",
       "accessories": "Accessories",
+      "jewels": "Juwelen",
       "act4Rework": "Akt 4 Crafting",
       "levelBoxes": "Levelboxen"
     },
@@ -466,8 +467,8 @@
   },
   "goldEaterGuide": {
     "eyebrow": "Arcane Wiki",
-    "title": "Gold Eater Wheel",
-    "subtitle": "Track the Gold Eater spin cost, reward tiers, configured rewards, and the Crusader Partner jackpot note.",
+    "title": "Fortuna's wheel",
+    "subtitle": "Track Fortuna's wheel spin cost, reward tiers, configured rewards, and the Crusader Partner jackpot note.",
     "wheelTitle": "Wheel rules",
     "rewardsTitle": "Reward table",
     "partnerTitle": "Crusader partner",
@@ -501,6 +502,24 @@
     "acquisitionLabel": "Acquisition",
     "itemsLabel": "items",
     "backLabel": "Back to"
+  },
+  "jewelsGuide": {
+    "eyebrow": "Arcane Wiki",
+    "title": "Juwelen unter C30",
+    "subtitle": "Vergleiche Juwelen unter C30, aktuelle Effekte und ihre Drop-Orte.",
+    "searchPlaceholder": "Juwelen, Effekte oder Drop-Orte suchen...",
+    "noSearchResults": "Kein Juwel passt zu dieser Suche.",
+    "itemsLabel": "Juwelen",
+    "levelLabel": "Benotigt",
+    "typeLabel": "Typ",
+    "dropsTitle": "Drops",
+    "effectsTitle": "Effekte",
+    "notesTitle": "Notizen",
+    "backLabel": "Zuruck zu",
+    "toc": {
+      "ancient": "Ancient Diamond Set",
+      "kertos": "Akt 5 Kertos Set"
+    }
   },
   "act4ReworkGuide": {
     "eyebrow": "Arcane Wiki",

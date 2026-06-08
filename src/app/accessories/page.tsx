@@ -54,6 +54,7 @@ const ACCESSORY_ITEMS: AccessoryItem[] = [
     requiredLevel: "Champion Level 30",
     imageUrl: "/assets/img/items/2791.webp",
     bestFor: ["Attack scaling", "PvP offense", "PvP defense"],
+    acquisition: ["Simple Raid Box of Erenia: 2.95%", "Legendary Raid Box of Goddess Erenia: 2.96%"],
     effects: [
       "All attacks are increased by 2%",
       "Increases PvP attack power by 8%",
@@ -67,6 +68,7 @@ const ACCESSORY_ITEMS: AccessoryItem[] = [
     requiredLevel: "Champion Level 30",
     imageUrl: "/assets/img/items/4049.webp",
     bestFor: ["Attack scaling", "Negative effect protection"],
+    acquisition: ["Simple Raid Box of Zenas: 2.86%", "Legendary Raid Box of Goddess Zenas: 2.86%"],
     effects: ["All attacks are increased by 4%"],
     changes: [
       "Required level changed to Champion Level 30",

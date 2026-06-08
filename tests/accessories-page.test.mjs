@@ -36,6 +36,10 @@ test("accessories wiki page documents selectable accessories with live search", 
     "Reduces chance of all negative effects by 2%",
     "All attacks are increased by 4%",
     "Box from Erenia and Zenas raids",
+    "Simple Raid Box of Erenia: 2.95%",
+    "Legendary Raid Box of Goddess Erenia: 2.96%",
+    "Simple Raid Box of Zenas: 2.86%",
+    "Legendary Raid Box of Goddess Zenas: 2.86%",
     "Drop rate 1%",
   ]) {
     assert.match(source, new RegExp(expectedCopy.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")), `missing copy ${expectedCopy}`);

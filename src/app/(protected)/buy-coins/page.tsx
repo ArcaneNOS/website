@@ -10,7 +10,7 @@ import { TermsSection } from "@/components/buy-coins/terms-section";
 import { CheckoutButton } from "@/components/buy-coins/checkout-button";
 import { usePackages, useCheckout } from "@/hooks/use-buy-coins";
 import { imgRectangle } from "@/lib/assets";
-import type { CheckoutItem, CoinPackage } from "@/types/api";
+import type { CheckoutItem, CheckoutProvider, CoinPackage } from "@/types/api";
 
 const MAX_PACKAGE_QUANTITY = 99;
 const compactNumberFormatter = new Intl.NumberFormat("fr-FR");
@@ -122,6 +122,7 @@ export default function BuyCoinsPage() {
   const [cart, setCart] = useState<Record<number, number>>({});
   const [termsAgreed, setTermsAgreed] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [pendingProvider, setPendingProvider] = useState<CheckoutProvider | null>(null);
 
   const cartEntries = useMemo<CartEntry[]>(
     () =>
@@ -176,7 +177,7 @@ export default function BuyCoinsPage() {
     });
   }, []);
 
-  const handleCheckout = useCallback(async () => {
+  const handleCheckout = useCallback(async (provider: CheckoutProvider) => {
     if (checkoutItems.length === 0) {
       setError(t("selectPackage"));
       return;
@@ -187,9 +188,10 @@ export default function BuyCoinsPage() {
     }
 
     setError(null);
+    setPendingProvider(provider);
 
     try {
-      const result = await doCheckout({ items: checkoutItems });
+      const result = await doCheckout({ items: checkoutItems, provider });
       if (!result.success) {
         setError(result.error || t("checkoutError"));
         return;
@@ -199,6 +201,8 @@ export default function BuyCoinsPage() {
       }
     } catch {
       setError(t("checkoutError"));
+    } finally {
+      setPendingProvider(null);
     }
   }, [checkoutItems, termsAgreed, t, doCheckout]);
 
@@ -257,11 +261,18 @@ export default function BuyCoinsPage() {
           <TermsSection agreed={termsAgreed} onChange={setTermsAgreed} />
         </div>
 
-        <div className="mt-[64px] flex w-full justify-center">
+        <div className="mt-[64px] flex w-full flex-col items-center justify-center gap-4 sm:flex-row">
           <CheckoutButton
-            disabled={checkoutItems.length === 0 || !termsAgreed}
-            loading={checkoutLoading}
-            onClick={handleCheckout}
+            disabled={checkoutItems.length === 0 || !termsAgreed || checkoutLoading}
+            loading={checkoutLoading && pendingProvider === "stripe"}
+            label={t("payWithStripe")}
+            onClick={() => handleCheckout("stripe")}
+          />
+          <CheckoutButton
+            disabled={checkoutItems.length === 0 || !termsAgreed || checkoutLoading}
+            loading={checkoutLoading && pendingProvider === "paypal"}
+            label={t("payWithPaypal")}
+            onClick={() => handleCheckout("paypal")}
           />
         </div>
       </div>

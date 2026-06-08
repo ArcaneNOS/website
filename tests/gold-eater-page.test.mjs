@@ -4,7 +4,7 @@ import { access, readFile } from "node:fs/promises";
 
 const localeFiles = ["cs", "de", "en", "es", "fr", "it", "pl", "ru"];
 
-test("Gold Eater wiki page presents the wheel rewards and Crusader partner notes", async () => {
+test("Fortuna's wheel wiki page presents the wheel rewards and Crusader partner notes", async () => {
   const source = await readFile(new URL("../src/app/gold-eater/page.tsx", import.meta.url), "utf8");
 
   assert.match(source, /<Navbar \/>/);
@@ -71,7 +71,7 @@ test("Gold Eater wiki page presents the wheel rewards and Crusader partner notes
   assert.doesNotMatch(source, /Raw data/);
 });
 
-test("Gold Eater is linked from the wiki sidebar, protected, translated, and has extracted PDF assets", async () => {
+test("Fortuna's wheel is linked from the wiki sidebar, protected, translated, and has extracted PDF assets", async () => {
   const sidebarSectionsSource = await readFile(new URL("../src/lib/wiki-sidebar-sections.ts", import.meta.url), "utf8");
   const middlewareSource = await readFile(new URL("../middleware.ts", import.meta.url), "utf8");
 
@@ -90,10 +90,11 @@ test("Gold Eater is linked from the wiki sidebar, protected, translated, and has
     const messages = JSON.parse(await readFile(new URL(`../messages/${locale}.json`, import.meta.url), "utf8"));
 
     assert.equal(typeof messages.wiki.sidebar.goldEater, "string", `${locale} wiki.sidebar.goldEater`);
-    assert.ok(messages.wiki.sidebar.goldEater.length > 0, `${locale} wiki.sidebar.goldEater is empty`);
+    assert.equal(messages.wiki.sidebar.goldEater, "Fortuna's wheel", `${locale} wiki.sidebar.goldEater`);
     assert.equal(typeof messages.goldEaterGuide.title, "string", `${locale} goldEaterGuide.title`);
-    assert.ok(messages.goldEaterGuide.title.includes("Gold Eater"), `${locale} goldEaterGuide.title names Gold Eater`);
+    assert.equal(messages.goldEaterGuide.title, "Fortuna's wheel", `${locale} goldEaterGuide.title`);
     assert.equal(typeof messages.goldEaterGuide.subtitle, "string", `${locale} goldEaterGuide.subtitle`);
+    assert.match(messages.goldEaterGuide.subtitle, /Fortuna's wheel/, `${locale} goldEaterGuide.subtitle names Fortuna's wheel`);
     assert.equal(typeof messages.goldEaterGuide.wheelTitle, "string", `${locale} goldEaterGuide.wheelTitle`);
     assert.equal(typeof messages.goldEaterGuide.rewardsTitle, "string", `${locale} goldEaterGuide.rewardsTitle`);
     assert.equal(typeof messages.goldEaterGuide.partnerTitle, "string", `${locale} goldEaterGuide.partnerTitle`);

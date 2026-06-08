@@ -55,6 +55,7 @@ const wikiKeys = [
   "sidebar.sealMechanics",
   "sidebar.goldEater",
   "sidebar.accessories",
+  "sidebar.jewels",
   "sidebar.act4Rework",
   "sidebar.levelBoxes",
   "sidebar.modules",
@@ -234,6 +235,23 @@ const accessoriesGuideKeys = [
   "backLabel",
 ];
 
+const jewelsGuideKeys = [
+  "eyebrow",
+  "title",
+  "subtitle",
+  "searchPlaceholder",
+  "noSearchResults",
+  "itemsLabel",
+  "levelLabel",
+  "typeLabel",
+  "dropsTitle",
+  "effectsTitle",
+  "notesTitle",
+  "backLabel",
+  "toc.ancient",
+  "toc.kertos",
+];
+
 const removedSealMechanicsGuideKeys = [
   "overviewTitle",
   "overviewBody",
@@ -373,6 +391,10 @@ test("daily rewards and wiki messages exist for every supported locale", async (
 
     for (const key of accessoriesGuideKeys) {
       assert.equal(typeof getNestedValue(messages.accessoriesGuide, key), "string", `${locale} accessoriesGuide.${key}`);
+    }
+
+    for (const key of jewelsGuideKeys) {
+      assert.equal(typeof getNestedValue(messages.jewelsGuide, key), "string", `${locale} jewelsGuide.${key}`);
     }
 
     for (const key of questKeys) {

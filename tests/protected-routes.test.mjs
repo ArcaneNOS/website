@@ -2,6 +2,34 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 
+const wikiRoutes = [
+  "/wiki",
+  "/quests",
+  "/passives",
+  "/raid-boxes",
+  "/seal-mechanics",
+  "/community-quests",
+  "/akamur-coupons",
+  "/gold-eater",
+  "/accessories",
+  "/jewels",
+  "/act4-rework",
+  "/level-boxes",
+];
+
+function escapeRegExp(value) {
+  return value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+}
+
+test("all wiki routes have exact and wildcard auth middleware coverage", async () => {
+  const source = await readFile(new URL("../middleware.ts", import.meta.url), "utf8");
+
+  for (const route of wikiRoutes) {
+    assert.match(source, new RegExp(`matcher:\\s*\\[[\\s\\S]*"${escapeRegExp(route)}"`), `${route} exact route is protected`);
+    assert.match(source, new RegExp(`matcher:\\s*\\[[\\s\\S]*"${escapeRegExp(route)}/:path\\*"`), `${route} wildcard route is protected`);
+  }
+});
+
 test("wiki is protected by the auth middleware", async () => {
   const source = await readFile(new URL("../middleware.ts", import.meta.url), "utf8");
   const pageSource = await readFile(new URL("../src/app/wiki/page.tsx", import.meta.url), "utf8");
