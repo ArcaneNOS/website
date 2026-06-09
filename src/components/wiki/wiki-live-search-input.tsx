@@ -55,7 +55,7 @@ export function WikiLiveSearchInput({
         onChange={handleChange}
         placeholder={placeholder}
         aria-label={placeholder}
-        className="h-12 w-full rounded-md border border-[color:var(--wiki-border)] bg-[color:var(--wiki-panel)] pl-11 pr-4 text-[13px] font-semibold text-[color:var(--wiki-text)] outline-none transition-colors placeholder:text-[color:var(--wiki-faint)] focus:border-[color:var(--wiki-purple)]"
+        className="h-12 w-full rounded-md border border-[color:var(--wiki-border)] bg-[color:var(--wiki-panel)] pl-11 pr-4 text-[13px] font-semibold text-[color:var(--wiki-text)] outline-none transition-colors placeholder:text-[color:var(--wiki-faint)] focus:border-[color:var(--wiki-accent)]"
       />
     </div>
   );

@@ -78,7 +78,7 @@ function NpcPortrait({ chapter, unknownLabel }: { chapter: MainQuestChapter; unk
   }
 
   return (
-    <div className="flex size-[72px] shrink-0 items-center justify-center rounded-md border border-[color:var(--wiki-border)] bg-[color:var(--wiki-panel-strong)] text-[22px] font-extrabold text-[color:var(--wiki-purple)]">
+    <div className="flex size-[72px] shrink-0 items-center justify-center rounded-md border border-[color:var(--wiki-border)] bg-[color:var(--wiki-panel-strong)] text-[22px] font-extrabold text-[color:var(--wiki-accent)]">
       {initials || "?"}
     </div>
   );
@@ -109,7 +109,7 @@ function RewardList({ rewards, unknownReward }: { rewards: QuestReward[]; unknow
                 className="size-[38px] shrink-0 object-contain"
               />
             ) : (
-              <div className="flex size-[38px] shrink-0 items-center justify-center rounded-md bg-[color:var(--wiki-purple-soft)] text-[color:var(--wiki-purple)]">
+              <div className="flex size-[38px] shrink-0 items-center justify-center rounded-md bg-[color:var(--wiki-accent-soft)] text-[color:var(--wiki-accent)]">
                 <FallbackIcon size={18} />
               </div>
             )}
@@ -160,7 +160,7 @@ function QuestStepCard({
     <article className="rounded-md border border-[color:var(--wiki-border-soft)] bg-[color:var(--wiki-panel)] p-4">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
         <div className="min-w-0">
-          <p className="text-[11px] font-bold uppercase tracking-[0.08em] text-[color:var(--wiki-purple)]">
+          <p className="text-[11px] font-bold uppercase tracking-[0.08em] text-[color:var(--wiki-accent)]">
             #{quest.id}
           </p>
           <h3 className="mt-1 text-[16px] font-extrabold leading-snug text-[color:var(--wiki-text)]">
@@ -170,14 +170,14 @@ function QuestStepCard({
             {quest.description}
           </p>
         </div>
-        <div className="shrink-0 rounded-md border border-[color:var(--wiki-border)] bg-[color:var(--wiki-panel-strong)] px-3 py-2 text-[12px] font-extrabold text-[color:var(--wiki-purple)]">
+        <div className="shrink-0 rounded-md border border-[color:var(--wiki-border)] bg-[color:var(--wiki-panel-strong)] px-3 py-2 text-[12px] font-extrabold text-[color:var(--wiki-accent)]">
           Lv. {quest.minLevel}-{quest.maxLevel}
         </div>
       </div>
 
       <div className="mt-4 grid gap-4 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]">
         <div className="min-w-0 rounded-md border border-[color:var(--wiki-border-soft)] bg-[color:var(--wiki-panel-strong)] p-3">
-          <div className="flex items-center gap-2 text-[12px] font-extrabold uppercase tracking-[0.06em] text-[color:var(--wiki-purple)]">
+          <div className="flex items-center gap-2 text-[12px] font-extrabold uppercase tracking-[0.06em] text-[color:var(--wiki-accent)]">
             <ScrollText size={15} />
             {labels.objectives}
           </div>
@@ -185,26 +185,26 @@ function QuestStepCard({
             {quest.objective.label}
           </p>
           <div className="mt-3 flex flex-wrap gap-2">
-            <span className="rounded-md bg-[color:var(--wiki-purple-soft)] px-2.5 py-1 text-[11px] font-bold text-[color:var(--wiki-purple)]">
+            <span className="rounded-md bg-[color:var(--wiki-accent-soft)] px-2.5 py-1 text-[11px] font-bold text-[color:var(--wiki-accent)]">
               {quest.objective.type}
             </span>
             {quest.objective.amount && (
-              <span className="rounded-md bg-[color:var(--wiki-purple-soft)] px-2.5 py-1 text-[11px] font-bold text-[color:var(--wiki-purple)]">
+              <span className="rounded-md bg-[color:var(--wiki-accent-soft)] px-2.5 py-1 text-[11px] font-bold text-[color:var(--wiki-accent)]">
                 x{quest.objective.amount}
               </span>
             )}
             {quest.objective.target && (
-              <span className="rounded-md bg-[color:var(--wiki-purple-soft)] px-2.5 py-1 text-[11px] font-bold text-[color:var(--wiki-purple)]">
+              <span className="rounded-md bg-[color:var(--wiki-accent-soft)] px-2.5 py-1 text-[11px] font-bold text-[color:var(--wiki-accent)]">
                 {quest.objective.target.name}
               </span>
             )}
             {quest.objective.item && (
-              <span className="rounded-md bg-[color:var(--wiki-purple-soft)] px-2.5 py-1 text-[11px] font-bold text-[color:var(--wiki-purple)]">
+              <span className="rounded-md bg-[color:var(--wiki-accent-soft)] px-2.5 py-1 text-[11px] font-bold text-[color:var(--wiki-accent)]">
                 {quest.objective.item.name}
               </span>
             )}
             {quest.objective.map && (
-              <span className="rounded-md bg-[color:var(--wiki-purple-soft)] px-2.5 py-1 text-[11px] font-bold text-[color:var(--wiki-purple)]">
+              <span className="rounded-md bg-[color:var(--wiki-accent-soft)] px-2.5 py-1 text-[11px] font-bold text-[color:var(--wiki-accent)]">
                 {quest.objective.map.name}
               </span>
             )}
@@ -213,7 +213,7 @@ function QuestStepCard({
         </div>
 
         <div className="min-w-0 rounded-md border border-[color:var(--wiki-border-soft)] bg-[color:var(--wiki-panel-strong)] p-3">
-          <div className="flex items-center gap-2 text-[12px] font-extrabold uppercase tracking-[0.06em] text-[color:var(--wiki-purple)]">
+          <div className="flex items-center gap-2 text-[12px] font-extrabold uppercase tracking-[0.06em] text-[color:var(--wiki-accent)]">
             <Package size={15} />
             {labels.rewards}
           </div>
@@ -244,7 +244,7 @@ function QuestChapterCard({
         <div className="flex min-w-0 items-center gap-4">
           <NpcPortrait chapter={chapter} unknownLabel={labels.unknownNpc} />
           <div className="min-w-0">
-            <p className="text-[11px] font-bold uppercase tracking-[0.08em] text-[color:var(--wiki-purple)]">
+            <p className="text-[11px] font-bold uppercase tracking-[0.08em] text-[color:var(--wiki-accent)]">
               Script {chapter.scriptId}
             </p>
             <h2 className="mt-1 text-[20px] font-extrabold leading-tight text-[color:var(--wiki-text)]">
@@ -309,7 +309,7 @@ function LockedChapterCard({
         </p>
         <h3 className="mt-1 text-[16px] font-extrabold text-[color:var(--wiki-text)]">{lockedQuest}</h3>
         <p className="mt-2 text-[13px] font-semibold leading-6 text-[color:var(--wiki-muted)]">{lockedDescription}</p>
-        <p className="mt-1 text-[12px] font-extrabold text-[color:var(--wiki-purple)]">
+        <p className="mt-1 text-[12px] font-extrabold text-[color:var(--wiki-accent)]">
           {requiredLevel}: Lv. {chapter.requiredLevel}
         </p>
       </div>
@@ -382,7 +382,7 @@ export default function QuestsPage() {
         <article className="min-w-0">
           <header>
             <div className="min-w-0">
-              <p className="text-[12px] font-extrabold uppercase tracking-[0.08em] text-[color:var(--wiki-purple)]">
+              <p className="text-[12px] font-extrabold uppercase tracking-[0.08em] text-[color:var(--wiki-accent)]">
                 Arcane Wiki
               </p>
               <h1 className="mt-3 text-[34px] font-extrabold leading-tight text-[color:var(--wiki-text)] sm:text-[42px]">

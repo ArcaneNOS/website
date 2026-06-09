@@ -7,13 +7,11 @@ const localeFiles = ["cs", "de", "en", "es", "fr", "it", "pl", "ru"];
 test("Fortuna's wheel wiki page presents the wheel rewards and Crusader partner notes", async () => {
   const source = await readFile(new URL("../src/app/gold-eater/page.tsx", import.meta.url), "utf8");
 
-  assert.match(source, /<Navbar \/>/);
-  assert.match(source, /<Footer \/>/);
-  assert.match(source, /imgWheelBg/);
-  assert.match(source, /WikiSidebar/);
+  assert.match(source, /<WikiPageShell\b/);
+  assert.match(source, /<WikiToc\b/);
   assert.match(source, /requireServerAuth\("\/gold-eater"\)/);
   assert.match(source, /getTranslations\("goldEaterGuide"\)/);
-  assert.match(source, /buildWikiSidebarSections\(wikiT, "goldEater"\)/);
+  assert.match(source, /activeItem="goldEater"/);
   assert.match(source, /GOLD_EATER_REWARDS/);
   assert.match(source, /spinGoldCost: "1,000,000"/);
   assert.match(source, /jackpotChance: "0\.5%"/);

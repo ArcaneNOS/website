@@ -9,13 +9,11 @@ const devilsEnvoyImageSha256 = "df3de24102e9547cb22ba32f32e1565234eb34cf9cb7e913
 test("passives wiki page presents the first pact passives with NPC and correct material images", async () => {
   const source = await readFile(new URL("../src/app/passives/page.tsx", import.meta.url), "utf8");
 
-  assert.match(source, /<Navbar \/>/);
-  assert.match(source, /<Footer \/>/);
-  assert.match(source, /imgWheelBg/);
-  assert.match(source, /WikiSidebar/);
+  assert.match(source, /<WikiPageShell\b/);
+  assert.match(source, /<WikiToc\b/);
   assert.match(source, /requireServerAuth\("\/passives"\)/);
   assert.match(source, /getTranslations\("passivesGuide"\)/);
-  assert.match(source, /buildWikiSidebarSections\(wikiT, "passives"\)/);
+  assert.match(source, /activeItem="passives"/);
 
   assert.match(source, /Devil's Envoy/);
   assert.match(source, /\/assets\/img\/npcs\/378\.png/);

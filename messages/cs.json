@@ -340,66 +340,21 @@
       "title": "Seznam změn",
       "subtitle": "Podívat se, co je nové"
     },
-    "questsCard": {
-      "title": "Průvodce úkoly",
-      "body": "Procházejte hlavní řadu podle úrovně postavy, NPC, cílů a odměn.",
-      "action": "Otevřít průvodce"
-    },
     "breadcrumbLabel": "Drobečková navigace",
     "breadcrumbs": {
       "gettingStarted": "Začínáme",
       "introduction": "Úvod"
     },
-    "title": "Úvod",
-    "intro": "Vítejte ve",
-    "introStrong": "Wiki Arcane",
-    "introSuffix": "Zde najdete vše, co potřebujete vědět o Arcane.",
-    "callout": "Arcane je výkonný modulární serverový zážitek navržený tak, aby vylepšil vaše dobrodružství pokročilými funkcemi, přizpůsobením a výkonem.",
-    "whatIsTitle": "Co je Arcane?",
-    "whatIsBody": "Arcane je herní server vše v jednom zaměřený na jednoduchost, výkon a flexibilitu. Ať už chcete spravovat komunitu, prozkoumávat vlastní systémy nebo sledovat každou funkci účtu, Arcane vám pomůže.",
-    "keyFeaturesTitle": "Klíčové funkce",
-    "features": {
-      "customizable": {
-        "title": "Vysoce přizpůsobitelný",
-        "body": "Nastavte si každou část Arcane podle svého stylu hraní."
-      },
-      "modular": {
-        "title": "Modulární design",
-        "body": "Poznávejte každý systém po sekcích a přejděte jen k tomu, co potřebujete."
-      },
-      "dashboard": {
-        "title": "Webový panel",
-        "body": "Spravujte účet, odměny a nastavení z jednoho místa."
-      },
-      "developer": {
-        "title": "Přátelské pro vývojáře",
-        "body": "Vytvořeno s odkazy pro skripty, API a integrace."
-      }
-    },
-    "gettingStartedTitle": "Začínáme",
-    "gettingStartedBody": "Jste v Arcane noví? Začněte podle těchto kroků.",
-    "steps": {
-      "install": {
-        "title": "Nainstalovat Arcane",
-        "body": "Zjistěte, jak nainstalovat Arcane do počítače."
-      },
-      "configure": {
-        "title": "Nastavit konfiguraci",
-        "body": "Nastavte základní konfiguraci."
-      },
-      "explore": {
-        "title": "Prozkoumat funkce",
-        "body": "Objevte, co pro vás Arcane může udělat."
-      }
-    },
-    "previous": "Předchozí",
-    "next": "Další",
+    "title": "Uvod",
+    "intro": "Tahle wiki je prakticka reference pro",
+    "introStrong": "Arcane",
+    "introSuffix": "Pouzij ji ke kontrole aktualnich systemu, dropu, pozadavku a zmen serveru bez hledani na Discordu nebo v patch notes.",
+    "callout": "Stranky jsou psane pro hrace, kteri uz hru znaji: kratke poznamky, presne hodnoty a prime odkazy v levem menu.",
+    "whatIsTitle": "K cemu tahle wiki slouzi",
+    "whatIsBody": "Kazdy clanek popisuje jeden serverovy system. Pokud je nejaka hodnota dulezita ve hre, stranka ji ma ukazat jasne: odkud je, kolik stoji, kde pada a co se zmenilo.",
     "tocTitle": "NA TÉTO STRÁNCE",
     "toc": {
-      "whatIsArcane": "Co je Arcane?",
-      "keyFeatures": "Klíčové funkce",
-      "whatCanArcaneDo": "Co Arcane umí?",
-      "communitySupport": "Komunita a podpora"
+      "whatIsArcane": "Ucel"
     }
   },
   "sealMechanicsGuide": {

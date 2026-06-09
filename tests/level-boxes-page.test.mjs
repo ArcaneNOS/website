@@ -7,13 +7,11 @@ const localeFiles = ["cs", "de", "en", "es", "fr", "it", "pl", "ru"];
 test("level boxes wiki page documents level box quest gates and equipment scaling", async () => {
   const source = await readFile(new URL("../src/app/level-boxes/page.tsx", import.meta.url), "utf8");
 
-  assert.match(source, /<Navbar \/>/);
-  assert.match(source, /<Footer \/>/);
-  assert.match(source, /imgWheelBg/);
-  assert.match(source, /WikiSidebar/);
+  assert.match(source, /<WikiPageShell\b/);
+  assert.match(source, /<WikiToc\b/);
   assert.match(source, /requireServerAuth\("\/level-boxes"\)/);
   assert.match(source, /getTranslations\("levelBoxesGuide"\)/);
-  assert.match(source, /buildWikiSidebarSections\(wikiT, "levelBoxes"\)/);
+  assert.match(source, /activeItem="levelBoxes"/);
   assert.match(source, /WikiShellPopover/);
   assert.match(source, /LEVEL_BOX_SHELLS/);
   assert.match(source, /EQUIPMENT_SCALING/);
@@ -28,7 +26,7 @@ test("level boxes wiki page documents level box quest gates and equipment scalin
     "equipment scaling should render before level boxes",
   );
   assert.ok(
-    source.indexOf('["equipment-scaling", labels.scaling]') < source.indexOf('["level-boxes", labels.boxes]'),
+    source.indexOf('href: "#equipment-scaling"') < source.indexOf('href: "#level-boxes"'),
     "table of contents should put scaling before level boxes",
   );
   assert.match(source, /Glacernon Equipment Box/);

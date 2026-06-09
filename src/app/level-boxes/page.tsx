@@ -2,14 +2,11 @@ import Image from "next/image";
 import { getTranslations } from "next-intl/server";
 import type { LucideIcon } from "lucide-react";
 import { Boxes, ChevronRight, Gauge, ScrollText } from "lucide-react";
-import { Footer } from "@/components/layout/footer";
-import { Navbar } from "@/components/layout/navbar";
-import { WikiSidebar } from "@/components/wiki/wiki-sidebar";
+import { WikiPageShell } from "@/components/wiki/wiki-page-shell";
+import { WikiToc } from "@/components/wiki/wiki-toc";
 import { WikiShellPopover } from "@/components/wiki/wiki-shell-popover";
-import { imgWheelBg } from "@/lib/assets";
 import { getItemIconUrl } from "@/lib/item-icons";
 import { requireServerAuth } from "@/lib/require-server-auth";
-import { buildWikiSidebarSections } from "@/lib/wiki-sidebar-sections";
 
 type GuideItem = {
   name: string;
@@ -242,7 +239,7 @@ const EQUIPMENT_SCALING = {
 
 function SectionHeading({ icon: Icon, title }: { icon: LucideIcon; title: string }) {
   return (
-    <div className="flex items-center gap-2 text-[12px] font-extrabold uppercase tracking-[0.06em] text-[color:var(--wiki-purple)]">
+    <div className="flex items-center gap-2 text-[12px] font-extrabold uppercase tracking-[0.06em] text-[color:var(--wiki-accent)]">
       <Icon size={16} strokeWidth={2} />
       {title}
     </div>
@@ -293,7 +290,7 @@ function GearSetGrid({ gear, shellLabel }: { gear: ClassGearSet[]; shellLabel: s
     <div className="grid gap-3">
       {gear.map((set) => (
         <article key={set.className} className="rounded-md border border-[color:var(--wiki-border-soft)] bg-[color:var(--wiki-panel-strong)] p-3">
-          <h3 className="text-[13px] font-extrabold uppercase tracking-[0.05em] text-[color:var(--wiki-purple)]">{set.className}</h3>
+          <h3 className="text-[13px] font-extrabold uppercase tracking-[0.05em] text-[color:var(--wiki-accent)]">{set.className}</h3>
           <div className="mt-3 grid gap-2 sm:grid-cols-3">
             <SmallItemCard item={set.main} shellGroup={getShellGroup("main", set.className === "Mage")} shellLabel={shellLabel} />
             <SmallItemCard item={set.secondary} shellGroup={getShellGroup("secondary")} shellLabel={shellLabel} />
@@ -328,7 +325,7 @@ function LevelBoxCard({
             <ItemIcon item={box} size={48} />
           </div>
           <div className="min-w-0">
-            <span className="inline-flex rounded-md bg-[color:var(--wiki-purple-soft)] px-2.5 py-1 text-[11px] font-extrabold text-[color:var(--wiki-purple)]">
+            <span className="inline-flex rounded-md bg-[color:var(--wiki-accent-soft)] px-2.5 py-1 text-[11px] font-extrabold text-[color:var(--wiki-accent)]">
               {box.badge}
             </span>
             <h3 className="mt-3 whitespace-normal break-words text-[20px] font-extrabold leading-tight text-[color:var(--wiki-text)]">{box.name}</h3>
@@ -336,7 +333,7 @@ function LevelBoxCard({
           </div>
         </div>
         <div className="min-w-0 rounded-md border border-[color:var(--wiki-border-soft)] bg-[color:var(--wiki-panel-strong)] p-3 lg:w-[300px]">
-          <div className="flex items-center gap-2 text-[12px] font-extrabold uppercase tracking-[0.06em] text-[color:var(--wiki-purple)]">
+          <div className="flex items-center gap-2 text-[12px] font-extrabold uppercase tracking-[0.06em] text-[color:var(--wiki-accent)]">
             <ScrollText size={15} strokeWidth={2} />
             {labels.questTitle}
           </div>
@@ -348,10 +345,10 @@ function LevelBoxCard({
               <dd className="mt-1 text-[12px] font-semibold leading-5 text-[color:var(--wiki-muted)]">{box.quest.action}</dd>
             </div>
             <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-1">
-              <div className="rounded-md bg-[color:var(--wiki-purple-soft)] px-2.5 py-1.5 text-[11px] font-extrabold text-[color:var(--wiki-purple)]">
+              <div className="rounded-md bg-[color:var(--wiki-accent-soft)] px-2.5 py-1.5 text-[11px] font-extrabold text-[color:var(--wiki-accent)]">
                 NPC: {box.quest.npc}
               </div>
-              <div className="rounded-md bg-[color:var(--wiki-purple-soft)] px-2.5 py-1.5 text-[11px] font-extrabold text-[color:var(--wiki-purple)]">
+              <div className="rounded-md bg-[color:var(--wiki-accent-soft)] px-2.5 py-1.5 text-[11px] font-extrabold text-[color:var(--wiki-accent)]">
                 Map: {box.quest.map}
               </div>
             </div>
@@ -363,7 +360,7 @@ function LevelBoxCard({
         </div>
       </div>
 
-      <p className="mt-4 rounded-md border border-[color:var(--wiki-border-soft)] bg-[color:var(--wiki-panel-strong)] px-3 py-2 text-[12px] font-extrabold text-[color:var(--wiki-purple)]">
+      <p className="mt-4 rounded-md border border-[color:var(--wiki-border-soft)] bg-[color:var(--wiki-panel-strong)] px-3 py-2 text-[12px] font-extrabold text-[color:var(--wiki-accent)]">
         {labels.boxesBody}
       </p>
 
@@ -376,7 +373,7 @@ function LevelBoxCard({
 
       {box.extras ? (
         <div className="mt-4 rounded-md border border-[color:var(--wiki-border-soft)] bg-[color:var(--wiki-panel-strong)] p-3">
-          <p className="mb-3 text-[12px] font-extrabold uppercase tracking-[0.06em] text-[color:var(--wiki-purple)]">Accessories</p>
+          <p className="mb-3 text-[12px] font-extrabold uppercase tracking-[0.06em] text-[color:var(--wiki-accent)]">Accessories</p>
           <div className="grid gap-2 sm:grid-cols-3">
             {box.extras.map((item) => (
               <SmallItemCard key={item.name} item={item} />
@@ -407,7 +404,7 @@ function ScalingSection({
         </div>
         <div className="rounded-md border border-[color:var(--wiki-border-soft)] bg-[color:var(--wiki-panel-strong)] p-3">
           <p className="text-[11px] font-extrabold uppercase tracking-[0.06em] text-[color:var(--wiki-faint)]">Scaling cap</p>
-          <p className="mt-1 text-[30px] font-extrabold leading-none text-[color:var(--wiki-purple)]">Lv. {EQUIPMENT_SCALING.capLevel}</p>
+          <p className="mt-1 text-[30px] font-extrabold leading-none text-[color:var(--wiki-accent)]">Lv. {EQUIPMENT_SCALING.capLevel}</p>
           <div className="mt-3 grid gap-2">
             {EQUIPMENT_SCALING.notes.map((note) => (
               <p key={note} className="text-[12px] font-semibold leading-5 text-[color:var(--wiki-muted)]">{note}</p>
@@ -429,7 +426,7 @@ function ScalingSection({
                     </div>
                     <p className="min-w-0 break-words text-[13px] font-extrabold leading-4 text-[color:var(--wiki-text)]">{equipment.item.name}</p>
                   </div>
-                  <p className="mt-3 text-[11px] font-extrabold uppercase tracking-[0.06em] text-[color:var(--wiki-purple)]">{labels.rateLabel}</p>
+                  <p className="mt-3 text-[11px] font-extrabold uppercase tracking-[0.06em] text-[color:var(--wiki-accent)]">{labels.rateLabel}</p>
                   <ul className="mt-2 grid gap-1.5">
                     {equipment.stats.map((stat) => (
                       <li key={stat} className="text-[12px] font-semibold leading-5 text-[color:var(--wiki-muted)]">{stat}</li>
@@ -445,126 +442,77 @@ function ScalingSection({
   );
 }
 
-function TableOfContents({
-  title,
-  labels,
-}: {
-  title: string;
-  labels: {
-    boxes: string;
-    scaling: string;
-  };
-}) {
-  const items = [
-    ["equipment-scaling", labels.scaling],
-    ["level-boxes", labels.boxes],
-  ] as const;
-
-  return (
-    <aside className="hidden xl:sticky xl:top-[102px] xl:block xl:max-h-[calc(100dvh-130px)] xl:self-start xl:overflow-y-auto xl:border-l xl:border-[color:var(--wiki-border)] xl:pl-8">
-      <div className="pt-[2px]">
-        <h2 className="mb-7 text-[12px] font-extrabold text-[color:var(--wiki-muted)]">{title}</h2>
-        <nav className="space-y-5 text-[13px] font-semibold text-[color:var(--wiki-muted)]">
-          {items.map(([href, label]) => (
-            <a key={href} href={`#${href}`} className="block transition-colors hover:text-[color:var(--wiki-text)]">
-              {label}
-            </a>
-          ))}
-        </nav>
-      </div>
-    </aside>
-  );
-}
-
 export default async function LevelBoxesPage() {
   await requireServerAuth("/level-boxes");
 
   const t = await getTranslations("levelBoxesGuide");
   const wikiT = await getTranslations("wiki");
-  const sidebarSections = buildWikiSidebarSections(wikiT, "levelBoxes");
+
+  const tocItems = [
+    { label: t("toc.scaling"), href: "#equipment-scaling" },
+    { label: t("toc.boxes"), href: "#level-boxes" },
+  ];
 
   return (
-    <main
-      className="min-h-screen overflow-x-clip bg-[#001030] bg-cover bg-top bg-no-repeat text-[color:var(--wiki-text)]"
-      style={{ backgroundImage: `url(${imgWheelBg})` }}
+    <WikiPageShell
+      activeItem="levelBoxes"
+      aside={<WikiToc title={wikiT("tocTitle")} items={tocItems} />}
     >
-      <Navbar />
+      <header>
+        <p className="text-[12px] font-extrabold uppercase tracking-[0.08em] text-[color:var(--wiki-accent)]">
+          {t("eyebrow")}
+        </p>
+        <h1 className="mt-3 text-[34px] font-extrabold leading-tight text-[color:var(--wiki-text)] sm:text-[42px]">
+          {t("title")}
+        </h1>
+        <p className="mt-3 max-w-[680px] text-[15px] font-semibold leading-7 text-[color:var(--wiki-muted)]">
+          {t("subtitle")}
+        </p>
+      </header>
 
-      <section className="mx-auto grid w-full max-w-[1396px] grid-cols-1 gap-6 px-4 pb-10 pt-20 sm:px-6 lg:grid-cols-[260px_minmax(0,1fr)] lg:items-start lg:gap-10 lg:pb-[48px] lg:pt-[103px] xl:grid-cols-[260px_minmax(0,860px)_220px] xl:gap-12">
-        <WikiSidebar
-          sections={sidebarSections}
-          searchPlaceholder={wikiT("searchPlaceholder")}
-          searchShortcut={wikiT("searchShortcut")}
-        />
+      <div className="mt-8">
+        <SectionHeading icon={Gauge} title={t("scalingTitle")} />
+        <div className="mt-4">
+          <ScalingSection
+            labels={{
+              scalingBody: t("scalingBody"),
+              rateLabel: t("rateLabel"),
+            }}
+          />
+        </div>
+      </div>
 
-        <article className="min-w-0">
-          <header>
-            <p className="text-[12px] font-extrabold uppercase tracking-[0.08em] text-[color:var(--wiki-purple)]">
-              {t("eyebrow")}
-            </p>
-            <h1 className="mt-3 text-[34px] font-extrabold leading-tight text-[color:var(--wiki-text)] sm:text-[42px]">
-              {t("title")}
-            </h1>
-            <p className="mt-3 max-w-[680px] text-[15px] font-semibold leading-7 text-[color:var(--wiki-muted)]">
-              {t("subtitle")}
-            </p>
-          </header>
-
-          <div className="mt-8">
-            <SectionHeading icon={Gauge} title={t("scalingTitle")} />
-            <div className="mt-4">
-              <ScalingSection
-                labels={{
-                  scalingBody: t("scalingBody"),
-                  rateLabel: t("rateLabel"),
-                }}
-              />
-            </div>
-          </div>
-
-          <section id="level-boxes" className="mt-8 scroll-mt-28">
-            <SectionHeading icon={Boxes} title={t("boxesTitle")} />
-            <div className="mt-4 grid gap-5">
-              {LEVEL_BOXES.map((box) => (
-                <LevelBoxCard
-                  key={box.name}
-                  box={box}
-                  labels={{
-                    boxesBody: t("boxesBody"),
-                    questTitle: t("questTitle"),
-                    questObjectiveLabel: t("questObjectiveLabel"),
-                    questRewardLabel: t("questRewardLabel"),
-                    classLabel: t("classLabel"),
-                    gearLabel: t("gearLabel"),
-                    shellLabel: t("shellLabel"),
-                  }}
-                />
-              ))}
-            </div>
-          </section>
-
-          <a
-            href="/wiki"
-            className="mt-6 flex min-h-[64px] items-center justify-between gap-3 rounded-md border border-[color:var(--wiki-border-soft)] bg-[color:var(--wiki-panel)] px-5 transition-colors hover:border-[color:var(--wiki-purple)]"
-          >
-            <span className="min-w-0">
-              <span className="block text-[13px] font-semibold text-[color:var(--wiki-muted)]">{t("backLabel")}</span>
-              <span className="block text-[15px] font-extrabold text-[color:var(--wiki-text)]">{wikiT("title")}</span>
-            </span>
-            <ChevronRight size={18} strokeWidth={1.9} className="shrink-0 text-[color:var(--wiki-muted)]" />
-          </a>
-        </article>
-
-        <TableOfContents
-          title={wikiT("tocTitle")}
-          labels={{
-            boxes: t("toc.boxes"),
-            scaling: t("toc.scaling"),
-          }}
-        />
+      <section id="level-boxes" className="mt-8 scroll-mt-28">
+        <SectionHeading icon={Boxes} title={t("boxesTitle")} />
+        <div className="mt-4 grid gap-5">
+          {LEVEL_BOXES.map((box) => (
+            <LevelBoxCard
+              key={box.name}
+              box={box}
+              labels={{
+                boxesBody: t("boxesBody"),
+                questTitle: t("questTitle"),
+                questObjectiveLabel: t("questObjectiveLabel"),
+                questRewardLabel: t("questRewardLabel"),
+                classLabel: t("classLabel"),
+                gearLabel: t("gearLabel"),
+                shellLabel: t("shellLabel"),
+              }}
+            />
+          ))}
+        </div>
       </section>
 
-      <Footer />
-    </main>
+      <a
+        href="/wiki"
+        className="mt-6 flex min-h-[64px] items-center justify-between gap-3 rounded-md border border-[color:var(--wiki-border-soft)] bg-[color:var(--wiki-panel)] px-5 transition-colors hover:border-[color:var(--wiki-accent)]"
+      >
+        <span className="min-w-0">
+          <span className="block text-[13px] font-semibold text-[color:var(--wiki-muted)]">{t("backLabel")}</span>
+          <span className="block text-[15px] font-extrabold text-[color:var(--wiki-text)]">{wikiT("title")}</span>
+        </span>
+        <ChevronRight size={18} strokeWidth={1.9} className="shrink-0 text-[color:var(--wiki-muted)]" />
+      </a>
+    </WikiPageShell>
   );
 }

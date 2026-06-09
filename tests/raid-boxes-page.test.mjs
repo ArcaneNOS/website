@@ -136,13 +136,11 @@ test("raid boxes wiki page uses the wiki layout and renders generated rewards", 
   const source = await readFile(new URL("../src/app/raid-boxes/page.tsx", import.meta.url), "utf8");
   const liveSearchSource = await readFile(new URL("../src/components/wiki/wiki-live-search-input.tsx", import.meta.url), "utf8");
 
-  assert.match(source, /<Navbar \/>/);
-  assert.match(source, /<Footer \/>/);
-  assert.match(source, /imgWheelBg/);
-  assert.match(source, /WikiSidebar/);
+  assert.match(source, /<WikiPageShell\b/);
+  assert.match(source, /<WikiToc\b/);
   assert.match(source, /requireServerAuth\("\/raid-boxes"\)/);
   assert.match(source, /getTranslations\("raidBoxesGuide"\)/);
-  assert.match(source, /buildWikiSidebarSections\(wikiT, "raidBoxes"\)/);
+  assert.match(source, /activeItem="raidBoxes"/);
   assert.match(source, /RAID_BOXES/);
   assert.match(source, /chancePercent/);
   assert.match(source, /itemName/);
@@ -151,7 +149,7 @@ test("raid boxes wiki page uses the wiki layout and renders generated rewards", 
   assert.match(source, /minRewards/);
   assert.match(source, /maxRewards/);
   assert.match(source, /grid-cols-\[repeat\(auto-fit,minmax\(220px,1fr\)\)\]/);
-  assert.match(source, /function TableOfContents/);
+  assert.doesNotMatch(source, /function TableOfContents/);
   assert.match(source, /RAID_BOX_CONTENT_GROUPS/);
   assert.match(source, /filterRaidBoxGroups/);
   assert.match(source, /resolveSearchQuery/);
@@ -162,7 +160,7 @@ test("raid boxes wiki page uses the wiki layout and renders generated rewards", 
   assert.match(source, /HIDDEN_RAID_BOX_LABELS/);
   assert.match(source, /const RAID_BOX_CONTENT_GROUPS = RAID_BOX_GROUPS\.filter/);
   assert.match(source, /visibleGroups\.map\(\(group\) =>/);
-  assert.match(source, /<TableOfContents title=\{wikiT\("tocTitle"\)\} groups=\{visibleGroups\} \/>/);
+  assert.match(source, /<WikiToc title=\{wikiT\("tocTitle"\)\} items=\{tocItems\} \/>/);
   assert.doesNotMatch(source, /t\("searchButton"\)/);
   assert.doesNotMatch(source, /type="submit"/);
   assert.match(liveSearchSource, /"use client"/);
@@ -177,7 +175,6 @@ test("raid boxes wiki page uses the wiki layout and renders generated rewards", 
   assert.doesNotMatch(source, /RAID_BOX_CONTENT_COUNT/);
   assert.doesNotMatch(source, /overviewTitle/);
   assert.doesNotMatch(source, /overviewBody/);
-  assert.match(source, /xl:grid-cols-\[260px_minmax\(0,860px\)_220px\]/);
   assert.doesNotMatch(source, /categoryLabel/);
   assert.doesNotMatch(source, /reward\.categoryChance/);
   assert.doesNotMatch(source, /reward\.categorySize/);

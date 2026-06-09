@@ -9,13 +9,11 @@ const buttonImageSha256 = "b9f99344f7ac1511cc4ba0dd944715c410360568cdc0bb28cf63a
 test("community quests wiki page presents every PDF requirement", async () => {
   const source = await readFile(new URL("../src/app/community-quests/page.tsx", import.meta.url), "utf8");
 
-  assert.match(source, /<Navbar \/>/);
-  assert.match(source, /<Footer \/>/);
-  assert.match(source, /imgWheelBg/);
-  assert.match(source, /WikiSidebar/);
+  assert.match(source, /<WikiPageShell\b/);
+  assert.match(source, /<WikiToc\b/);
   assert.match(source, /requireServerAuth\("\/community-quests"\)/);
   assert.match(source, /getTranslations\("communityQuestsGuide"\)/);
-  assert.match(source, /buildWikiSidebarSections\(wikiT, "communityQuests"\)/);
+  assert.match(source, /activeItem="communityQuests"/);
   assert.match(source, /communityQuestGoals/);
   assert.match(source, /Kill Monsters/);
   assert.match(source, /target: "10,000"/);

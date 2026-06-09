@@ -3,7 +3,6 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 
 const rightSidebarPages = [
-  "wiki",
   "passives",
   "raid-boxes",
   "seal-mechanics",
@@ -13,6 +12,7 @@ const rightSidebarPages = [
   "level-boxes",
   "act4-rework",
   "accessories",
+  "jewels",
 ];
 
 test("wiki sidebar search is an interactive client input", async () => {
@@ -29,12 +29,13 @@ test("wiki sidebar search is an interactive client input", async () => {
 });
 
 test("wiki article no longer renders top breadcrumbs", async () => {
-  const source = await readFile(new URL("../src/app/wiki/page.tsx", import.meta.url), "utf8");
+  const pageSource = await readFile(new URL("../src/app/wiki/page.tsx", import.meta.url), "utf8");
+  const shellSource = await readFile(new URL("../src/components/wiki/wiki-page-shell.tsx", import.meta.url), "utf8");
 
-  assert.match(source, /<WikiSidebar\b/);
-  assert.doesNotMatch(source, /function Breadcrumbs/);
-  assert.doesNotMatch(source, /<Breadcrumbs\b/);
-  assert.doesNotMatch(source, /breadcrumbLabel/);
+  assert.match(shellSource, /<WikiSidebar\b/);
+  assert.doesNotMatch(pageSource, /function Breadcrumbs/);
+  assert.doesNotMatch(pageSource, /<Breadcrumbs\b/);
+  assert.doesNotMatch(pageSource, /breadcrumbLabel/);
 });
 
 test("wiki sidebar collapses into a compact mobile disclosure", async () => {
@@ -60,14 +61,18 @@ test("desktop wiki sidebars stay sticky while scrolling", async () => {
   );
   assert.doesNotMatch(sidebarSource, /<div className="lg:sticky lg:top-\[98px\]"/);
 
+  const tocSource = await readFile(new URL("../src/components/wiki/wiki-toc.tsx", import.meta.url), "utf8");
+
+  assert.match(
+    tocSource,
+    /<aside className="hidden xl:sticky xl:top-\[102px\] xl:block xl:max-h-\[calc\(100dvh-130px\)\] xl:self-start xl:overflow-y-auto xl:border-l/,
+    "shared wiki table of contents should stay sticky on desktop",
+  );
+
   for (const page of rightSidebarPages) {
     const source = await readFile(new URL(`../src/app/${page}/page.tsx`, import.meta.url), "utf8");
 
-    assert.match(
-      source,
-      /<aside className="hidden xl:sticky xl:top-\[102px\] xl:block xl:max-h-\[calc\(100dvh-130px\)\] xl:self-start xl:overflow-y-auto xl:border-l/,
-      `${page} right sidebar should stay sticky on desktop`,
-    );
-    assert.doesNotMatch(source, /<div className="sticky top-\[102px\]/, `${page} should not stick an inner wrapper`);
+    assert.match(source, /<WikiToc\b/, `${page} should render its right sidebar through the shared WikiToc`);
+    assert.doesNotMatch(source, /function TableOfContents/, `${page} should not keep a local table of contents`);
   }
 });

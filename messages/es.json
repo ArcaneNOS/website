@@ -340,66 +340,21 @@
       "title": "Registro de cambios",
       "subtitle": "Ver novedades"
     },
-    "questsCard": {
-      "title": "Guía de misiones",
-      "body": "Explora la línea principal por nivel de personaje, NPC, objetivos y recompensas.",
-      "action": "Abrir guía de misiones"
-    },
     "breadcrumbLabel": "Ruta de navegación",
     "breadcrumbs": {
       "gettingStarted": "Primeros pasos",
       "introduction": "Introducción"
     },
-    "title": "Introducción",
-    "intro": "Bienvenido a la",
-    "introStrong": "Wiki de Arcane",
-    "introSuffix": "Aquí encontrarás todo lo que necesitas saber sobre Arcane.",
-    "callout": "Arcane es una experiencia de servidor potente y modular diseñada para mejorar tu aventura con funciones avanzadas, personalización y rendimiento.",
-    "whatIsTitle": "¿Qué es Arcane?",
-    "whatIsBody": "Arcane es un servidor de juego todo en uno centrado en la simplicidad, el rendimiento y la flexibilidad. Ya quieras gestionar tu comunidad, explorar sistemas personalizados o seguir cada función de la cuenta, Arcane te cubre.",
-    "keyFeaturesTitle": "Funciones clave",
-    "features": {
-      "customizable": {
-        "title": "Altamente personalizable",
-        "body": "Configura cada parte de Arcane para adaptarla a tu forma de jugar."
-      },
-      "modular": {
-        "title": "Diseño modular",
-        "body": "Aprende cada sistema por secciones y salta solo a lo que necesitas."
-      },
-      "dashboard": {
-        "title": "Panel web",
-        "body": "Gestiona tu cuenta, recompensas y ajustes desde un solo lugar."
-      },
-      "developer": {
-        "title": "Amigable para desarrolladores",
-        "body": "Creado con referencias para scripts, API e integraciones."
-      }
-    },
-    "gettingStartedTitle": "Primeros pasos",
-    "gettingStartedBody": "¿Nuevo en Arcane? Sigue estos pasos para empezar.",
-    "steps": {
-      "install": {
-        "title": "Instalar Arcane",
-        "body": "Aprende cómo instalar Arcane en tu ordenador."
-      },
-      "configure": {
-        "title": "Configurar ajustes",
-        "body": "Configura los ajustes básicos."
-      },
-      "explore": {
-        "title": "Explorar funciones",
-        "body": "Descubre qué puede hacer Arcane por ti."
-      }
-    },
-    "previous": "Anterior",
-    "next": "Siguiente",
+    "title": "Introduccion",
+    "intro": "Esta wiki es la referencia practica de",
+    "introStrong": "Arcane",
+    "introSuffix": "Usala para revisar sistemas actuales, drops, requisitos y cambios propios del servidor sin buscar en Discord o notas de parche.",
+    "callout": "Las paginas estan escritas para jugadores que ya conocen el juego: notas cortas, valores exactos y enlaces directos desde el menu lateral.",
+    "whatIsTitle": "Para que sirve esta wiki",
+    "whatIsBody": "Cada articulo cubre un sistema del servidor. Si un valor importa en juego, la pagina debe mostrarlo claro: origen, coste, drop y cambio aplicado.",
     "tocTitle": "EN ESTA PÁGINA",
     "toc": {
-      "whatIsArcane": "¿Qué es Arcane?",
-      "keyFeatures": "Funciones clave",
-      "whatCanArcaneDo": "¿Qué puede hacer Arcane?",
-      "communitySupport": "Comunidad y soporte"
+      "whatIsArcane": "Proposito"
     }
   },
   "sealMechanicsGuide": {

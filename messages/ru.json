@@ -340,66 +340,21 @@
       "title": "Список изменений",
       "subtitle": "Посмотреть новое"
     },
-    "questsCard": {
-      "title": "Гайд по квестам",
-      "body": "Просматривайте основную цепочку по уровню персонажа, NPC, целям и наградам.",
-      "action": "Открыть гайд"
-    },
     "breadcrumbLabel": "Навигационная цепочка",
     "breadcrumbs": {
       "gettingStarted": "Начало работы",
       "introduction": "Введение"
     },
-    "title": "Введение",
-    "intro": "Добро пожаловать в",
-    "introStrong": "Arcane Wiki",
-    "introSuffix": "Здесь вы найдете все, что нужно знать об Arcane.",
-    "callout": "Arcane — мощный модульный серверный проект, созданный, чтобы улучшить ваше приключение расширенными функциями, настройкой и производительностью.",
-    "whatIsTitle": "Что такое Arcane?",
-    "whatIsBody": "Arcane — это универсальный игровой сервер, ориентированный на простоту, производительность и гибкость. Хотите ли вы управлять сообществом, изучать пользовательские системы или отслеживать функции аккаунта, Arcane поможет.",
-    "keyFeaturesTitle": "Ключевые возможности",
-    "features": {
-      "customizable": {
-        "title": "Гибкая настройка",
-        "body": "Настройте каждую часть Arcane под свой стиль игры."
-      },
-      "modular": {
-        "title": "Модульный дизайн",
-        "body": "Изучайте каждую систему по разделам и переходите только к тому, что вам нужно."
-      },
-      "dashboard": {
-        "title": "Веб-панель",
-        "body": "Управляйте аккаунтом, наградами и настройками из одного места."
-      },
-      "developer": {
-        "title": "Удобно для разработчиков",
-        "body": "Создано со справочниками для скриптов, API и интеграций."
-      }
-    },
-    "gettingStartedTitle": "Начало работы",
-    "gettingStartedBody": "Новичок в Arcane? Выполните эти шаги, чтобы начать.",
-    "steps": {
-      "install": {
-        "title": "Установить Arcane",
-        "body": "Узнайте, как установить Arcane на компьютер."
-      },
-      "configure": {
-        "title": "Настроить параметры",
-        "body": "Настройте базовую конфигурацию."
-      },
-      "explore": {
-        "title": "Изучить возможности",
-        "body": "Узнайте, что Arcane может сделать для вас."
-      }
-    },
-    "previous": "Назад",
-    "next": "Далее",
+    "title": "Vvedenie",
+    "intro": "Eta wiki sluzhit rabochim spravochnikom po",
+    "introStrong": "Arcane",
+    "introSuffix": "Ispolzui ee, chtoby proverit tekushchie sistemy, drop, trebovaniya i servernye izmeneniya bez poiska v Discord ili patch notes.",
+    "callout": "Stranitsy napisany dlya igrokov, kotorye uzhe znayut igru: korotkie zametki, tochnye znacheniya i pryamye ssylki v bokovom menu.",
+    "whatIsTitle": "Dlya chego eta wiki",
+    "whatIsBody": "Kazhdaya statya opisyvaet odnu sistemu servera. Esli znachenie vazhno v igre, stranitsa dolzhna pokazat ego pryamo: istochnik, tsenu, drop i primenennoe izmenenie.",
     "tocTitle": "НА ЭТОЙ СТРАНИЦЕ",
     "toc": {
-      "whatIsArcane": "Что такое Arcane?",
-      "keyFeatures": "Ключевые возможности",
-      "whatCanArcaneDo": "Что может Arcane?",
-      "communitySupport": "Сообщество и поддержка"
+      "whatIsArcane": "Naznachenie"
     }
   },
   "sealMechanicsGuide": {

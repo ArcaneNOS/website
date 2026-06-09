@@ -53,17 +53,19 @@
   --arcane-text-secondary: #a4b4cb;
   --arcane-online: #3DEF34;
   --arcane-offline: #EF3435;
-  --wiki-bg: #030b1a;
-  --wiki-bg-soft: #071121;
-  --wiki-panel: rgba(13, 21, 40, 0.84);
-  --wiki-panel-strong: rgba(18, 27, 50, 0.92);
-  --wiki-border: rgba(129, 149, 196, 0.2);
-  --wiki-border-soft: rgba(129, 149, 196, 0.14);
-  --wiki-text: #f4f7fb;
-  --wiki-muted: #b6bdcc;
-  --wiki-faint: #7f8aa4;
-  --wiki-purple: #a963ff;
-  --wiki-purple-soft: rgba(169, 99, 255, 0.14);
+  /* Wiki tokens derive from the Arcane palette so the wiki stays in sync with the home/shop style. */
+  --wiki-bg: var(--arcane-bg);
+  --wiki-bg-soft: #0a1a3a;
+  --wiki-panel: rgba(9, 18, 45, 0.82);
+  --wiki-panel-strong: rgba(13, 24, 54, 0.94);
+  --wiki-border: rgba(156, 199, 255, 0.24);
+  --wiki-border-soft: rgba(156, 199, 255, 0.14);
+  --wiki-text: #ffffff;
+  --wiki-muted: var(--arcane-text-secondary);
+  --wiki-faint: #8093b8;
+  --wiki-link: var(--arcane-link);
+  --wiki-accent: var(--arcane-accent);
+  --wiki-accent-soft: rgba(107, 188, 243, 0.15);
 
   --background: oklch(1 0 0);
   --foreground: oklch(0.141 0.005 285.823);

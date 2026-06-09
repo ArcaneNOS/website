@@ -7,13 +7,11 @@ const localeFiles = ["cs", "de", "en", "es", "fr", "it", "pl", "ru"];
 test("Act 4 rework wiki page presents only the server crafting exchanges", async () => {
   const source = await readFile(new URL("../src/app/act4-rework/page.tsx", import.meta.url), "utf8");
 
-  assert.match(source, /<Navbar \/>/);
-  assert.match(source, /<Footer \/>/);
-  assert.match(source, /imgWheelBg/);
-  assert.match(source, /WikiSidebar/);
+  assert.match(source, /<WikiPageShell\b/);
+  assert.match(source, /<WikiToc\b/);
   assert.match(source, /requireServerAuth\("\/act4-rework"\)/);
   assert.match(source, /getTranslations\("act4ReworkGuide"\)/);
-  assert.match(source, /buildWikiSidebarSections\(wikiT, "act4Rework"\)/);
+  assert.match(source, /activeItem="act4Rework"/);
   assert.match(source, /ACT4_CRAFTING_SIDES/);
   assert.match(source, /craftingNpc: "Aurelius Roshu"/);
   assert.match(source, /Citadel \(Angel\)/);

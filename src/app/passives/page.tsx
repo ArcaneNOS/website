@@ -1,12 +1,9 @@
 import Image from "next/image";
 import { getTranslations } from "next-intl/server";
 import { BookOpen, ChevronRight, Clock3, Crosshair, Flame, Gauge, MapPin, Moon, Package, Shield, Sparkles, Sun, Sword, Waves } from "lucide-react";
-import { Footer } from "@/components/layout/footer";
-import { Navbar } from "@/components/layout/navbar";
-import { WikiSidebar } from "@/components/wiki/wiki-sidebar";
-import { imgWheelBg } from "@/lib/assets";
+import { WikiPageShell } from "@/components/wiki/wiki-page-shell";
+import { WikiToc } from "@/components/wiki/wiki-toc";
 import { requireServerAuth } from "@/lib/require-server-auth";
-import { buildWikiSidebarSections } from "@/lib/wiki-sidebar-sections";
 
 type PassiveEffect = {
   label: string;
@@ -86,7 +83,7 @@ const passiveGuides: PassiveGuide[] = [
 
 function SectionHeading({ icon: Icon, title }: { icon: typeof Sparkles; title: string }) {
   return (
-    <div className="flex items-center gap-2 text-[12px] font-extrabold uppercase tracking-[0.06em] text-[color:var(--wiki-purple)]">
+    <div className="flex items-center gap-2 text-[12px] font-extrabold uppercase tracking-[0.06em] text-[color:var(--wiki-accent)]">
       <Icon size={16} strokeWidth={2} />
       {title}
     </div>
@@ -132,7 +129,7 @@ function EffectList({ effects }: { effects: PassiveEffect[] }) {
             key={effect.label}
             className="flex min-h-[52px] min-w-0 items-center gap-3 rounded-md border border-[color:var(--wiki-border-soft)] bg-[color:var(--wiki-panel)] px-3 py-2"
           >
-            <span className="flex size-9 shrink-0 items-center justify-center rounded-md bg-[color:var(--wiki-purple-soft)] text-[color:var(--wiki-purple)]">
+            <span className="flex size-9 shrink-0 items-center justify-center rounded-md bg-[color:var(--wiki-accent-soft)] text-[color:var(--wiki-accent)]">
               <Icon size={18} strokeWidth={2} />
             </span>
             <p className="whitespace-normal break-words text-[12px] font-extrabold leading-5 text-[color:var(--wiki-text)]">
@@ -193,160 +190,111 @@ function PassiveCard({
   );
 }
 
-function TableOfContents({
-  title,
-  labels,
-}: {
-  title: string;
-  labels: {
-    npc: string;
-    nosville: string;
-    desert: string;
-  };
-}) {
-  return (
-    <aside className="hidden xl:sticky xl:top-[102px] xl:block xl:max-h-[calc(100dvh-130px)] xl:self-start xl:overflow-y-auto xl:border-l xl:border-[color:var(--wiki-border)] xl:pl-8">
-      <div className="pt-[2px]">
-        <h2 className="mb-7 text-[12px] font-extrabold text-[color:var(--wiki-muted)]">{title}</h2>
-        <nav className="space-y-6 text-[13px] font-semibold text-[color:var(--wiki-muted)]">
-          <a href="#devils-envoy" className="block transition-colors hover:text-[color:var(--wiki-text)]">
-            {labels.npc}
-          </a>
-          <a href="#nosville-strength" className="block transition-colors hover:text-[color:var(--wiki-text)]">
-            {labels.nosville}
-          </a>
-          <a href="#desert-strength" className="block transition-colors hover:text-[color:var(--wiki-text)]">
-            {labels.desert}
-          </a>
-        </nav>
-      </div>
-    </aside>
-  );
-}
-
 export default async function PassivesPage() {
   await requireServerAuth("/passives");
 
   const t = await getTranslations("passivesGuide");
   const wikiT = await getTranslations("wiki");
-  const sidebarSections = buildWikiSidebarSections(wikiT, "passives");
+
+  const tocItems = [
+    { label: t("toc.npc"), href: "#devils-envoy" },
+    { label: "NosVille Strength", href: "#nosville-strength" },
+    { label: "Desert Strength", href: "#desert-strength" },
+  ];
 
   return (
-    <main
-      className="min-h-screen overflow-x-clip bg-[#001030] bg-cover bg-top bg-no-repeat text-[color:var(--wiki-text)]"
-      style={{ backgroundImage: `url(${imgWheelBg})` }}
+    <WikiPageShell
+      activeItem="passives"
+      aside={<WikiToc title={wikiT("tocTitle")} items={tocItems} />}
     >
-      <Navbar />
+      <header>
+        <p className="text-[12px] font-extrabold uppercase tracking-[0.08em] text-[color:var(--wiki-accent)]">
+          {t("eyebrow")}
+        </p>
+        <h1 className="mt-3 text-[34px] font-extrabold leading-tight text-[color:var(--wiki-text)] sm:text-[42px]">
+          {t("title")}
+        </h1>
+        <p className="mt-3 max-w-[650px] text-[15px] font-semibold leading-7 text-[color:var(--wiki-muted)]">
+          {t("subtitle")}
+        </p>
+      </header>
 
-      <section className="mx-auto grid w-full max-w-[1396px] grid-cols-1 gap-6 px-4 pb-10 pt-20 sm:px-6 lg:grid-cols-[260px_minmax(0,1fr)] lg:items-start lg:gap-10 lg:pb-[48px] lg:pt-[103px] xl:grid-cols-[260px_minmax(0,860px)_220px] xl:gap-12">
-        <WikiSidebar
-          sections={sidebarSections}
-          searchPlaceholder={wikiT("searchPlaceholder")}
-          searchShortcut={wikiT("searchShortcut")}
-        />
-
-        <article className="min-w-0">
-          <header>
-            <p className="text-[12px] font-extrabold uppercase tracking-[0.08em] text-[color:var(--wiki-purple)]">
-              {t("eyebrow")}
-            </p>
-            <h1 className="mt-3 text-[34px] font-extrabold leading-tight text-[color:var(--wiki-text)] sm:text-[42px]">
-              {t("title")}
-            </h1>
-            <p className="mt-3 max-w-[650px] text-[15px] font-semibold leading-7 text-[color:var(--wiki-muted)]">
-              {t("subtitle")}
-            </p>
-          </header>
-
-          <section id="devils-envoy" className="mt-8 scroll-mt-28 rounded-md border border-[color:var(--wiki-border)] bg-[color:var(--wiki-panel)] p-4 sm:p-5">
-            <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_220px] lg:items-center">
-              <div className="min-w-0">
-                <SectionHeading icon={BookOpen} title={t("npcTitle")} />
-                <div className="mt-4 flex min-w-0 items-center gap-4">
-                  <div className="relative flex size-[88px] shrink-0 items-center justify-center overflow-hidden rounded-md border border-[color:var(--wiki-border-soft)] bg-[color:var(--wiki-panel-strong)]">
-                    <Image
-                      src={npc.imageUrl}
-                      alt={npc.name}
-                      width={92}
-                      height={120}
-                      unoptimized
-                      className="h-[80px] w-auto object-contain drop-shadow-[0_10px_14px_rgba(0,0,0,0.35)]"
-                    />
-                  </div>
-                  <div className="min-w-0">
-                    <h2 className="text-[22px] font-extrabold leading-tight text-[color:var(--wiki-text)]">
-                      {npc.name}
-                    </h2>
-                    <div className="mt-2 flex flex-wrap gap-2 text-[12px] font-semibold text-[color:var(--wiki-muted)]">
-                      <span className="inline-flex items-center gap-1 rounded-md bg-[color:var(--wiki-panel-strong)] px-2.5 py-1">
-                        <MapPin size={13} />
-                        {npc.mapName}
-                      </span>
-                      <span className="rounded-md bg-[color:var(--wiki-panel-strong)] px-2.5 py-1">
-                        X {npc.x}, Y {npc.y}
-                      </span>
-                    </div>
-                    <p className="mt-3 max-w-[560px] text-[13px] font-semibold leading-6 text-[color:var(--wiki-muted)]">
-                      {t("npcBody", { x: npc.x, y: npc.y, facing: npc.facing })}
-                    </p>
-                  </div>
-                </div>
-              </div>
-
-              <div className="overflow-hidden rounded-md border border-[color:var(--wiki-border-soft)] bg-[color:var(--wiki-panel-strong)]">
+      <section id="devils-envoy" className="mt-8 scroll-mt-28 rounded-md border border-[color:var(--wiki-border)] bg-[color:var(--wiki-panel)] p-4 sm:p-5">
+        <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_220px] lg:items-center">
+          <div className="min-w-0">
+            <SectionHeading icon={BookOpen} title={t("npcTitle")} />
+            <div className="mt-4 flex min-w-0 items-center gap-4">
+              <div className="relative flex size-[88px] shrink-0 items-center justify-center overflow-hidden rounded-md border border-[color:var(--wiki-border-soft)] bg-[color:var(--wiki-panel-strong)]">
                 <Image
-                  src={npc.mapUrl}
-                  alt={npc.mapName}
-                  width={220}
-                  height={140}
+                  src={npc.imageUrl}
+                  alt={npc.name}
+                  width={92}
+                  height={120}
                   unoptimized
-                  className="h-auto max-h-[140px] w-full object-contain"
+                  className="h-[80px] w-auto object-contain drop-shadow-[0_10px_14px_rgba(0,0,0,0.35)]"
                 />
-                <div className="border-t border-[color:var(--wiki-border-soft)] px-3 py-2 text-[11px] font-semibold text-[color:var(--wiki-faint)]">
-                  {t("mapCaption", { map: npc.mapName, x: npc.x, y: npc.y })}
+              </div>
+              <div className="min-w-0">
+                <h2 className="text-[22px] font-extrabold leading-tight text-[color:var(--wiki-text)]">
+                  {npc.name}
+                </h2>
+                <div className="mt-2 flex flex-wrap gap-2 text-[12px] font-semibold text-[color:var(--wiki-muted)]">
+                  <span className="inline-flex items-center gap-1 rounded-md bg-[color:var(--wiki-panel-strong)] px-2.5 py-1">
+                    <MapPin size={13} />
+                    {npc.mapName}
+                  </span>
+                  <span className="rounded-md bg-[color:var(--wiki-panel-strong)] px-2.5 py-1">
+                    X {npc.x}, Y {npc.y}
+                  </span>
                 </div>
+                <p className="mt-3 max-w-[560px] text-[13px] font-semibold leading-6 text-[color:var(--wiki-muted)]">
+                  {t("npcBody", { x: npc.x, y: npc.y, facing: npc.facing })}
+                </p>
               </div>
             </div>
-          </section>
-
-          <div className="my-8 h-px bg-[color:var(--wiki-border-soft)]" />
-
-          <div className="grid gap-6">
-            {passiveGuides.map((passive) => (
-              <PassiveCard
-                key={passive.itemVnum}
-                passive={passive}
-                labels={{
-                  materialsTitle: t("materialsTitle"),
-                  effectsTitle: t("effectsTitle"),
-                }}
-              />
-            ))}
           </div>
 
-          <a
-            href="/wiki"
-            className="mt-6 flex min-h-[64px] items-center justify-between gap-3 rounded-md border border-[color:var(--wiki-border-soft)] bg-[color:var(--wiki-panel)] px-5 transition-colors hover:border-[color:var(--wiki-purple)]"
-          >
-            <span className="min-w-0">
-              <span className="block text-[13px] font-semibold text-[color:var(--wiki-muted)]">{t("backLabel")}</span>
-              <span className="block text-[15px] font-extrabold text-[color:var(--wiki-text)]">{wikiT("title")}</span>
-            </span>
-            <ChevronRight size={18} strokeWidth={1.9} className="shrink-0 text-[color:var(--wiki-muted)]" />
-          </a>
-        </article>
-
-        <TableOfContents
-          title={wikiT("tocTitle")}
-          labels={{
-            npc: t("toc.npc"),
-            nosville: "NosVille Strength",
-            desert: "Desert Strength",
-          }}
-        />
+          <div className="overflow-hidden rounded-md border border-[color:var(--wiki-border-soft)] bg-[color:var(--wiki-panel-strong)]">
+            <Image
+              src={npc.mapUrl}
+              alt={npc.mapName}
+              width={220}
+              height={140}
+              unoptimized
+              className="h-auto max-h-[140px] w-full object-contain"
+            />
+            <div className="border-t border-[color:var(--wiki-border-soft)] px-3 py-2 text-[11px] font-semibold text-[color:var(--wiki-faint)]">
+              {t("mapCaption", { map: npc.mapName, x: npc.x, y: npc.y })}
+            </div>
+          </div>
+        </div>
       </section>
 
-      <Footer />
-    </main>
+      <div className="my-8 h-px bg-[color:var(--wiki-border-soft)]" />
+
+      <div className="grid gap-6">
+        {passiveGuides.map((passive) => (
+          <PassiveCard
+            key={passive.itemVnum}
+            passive={passive}
+            labels={{
+              materialsTitle: t("materialsTitle"),
+              effectsTitle: t("effectsTitle"),
+            }}
+          />
+        ))}
+      </div>
+
+      <a
+        href="/wiki"
+        className="mt-6 flex min-h-[64px] items-center justify-between gap-3 rounded-md border border-[color:var(--wiki-border-soft)] bg-[color:var(--wiki-panel)] px-5 transition-colors hover:border-[color:var(--wiki-accent)]"
+      >
+        <span className="min-w-0">
+          <span className="block text-[13px] font-semibold text-[color:var(--wiki-muted)]">{t("backLabel")}</span>
+          <span className="block text-[15px] font-extrabold text-[color:var(--wiki-text)]">{wikiT("title")}</span>
+        </span>
+        <ChevronRight size={18} strokeWidth={1.9} className="shrink-0 text-[color:var(--wiki-muted)]" />
+      </a>
+    </WikiPageShell>
   );
 }

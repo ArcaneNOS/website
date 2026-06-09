@@ -7,14 +7,12 @@ const localeFiles = ["cs", "de", "en", "es", "fr", "it", "pl", "ru"];
 test("accessories wiki page documents selectable accessories with live search", async () => {
   const source = await readFile(new URL("../src/app/accessories/page.tsx", import.meta.url), "utf8");
 
-  assert.match(source, /<Navbar \/>/);
-  assert.match(source, /<Footer \/>/);
-  assert.match(source, /imgWheelBg/);
-  assert.match(source, /WikiSidebar/);
+  assert.match(source, /<WikiPageShell\b/);
+  assert.match(source, /<WikiToc\b/);
   assert.match(source, /WikiLiveSearchInput/);
   assert.match(source, /requireServerAuth\("\/accessories"\)/);
   assert.match(source, /getTranslations\("accessoriesGuide"\)/);
-  assert.match(source, /buildWikiSidebarSections\(wikiT, "accessories"\)/);
+  assert.match(source, /activeItem="accessories"/);
   assert.match(source, /searchParams/);
   assert.match(source, /resolveSearchQuery/);
   assert.match(source, /filterAccessories/);

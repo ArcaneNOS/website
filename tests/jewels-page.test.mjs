@@ -7,14 +7,12 @@ const locales = ["en", "fr", "it", "es", "de", "ru", "pl", "cs"];
 test("jewels wiki page documents below-C30 jewelry with live search and concrete drops", async () => {
   const source = await readFile(new URL("../src/app/jewels/page.tsx", import.meta.url), "utf8");
 
-  assert.match(source, /<Navbar\s*\/>/);
-  assert.match(source, /<Footer\s*\/>/);
-  assert.match(source, /imgWheelBg/);
-  assert.match(source, /WikiSidebar/);
+  assert.match(source, /<WikiPageShell\b/);
+  assert.match(source, /<WikiToc\b/);
   assert.match(source, /WikiLiveSearchInput/);
   assert.match(source, /requireServerAuth\("\/jewels"\)/);
   assert.match(source, /getTranslations\("jewelsGuide"\)/);
-  assert.match(source, /buildWikiSidebarSections\(wikiT, "jewels"\)/);
+  assert.match(source, /activeItem="jewels"/);
   assert.match(source, /searchParams/);
   assert.match(source, /resolveSearchQuery/);
   assert.match(source, /filterJewels/);

@@ -88,14 +88,14 @@ function SidebarLink({ item }: { item: WikiSidebarItem }) {
       aria-current={item.active ? "page" : undefined}
       className={`group flex h-10 w-full items-center gap-3 rounded-md border px-3 text-[13px] font-semibold transition-colors lg:h-9 lg:max-w-[235px] lg:border-0 lg:px-4 lg:text-[14px] ${
         item.active
-          ? "border-[color:var(--wiki-purple)] bg-[color:var(--wiki-purple-soft)] text-[color:var(--wiki-text)] lg:border-l-2"
-          : "border-[color:var(--wiki-border-soft)] bg-[color:var(--wiki-panel)] text-[color:var(--wiki-muted)] hover:border-[color:var(--wiki-purple)] hover:text-[color:var(--wiki-text)] lg:border-transparent lg:bg-transparent lg:hover:bg-[color:var(--wiki-panel)]"
+          ? "border-[color:var(--wiki-accent)] bg-[color:var(--wiki-accent-soft)] text-[color:var(--wiki-text)] lg:border-l-2"
+          : "border-[color:var(--wiki-border-soft)] bg-[color:var(--wiki-panel)] text-[color:var(--wiki-muted)] hover:border-[color:var(--wiki-accent)] hover:text-[color:var(--wiki-text)] lg:border-transparent lg:bg-transparent lg:hover:bg-[color:var(--wiki-panel)]"
       }`}
     >
       <Icon
         size={15}
         strokeWidth={1.9}
-        className={item.active ? "text-[color:var(--wiki-purple)]" : "text-[color:var(--wiki-faint)] group-hover:text-[color:var(--wiki-purple)]"}
+        className={item.active ? "text-[color:var(--wiki-accent)]" : "text-[color:var(--wiki-faint)] group-hover:text-[color:var(--wiki-accent)]"}
       />
       <span>{item.label}</span>
     </Link>
@@ -171,10 +171,10 @@ export function WikiSidebar({
           type="button"
           aria-expanded={showMobilePanel}
           onClick={() => setMobileMenuOpen((open) => !open)}
-          className="mb-3 flex h-11 w-full items-center justify-between rounded-md border border-[color:var(--wiki-border)] bg-[color:var(--wiki-panel)] px-4 text-left text-[14px] font-extrabold text-[color:var(--wiki-text)] transition-colors hover:border-[color:var(--wiki-purple)] lg:hidden"
+          className="mb-3 flex h-11 w-full items-center justify-between rounded-md border border-[color:var(--wiki-border)] bg-[color:var(--wiki-panel)] px-4 text-left text-[14px] font-extrabold text-[color:var(--wiki-text)] transition-colors hover:border-[color:var(--wiki-accent)] lg:hidden"
         >
           <span className="flex min-w-0 items-center gap-3">
-            <ActiveIcon size={16} strokeWidth={1.9} className="shrink-0 text-[color:var(--wiki-purple)]" />
+            <ActiveIcon size={16} strokeWidth={1.9} className="shrink-0 text-[color:var(--wiki-accent)]" />
             <span className="truncate">{activeItem?.label}</span>
           </span>
           <ChevronRight

@@ -2,13 +2,10 @@ import Image from "next/image";
 import { getTranslations } from "next-intl/server";
 import type { LucideIcon } from "lucide-react";
 import { ChevronRight, Gem, MapPin, ShieldCheck, Sparkles, Swords } from "lucide-react";
-import { Footer } from "@/components/layout/footer";
-import { Navbar } from "@/components/layout/navbar";
 import { WikiLiveSearchInput } from "@/components/wiki/wiki-live-search-input";
-import { WikiSidebar } from "@/components/wiki/wiki-sidebar";
-import { imgWheelBg } from "@/lib/assets";
+import { WikiPageShell } from "@/components/wiki/wiki-page-shell";
+import { WikiToc } from "@/components/wiki/wiki-toc";
 import { requireServerAuth } from "@/lib/require-server-auth";
-import { buildWikiSidebarSections } from "@/lib/wiki-sidebar-sections";
 
 type JewelCategory = "Ancient Diamond Set" | "Act 5 Kertos Set";
 
@@ -175,7 +172,7 @@ function filterJewels(items: JewelItem[], searchQuery: string) {
 
 function SectionHeading({ icon: Icon, title }: { icon: LucideIcon; title: string }) {
   return (
-    <div className="flex items-center gap-2 text-[12px] font-extrabold uppercase tracking-[0.06em] text-[color:var(--wiki-purple)]">
+    <div className="flex items-center gap-2 text-[12px] font-extrabold uppercase tracking-[0.06em] text-[color:var(--wiki-accent)]">
       <Icon size={16} strokeWidth={2} />
       {title}
     </div>
@@ -215,7 +212,7 @@ function JewelCard({
               <ShieldCheck size={13} />
               {labels.level}: {item.requiredLevel}
             </span>
-            <span className="inline-flex items-center gap-1 rounded-md bg-[color:var(--wiki-purple-soft)] px-2.5 py-1 text-[11px] font-extrabold text-[color:var(--wiki-purple)]">
+            <span className="inline-flex items-center gap-1 rounded-md bg-[color:var(--wiki-accent-soft)] px-2.5 py-1 text-[11px] font-extrabold text-[color:var(--wiki-accent)]">
               <Gem size={13} />
               {labels.type}: {item.type}
             </span>
@@ -245,7 +242,7 @@ function JewelCard({
           <ul className="mt-3 space-y-2 text-[13px] font-semibold leading-6 text-[color:var(--wiki-muted)]">
             {item.effects.map((effect) => (
               <li key={effect} className="flex gap-2">
-                <span className="mt-[9px] size-1.5 shrink-0 rounded-full bg-[color:var(--wiki-purple)]" />
+                <span className="mt-[9px] size-1.5 shrink-0 rounded-full bg-[color:var(--wiki-accent)]" />
                 <span>{effect}</span>
               </li>
             ))}
@@ -257,7 +254,7 @@ function JewelCard({
           <ul className="mt-3 space-y-2 text-[13px] font-semibold leading-6 text-[color:var(--wiki-muted)]">
             {item.notes.map((note) => (
               <li key={note} className="flex gap-2">
-                <span className="mt-[9px] size-1.5 shrink-0 rounded-full bg-[color:var(--wiki-purple)]" />
+                <span className="mt-[9px] size-1.5 shrink-0 rounded-full bg-[color:var(--wiki-accent)]" />
                 <span>{note}</span>
               </li>
             ))}
@@ -287,29 +284,11 @@ function JewelGroupSection({
   );
 }
 
-function TableOfContents({ title, groups }: { title: string; groups: JewelGroup[] }) {
-  return (
-    <aside className="hidden xl:sticky xl:top-[102px] xl:block xl:max-h-[calc(100dvh-130px)] xl:self-start xl:overflow-y-auto xl:border-l xl:border-[color:var(--wiki-border)] xl:pl-8">
-      <div className="pt-[2px]">
-        <h2 className="mb-6 text-[12px] font-extrabold text-[color:var(--wiki-muted)]">{title}</h2>
-        <nav className="space-y-4 text-[13px] font-semibold text-[color:var(--wiki-muted)]">
-          {groups.map((group) => (
-            <a key={group.anchor} href={`#${group.anchor}`} className="block transition-colors hover:text-[color:var(--wiki-text)]">
-              {group.category}
-            </a>
-          ))}
-        </nav>
-      </div>
-    </aside>
-  );
-}
-
 export default async function JewelsPage({ searchParams }: JewelsPageProps) {
   await requireServerAuth("/jewels");
 
   const t = await getTranslations("jewelsGuide");
   const wikiT = await getTranslations("wiki");
-  const sidebarSections = buildWikiSidebarSections(wikiT, "jewels");
   const searchQuery = await resolveSearchQuery(searchParams);
   const visibleItems = filterJewels(JEWEL_ITEMS, searchQuery);
   const visibleGroups = groupJewels(visibleItems);
@@ -321,71 +300,57 @@ export default async function JewelsPage({ searchParams }: JewelsPageProps) {
     notes: t("notesTitle"),
   };
 
+  const tocItems = visibleGroups.map((group) => ({ label: group.category, href: `#${group.anchor}` }));
+
   return (
-    <main
-      className="min-h-screen overflow-x-clip bg-[#001030] bg-cover bg-top bg-no-repeat text-[color:var(--wiki-text)]"
-      style={{ backgroundImage: `url(${imgWheelBg})` }}
+    <WikiPageShell
+      activeItem="jewels"
+      aside={<WikiToc title={wikiT("tocTitle")} items={tocItems} />}
     >
-      <Navbar />
+      <header>
+        <p className="text-[12px] font-extrabold uppercase tracking-[0.08em] text-[color:var(--wiki-accent)]">
+          {t("eyebrow")}
+        </p>
+        <h1 className="mt-3 text-[34px] font-extrabold leading-tight text-[color:var(--wiki-text)] sm:text-[42px]">
+          {t("title")}
+        </h1>
+        <p className="mt-3 max-w-[650px] text-[15px] font-semibold leading-7 text-[color:var(--wiki-muted)]">
+          {t("subtitle")}
+        </p>
+      </header>
 
-      <section className="mx-auto grid w-full max-w-[1396px] grid-cols-1 gap-6 px-4 pb-10 pt-20 sm:px-6 lg:grid-cols-[260px_minmax(0,1fr)] lg:items-start lg:gap-10 lg:pb-[48px] lg:pt-[103px] xl:grid-cols-[260px_minmax(0,860px)_220px] xl:gap-12">
-        <WikiSidebar
-          sections={sidebarSections}
-          searchPlaceholder={wikiT("searchPlaceholder")}
-          searchShortcut={wikiT("searchShortcut")}
-        />
+      <WikiLiveSearchInput initialValue={searchQuery} placeholder={t("searchPlaceholder")} />
 
-        <article className="min-w-0">
-          <header>
-            <p className="text-[12px] font-extrabold uppercase tracking-[0.08em] text-[color:var(--wiki-purple)]">
-              {t("eyebrow")}
-            </p>
-            <h1 className="mt-3 text-[34px] font-extrabold leading-tight text-[color:var(--wiki-text)] sm:text-[42px]">
-              {t("title")}
-            </h1>
-            <p className="mt-3 max-w-[650px] text-[15px] font-semibold leading-7 text-[color:var(--wiki-muted)]">
-              {t("subtitle")}
-            </p>
-          </header>
+      <div className="mt-4 flex flex-wrap gap-2 text-[11px] font-extrabold uppercase tracking-[0.06em] text-[color:var(--wiki-faint)]">
+        <span className="rounded-md border border-[color:var(--wiki-border-soft)] bg-[color:var(--wiki-panel)] px-3 py-2">
+          {visibleItems.length} {t("itemsLabel")}
+        </span>
+      </div>
 
-          <WikiLiveSearchInput initialValue={searchQuery} placeholder={t("searchPlaceholder")} />
+      <div className="my-8 h-px bg-[color:var(--wiki-border-soft)]" />
 
-          <div className="mt-4 flex flex-wrap gap-2 text-[11px] font-extrabold uppercase tracking-[0.06em] text-[color:var(--wiki-faint)]">
-            <span className="rounded-md border border-[color:var(--wiki-border-soft)] bg-[color:var(--wiki-panel)] px-3 py-2">
-              {visibleItems.length} {t("itemsLabel")}
-            </span>
+      <div className="grid gap-8">
+        {visibleGroups.length > 0 ? (
+          visibleGroups.map((group) => (
+            <JewelGroupSection key={group.category} group={group} labels={labels} />
+          ))
+        ) : (
+          <div className="rounded-md border border-[color:var(--wiki-border)] bg-[color:var(--wiki-panel)] px-4 py-5 text-[13px] font-semibold text-[color:var(--wiki-muted)]">
+            {t("noSearchResults")}
           </div>
+        )}
+      </div>
 
-          <div className="my-8 h-px bg-[color:var(--wiki-border-soft)]" />
-
-          <div className="grid gap-8">
-            {visibleGroups.length > 0 ? (
-              visibleGroups.map((group) => (
-                <JewelGroupSection key={group.category} group={group} labels={labels} />
-              ))
-            ) : (
-              <div className="rounded-md border border-[color:var(--wiki-border)] bg-[color:var(--wiki-panel)] px-4 py-5 text-[13px] font-semibold text-[color:var(--wiki-muted)]">
-                {t("noSearchResults")}
-              </div>
-            )}
-          </div>
-
-          <a
-            href="/wiki"
-            className="mt-6 flex min-h-[64px] items-center justify-between gap-3 rounded-md border border-[color:var(--wiki-border-soft)] bg-[color:var(--wiki-panel)] px-5 transition-colors hover:border-[color:var(--wiki-purple)]"
-          >
-            <span className="min-w-0">
-              <span className="block text-[13px] font-semibold text-[color:var(--wiki-muted)]">{t("backLabel")}</span>
-              <span className="block text-[15px] font-extrabold text-[color:var(--wiki-text)]">{wikiT("title")}</span>
-            </span>
-            <ChevronRight size={18} strokeWidth={1.9} className="shrink-0 text-[color:var(--wiki-muted)]" />
-          </a>
-        </article>
-
-        <TableOfContents title={wikiT("tocTitle")} groups={visibleGroups} />
-      </section>
-
-      <Footer />
-    </main>
+      <a
+        href="/wiki"
+        className="mt-6 flex min-h-[64px] items-center justify-between gap-3 rounded-md border border-[color:var(--wiki-border-soft)] bg-[color:var(--wiki-panel)] px-5 transition-colors hover:border-[color:var(--wiki-accent)]"
+      >
+        <span className="min-w-0">
+          <span className="block text-[13px] font-semibold text-[color:var(--wiki-muted)]">{t("backLabel")}</span>
+          <span className="block text-[15px] font-extrabold text-[color:var(--wiki-text)]">{wikiT("title")}</span>
+        </span>
+        <ChevronRight size={18} strokeWidth={1.9} className="shrink-0 text-[color:var(--wiki-muted)]" />
+      </a>
+    </WikiPageShell>
   );
 }

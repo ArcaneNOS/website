@@ -9,9 +9,9 @@ test("seal mechanics page uses the wiki layout and corrected server guide data",
 
   assert.match(pageSource, /requireServerAuth\("\/seal-mechanics"\)/);
   assert.match(pageSource, /getTranslations\("sealMechanicsGuide"\)/);
-  assert.match(pageSource, /buildWikiSidebarSections\(wikiT, "sealMechanics"\)/);
-  assert.match(pageSource, /imgWheelBg/);
-  assert.match(pageSource, /<WikiSidebar/);
+  assert.match(pageSource, /activeItem="sealMechanics"/);
+  assert.match(pageSource, /<WikiPageShell\b/);
+  assert.match(pageSource, /<WikiToc\b/);
   assert.match(pageSource, /resolveSearchQuery/);
   assert.match(pageSource, /filterSealBossGroups/);
   assert.match(pageSource, /WikiLiveSearchInput/);
@@ -19,7 +19,7 @@ test("seal mechanics page uses the wiki layout and corrected server guide data",
   assert.match(pageSource, /t\("searchPlaceholder"\)/);
   assert.match(pageSource, /t\("noSearchResults"\)/);
   assert.match(pageSource, /visibleGroups\.map\(\(group\) =>/);
-  assert.match(pageSource, /<TableOfContents\s+title=\{wikiT\("tocTitle"\)\}\s+groups=\{visibleGroups\}\s+labels=\{\{\s+groups: groupLabels,\s+\}\}/);
+  assert.match(pageSource, /<WikiToc title=\{wikiT\("tocTitle"\)\} items=\{tocItems\} \/>/);
   assert.doesNotMatch(pageSource, /t\("searchButton"\)/);
   assert.doesNotMatch(pageSource, /type="submit"/);
   assert.match(liveSearchSource, /"use client"/);

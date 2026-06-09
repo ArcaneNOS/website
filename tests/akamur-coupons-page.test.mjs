@@ -9,13 +9,11 @@ const akamurNpcImageSha256 = "9796bcc33f21d505c51e731ebc3f3a78b6a829907d3b9e2b88
 test("akamur coupons wiki page presents player-facing NPC and recipe data", async () => {
   const source = await readFile(new URL("../src/app/akamur-coupons/page.tsx", import.meta.url), "utf8");
 
-  assert.match(source, /<Navbar \/>/);
-  assert.match(source, /<Footer \/>/);
-  assert.match(source, /imgWheelBg/);
-  assert.match(source, /WikiSidebar/);
+  assert.match(source, /<WikiPageShell\b/);
+  assert.match(source, /<WikiToc\b/);
   assert.match(source, /requireServerAuth\("\/akamur-coupons"\)/);
   assert.match(source, /getTranslations\("akamurCouponsGuide"\)/);
-  assert.match(source, /buildWikiSidebarSections\(wikiT, "akamurCoupons"\)/);
+  assert.match(source, /activeItem="akamurCoupons"/);
   assert.match(source, /npcDisplayName: "Akamur"/);
   assert.match(source, /mapName: "Desert Eagle City"/);
   assert.match(source, /posX: 54/);

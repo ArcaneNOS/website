@@ -79,33 +79,22 @@ const wikiKeys = [
   "callout",
   "whatIsTitle",
   "whatIsBody",
-  "keyFeaturesTitle",
-  "features.customizable.title",
-  "features.customizable.body",
-  "features.modular.title",
-  "features.modular.body",
-  "features.dashboard.title",
-  "features.dashboard.body",
-  "features.developer.title",
-  "features.developer.body",
-  "gettingStartedTitle",
-  "gettingStartedBody",
-  "steps.install.title",
-  "steps.install.body",
-  "steps.configure.title",
-  "steps.configure.body",
-  "steps.explore.title",
-  "steps.explore.body",
-  "previous",
-  "next",
   "tocTitle",
   "toc.whatIsArcane",
+];
+
+const removedWikiKeys = [
+  "questsCard",
+  "keyFeaturesTitle",
+  "features",
+  "gettingStartedTitle",
+  "gettingStartedBody",
+  "steps",
+  "previous",
+  "next",
   "toc.keyFeatures",
   "toc.whatCanArcaneDo",
   "toc.communitySupport",
-  "questsCard.title",
-  "questsCard.body",
-  "questsCard.action",
 ];
 
 const passivesGuideKeys = [
@@ -332,9 +321,7 @@ const allowedQuestionMarkPaths = new Set([
   "auth.cantSignUp",
   "buyCoins.needSupport",
   "wiki.whatIsTitle",
-  "wiki.gettingStartedBody",
   "wiki.toc.whatIsArcane",
-  "wiki.toc.whatCanArcaneDo",
 ]);
 
 test("English wheel spin cost label includes spin cost", () => {
@@ -353,6 +340,10 @@ test("daily rewards and wiki messages exist for every supported locale", async (
 
     for (const key of wikiKeys) {
       assert.equal(typeof getNestedValue(messages.wiki, key), "string", `${locale} wiki.${key}`);
+    }
+
+    for (const key of removedWikiKeys) {
+      assert.equal(getNestedValue(messages.wiki, key), undefined, `${locale} wiki.${key} should not be used`);
     }
 
     for (const key of passivesGuideKeys) {

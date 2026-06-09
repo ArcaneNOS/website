@@ -2,37 +2,53 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 
-test("wiki route includes the reference documentation layout sections", async () => {
-  const source = await readFile(new URL("../src/app/wiki/page.tsx", import.meta.url), "utf8");
+const pageUrl = new URL("../src/app/wiki/page.tsx", import.meta.url);
+const shellUrl = new URL("../src/components/wiki/wiki-page-shell.tsx", import.meta.url);
 
-  assert.match(source, /<Navbar \/>/);
-  assert.match(source, /<Footer \/>/);
-  assert.match(source, /imgWheelBg/);
-  assert.match(source, /backgroundImage: `url\(\$\{imgWheelBg\}\)`/);
+test("wiki route composes the shared wiki page shell", async () => {
+  const source = await readFile(pageUrl, "utf8");
+
   assert.match(source, /requireServerAuth\("\/wiki"\)/);
   assert.match(source, /getTranslations\("wiki"\)/);
-  assert.match(source, /buildWikiSidebarSections\(t, "introduction"\)/);
-  assert.doesNotMatch(source, /function buildSidebarSections/);
+  assert.match(source, /<WikiPageShell\b/);
+  assert.match(source, /activeItem="introduction"/);
+  assert.match(source, /<WikiToc\b/);
   assert.match(source, /t\("title"\)/);
   assert.match(source, /t\("intro"\)/);
   assert.match(source, /t\("whatIsTitle"\)/);
-  assert.match(source, /t\("keyFeaturesTitle"\)/);
+  assert.doesNotMatch(source, /function buildSidebarSections/);
+  assert.doesNotMatch(source, /keyFeaturesTitle/);
+  assert.doesNotMatch(source, /FeatureGrid/);
+  assert.doesNotMatch(source, /GettingStartedList/);
+  assert.doesNotMatch(source, /WikiQuestCard/);
+  assert.doesNotMatch(source, /t\("questsCard/);
+  assert.doesNotMatch(source, /href="\/quests"/);
   assert.doesNotMatch(source, />Introduction</);
   assert.doesNotMatch(source, /Welcome to the/);
-  assert.doesNotMatch(source, /wiki-purple-glow/);
+  assert.doesNotMatch(source, /powerful, modular server experience/i);
 });
 
-test("wiki content and sidebar link to quests", async () => {
-  const pageSource = await readFile(new URL("../src/app/wiki/page.tsx", import.meta.url), "utf8");
+test("wiki page shell provides the shared frame in the home and shop style", async () => {
+  const source = await readFile(shellUrl, "utf8");
+
+  assert.match(source, /<Navbar \/>/);
+  assert.match(source, /<Footer \/>/);
+  assert.match(source, /imgRectangle/);
+  assert.match(source, /backgroundImage: `url\(\$\{imgRectangle\}\)`/);
+  assert.match(source, /buildWikiSidebarSections\(t, activeItem\)/);
+  assert.match(source, /<WikiSidebar\b/);
+  assert.match(source, /xl:grid-cols-\[260px_minmax\(0,1fr\)_220px\]/);
+});
+
+test("wiki sidebar still links to quests without promoting quests in the introduction", async () => {
+  const pageSource = await readFile(pageUrl, "utf8");
   const sidebarSource = await readFile(new URL("../src/components/wiki/wiki-sidebar.tsx", import.meta.url), "utf8");
   const sidebarSectionsSource = await readFile(new URL("../src/lib/wiki-sidebar-sections.ts", import.meta.url), "utf8");
 
-  assert.match(pageSource, /href="\/quests"/);
+  assert.doesNotMatch(pageSource, /href="\/quests"/);
   assert.match(sidebarSectionsSource, /label: t\("sidebar\.quests"\)/);
   assert.match(sidebarSectionsSource, /href: "\/quests"/);
-  assert.match(pageSource, /t\("questsCard\.title"\)/);
-  assert.match(pageSource, /t\("questsCard\.body"\)/);
-  assert.match(pageSource, /t\("questsCard\.action"\)/);
+  assert.doesNotMatch(pageSource, /questsCard/);
   assert.match(sidebarSource, /href\?: string/);
   assert.match(sidebarSource, /href=\{item\.href \?\? "\/wiki"\}/);
 });
