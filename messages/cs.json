@@ -349,11 +349,16 @@
     "intro": "Tahle wiki je prakticka reference pro",
     "introStrong": "Arcane",
     "introSuffix": "Pouzij ji ke kontrole aktualnich systemu, dropu, pozadavku a zmen serveru bez hledani na Discordu nebo v patch notes.",
+    "guidesTitle": "Průvodci",
+    "guidesIntro": "Vyberte systém a přejděte rovnou na jeho dropy, ceny a přesné hodnoty.",
     "callout": "Stranky jsou psane pro hrace, kteri uz hru znaji: kratke poznamky, presne hodnoty a prime odkazy v levem menu.",
     "whatIsTitle": "K cemu tahle wiki slouzi",
     "whatIsBody": "Kazdy clanek popisuje jeden serverovy system. Pokud je nejaka hodnota dulezita ve hre, stranka ji ma ukazat jasne: odkud je, kolik stoji, kde pada a co se zmenilo.",
+    "feedbackPrefix": "Pokud si myslíte, že na wiki chybí data o nějakém systému nebo je průvodce neúplný,",
+    "feedbackLink": "zeptejte se na naší podpoře na Discordu",
     "tocTitle": "NA TÉTO STRÁNCE",
     "toc": {
+      "guides": "Průvodci",
       "whatIsArcane": "Ucel"
     }
   },

@@ -76,10 +76,15 @@ const wikiKeys = [
   "intro",
   "introStrong",
   "introSuffix",
+  "guidesTitle",
+  "guidesIntro",
   "callout",
   "whatIsTitle",
   "whatIsBody",
+  "feedbackPrefix",
+  "feedbackLink",
   "tocTitle",
+  "toc.guides",
   "toc.whatIsArcane",
 ];
 

@@ -349,11 +349,16 @@
     "intro": "This wiki is the working reference for",
     "introStrong": "Arcane",
     "introSuffix": "Use it to check current systems, drops, requirements, and server-specific changes without digging through Discord or patch notes.",
+    "guidesTitle": "Guides",
+    "guidesIntro": "Pick a system to jump straight to its drops, costs, and exact values.",
     "callout": "The pages are written for players who already know the game: short notes, exact values, and direct links from the sidebar.",
     "whatIsTitle": "What this wiki is for",
     "whatIsBody": "Each article covers one server system. If a value matters in game, the page should show it plainly: where it comes from, what it costs, what it drops, and what changed.",
+    "feedbackPrefix": "If you think the wiki is missing data for a system or a guide is incomplete,",
+    "feedbackLink": "ask about it on our Discord support",
     "tocTitle": "ON THIS PAGE",
     "toc": {
+      "guides": "Guides",
       "whatIsArcane": "Purpose"
     }
   },

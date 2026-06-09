@@ -2,49 +2,10 @@
 
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
-import type { LucideIcon } from "lucide-react";
-import {
-  Box,
-  BookOpen,
-  ChevronRight,
-  CircleHelp,
-  Code2,
-  Cog,
-  Database,
-  Gauge,
-  Home,
-  KeyRound,
-  LayoutDashboard,
-  PackageOpen,
-  Search,
-  ShieldCheck,
-  Sparkles,
-  ScrollText,
-  TerminalSquare,
-  Ticket,
-  Webhook,
-  Wrench,
-} from "lucide-react";
+import { ChevronRight, Search } from "lucide-react";
+import { wikiIcons, type WikiIconName } from "@/components/wiki/wiki-icons";
 
-export type WikiIconName =
-  | "box"
-  | "book-open"
-  | "circle-help"
-  | "code-2"
-  | "cog"
-  | "database"
-  | "gauge"
-  | "home"
-  | "key-round"
-  | "layout-dashboard"
-  | "package-open"
-  | "scroll-text"
-  | "shield-check"
-  | "sparkles"
-  | "terminal-square"
-  | "ticket"
-  | "webhook"
-  | "wrench";
+export type { WikiIconName };
 
 export type WikiSidebarItem = {
   label: string;
@@ -58,29 +19,8 @@ export type WikiSidebarSection = {
   items: WikiSidebarItem[];
 };
 
-const icons: Record<WikiIconName, LucideIcon> = {
-  box: Box,
-  "book-open": BookOpen,
-  "circle-help": CircleHelp,
-  "code-2": Code2,
-  cog: Cog,
-  database: Database,
-  gauge: Gauge,
-  home: Home,
-  "key-round": KeyRound,
-  "layout-dashboard": LayoutDashboard,
-  "package-open": PackageOpen,
-  "scroll-text": ScrollText,
-  "shield-check": ShieldCheck,
-  sparkles: Sparkles,
-  "terminal-square": TerminalSquare,
-  ticket: Ticket,
-  webhook: Webhook,
-  wrench: Wrench,
-};
-
 function SidebarLink({ item }: { item: WikiSidebarItem }) {
-  const Icon = icons[item.icon];
+  const Icon = wikiIcons[item.icon];
 
   return (
     <Link
@@ -116,7 +56,7 @@ export function WikiSidebar({
   const inputRef = useRef<HTMLInputElement>(null);
   const normalizedQuery = query.trim().toLocaleLowerCase();
   const activeItem = sections.flatMap((section) => section.items).find((item) => item.active) ?? sections[0]?.items[0];
-  const ActiveIcon = activeItem ? icons[activeItem.icon] : Home;
+  const ActiveIcon = activeItem ? wikiIcons[activeItem.icon] : wikiIcons.home;
   const showMobilePanel = mobileMenuOpen || normalizedQuery.length > 0;
   const filteredSections = useMemo(() => {
     if (!normalizedQuery) {

@@ -13,9 +13,18 @@ test("wiki route composes the shared wiki page shell", async () => {
   assert.match(source, /<WikiPageShell\b/);
   assert.match(source, /activeItem="introduction"/);
   assert.match(source, /<WikiToc\b/);
+  assert.match(source, /<WikiGuideGrid\b/);
   assert.match(source, /t\("title"\)/);
   assert.match(source, /t\("intro"\)/);
+  assert.match(source, /t\("guidesTitle"\)/);
   assert.match(source, /t\("whatIsTitle"\)/);
+  assert.match(source, /t\("feedbackPrefix"\)/);
+  assert.match(source, /t\("feedbackLink"\)/);
+  assert.match(source, /href=\{SUPPORT_URL\}/);
+  assert.ok(
+    source.indexOf('id="guides"') < source.indexOf('id="what-is-arcane"'),
+    "the guide directory should render before the wiki explanation",
+  );
   assert.doesNotMatch(source, /function buildSidebarSections/);
   assert.doesNotMatch(source, /keyFeaturesTitle/);
   assert.doesNotMatch(source, /FeatureGrid/);

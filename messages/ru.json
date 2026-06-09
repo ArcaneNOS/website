@@ -349,11 +349,16 @@
     "intro": "Eta wiki sluzhit rabochim spravochnikom po",
     "introStrong": "Arcane",
     "introSuffix": "Ispolzui ee, chtoby proverit tekushchie sistemy, drop, trebovaniya i servernye izmeneniya bez poiska v Discord ili patch notes.",
+    "guidesTitle": "Гайды",
+    "guidesIntro": "Выберите систему, чтобы сразу перейти к её дропу, ценам и точным значениям.",
     "callout": "Stranitsy napisany dlya igrokov, kotorye uzhe znayut igru: korotkie zametki, tochnye znacheniya i pryamye ssylki v bokovom menu.",
     "whatIsTitle": "Dlya chego eta wiki",
     "whatIsBody": "Kazhdaya statya opisyvaet odnu sistemu servera. Esli znachenie vazhno v igre, stranitsa dolzhna pokazat ego pryamo: istochnik, tsenu, drop i primenennoe izmenenie.",
+    "feedbackPrefix": "Если вы считаете, что в вики не хватает данных о какой-то системе или гайд неполный,",
+    "feedbackLink": "спросите об этом в нашей поддержке в Discord",
     "tocTitle": "НА ЭТОЙ СТРАНИЦЕ",
     "toc": {
+      "guides": "Гайды",
       "whatIsArcane": "Naznachenie"
     }
   },

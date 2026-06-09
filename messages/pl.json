@@ -349,11 +349,16 @@
     "intro": "Ta wiki jest praktyczna baza wiedzy dla",
     "introStrong": "Arcane",
     "introSuffix": "Uzywaj jej do sprawdzania obecnych systemow, dropow, wymagan i zmian serwerowych bez szukania w Discordzie albo patch notes.",
+    "guidesTitle": "Poradniki",
+    "guidesIntro": "Wybierz system, aby od razu przejść do jego dropów, kosztów i dokładnych wartości.",
     "callout": "Strony sa pisane dla graczy, ktorzy juz znaja gre: krotkie notatki, dokladne wartosci i bezposrednie linki z bocznego menu.",
     "whatIsTitle": "Do czego sluzy ta wiki",
     "whatIsBody": "Kazdy artykul opisuje jeden system serwera. Jesli wartosc ma znaczenie w grze, strona powinna pokazac ja jasno: zrodlo, koszt, drop i wprowadzona zmiane.",
+    "feedbackPrefix": "Jeśli uważasz, że w wiki brakuje danych o jakimś systemie lub poradnik jest niekompletny,",
+    "feedbackLink": "zapytaj o to na naszym wsparciu na Discordzie",
     "tocTitle": "NA TEJ STRONIE",
     "toc": {
+      "guides": "Poradniki",
       "whatIsArcane": "Cel"
     }
   },

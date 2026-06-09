@@ -349,11 +349,16 @@
     "intro": "Ce wiki sert de reference de travail pour",
     "introStrong": "Arcane",
     "introSuffix": "Utilise-le pour verifier les systemes actuels, les drops, les pre-requis et les changements propres au serveur sans fouiller Discord ou les notes de patch.",
+    "guidesTitle": "Guides",
+    "guidesIntro": "Choisissez un système pour accéder directement à ses drops, coûts et valeurs exactes.",
     "callout": "Les pages sont faites pour des joueurs qui connaissent deja le jeu: notes courtes, valeurs exactes et liens directs depuis le menu de gauche.",
     "whatIsTitle": "A quoi sert ce wiki",
     "whatIsBody": "Chaque article couvre un systeme du serveur. Si une valeur compte en jeu, la page doit la montrer clairement: origine, cout, drop et changement applique.",
+    "feedbackPrefix": "Si vous pensez que le wiki manque de données sur un système ou qu'un guide est incomplet,",
+    "feedbackLink": "signalez-le sur notre support Discord",
     "tocTitle": "SUR CETTE PAGE",
     "toc": {
+      "guides": "Guides",
       "whatIsArcane": "But"
     }
   },
