@@ -1,14 +1,12 @@
-"use client";
-
-import { useMemo, useState } from "react";
 import Image from "next/image";
-import { useTranslations } from "next-intl";
-import { Award, Lock, MapPin, Package, ScrollText, Search, Sparkles, Star, TrendingUp, UserRound, type LucideIcon } from "lucide-react";
-import { ProtectedRouteFallback } from "@/components/layout/protected-route-fallback";
+import { getTranslations } from "next-intl/server";
+import { Award, Lock, MapPin, Package, ScrollText, Sparkles, Star, TrendingUp, UserRound, type LucideIcon } from "lucide-react";
+import { QuestSearchInput } from "@/components/quests/quest-search-input";
 import { WikiSidebar } from "@/components/wiki/wiki-sidebar";
-import { useAuthGuard } from "@/hooks/use-auth-guard";
 import { imgWheelBg } from "@/lib/assets";
 import { getQuestAccessSummary, MAIN_QUEST_CHAPTERS } from "@/lib/quests";
+import { requireServerAuth } from "@/lib/require-server-auth";
+import { resolveSearchQuery, type PageSearchParams } from "@/lib/search-params";
 import { buildWikiSidebarSections } from "@/lib/wiki-sidebar-sections";
 import type { MainQuestChapter, MainQuestStep, QuestMap, QuestReward } from "@/types/quests";
 
@@ -341,31 +339,20 @@ function filterChaptersBySearch(chapters: MainQuestChapter[], searchQuery: strin
     .filter((chapter) => chapter.quests.length > 0);
 }
 
-export default function QuestsPage() {
-  const t = useTranslations("quests");
-  const wikiT = useTranslations("wiki");
-  const { user } = useAuthGuard();
-  const characters = user?.characters ?? [];
-  const [searchQuery, setSearchQuery] = useState("");
-  const normalizedSearchQuery = searchQuery.trim().toLowerCase();
+export default async function QuestsPage({ searchParams }: { searchParams?: PageSearchParams }) {
+  const user = await requireServerAuth("/quests");
+  const t = await getTranslations("quests");
+  const wikiT = await getTranslations("wiki");
+  const searchQuery = await resolveSearchQuery(searchParams);
+  const normalizedSearchQuery = searchQuery.toLowerCase();
+  const characters = user.characters ?? [];
   const highestCharacterLevel = getHighestCharacterLevel(characters);
   const sidebarSections = buildWikiSidebarSections(wikiT, "quests");
 
-  const { unlockedChapters, lockedChapters } = useMemo(
-    () => getQuestAccessSummary(MAIN_QUEST_CHAPTERS, highestCharacterLevel || null),
-    [highestCharacterLevel],
-  );
-  const filteredUnlockedChapters = useMemo(
-    () => filterChaptersBySearch(unlockedChapters, normalizedSearchQuery),
-    [normalizedSearchQuery, unlockedChapters],
-  );
-  const filteredLockedChapters = useMemo(
-    () => filterChaptersBySearch(lockedChapters, normalizedSearchQuery),
-    [normalizedSearchQuery, lockedChapters],
-  );
+  const { unlockedChapters, lockedChapters } = getQuestAccessSummary(MAIN_QUEST_CHAPTERS, highestCharacterLevel || null);
+  const filteredUnlockedChapters = filterChaptersBySearch(unlockedChapters, normalizedSearchQuery);
+  const filteredLockedChapters = filterChaptersBySearch(lockedChapters, normalizedSearchQuery);
   const hasSearchResults = filteredUnlockedChapters.length > 0 || filteredLockedChapters.length > 0;
-
-  if (!user) return <ProtectedRouteFallback />;
 
   return (
     <div
@@ -394,22 +381,7 @@ export default function QuestsPage() {
             </div>
           </header>
 
-          <section className="mt-8 rounded-md border border-[color:var(--wiki-border)] bg-[color:var(--wiki-panel)] p-3">
-            <label htmlFor="quest-search" className="sr-only">
-              {t("searchPlaceholder")}
-            </label>
-            <div className="flex min-h-[46px] items-center gap-3 rounded-md border border-[color:var(--wiki-border-soft)] bg-[color:var(--wiki-panel-strong)] px-3">
-              <Search size={18} strokeWidth={1.8} className="shrink-0 text-[color:var(--wiki-muted)]" />
-              <input
-                id="quest-search"
-                type="search"
-                value={searchQuery}
-                onChange={(event) => setSearchQuery(event.target.value)}
-                placeholder={t("searchPlaceholder")}
-                className="h-11 min-w-0 flex-1 bg-transparent text-[13px] font-semibold text-[color:var(--wiki-text)] outline-none placeholder:text-[color:var(--wiki-faint)]"
-              />
-            </div>
-          </section>
+          <QuestSearchInput initialValue={searchQuery} placeholder={t("searchPlaceholder")} />
 
           <div className="my-10 h-px bg-[color:var(--wiki-border-soft)]" />
 
