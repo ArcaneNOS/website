@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { authenticatedProxy } from "@/lib/api-proxy";
+import { authenticatedProxy, plainErrorResponse } from "@/lib/api-proxy";
 import { normalizePrizes } from "@/lib/wheel-utils";
 
 export async function GET() {
@@ -9,10 +9,7 @@ export async function GET() {
     const { res, data } = result;
 
     if (!res.ok) {
-      return NextResponse.json(
-        { error: data.error || "Failed to fetch wheel config" },
-        { status: res.status },
-      );
+      return plainErrorResponse((data.error as string) || "Failed to fetch wheel config", res.status);
     }
 
     if (data.prizes) {
@@ -24,9 +21,6 @@ export async function GET() {
     }
     return NextResponse.json(data);
   } catch {
-    return NextResponse.json(
-      { error: "Internal server error" },
-      { status: 500 },
-    );
+    return plainErrorResponse("Internal server error", 500);
   }
 }

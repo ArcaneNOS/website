@@ -1,15 +1,10 @@
 import { NextResponse } from "next/server";
-import { authenticatedProxy } from "@/lib/api-proxy";
+import { authenticatedProxy, errorResponse, readJsonBody } from "@/lib/api-proxy";
 
 export async function PUT(request: Request) {
-  let body: { password?: string; newEmail?: string };
-  try {
-    body = await request.json();
-  } catch {
-    return NextResponse.json(
-      { success: false, error: "Invalid request body" },
-      { status: 400 },
-    );
+  const body = await readJsonBody<{ password?: string; newEmail?: string }>(request);
+  if (!body) {
+    return errorResponse("Invalid request body", 400);
   }
 
   try {
@@ -18,9 +13,9 @@ export async function PUT(request: Request) {
     const { res, data } = result;
 
     if (!res.ok || !data.success) {
-      return NextResponse.json(
-        { success: false, error: data.error || "Email change failed" },
-        { status: res.status >= 400 ? res.status : 400 },
+      return errorResponse(
+        (data.error as string) || "Email change failed",
+        res.status >= 400 ? res.status : 400,
       );
     }
 
@@ -29,9 +24,6 @@ export async function PUT(request: Request) {
       email: data.email || body.newEmail,
     });
   } catch {
-    return NextResponse.json(
-      { success: false, error: "Internal server error" },
-      { status: 500 },
-    );
+    return errorResponse("Internal server error", 500);
   }
 }

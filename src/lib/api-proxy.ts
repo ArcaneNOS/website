@@ -8,6 +8,53 @@ interface ProxyResult {
   data: Record<string, unknown>;
 }
 
+const PROXY_TIMEOUT_MS = 10_000;
+
+export function errorResponse(error: string, status: number): NextResponse {
+  return NextResponse.json({ success: false, error }, { status });
+}
+
+export function plainErrorResponse(error: string, status: number): NextResponse {
+  return NextResponse.json({ error }, { status });
+}
+
+export async function readJsonBody<T>(request: Request): Promise<T | null> {
+  try {
+    return (await request.json()) as T;
+  } catch {
+    return null;
+  }
+}
+
+export async function publicProxyGet(
+  backendPath: string,
+  errorMessage: string,
+  options: { successFlagOnError?: boolean; cacheControl?: string } = {},
+): Promise<NextResponse> {
+  const toError = options.successFlagOnError ? errorResponse : plainErrorResponse;
+
+  try {
+    const res = await fetch(`${API_URL}${backendPath}`, {
+      method: "GET",
+      headers: { "Content-Type": "application/json" },
+      signal: AbortSignal.timeout(PROXY_TIMEOUT_MS),
+    });
+
+    const data = await res.json();
+
+    if (!res.ok) {
+      return toError(data.error || errorMessage, res.status);
+    }
+
+    return NextResponse.json(
+      data,
+      options.cacheControl ? { headers: { "Cache-Control": options.cacheControl } } : undefined,
+    );
+  } catch {
+    return toError("Internal server error", 500);
+  }
+}
+
 function parseProxyData(text: string, res: Response): Record<string, unknown> {
   if (!text.trim()) {
     return {};

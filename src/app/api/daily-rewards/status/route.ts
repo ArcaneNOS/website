@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { authenticatedProxy } from "@/lib/api-proxy";
+import { authenticatedProxy, plainErrorResponse } from "@/lib/api-proxy";
 import { normalizeDailyRewardsStatus } from "@/lib/daily-rewards";
 
 export async function GET(request: Request) {
@@ -8,10 +8,7 @@ export async function GET(request: Request) {
     const characterId = Number(searchParams.get("characterId"));
 
     if (!Number.isFinite(characterId) || characterId <= 0) {
-      return NextResponse.json(
-        { error: "Character ID is required" },
-        { status: 400 },
-      );
+      return plainErrorResponse("Character ID is required", 400);
     }
 
     const result = await authenticatedProxy("GET", `/api/daily-rewards/status?characterId=${characterId}`);
@@ -19,17 +16,11 @@ export async function GET(request: Request) {
     const { res, data } = result;
 
     if (!res.ok) {
-      return NextResponse.json(
-        { error: (data.error as string) || "Failed to fetch daily rewards" },
-        { status: res.status },
-      );
+      return plainErrorResponse((data.error as string) || "Failed to fetch daily rewards", res.status);
     }
 
     return NextResponse.json(normalizeDailyRewardsStatus(data));
   } catch {
-    return NextResponse.json(
-      { error: "Internal server error" },
-      { status: 500 },
-    );
+    return plainErrorResponse("Internal server error", 500);
   }
 }

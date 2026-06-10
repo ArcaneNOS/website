@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { errorResponse } from "@/lib/api-proxy";
 import { API_URL } from "@/lib/api";
 
 export async function POST(request: Request) {
@@ -14,10 +15,7 @@ export async function POST(request: Request) {
     const data = await res.json();
 
     if (!res.ok || !data.success) {
-      return NextResponse.json(
-        { success: false, error: data.error || "Registration failed" },
-        { status: res.status >= 400 ? res.status : 400 },
-      );
+      return errorResponse(data.error || "Registration failed", res.status >= 400 ? res.status : 400);
     }
 
     return NextResponse.json({
@@ -25,9 +23,6 @@ export async function POST(request: Request) {
       error: null,
     });
   } catch {
-    return NextResponse.json(
-      { success: false, error: "Internal server error" },
-      { status: 500 },
-    );
+    return errorResponse("Internal server error", 500);
   }
 }

@@ -1,16 +1,11 @@
 import { NextResponse } from "next/server";
-import { authenticatedProxy } from "@/lib/api-proxy";
+import { authenticatedProxy, errorResponse, readJsonBody } from "@/lib/api-proxy";
 import { normalizePrize, normalizeWheelSlices } from "@/lib/wheel-utils";
 
 export async function POST(request: Request) {
-  let body: { characterId?: number; useFreeSpin?: boolean };
-  try {
-    body = await request.json();
-  } catch {
-    return NextResponse.json(
-      { success: false, error: "Invalid request body" },
-      { status: 400 },
-    );
+  const body = await readJsonBody<{ characterId?: number; useFreeSpin?: boolean }>(request);
+  if (!body) {
+    return errorResponse("Invalid request body", 400);
   }
 
   try {
@@ -19,10 +14,7 @@ export async function POST(request: Request) {
     const { res, data } = result;
 
     if (!res.ok) {
-      return NextResponse.json(
-        { success: false, error: data.error || "Spin failed" },
-        { status: res.status },
-      );
+      return errorResponse((data.error as string) || "Spin failed", res.status);
     }
 
     if (data.prize) {
@@ -35,9 +27,6 @@ export async function POST(request: Request) {
     }
     return NextResponse.json(data);
   } catch {
-    return NextResponse.json(
-      { success: false, error: "Internal server error" },
-      { status: 500 },
-    );
+    return errorResponse("Internal server error", 500);
   }
 }
