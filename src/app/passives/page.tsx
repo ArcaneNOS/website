@@ -1,7 +1,10 @@
 import Image from "next/image";
 import { getTranslations } from "next-intl/server";
-import { BookOpen, ChevronRight, Clock3, Crosshair, Flame, Gauge, MapPin, Moon, Package, Shield, Sparkles, Sun, Sword, Waves } from "lucide-react";
+import { BookOpen, Clock3, Crosshair, Flame, Gauge, MapPin, Moon, Package, Shield, Sparkles, Sun, Sword, Waves } from "lucide-react";
+import { WikiBackLink } from "@/components/wiki/wiki-back-link";
+import { WikiPageHeader } from "@/components/wiki/wiki-page-header";
 import { WikiPageShell } from "@/components/wiki/wiki-page-shell";
+import { WikiSectionHeading } from "@/components/wiki/wiki-section-heading";
 import { WikiToc } from "@/components/wiki/wiki-toc";
 import { requireServerAuth } from "@/lib/require-server-auth";
 
@@ -80,15 +83,6 @@ const passiveGuides: PassiveGuide[] = [
     ],
   },
 ];
-
-function SectionHeading({ icon: Icon, title }: { icon: typeof Sparkles; title: string }) {
-  return (
-    <div className="flex items-center gap-2 text-[12px] font-extrabold uppercase tracking-[0.06em] text-[color:var(--wiki-accent)]">
-      <Icon size={16} strokeWidth={2} />
-      {title}
-    </div>
-  );
-}
 
 function MaterialList({ materials }: { materials: PassiveMaterial[] }) {
   return (
@@ -177,12 +171,12 @@ function PassiveCard({
 
       <div className="mt-5 grid gap-4">
         <div className="rounded-md border border-[color:var(--wiki-border-soft)] bg-[color:var(--wiki-panel-strong)] p-3">
-          <SectionHeading icon={Package} title={labels.materialsTitle} />
+          <WikiSectionHeading icon={Package} title={labels.materialsTitle} />
           <MaterialList materials={passive.materials} />
         </div>
 
         <div className="rounded-md border border-[color:var(--wiki-border-soft)] bg-[color:var(--wiki-panel-strong)] p-3">
-          <SectionHeading icon={Sparkles} title={labels.effectsTitle} />
+          <WikiSectionHeading icon={Sparkles} title={labels.effectsTitle} />
           <EffectList effects={passive.effects} />
         </div>
       </div>
@@ -207,22 +201,12 @@ export default async function PassivesPage() {
       activeItem="passives"
       aside={<WikiToc title={wikiT("tocTitle")} items={tocItems} />}
     >
-      <header>
-        <p className="text-[12px] font-extrabold uppercase tracking-[0.08em] text-[color:var(--wiki-accent)]">
-          {t("eyebrow")}
-        </p>
-        <h1 className="mt-3 text-[34px] font-extrabold leading-tight text-[color:var(--wiki-text)] sm:text-[42px]">
-          {t("title")}
-        </h1>
-        <p className="mt-3 max-w-[650px] text-[15px] font-semibold leading-7 text-[color:var(--wiki-muted)]">
-          {t("subtitle")}
-        </p>
-      </header>
+      <WikiPageHeader eyebrow={t("eyebrow")} title={t("title")} subtitle={t("subtitle")} />
 
       <section id="devils-envoy" className="mt-8 scroll-mt-28 rounded-md border border-[color:var(--wiki-border)] bg-[color:var(--wiki-panel)] p-4 sm:p-5">
         <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_220px] lg:items-center">
           <div className="min-w-0">
-            <SectionHeading icon={BookOpen} title={t("npcTitle")} />
+            <WikiSectionHeading icon={BookOpen} title={t("npcTitle")} />
             <div className="mt-4 flex min-w-0 items-center gap-4">
               <div className="relative flex size-[88px] shrink-0 items-center justify-center overflow-hidden rounded-md border border-[color:var(--wiki-border-soft)] bg-[color:var(--wiki-panel-strong)]">
                 <Image
@@ -285,16 +269,7 @@ export default async function PassivesPage() {
         ))}
       </div>
 
-      <a
-        href="/wiki"
-        className="mt-6 flex min-h-[64px] items-center justify-between gap-3 rounded-md border border-[color:var(--wiki-border-soft)] bg-[color:var(--wiki-panel)] px-5 transition-colors hover:border-[color:var(--wiki-accent)]"
-      >
-        <span className="min-w-0">
-          <span className="block text-[13px] font-semibold text-[color:var(--wiki-muted)]">{t("backLabel")}</span>
-          <span className="block text-[15px] font-extrabold text-[color:var(--wiki-text)]">{wikiT("title")}</span>
-        </span>
-        <ChevronRight size={18} strokeWidth={1.9} className="shrink-0 text-[color:var(--wiki-muted)]" />
-      </a>
+      <WikiBackLink label={t("backLabel")} title={wikiT("title")} />
     </WikiPageShell>
   );
 }

@@ -1,11 +1,18 @@
 import Image from "next/image";
 import { getTranslations } from "next-intl/server";
-import { ChevronRight, Dices, Package, Percent, Trophy } from "lucide-react";
+import { Dices, Package, Percent, Trophy } from "lucide-react";
 import raidBoxesData from "@/data/raid-boxes.json";
+import { WikiBackLink } from "@/components/wiki/wiki-back-link";
+import { WikiGroupSection } from "@/components/wiki/wiki-group-section";
 import { WikiLiveSearchInput } from "@/components/wiki/wiki-live-search-input";
+import { WikiNoResults } from "@/components/wiki/wiki-no-results";
+import { WikiPageHeader } from "@/components/wiki/wiki-page-header";
 import { WikiPageShell } from "@/components/wiki/wiki-page-shell";
+import { WikiSectionHeading } from "@/components/wiki/wiki-section-heading";
 import { WikiToc } from "@/components/wiki/wiki-toc";
 import { requireServerAuth } from "@/lib/require-server-auth";
+import { resolveSearchQuery, type PageSearchParams } from "@/lib/search-params";
+import { slugify } from "@/lib/slugify";
 import type { RaidBoxGuide, RaidBoxReward } from "@/types/raid-boxes";
 
 const RAID_BOXES = raidBoxesData as RaidBoxGuide[];
@@ -15,13 +22,6 @@ type RaidBoxGroup = {
   anchor: string;
   boxes: RaidBoxGuide[];
 };
-
-function slugify(value: string) {
-  return value
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, "-")
-    .replace(/^-+|-+$/g, "");
-}
 
 function groupRaidBoxes(boxes: RaidBoxGuide[]): RaidBoxGroup[] {
   const groups = new Map<string, RaidBoxGuide[]>();
@@ -55,18 +55,8 @@ const HIDDEN_RAID_BOX_LABELS = new Set([
 const RAID_BOX_CONTENT_GROUPS = RAID_BOX_GROUPS.filter((group) => !HIDDEN_RAID_BOX_LABELS.has(group.raidName));
 
 type RaidBoxesPageProps = {
-  searchParams?: Promise<{
-    search?: string | string[];
-  }>;
+  searchParams?: PageSearchParams;
 };
-
-async function resolveSearchQuery(searchParams?: RaidBoxesPageProps["searchParams"]) {
-  const resolvedSearchParams = await searchParams;
-  const value = resolvedSearchParams?.search;
-  const searchValue = Array.isArray(value) ? value[0] : value;
-
-  return typeof searchValue === "string" ? searchValue.trim() : "";
-}
 
 function filterRaidBoxGroups(groups: RaidBoxGroup[], searchQuery: string) {
   const normalizedQuery = searchQuery.toLocaleLowerCase();
@@ -81,15 +71,6 @@ function filterRaidBoxGroups(groups: RaidBoxGroup[], searchQuery: string) {
       boxes: group.boxes.filter((box) => box.boxName.toLocaleLowerCase().includes(normalizedQuery)),
     }))
     .filter((group) => group.boxes.length > 0);
-}
-
-function SectionHeading({ title }: { title: string }) {
-  return (
-    <div className="flex items-center gap-2 text-[12px] font-extrabold uppercase tracking-[0.06em] text-[color:var(--wiki-accent)]">
-      <Package size={16} strokeWidth={2} />
-      {title}
-    </div>
-  );
 }
 
 function RewardTile({
@@ -199,7 +180,7 @@ function RaidBoxCard({
       </div>
 
       <div className="mt-5 rounded-md border border-[color:var(--wiki-border-soft)] bg-[color:var(--wiki-panel-strong)] p-3">
-        <SectionHeading title={labels.rewardsTitle} />
+        <WikiSectionHeading icon={Package} title={labels.rewardsTitle} />
         <div className="mt-3 grid gap-2 sm:grid-cols-[repeat(auto-fit,minmax(220px,1fr))]">
           {box.rewards.map((reward) => (
             <RewardTile
@@ -213,31 +194,6 @@ function RaidBoxCard({
         </div>
       </div>
     </article>
-  );
-}
-
-function RaidGroup({
-  group,
-  labels,
-}: {
-  group: RaidBoxGroup;
-  labels: {
-    normalBox: string;
-    legendaryBox: string;
-    rewardsTitle: string;
-    chanceLabel: string;
-    rollsLabel: string;
-  };
-}) {
-  return (
-    <section id={group.anchor} className="scroll-mt-28">
-      <h2 className="text-[24px] font-extrabold leading-tight text-[color:var(--wiki-text)]">{group.raidName}</h2>
-      <div className="mt-4 grid gap-5">
-        {group.boxes.map((box) => (
-          <RaidBoxCard key={box.boxVnum} box={box} labels={labels} />
-        ))}
-      </div>
-    </section>
   );
 }
 
@@ -263,17 +219,7 @@ export default async function RaidBoxesPage({ searchParams }: RaidBoxesPageProps
       activeItem="raidBoxes"
       aside={<WikiToc title={wikiT("tocTitle")} items={tocItems} />}
     >
-      <header>
-        <p className="text-[12px] font-extrabold uppercase tracking-[0.08em] text-[color:var(--wiki-accent)]">
-          {t("eyebrow")}
-        </p>
-        <h1 className="mt-3 text-[34px] font-extrabold leading-tight text-[color:var(--wiki-text)] sm:text-[42px]">
-          {t("title")}
-        </h1>
-        <p className="mt-3 max-w-[650px] text-[15px] font-semibold leading-7 text-[color:var(--wiki-muted)]">
-          {t("subtitle")}
-        </p>
-      </header>
+      <WikiPageHeader eyebrow={t("eyebrow")} title={t("title")} subtitle={t("subtitle")} />
 
       <WikiLiveSearchInput initialValue={searchQuery} placeholder={t("searchPlaceholder")} />
 
@@ -282,25 +228,18 @@ export default async function RaidBoxesPage({ searchParams }: RaidBoxesPageProps
       <div className="grid gap-8">
         {visibleGroups.length > 0 ? (
           visibleGroups.map((group) => (
-            <RaidGroup key={group.anchor} group={group} labels={labels} />
+            <WikiGroupSection key={group.anchor} anchor={group.anchor} title={group.raidName}>
+              {group.boxes.map((box) => (
+                <RaidBoxCard key={box.boxVnum} box={box} labels={labels} />
+              ))}
+            </WikiGroupSection>
           ))
         ) : (
-          <div className="rounded-md border border-[color:var(--wiki-border)] bg-[color:var(--wiki-panel)] px-4 py-5 text-[13px] font-semibold text-[color:var(--wiki-muted)]">
-            {t("noSearchResults")}
-          </div>
+          <WikiNoResults message={t("noSearchResults")} />
         )}
       </div>
 
-      <a
-        href="/wiki"
-        className="mt-6 flex min-h-[64px] items-center justify-between gap-3 rounded-md border border-[color:var(--wiki-border-soft)] bg-[color:var(--wiki-panel)] px-5 transition-colors hover:border-[color:var(--wiki-accent)]"
-      >
-        <span className="min-w-0">
-          <span className="block text-[13px] font-semibold text-[color:var(--wiki-muted)]">{t("backLabel")}</span>
-          <span className="block text-[15px] font-extrabold text-[color:var(--wiki-text)]">{wikiT("title")}</span>
-        </span>
-        <ChevronRight size={18} strokeWidth={1.9} className="shrink-0 text-[color:var(--wiki-muted)]" />
-      </a>
+      <WikiBackLink label={t("backLabel")} title={wikiT("title")} />
     </WikiPageShell>
   );
 }

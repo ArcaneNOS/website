@@ -1,11 +1,17 @@
 import Image from "next/image";
 import { getTranslations } from "next-intl/server";
-import { ChevronRight, MapPin, Package, Skull, Sparkles } from "lucide-react";
+import { MapPin, Package, Skull } from "lucide-react";
 import { SEAL_BOSSES, SEAL_GROUP_ORDER, type SealBossGroup, type SealBossGuide } from "@/data/seal-mechanics";
+import { WikiBackLink } from "@/components/wiki/wiki-back-link";
+import { WikiGroupSection } from "@/components/wiki/wiki-group-section";
 import { WikiLiveSearchInput } from "@/components/wiki/wiki-live-search-input";
+import { WikiNoResults } from "@/components/wiki/wiki-no-results";
+import { WikiPageHeader } from "@/components/wiki/wiki-page-header";
 import { WikiPageShell } from "@/components/wiki/wiki-page-shell";
+import { WikiSectionHeading } from "@/components/wiki/wiki-section-heading";
 import { WikiToc } from "@/components/wiki/wiki-toc";
 import { requireServerAuth } from "@/lib/require-server-auth";
+import { resolveSearchQuery, type PageSearchParams } from "@/lib/search-params";
 
 type SealBossGroupView = {
   key: SealBossGroup;
@@ -18,18 +24,8 @@ const SEAL_BOSS_GROUPS = SEAL_GROUP_ORDER.map((key) => ({
 })).filter((group) => group.bosses.length > 0);
 
 type SealMechanicsPageProps = {
-  searchParams?: Promise<{
-    search?: string | string[];
-  }>;
+  searchParams?: PageSearchParams;
 };
-
-async function resolveSearchQuery(searchParams?: SealMechanicsPageProps["searchParams"]) {
-  const resolvedSearchParams = await searchParams;
-  const value = resolvedSearchParams?.search;
-  const searchValue = Array.isArray(value) ? value[0] : value;
-
-  return typeof searchValue === "string" ? searchValue.trim() : "";
-}
 
 function filterSealBossGroups(groups: SealBossGroupView[], searchQuery: string) {
   const normalizedQuery = searchQuery.toLocaleLowerCase();
@@ -50,15 +46,6 @@ function groupAnchor(group: SealBossGroup) {
   return `seal-${group}`;
 }
 
-function SectionHeading({ icon: Icon, title }: { icon: typeof Sparkles; title: string }) {
-  return (
-    <div className="flex items-center gap-2 text-[12px] font-extrabold uppercase tracking-[0.06em] text-[color:var(--wiki-accent)]">
-      <Icon size={16} strokeWidth={2} />
-      {title}
-    </div>
-  );
-}
-
 function SealDrop({
   boss,
   labels,
@@ -72,7 +59,7 @@ function SealDrop({
 }) {
   return (
     <div className="rounded-md border border-[color:var(--wiki-border-soft)] bg-[color:var(--wiki-panel-strong)] p-3">
-      <SectionHeading icon={Package} title={labels.dropLabel} />
+      <WikiSectionHeading icon={Package} title={labels.dropLabel} />
       <div className="mt-3 flex min-w-0 gap-3 rounded-md border border-[color:var(--wiki-border-soft)] bg-[color:var(--wiki-panel)] px-3 py-3">
         <div className="flex size-[50px] shrink-0 items-center justify-center rounded-md border border-[color:var(--wiki-border-soft)] bg-[color:var(--wiki-panel-strong)]">
           <Image
@@ -185,27 +172,6 @@ function SealBossCard({
   );
 }
 
-function SealBossGroupSection({
-  group,
-  title,
-  labels,
-}: {
-  group: SealBossGroupView;
-  title: string;
-  labels: Parameters<typeof SealBossCard>[0]["labels"];
-}) {
-  return (
-    <section id={groupAnchor(group.key)} className="scroll-mt-28">
-      <h2 className="text-[24px] font-extrabold leading-tight text-[color:var(--wiki-text)]">{title}</h2>
-      <div className="mt-4 grid gap-4">
-        {group.bosses.map((boss) => (
-          <SealBossCard key={`${boss.mapId}-${boss.drop.name}`} boss={boss} labels={labels} />
-        ))}
-      </div>
-    </section>
-  );
-}
-
 export default async function SealMechanicsPage({ searchParams }: SealMechanicsPageProps) {
   await requireServerAuth("/seal-mechanics");
 
@@ -243,52 +209,35 @@ export default async function SealMechanicsPage({ searchParams }: SealMechanicsP
       activeItem="sealMechanics"
       aside={<WikiToc title={wikiT("tocTitle")} items={tocItems} />}
     >
-      <header>
-        <p className="text-[12px] font-extrabold uppercase tracking-[0.08em] text-[color:var(--wiki-accent)]">
-          {t("eyebrow")}
-        </p>
-        <h1 className="mt-3 text-[34px] font-extrabold leading-tight text-[color:var(--wiki-text)] sm:text-[42px]">
-          {t("title")}
-        </h1>
-        <p className="mt-3 max-w-[650px] text-[15px] font-semibold leading-7 text-[color:var(--wiki-muted)]">
-          {t("subtitle")}
-        </p>
-      </header>
+      <WikiPageHeader eyebrow={t("eyebrow")} title={t("title")} subtitle={t("subtitle")} />
 
       <WikiLiveSearchInput initialValue={searchQuery} placeholder={t("searchPlaceholder")} />
 
       <div className="my-8 h-px bg-[color:var(--wiki-border-soft)]" />
 
       <section id="seal-bosses" className="scroll-mt-28">
-        <SectionHeading icon={Package} title={t("sealBossesTitle")} />
+        <WikiSectionHeading icon={Package} title={t("sealBossesTitle")} />
         <div className="mt-5 grid gap-8">
           {visibleGroups.length > 0 ? (
             visibleGroups.map((group) => (
-              <SealBossGroupSection
+              <WikiGroupSection
                 key={group.key}
-                group={group}
+                anchor={groupAnchor(group.key)}
                 title={groupLabels[group.key]}
-                labels={bossLabels}
-              />
+                gridClassName="mt-4 grid gap-4"
+              >
+                {group.bosses.map((boss) => (
+                  <SealBossCard key={`${boss.mapId}-${boss.drop.name}`} boss={boss} labels={bossLabels} />
+                ))}
+              </WikiGroupSection>
             ))
           ) : (
-            <div className="rounded-md border border-[color:var(--wiki-border)] bg-[color:var(--wiki-panel)] px-4 py-5 text-[13px] font-semibold text-[color:var(--wiki-muted)]">
-              {t("noSearchResults")}
-            </div>
+            <WikiNoResults message={t("noSearchResults")} />
           )}
         </div>
       </section>
 
-      <a
-        href="/wiki"
-        className="mt-6 flex min-h-[64px] items-center justify-between gap-3 rounded-md border border-[color:var(--wiki-border-soft)] bg-[color:var(--wiki-panel)] px-5 transition-colors hover:border-[color:var(--wiki-accent)]"
-      >
-        <span className="min-w-0">
-          <span className="block text-[13px] font-semibold text-[color:var(--wiki-muted)]">{t("backLabel")}</span>
-          <span className="block text-[15px] font-extrabold text-[color:var(--wiki-text)]">{wikiT("title")}</span>
-        </span>
-        <ChevronRight size={18} strokeWidth={1.9} className="shrink-0 text-[color:var(--wiki-muted)]" />
-      </a>
+      <WikiBackLink label={t("backLabel")} title={wikiT("title")} />
     </WikiPageShell>
   );
 }

@@ -1,8 +1,11 @@
 import Image from "next/image";
 import { getTranslations } from "next-intl/server";
 import type { LucideIcon } from "lucide-react";
-import { CalendarDays, ChevronRight, Gift, MonitorCheck, ScrollText, ShieldCheck, Swords, Trophy, UsersRound } from "lucide-react";
+import { CalendarDays, Gift, MonitorCheck, ScrollText, ShieldCheck, Swords, Trophy, UsersRound } from "lucide-react";
+import { WikiBackLink } from "@/components/wiki/wiki-back-link";
+import { WikiPageHeader } from "@/components/wiki/wiki-page-header";
 import { WikiPageShell } from "@/components/wiki/wiki-page-shell";
+import { WikiSectionHeading } from "@/components/wiki/wiki-section-heading";
 import { WikiToc } from "@/components/wiki/wiki-toc";
 import { requireServerAuth } from "@/lib/require-server-auth";
 
@@ -59,15 +62,6 @@ const communityQuestRules: CommunityQuestRule[] = [
 ];
 
 const communityQuestButtonImage = "/assets/wiki/community-quests-button.png";
-
-function SectionHeading({ icon: Icon, title }: { icon: LucideIcon; title: string }) {
-  return (
-    <div className="flex items-center gap-2 text-[12px] font-extrabold uppercase tracking-[0.06em] text-[color:var(--wiki-accent)]">
-      <Icon size={16} strokeWidth={2} />
-      {title}
-    </div>
-  );
-}
 
 function GoalCard({
   goal,
@@ -144,20 +138,10 @@ export default async function CommunityQuestsPage() {
       activeItem="communityQuests"
       aside={<WikiToc title={wikiT("tocTitle")} items={tocItems} />}
     >
-      <header>
-        <p className="text-[12px] font-extrabold uppercase tracking-[0.08em] text-[color:var(--wiki-accent)]">
-          {t("eyebrow")}
-        </p>
-        <h1 className="mt-3 text-[34px] font-extrabold leading-tight text-[color:var(--wiki-text)] sm:text-[42px]">
-          {t("title")}
-        </h1>
-        <p className="mt-3 max-w-[650px] text-[15px] font-semibold leading-7 text-[color:var(--wiki-muted)]">
-          {t("subtitle")}
-        </p>
-      </header>
+      <WikiPageHeader eyebrow={t("eyebrow")} title={t("title")} subtitle={t("subtitle")} />
 
       <section id="global-goals" className="mt-8 scroll-mt-28">
-        <SectionHeading icon={Gift} title={t("goalsTitle")} />
+        <WikiSectionHeading icon={Gift} title={t("goalsTitle")} />
         <div className="mt-4 grid gap-4">
           {communityQuestGoals.map((goal) => (
             <GoalCard
@@ -177,7 +161,7 @@ export default async function CommunityQuestsPage() {
       <section id="progress-window" className="scroll-mt-28 rounded-md border border-[color:var(--wiki-border)] bg-[color:var(--wiki-panel)] p-4 sm:p-5">
         <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_160px] lg:items-center">
           <div className="min-w-0">
-            <SectionHeading icon={MonitorCheck} title={t("interfaceTitle")} />
+            <WikiSectionHeading icon={MonitorCheck} title={t("interfaceTitle")} />
             <h2 className="mt-4 text-[22px] font-extrabold leading-tight text-[color:var(--wiki-text)]">
               {t("interfaceHeading")}
             </h2>
@@ -203,7 +187,7 @@ export default async function CommunityQuestsPage() {
       </section>
 
       <section id="contribution-rules" className="mt-8 scroll-mt-28">
-        <SectionHeading icon={UsersRound} title={t("contributionTitle")} />
+        <WikiSectionHeading icon={UsersRound} title={t("contributionTitle")} />
         <div className="mt-4 grid gap-3 lg:grid-cols-3">
           {communityQuestRules.map((rule) => (
             <RuleCard key={rule.title} rule={rule} />
@@ -211,16 +195,7 @@ export default async function CommunityQuestsPage() {
         </div>
       </section>
 
-      <a
-        href="/wiki"
-        className="mt-6 flex min-h-[64px] items-center justify-between gap-3 rounded-md border border-[color:var(--wiki-border-soft)] bg-[color:var(--wiki-panel)] px-5 transition-colors hover:border-[color:var(--wiki-accent)]"
-      >
-        <span className="min-w-0">
-          <span className="block text-[13px] font-semibold text-[color:var(--wiki-muted)]">{t("backLabel")}</span>
-          <span className="block text-[15px] font-extrabold text-[color:var(--wiki-text)]">{wikiT("title")}</span>
-        </span>
-        <ChevronRight size={18} strokeWidth={1.9} className="shrink-0 text-[color:var(--wiki-muted)]" />
-      </a>
+      <WikiBackLink label={t("backLabel")} title={wikiT("title")} />
     </WikiPageShell>
   );
 }

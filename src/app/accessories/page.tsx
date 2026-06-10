@@ -1,11 +1,18 @@
 import Image from "next/image";
 import { getTranslations } from "next-intl/server";
-import type { LucideIcon } from "lucide-react";
-import { ChevronRight, Gem, Package, ShieldCheck, Sparkles, Swords } from "lucide-react";
+import { Gem, Package, ShieldCheck, Sparkles, Swords } from "lucide-react";
+import { WikiBackLink } from "@/components/wiki/wiki-back-link";
+import { WikiBulletList } from "@/components/wiki/wiki-bullet-list";
+import { WikiGroupSection } from "@/components/wiki/wiki-group-section";
 import { WikiLiveSearchInput } from "@/components/wiki/wiki-live-search-input";
+import { WikiNoResults } from "@/components/wiki/wiki-no-results";
+import { WikiPageHeader } from "@/components/wiki/wiki-page-header";
 import { WikiPageShell } from "@/components/wiki/wiki-page-shell";
+import { WikiSectionHeading } from "@/components/wiki/wiki-section-heading";
 import { WikiToc } from "@/components/wiki/wiki-toc";
 import { requireServerAuth } from "@/lib/require-server-auth";
+import { resolveSearchQuery, type PageSearchParams } from "@/lib/search-params";
+import { filterBySearch, groupByCategory } from "@/lib/wiki-search";
 
 type AccessoryCategory = "Masks" | "Horns and Rings";
 
@@ -19,12 +26,6 @@ type AccessoryItem = {
   acquisition?: string[];
   effects: string[];
   changes: string[];
-};
-
-type AccessoryGroup = {
-  category: AccessoryCategory;
-  anchor: string;
-  items: AccessoryItem[];
 };
 
 const ACCESSORY_ITEMS: AccessoryItem[] = [
@@ -78,67 +79,20 @@ const ACCESSORY_ITEMS: AccessoryItem[] = [
 const CATEGORY_ORDER: AccessoryCategory[] = ["Masks", "Horns and Rings"];
 
 type AccessoriesPageProps = {
-  searchParams?: Promise<{
-    search?: string | string[];
-  }>;
+  searchParams?: PageSearchParams;
 };
 
-async function resolveSearchQuery(searchParams?: AccessoriesPageProps["searchParams"]) {
-  const resolvedSearchParams = await searchParams;
-  const value = resolvedSearchParams?.search;
-  const searchValue = Array.isArray(value) ? value[0] : value;
-
-  return typeof searchValue === "string" ? searchValue.trim() : "";
-}
-
-function slugify(value: string) {
-  return value
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, "-")
-    .replace(/^-+|-+$/g, "");
-}
-
-function groupAccessories(items: AccessoryItem[]): AccessoryGroup[] {
-  return CATEGORY_ORDER.map((category) => ({
-    category,
-    anchor: slugify(category),
-    items: items.filter((item) => item.category === category),
-  })).filter((group) => group.items.length > 0);
-}
-
 function filterAccessories(items: AccessoryItem[], searchQuery: string) {
-  const normalizedQuery = searchQuery.toLocaleLowerCase();
-
-  if (!normalizedQuery) {
-    return items;
-  }
-
-  return items.filter((item) => {
-    const searchableText = [
-      item.name,
-      item.category,
-      item.requiredLevel,
-      item.buffName,
-      ...(item.acquisition ?? []),
-      ...item.bestFor,
-      ...item.effects,
-      ...item.changes,
-    ]
-      .filter(Boolean)
-      .join(" ")
-      .toLocaleLowerCase();
-
-    return searchableText.includes(normalizedQuery);
-  });
-}
-
-function SectionHeading({ icon: Icon, title }: { icon: LucideIcon; title: string }) {
-  return (
-    <div className="flex items-center gap-2 text-[12px] font-extrabold uppercase tracking-[0.06em] text-[color:var(--wiki-accent)]">
-      <Icon size={16} strokeWidth={2} />
-      {title}
-    </div>
-  );
+  return filterBySearch(items, searchQuery, (item) => [
+    item.name,
+    item.category,
+    item.requiredLevel,
+    item.buffName,
+    ...(item.acquisition ?? []),
+    ...item.bestFor,
+    ...item.effects,
+    ...item.changes,
+  ]);
 }
 
 function AccessoryCard({
@@ -202,7 +156,7 @@ function AccessoryCard({
 
       {item.acquisition ? (
         <div className="mt-5 rounded-md border border-[color:var(--wiki-border-soft)] bg-[color:var(--wiki-panel-strong)] p-3">
-          <SectionHeading icon={Package} title={labels.acquisition} />
+          <WikiSectionHeading icon={Package} title={labels.acquisition} />
           <ul className="mt-3 grid gap-2 text-[13px] font-semibold leading-6 text-[color:var(--wiki-muted)] sm:grid-cols-2">
             {item.acquisition.map((entry) => (
               <li key={entry} className="rounded-md bg-[color:var(--wiki-panel)] px-3 py-2">
@@ -215,49 +169,16 @@ function AccessoryCard({
 
       <div className="mt-5 grid gap-4 lg:grid-cols-2">
         <div className="rounded-md border border-[color:var(--wiki-border-soft)] bg-[color:var(--wiki-panel-strong)] p-3">
-          <SectionHeading icon={Swords} title={labels.effects} />
-          <ul className="mt-3 space-y-2 text-[13px] font-semibold leading-6 text-[color:var(--wiki-muted)]">
-            {item.effects.map((effect) => (
-              <li key={effect} className="flex gap-2">
-                <span className="mt-[9px] size-1.5 shrink-0 rounded-full bg-[color:var(--wiki-accent)]" />
-                <span>{effect}</span>
-              </li>
-            ))}
-          </ul>
+          <WikiSectionHeading icon={Swords} title={labels.effects} />
+          <WikiBulletList items={item.effects} />
         </div>
 
         <div className="rounded-md border border-[color:var(--wiki-border-soft)] bg-[color:var(--wiki-panel-strong)] p-3">
-          <SectionHeading icon={Gem} title={labels.changes} />
-          <ul className="mt-3 space-y-2 text-[13px] font-semibold leading-6 text-[color:var(--wiki-muted)]">
-            {item.changes.map((change) => (
-              <li key={change} className="flex gap-2">
-                <span className="mt-[9px] size-1.5 shrink-0 rounded-full bg-[color:var(--wiki-accent)]" />
-                <span>{change}</span>
-              </li>
-            ))}
-          </ul>
+          <WikiSectionHeading icon={Gem} title={labels.changes} />
+          <WikiBulletList items={item.changes} />
         </div>
       </div>
     </article>
-  );
-}
-
-function AccessoryGroupSection({
-  group,
-  labels,
-}: {
-  group: AccessoryGroup;
-  labels: Parameters<typeof AccessoryCard>[0]["labels"];
-}) {
-  return (
-    <section id={group.anchor} className="scroll-mt-28">
-      <h2 className="text-[24px] font-extrabold leading-tight text-[color:var(--wiki-text)]">{group.category}</h2>
-      <div className="mt-4 grid gap-5">
-        {group.items.map((item) => (
-          <AccessoryCard key={item.name} item={item} labels={labels} />
-        ))}
-      </div>
-    </section>
   );
 }
 
@@ -268,7 +189,7 @@ export default async function AccessoriesPage({ searchParams }: AccessoriesPageP
   const wikiT = await getTranslations("wiki");
   const searchQuery = await resolveSearchQuery(searchParams);
   const visibleItems = filterAccessories(ACCESSORY_ITEMS, searchQuery);
-  const visibleGroups = groupAccessories(visibleItems);
+  const visibleGroups = groupByCategory(visibleItems, CATEGORY_ORDER, (item) => item.category);
   const labels = {
     bestFor: t("bestForLabel"),
     buff: t("buffLabel"),
@@ -285,17 +206,7 @@ export default async function AccessoriesPage({ searchParams }: AccessoriesPageP
       activeItem="accessories"
       aside={<WikiToc title={wikiT("tocTitle")} items={tocItems} />}
     >
-      <header>
-        <p className="text-[12px] font-extrabold uppercase tracking-[0.08em] text-[color:var(--wiki-accent)]">
-          {t("eyebrow")}
-        </p>
-        <h1 className="mt-3 text-[34px] font-extrabold leading-tight text-[color:var(--wiki-text)] sm:text-[42px]">
-          {t("title")}
-        </h1>
-        <p className="mt-3 max-w-[650px] text-[15px] font-semibold leading-7 text-[color:var(--wiki-muted)]">
-          {t("subtitle")}
-        </p>
-      </header>
+      <WikiPageHeader eyebrow={t("eyebrow")} title={t("title")} subtitle={t("subtitle")} />
 
       <WikiLiveSearchInput initialValue={searchQuery} placeholder={t("searchPlaceholder")} />
 
@@ -310,25 +221,18 @@ export default async function AccessoriesPage({ searchParams }: AccessoriesPageP
       <div className="grid gap-8">
         {visibleGroups.length > 0 ? (
           visibleGroups.map((group) => (
-            <AccessoryGroupSection key={group.category} group={group} labels={labels} />
+            <WikiGroupSection key={group.category} anchor={group.anchor} title={group.category}>
+              {group.items.map((item) => (
+                <AccessoryCard key={item.name} item={item} labels={labels} />
+              ))}
+            </WikiGroupSection>
           ))
         ) : (
-          <div className="rounded-md border border-[color:var(--wiki-border)] bg-[color:var(--wiki-panel)] px-4 py-5 text-[13px] font-semibold text-[color:var(--wiki-muted)]">
-            {t("noSearchResults")}
-          </div>
+          <WikiNoResults message={t("noSearchResults")} />
         )}
       </div>
 
-      <a
-        href="/wiki"
-        className="mt-6 flex min-h-[64px] items-center justify-between gap-3 rounded-md border border-[color:var(--wiki-border-soft)] bg-[color:var(--wiki-panel)] px-5 transition-colors hover:border-[color:var(--wiki-accent)]"
-      >
-        <span className="min-w-0">
-          <span className="block text-[13px] font-semibold text-[color:var(--wiki-muted)]">{t("backLabel")}</span>
-          <span className="block text-[15px] font-extrabold text-[color:var(--wiki-text)]">{wikiT("title")}</span>
-        </span>
-        <ChevronRight size={18} strokeWidth={1.9} className="shrink-0 text-[color:var(--wiki-muted)]" />
-      </a>
+      <WikiBackLink label={t("backLabel")} title={wikiT("title")} />
     </WikiPageShell>
   );
 }
