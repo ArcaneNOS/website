@@ -60,7 +60,6 @@ function NewsArticle({
 
   return (
     <Card className="relative w-full max-w-[1277px] mx-auto px-4 lg:px-0 bg-transparent border-none ring-0 shadow-none rounded-none p-0 gap-0">
-      {/* Decorative borders — thin accent lines on the left edge */}
       <div className="hidden lg:block absolute left-0 top-0 z-10 pointer-events-none">
         <div className="bg-[#6bbcf3] w-[4px] h-[60px] rounded-full" />
       </div>
@@ -68,9 +67,7 @@ function NewsArticle({
         <div className="bg-gradient-to-b from-[#6bbcf3] to-[rgba(62,109,141,0)] w-[3px] h-[200px]" />
       </div>
 
-      {/* Article content row */}
       <div className={`flex flex-col lg:flex-row items-start ${reversed ? "lg:flex-row-reverse" : ""}`}>
-        {/* Image */}
         <div className="w-full lg:w-[562px] h-[200px] sm:h-[260px] lg:h-[317px] relative shrink-0 overflow-hidden">
           {article.image ? (
             <Image
@@ -87,10 +84,8 @@ function NewsArticle({
           )}
         </div>
 
-        {/* Content */}
         <div className="flex-1 flex flex-col gap-3 px-4 sm:px-6 lg:px-[60px] py-4 lg:py-2 justify-center min-w-0 overflow-hidden">
           <CardHeader className="p-0 gap-0">
-            {/* Title */}
             <div className="flex items-center gap-2">
               <Image src={imgIcon4} alt="" width={14} height={14} unoptimized className="shrink-0" />
               <h3
@@ -100,7 +95,6 @@ function NewsArticle({
               </h3>
             </div>
 
-            {/* Date */}
             <p
               className="font-semibold text-[15px] text-[#a4b4cb] mt-3"
                   >
@@ -108,13 +102,11 @@ function NewsArticle({
             </p>
           </CardHeader>
 
-          {/* Separator */}
           <div className="w-[90px] h-[11px] overflow-hidden">
             <Image src={imgRectangle4} alt="" width={90} height={11} unoptimized />
           </div>
 
           <CardContent className="p-0">
-            {/* Text */}
             <div
               className="font-semibold text-[14px] text-white leading-[1.6] break-words"
                   >
@@ -130,7 +122,6 @@ function NewsArticle({
             </div>
           </CardContent>
 
-          {/* Bottom: Info + Read More */}
           <CardFooter className="p-0 border-none bg-transparent gap-4 mt-1 flex-wrap lg:flex-nowrap">
             <div className="flex items-center min-w-0">
               <div className="w-[20px] h-[20px] overflow-hidden relative mr-[6px] shrink-0">
@@ -164,12 +155,10 @@ export async function NewsSection() {
 
   return (
     <section id="news" className="relative py-20 overflow-hidden">
-      {/* Title */}
       <div className="mb-16">
         <SectionTitle title={t("title")} />
       </div>
 
-      {/* Articles */}
       <div className="flex flex-col gap-10 lg:gap-16">
         {articles.map((article, index) => (
           <NewsArticle
@@ -181,7 +170,6 @@ export async function NewsSection() {
         ))}
       </div>
 
-      {/* View All News Button */}
       <div className="flex justify-center mt-16">
         <ArcaneLinkButton
           href="/news"

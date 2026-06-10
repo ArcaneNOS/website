@@ -95,26 +95,15 @@ function writeCart(key: string, cart: Cart): void {
       sessionStorage.setItem(key, JSON.stringify(cart));
     }
   } catch {
-    // Persistence is best-effort; the in-memory snapshot below still updates.
   }
 
-  // Invalidate the cache so getSnapshot recomputes a fresh reference, then
-  // wake every subscriber.
+
   snapshotCache.delete(key);
   listeners.get(key)?.forEach((callback) => callback());
 }
 
 type CartSetter = (update: Cart | ((current: Cart) => Cart)) => void;
 
-/**
- * Cart state persisted to sessionStorage (per account) so it survives
- * refreshes and navigation away from the shop — notably the "insufficient
- * coins → buy coins → back to shop" round-trip. Session-scoped on purpose:
- * carts die with the tab, so stale prices/discounts never linger for days.
- *
- * Backed by useSyncExternalStore so it's SSR-safe (empty server snapshot, no
- * hydration mismatch) and reads/writes go straight through sessionStorage.
- */
 export function useSessionCart(accountId: number | null): readonly [Cart, CartSetter] {
   const key = accountId === null ? null : STORAGE_PREFIX + accountId;
 

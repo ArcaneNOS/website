@@ -42,7 +42,6 @@ export function LanguageSelector() {
 
   return (
     <div ref={ref} className="relative">
-      {/* Trigger: Globe icon */}
       <button
         onClick={() => setOpen((prev) => !prev)}
         className="flex items-center justify-center cursor-pointer -scale-y-100 hover:opacity-80 transition-opacity disabled:cursor-wait disabled:opacity-60"
@@ -52,10 +51,8 @@ export function LanguageSelector() {
         <Image src={imgWebIcon} alt="" width={16} height={16} unoptimized />
       </button>
 
-      {/* Dropdown */}
       {open && (
         <div className="absolute top-full left-0 lg:left-1/2 lg:-translate-x-1/2 mt-[6px] z-50">
-          {/* Arrow polygon */}
           <div className="flex justify-center lg:justify-center">
             <Image
               src={imgLanguagePolygon}
@@ -66,7 +63,6 @@ export function LanguageSelector() {
             />
           </div>
 
-          {/* Card */}
           <div className="relative w-[172px] -mt-[4px]">
             <div
               className="absolute inset-0 rounded-lg pointer-events-none bg-[length:100%_100%] bg-no-repeat"

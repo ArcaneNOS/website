@@ -67,7 +67,6 @@ export async function RankingSection() {
 
   return (
     <section className="relative">
-      {/* Desktop: original layout with background image */}
       <div className="hidden lg:block relative w-full overflow-hidden">
         <Image
           src={imgRankingBoard}
@@ -78,12 +77,10 @@ export async function RankingSection() {
           className="w-full h-auto"
         />
 
-        {/* Title overlay */}
         <div className="absolute top-[50px] left-1/2 -translate-x-1/2">
           <SectionTitle title={t("title")} variant="dark" />
         </div>
 
-        {/* Table */}
         <div className="absolute inset-[16%_17%_5%_17%]">
           <div className="absolute left-[4px] top-[17px] right-[4px] bottom-[90px] bg-[#09122d] overflow-hidden px-4 py-2 shadow-[0px_2px_6px_0px_rgba(13,24,54,0.3)]">
             {rankingTable(false)}
@@ -91,7 +88,6 @@ export async function RankingSection() {
         </div>
       </div>
 
-      {/* Mobile: simplified flow layout */}
       <div className="lg:hidden py-10">
         <div className="mb-8">
           <SectionTitle title={t("title")} variant="dark" />

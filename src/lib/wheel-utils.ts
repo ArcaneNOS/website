@@ -7,20 +7,17 @@ const PRIZE_TYPE_MAP: Record<number, WheelPrizeType> = {
   3: "Jackpot",
 };
 
-/** Convert numeric prizeType from backend enum to string */
 export function mapPrizeType(value: number | string): WheelPrizeType {
   if (typeof value === "string") return value as WheelPrizeType;
   return PRIZE_TYPE_MAP[value] ?? "Coins";
 }
 
-/** Normalize a single prize from backend (numeric enum → string type) */
 export function normalizePrize<T extends { prizeType: number | string }>(prize: T): T {
   const mapped = mapPrizeType(prize.prizeType);
   if (mapped === prize.prizeType) return prize;
   return { ...prize, prizeType: mapped };
 }
 
-/** Normalize prizes from backend (numeric enums → string types) */
 export function normalizePrizes<T extends { prizeType: number | string }>(prizes: T[]): T[] {
   return prizes.map(normalizePrize);
 }

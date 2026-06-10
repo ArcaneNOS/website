@@ -13,11 +13,6 @@ interface ShopCartDockProps {
   t: (key: string, values?: Record<string, string | number>) => string;
 }
 
-/**
- * Persistent cart summary shown as soon as the cart has items: a full-width
- * bottom bar on mobile, a floating card at the bottom-right on desktop. The
- * whole dock is a single tap target that opens the cart dialog.
- */
 export function ShopCartDock({ count, total, onOpen, t }: ShopCartDockProps) {
   if (count === 0) return null;
 
@@ -38,7 +33,6 @@ export function ShopCartDock({ count, total, onOpen, t }: ShopCartDockProps) {
           aria-hidden="true"
         />
 
-        {/* Summary: stacked on mobile, single line on desktop */}
         <span className="flex min-w-0 flex-1 flex-col gap-[3px] lg:flex-initial lg:flex-row lg:items-center lg:gap-3">
           <span key={count} className="animate-in fade-in truncate text-[13px] font-semibold text-white duration-300 sm:text-[14px]">
             {t("cartDockItems", { count })}
@@ -59,7 +53,6 @@ export function ShopCartDock({ count, total, onOpen, t }: ShopCartDockProps) {
           </span>
         </span>
 
-        {/* CTA — same visual as ArcaneButton (imgButton background) */}
         <span className="relative inline-flex h-[38px] w-[150px] shrink-0 items-center justify-center overflow-hidden whitespace-nowrap text-[13px] font-bold text-white lg:h-[40px] lg:w-[170px] lg:text-[14px]">
           <Image
             src={imgButton}

@@ -11,7 +11,6 @@ import {
 
 type WikiPageShellProps = {
   activeItem: WikiSidebarActiveItem;
-  /** Sticky right rail (e.g. a table of contents); only shown on xl screens. */
   aside?: ReactNode;
   children: ReactNode;
 };

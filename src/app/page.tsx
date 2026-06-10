@@ -12,7 +12,6 @@ export default async function Home() {
       <Navbar />
       <HeroSection />
 
-      {/* Background Design Blue for middle sections */}
       <div
         className="relative bg-cover bg-top bg-no-repeat"
         style={{ backgroundImage: `url(${imgRectangle})` }}

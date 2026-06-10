@@ -94,7 +94,6 @@ function AccountMenuItems({
     // Logged-in state
     return (
       <>
-        {/* User info */}
         <div className="flex items-center gap-3 mb-5">
           <div className="flex flex-col">
             <span className="font-bold text-[14px] text-white">{user.accountName}</span>
@@ -110,7 +109,6 @@ function AccountMenuItems({
           </div>
         </div>
 
-        {/* Top group */}
         <div className={`flex flex-col ${gap} mb-5`}>
           <Link href={accountSettingsHref} onClick={onNavigate} className="flex items-center gap-3 hover:opacity-80 transition-opacity">
             <Image src={imgIconSettings} alt="" width={20} height={22} unoptimized className="shrink-0" />
@@ -126,10 +124,8 @@ function AccountMenuItems({
           </a>
         </div>
 
-        {/* Separator */}
         <div className="h-px bg-[rgba(255,255,255,0.2)] mb-5" />
 
-        {/* Bottom group */}
         <div className={`flex flex-col ${gap}`}>
           <Link href={buyCoinsHref} onClick={onNavigate} className="flex items-center gap-[17px] hover:opacity-80 transition-opacity">
             <Image src={imgIconCoins} alt="" width={20} height={20} unoptimized className="shrink-0" />
@@ -145,10 +141,8 @@ function AccountMenuItems({
           </button>
         </div>
 
-        {/* Separator */}
         <div className="h-px bg-[rgba(255,255,255,0.2)] my-5" />
 
-        {/* Log Out */}
         <button
           onClick={() => {
             onNavigate?.();
@@ -168,7 +162,6 @@ function AccountMenuItems({
   // Logged-out state
   return (
     <>
-      {/* Log In button */}
       <div className="flex justify-center mb-5">
         <Link
           href="/login"
@@ -181,7 +174,6 @@ function AccountMenuItems({
         </Link>
       </div>
 
-      {/* Top group */}
       <div className={`flex flex-col ${gap} mb-5`}>
         <Link href={accountSettingsHref} onClick={onNavigate} className="flex items-center gap-3 hover:opacity-80 transition-opacity">
           <Image src={imgIconSettings} alt="" width={20} height={22} unoptimized className="shrink-0" />
@@ -203,10 +195,8 @@ function AccountMenuItems({
         </a>
       </div>
 
-      {/* Separator */}
       <div className="h-px bg-[rgba(255,255,255,0.2)] mb-5" />
 
-      {/* Bottom group */}
       <div className={`flex flex-col ${gap}`}>
         <Link href={buyCoinsHref} onClick={onNavigate} className="flex items-center gap-[17px] hover:opacity-80 transition-opacity">
           <Image src={imgIconCoins} alt="" width={20} height={20} unoptimized className="shrink-0" />
@@ -228,7 +218,6 @@ function AccountMenuItems({
 function AccountDropdownContent({ t }: { t: (key: string) => string }) {
   return (
     <div className="relative w-[320px] overflow-hidden rounded-lg border border-[rgba(107,188,243,0.28)] bg-[linear-gradient(180deg,rgba(9,24,58,0.98)_0%,rgba(5,15,37,0.98)_100%)] shadow-[0_18px_45px_rgba(0,0,0,0.28)]">
-      {/* Background image */}
       <div className="absolute inset-0 pointer-events-none">
         <Image
           src={imgAccountDropdownBg}
@@ -239,7 +228,6 @@ function AccountDropdownContent({ t }: { t: (key: string) => string }) {
         />
       </div>
 
-      {/* Polygon arrow */}
       <div className="absolute -top-[10px] left-1/2 -translate-x-1/2 z-10">
         <Image src={imgAccountPolygon} alt="" width={13} height={11} unoptimized />
       </div>
@@ -291,7 +279,6 @@ export function Navbar() {
       }`}
     >
       <div className="mx-auto flex h-[56px] xl:h-[75px] max-w-[1533px] items-center justify-between px-4 xl:px-6 2xl:px-8">
-        {/* Left: Logo + Links */}
         <div className="flex items-center gap-8 2xl:gap-14">
           <Link href="/" className="shrink-0 hover:opacity-85 transition-opacity" aria-label="Go to home">
             <Image
@@ -316,7 +303,6 @@ export function Navbar() {
           </div>
         </div>
 
-        {/* Right: Social + Account + Download (desktop only) */}
         <div className="hidden xl:flex items-center gap-5 2xl:gap-9">
           <a
             href={DISCORD_INVITE_URL}
@@ -332,7 +318,6 @@ export function Navbar() {
 
           <LanguageSelector />
 
-          {/* Coins display when logged in */}
           {user && (
             <Link
               href="/buy-coins"
@@ -344,7 +329,6 @@ export function Navbar() {
             </Link>
           )}
 
-          {/* Account Dropdown */}
           {mounted ? (
             <DropdownMenu modal={false}>
               <DropdownMenuTrigger className="outline-none">
@@ -367,7 +351,6 @@ export function Navbar() {
           </ArcaneButton>
         </div>
 
-        {/* Mobile: Hamburger + Sheet */}
         <div className="xl:hidden">
           {mounted ? <Sheet open={mobileMenuOpen} onOpenChange={setMobileMenuOpen}>
             <SheetTrigger
@@ -394,7 +377,6 @@ export function Navbar() {
                 </Link>
               </SheetHeader>
 
-              {/* Nav links */}
               <div className="flex flex-col px-6 mt-4">
                 {navLinkKeys.map((link) => (
                   <Link
@@ -408,7 +390,6 @@ export function Navbar() {
                 ))}
               </div>
 
-              {/* Social Icons */}
               <div className="flex items-center gap-6 px-6 mt-6">
                 <a
                   href={DISCORD_INVITE_URL}
@@ -422,15 +403,12 @@ export function Navbar() {
                 </a>
               </div>
 
-              {/* Language Selector */}
               <div className="px-6 mt-4">
                 <LanguageSelector />
               </div>
 
-              {/* Separator */}
               <div className="mx-6 my-5 h-px bg-[rgba(255,255,255,0.15)]" />
 
-              {/* Account section — reuse shared menu items */}
               <div className="px-6 flex flex-col pb-[calc(1.5rem+env(safe-area-inset-bottom))]">
                 <AccountMenuItems t={t} gap="gap-4" onNavigate={closeMobileMenu} />
               </div>

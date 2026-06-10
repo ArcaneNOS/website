@@ -53,7 +53,6 @@
   --arcane-text-secondary: #a4b4cb;
   --arcane-online: #3DEF34;
   --arcane-offline: #EF3435;
-  /* Wiki tokens derive from the Arcane palette so the wiki stays in sync with the home/shop style. */
   --wiki-bg: var(--arcane-bg);
   --wiki-bg-soft: #0a1a3a;
   --wiki-panel: rgba(9, 18, 45, 0.82);

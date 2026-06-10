@@ -61,7 +61,6 @@ export function PasswordCard() {
 
   return (
     <SettingsCard title={t("password")}>
-      {/* Password row */}
       <div className="flex items-center justify-between py-3 border-b border-[#c8d3e8] mb-6">
         <div>
           <p className="text-[13px] text-[#2e3a6b]/60 font-medium">{t("password")}</p>
@@ -76,7 +75,6 @@ export function PasswordCard() {
         </button>
       </div>
 
-      {/* Password change form */}
         <form ref={formRef} onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
           {serverError && (
             <div className="p-3 rounded-lg bg-red-50 border border-red-200 text-red-700 text-sm text-center">
@@ -90,7 +88,6 @@ export function PasswordCard() {
             </div>
           )}
 
-          {/* Current Password */}
           <Controller
             name="currentPassword"
             control={form.control}
@@ -112,7 +109,6 @@ export function PasswordCard() {
             )}
           />
 
-          {/* New Password */}
           <Controller
             name="newPassword"
             control={form.control}
@@ -134,7 +130,6 @@ export function PasswordCard() {
             )}
           />
 
-          {/* Confirm Password */}
           <Controller
             name="confirmPassword"
             control={form.control}

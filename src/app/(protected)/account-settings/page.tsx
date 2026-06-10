@@ -18,12 +18,9 @@ export default function AccountSettingsPage() {
       className="relative flex-1 flex flex-col bg-cover bg-center bg-no-repeat"
       style={{ backgroundImage: `url(${imgSignBg})` }}
     >
-      {/* Dark overlay */}
       <div className="absolute inset-0 bg-[#001030]/60 pointer-events-none" />
 
-      {/* Content */}
       <div className="relative flex-1 flex flex-col items-center px-4 pt-[100px] pb-24">
-        {/* Title */}
         <div className="flex flex-col items-center mb-[42px]">
           <h1 className="font-semibold text-[32px] sm:text-[40px] text-white text-center">
             {t("title")}
@@ -33,7 +30,6 @@ export default function AccountSettingsPage() {
           </p>
         </div>
 
-        {/* Cards grid */}
         <div className="w-full max-w-[1300px] grid grid-cols-1 lg:grid-cols-2 gap-4 items-start">
           <PersonalInfoCard />
           <PasswordCard />

@@ -63,7 +63,6 @@ export async function Footer() {
   return (
     <footer className="relative overflow-hidden border-t border-[rgba(129,149,196,0.18)] bg-[#001030] shadow-[0_-4px_14px_rgba(0,0,0,0.14)]">
       <div className="relative pt-2 pb-12 px-4 sm:px-8 md:px-16 lg:px-[100px] xl:px-[200px] 2xl:px-[315px]">
-        {/* Background */}
         <Image
           src={imgFooterSection}
           alt=""
@@ -72,7 +71,6 @@ export async function Footer() {
           className="object-cover object-bottom -z-10"
         />
 
-        {/* Partner Links */}
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4 lg:gap-[70px] items-center justify-items-center">
           {partners.map((partner) => (
             <a
@@ -106,10 +104,8 @@ export async function Footer() {
           ))}
         </div>
 
-        {/* Separator */}
         <Separator className="bg-[rgba(255,255,255,0.3)]" />
 
-        {/* Copyright */}
         <div className="flex items-center justify-center lg:justify-between h-auto py-4 lg:h-[78px] lg:py-0">
           <p
             className="font-normal text-[14px] text-center text-white whitespace-nowrap"

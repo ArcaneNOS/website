@@ -74,19 +74,16 @@ export default function RegisterPage() {
   return (
     <AuthCard>
       <form onSubmit={(e) => form.handleSubmit(onSubmit)(e)} className="flex flex-col items-center">
-        {/* Title */}
         <h1 className="text-[32px] font-semibold text-[#06142e] mb-8">
           {t("signUpTitle")}
         </h1>
 
-        {/* Server error */}
         {serverError && (
           <div className="w-full mb-4 p-3 rounded-lg bg-red-50 border border-red-200 text-red-700 text-sm text-center">
             {serverError}
           </div>
         )}
 
-        {/* Username */}
         <Controller
           name="username"
           control={form.control}
@@ -105,7 +102,6 @@ export default function RegisterPage() {
           )}
         />
 
-        {/* Email */}
         <Controller
           name="email"
           control={form.control}
@@ -124,7 +120,6 @@ export default function RegisterPage() {
           )}
         />
 
-        {/* Password */}
         <Controller
           name="password"
           control={form.control}
@@ -143,7 +138,6 @@ export default function RegisterPage() {
           )}
         />
 
-        {/* Terms checkbox */}
         <Controller
           name="agreedTerms"
           control={form.control}
@@ -196,7 +190,6 @@ export default function RegisterPage() {
           )}
         />
 
-        {/* Captcha */}
         <div className="mb-4">
           <Turnstile
             ref={turnstileRef}
@@ -207,12 +200,10 @@ export default function RegisterPage() {
           />
         </div>
 
-        {/* Register button */}
         <ArcaneButton type="submit" variant="primary" size="login" disabled={form.formState.isSubmitting || !captchaToken}>
           {form.formState.isSubmitting ? "..." : t("registerButton")}
         </ArcaneButton>
 
-        {/* Links */}
         <div className="mt-6 flex flex-col items-center gap-2">
           <p className="text-[13px] text-[#2e3a6b]">
             {t("hasAccount")}{" "}
@@ -222,10 +213,8 @@ export default function RegisterPage() {
           </p>
         </div>
 
-        {/* Separator */}
         <div className="w-full h-px bg-[#c8d3e8] my-6" />
 
-        {/* Social section */}
         <div className="flex items-center gap-4">
           <SocialIcon href={DISCORD_INVITE_URL} label="Discord">
             <svg width="22" height="16" viewBox="0 0 22 16" fill="none"><path d="M18.59 1.337A18.09 18.09 0 0 0 14.135 0a12.7 12.7 0 0 0-.576 1.178 16.83 16.83 0 0 0-5.02 0A12.6 12.6 0 0 0 7.964 0 18.05 18.05 0 0 0 3.507 1.34C.505 5.89-.31 10.327.098 14.704A18.22 18.22 0 0 0 5.651 16a13.73 13.73 0 0 0 1.206-1.96 11.83 11.83 0 0 1-1.9-.912c.159-.116.315-.237.466-.361a12.97 12.97 0 0 0 11.154 0c.152.128.308.249.466.361a11.87 11.87 0 0 1-1.904.914A13.64 13.64 0 0 0 16.345 16a18.19 18.19 0 0 0 5.557-1.296c.483-5.028-.815-9.424-3.413-13.367ZM7.352 12.039c-1.155 0-2.105-1.06-2.105-2.36 0-1.3.924-2.365 2.105-2.365 1.18 0 2.124 1.065 2.105 2.365-.02 1.3-.93 2.36-2.105 2.36Zm7.392 0c-1.155 0-2.1-1.06-2.1-2.36 0-1.3.924-2.365 2.1-2.365 1.176 0 2.12 1.065 2.1 2.365-.019 1.3-.928 2.36-2.1 2.36Z" fill="#37467f"/></svg>

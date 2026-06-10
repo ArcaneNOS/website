@@ -17,8 +17,6 @@ import { useAuthGuard } from "@/hooks/use-auth-guard";
 import { useDailyRewards } from "@/hooks/use-daily-rewards";
 import type { Character, DailyRewardEntry, DailyRewardState, DailyRewardTier } from "@/types/api";
 
-/* Hallmark pre-emit critique: P4 H5 E4 S5 R5 V4 */
-
 const chestFilters = [
   "hue-rotate(202deg) saturate(1.25) brightness(1.12)",
   "hue-rotate(0deg) saturate(0.72) brightness(0.82)",

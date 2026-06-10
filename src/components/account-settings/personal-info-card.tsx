@@ -55,7 +55,6 @@ export function PersonalInfoCard() {
 
   return (
     <SettingsCard title={t("personalInfo")}>
-      {/* Username row */}
       <div className="flex items-center justify-between py-3 border-b border-[#c8d3e8]">
         <div>
           <p className="text-[13px] text-[#2e3a6b]/60 font-medium">{t("username")}</p>
@@ -66,7 +65,6 @@ export function PersonalInfoCard() {
         </button>
       </div>
 
-      {/* Mobile Number row */}
       <div className="flex items-center justify-between py-3 border-b border-[#c8d3e8]">
         <div>
           <p className="text-[13px] text-[#2e3a6b]/60 font-medium">{t("mobileNumber")}</p>
@@ -77,7 +75,6 @@ export function PersonalInfoCard() {
         </button>
       </div>
 
-      {/* Email Address section */}
       <div className="py-3">
         <button
           type="button"
