@@ -40,10 +40,10 @@ export async function publicProxyGet(
       signal: AbortSignal.timeout(PROXY_TIMEOUT_MS),
     });
 
-    const data = await res.json();
+    const data = parseProxyData(await res.text(), res);
 
     if (!res.ok) {
-      return toError(data.error || errorMessage, res.status);
+      return toError((data.error as string) || errorMessage, res.status);
     }
 
     return NextResponse.json(

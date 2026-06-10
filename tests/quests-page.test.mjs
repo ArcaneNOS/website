@@ -187,12 +187,13 @@ test("quest gating is based on a character level", async () => {
 
 test("quests page uses protected wiki layout, search, and locked quest states without a picker", async () => {
   const source = await readFile(new URL("../src/app/(protected)/quests/page.tsx", import.meta.url), "utf8");
+  const searchInput = await readFile(new URL("../src/components/quests/quest-search-input.tsx", import.meta.url), "utf8");
   const navbar = await readFile(new URL("../src/components/layout/navbar.tsx", import.meta.url), "utf8");
 
-  assert.match(source, /useTranslations\("quests"\)/);
-  assert.match(source, /useTranslations\("wiki"\)/);
-  assert.match(source, /useAuthGuard/);
-  assert.match(source, /ProtectedRouteFallback/);
+  assert.match(source, /getTranslations\("quests"\)/);
+  assert.match(source, /getTranslations\("wiki"\)/);
+  assert.match(source, /requireServerAuth\("\/quests"\)/);
+  assert.match(source, /AuthGuardRedirect/);
   assert.match(source, /imgWheelBg/);
   assert.match(source, /WikiSidebar/);
   assert.match(source, /buildWikiSidebarSections\(wikiT, "quests"\)/);
@@ -213,9 +214,10 @@ test("quests page uses protected wiki layout, search, and locked quest states wi
   assert.match(source, /highestCharacterLevel/);
   assert.match(source, /getQuestAccessSummary/);
   assert.match(source, /lockedChapters/);
-  assert.match(source, /type="search"/);
+  assert.match(source, /QuestSearchInput/);
+  assert.match(searchInput, /type="search"/);
+  assert.match(searchInput, /router\.replace/);
   assert.match(source, /searchQuery/);
-  assert.match(source, /setSearchQuery/);
   assert.match(source, /filteredUnlockedChapters/);
   assert.match(source, /filteredLockedChapters/);
   assert.match(source, /quest\.title/);

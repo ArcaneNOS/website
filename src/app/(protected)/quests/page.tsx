@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { getTranslations } from "next-intl/server";
 import { Award, Lock, MapPin, Package, ScrollText, Sparkles, Star, TrendingUp, UserRound, type LucideIcon } from "lucide-react";
+import { AuthGuardRedirect } from "@/components/auth/auth-guard-redirect";
 import { QuestSearchInput } from "@/components/quests/quest-search-input";
 import { WikiSidebar } from "@/components/wiki/wiki-sidebar";
 import { imgWheelBg } from "@/lib/assets";
@@ -359,6 +360,7 @@ export default async function QuestsPage({ searchParams }: { searchParams?: Page
       className="flex-1 overflow-x-clip bg-[#001030] bg-cover bg-top bg-no-repeat text-[color:var(--wiki-text)]"
       style={{ backgroundImage: `url(${imgWheelBg})` }}
     >
+      <AuthGuardRedirect />
       <section className="mx-auto grid w-full max-w-[1396px] grid-cols-1 gap-6 px-4 pb-16 pt-20 sm:px-6 lg:grid-cols-[260px_minmax(0,1fr)] lg:items-start lg:gap-10 lg:pt-[103px] xl:gap-12">
         <WikiSidebar
           sections={sidebarSections}
