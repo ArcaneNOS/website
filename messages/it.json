@@ -298,7 +298,9 @@
     "cartRemoveItem": "Rimuovi {name}",
     "cartValidate": "CONFERMA ACQUISTO",
     "cartValidating": "CONFERMA...",
-    "cartButtonLabel": "Carrello ({count})"
+    "cartButtonLabel": "Carrello ({count})",
+    "cartDockItems": "{count, plural, one {# articolo} other {# articoli}}",
+    "cartDockView": "VEDI CARRELLO"
   },
   "wiki": {
     "searchPlaceholder": "Cerca nel wiki...",

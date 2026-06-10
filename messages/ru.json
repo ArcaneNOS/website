@@ -298,7 +298,9 @@
     "cartRemoveItem": "Удалить {name}",
     "cartValidate": "Подтвердить покупку",
     "cartValidating": "Подтверждение...",
-    "cartButtonLabel": "Корзина ({count})"
+    "cartButtonLabel": "Корзина ({count})",
+    "cartDockItems": "{count, plural, one {# предмет} few {# предмета} many {# предметов} other {# предмета}}",
+    "cartDockView": "К КОРЗИНЕ"
   },
   "wiki": {
     "searchPlaceholder": "Поиск по wiki...",

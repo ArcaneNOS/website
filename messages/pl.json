@@ -298,7 +298,9 @@
     "cartRemoveItem": "Usuń {name}",
     "cartValidate": "ZATWIERDŹ ZAKUP",
     "cartValidating": "ZATWIERDZANIE...",
-    "cartButtonLabel": "Koszyk ({count})"
+    "cartButtonLabel": "Koszyk ({count})",
+    "cartDockItems": "{count, plural, one {# przedmiot} few {# przedmioty} many {# przedmiotów} other {# przedmiotu}}",
+    "cartDockView": "ZOBACZ KOSZYK"
   },
   "wiki": {
     "searchPlaceholder": "Szukaj w wiki...",

@@ -298,7 +298,9 @@
     "cartRemoveItem": "{name} entfernen",
     "cartValidate": "KAUF BESTÄTIGEN",
     "cartValidating": "WIRD BESTÄTIGT...",
-    "cartButtonLabel": "Warenkorb ({count})"
+    "cartButtonLabel": "Warenkorb ({count})",
+    "cartDockItems": "{count, plural, one {# Artikel} other {# Artikel}}",
+    "cartDockView": "ZUM WARENKORB"
   },
   "wiki": {
     "searchPlaceholder": "Wiki durchsuchen...",

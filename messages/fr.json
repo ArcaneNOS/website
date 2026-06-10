@@ -298,7 +298,9 @@
     "cartRemoveItem": "Retirer {name}",
     "cartValidate": "VALIDER L'ACHAT",
     "cartValidating": "VALIDATION...",
-    "cartButtonLabel": "Panier ({count})"
+    "cartButtonLabel": "Panier ({count})",
+    "cartDockItems": "{count, plural, one {# article} other {# articles}}",
+    "cartDockView": "VOIR LE PANIER"
   },
   "wiki": {
     "searchPlaceholder": "Rechercher dans le wiki...",

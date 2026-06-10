@@ -298,7 +298,9 @@
     "cartRemoveItem": "Odebrat {name}",
     "cartValidate": "POTVRDIT NÁKUP",
     "cartValidating": "POTVRZUJE SE...",
-    "cartButtonLabel": "Košík ({count})"
+    "cartButtonLabel": "Košík ({count})",
+    "cartDockItems": "{count, plural, one {# položka} few {# položky} other {# položek}}",
+    "cartDockView": "ZOBRAZIT KOŠÍK"
   },
   "wiki": {
     "searchPlaceholder": "Hledat ve wiki...",

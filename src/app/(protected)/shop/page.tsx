@@ -14,10 +14,8 @@ import {
   type ShopItemWithInfo,
 } from "@/components/shop/shop-item-grid";
 import { ShopItemDialog } from "@/components/shop/shop-item-dialog";
-import {
-  ShopCartDialog,
-  type ShopCartEntry,
-} from "@/components/shop/shop-cart-dialog";
+import { ShopCartDialog } from "@/components/shop/shop-cart-dialog";
+import { ShopCartDock } from "@/components/shop/shop-cart-dock";
 import { ShopPagination } from "@/components/shop/shop-pagination";
 import {
   imgRectangle,
@@ -25,6 +23,7 @@ import {
   imgShopIconCart,
 } from "@/lib/assets";
 import { useCategories, usePurchase, useShopItems } from "@/hooks/use-shop";
+import { useSessionCart } from "@/hooks/use-session-cart";
 
 const ITEMS_PER_PAGE = 10;
 
@@ -38,7 +37,7 @@ export default function ShopPage() {
   const [searchQuery, setSearchQuery] = useState("");
   const [page, setPage] = useState(1);
   const [selectedItem, setSelectedItem] = useState<ShopItemWithInfo | null>(null);
-  const [cart, setCart] = useState<Record<number, ShopCartEntry>>({});
+  const [cart, setCart] = useSessionCart(user?.accountId ?? null);
   const [cartOpen, setCartOpen] = useState(false);
   const [cartError, setCartError] = useState<string | null>(null);
   const { trigger: doPurchase, isMutating: purchaseLoading } = usePurchase();
@@ -62,6 +61,17 @@ export default function ShopPage() {
   const userCoins = user?.coins ?? 0;
   const cartEntries = useMemo(() => Object.values(cart), [cart]);
   const cartItemCount = cartEntries.length;
+  const cartTotal = useMemo(
+    () =>
+      cartEntries.reduce(
+        (sum, entry) =>
+          sum +
+          getDiscountedPrice(entry.item.price, entry.item.discountPercent) *
+            entry.quantity,
+        0,
+      ),
+    [cartEntries],
+  );
 
   const handleCategoryChange = useCallback((category: string | null) => {
     setSelectedCategory(category);
@@ -90,7 +100,7 @@ export default function ShopPage() {
       });
       setSelectedItem(null);
     },
-    [defaultCharacterId],
+    [defaultCharacterId, setCart],
   );
 
   const handleCartQuantityChange = useCallback((itemId: number, delta: number) => {
@@ -114,7 +124,7 @@ export default function ShopPage() {
         },
       };
     });
-  }, []);
+  }, [setCart]);
 
   const handleRemoveFromCart = useCallback((itemId: number) => {
     setCartError(null);
@@ -123,22 +133,14 @@ export default function ShopPage() {
       delete next[itemId];
       return next;
     });
-  }, []);
+  }, [setCart]);
 
   const handleValidateCart = useCallback(async () => {
     setCartError(null);
 
     if (cartEntries.length === 0) return;
 
-    const totalCost = cartEntries.reduce(
-      (sum, entry) =>
-        sum +
-        getDiscountedPrice(entry.item.price, entry.item.discountPercent) *
-          entry.quantity,
-      0,
-    );
-
-    if (userCoins < totalCost) {
+    if (userCoins < cartTotal) {
       setCartError(t("insufficientCoins"));
       return;
     }
@@ -178,7 +180,7 @@ export default function ShopPage() {
     } catch {
       setCartError(t("purchaseError"));
     }
-  }, [cartEntries, defaultCharacterId, doPurchase, refreshUser, t, userCoins]);
+  }, [cartEntries, cartTotal, defaultCharacterId, doPurchase, refreshUser, setCart, t, userCoins]);
 
   const handleCartOpenChange = useCallback(
     (open: boolean) => {
@@ -192,7 +194,9 @@ export default function ShopPage() {
 
   return (
     <div
-      className="flex-1 bg-[#001030] bg-cover bg-top bg-no-repeat px-4 pb-16 pt-[92px] sm:pt-[116px] lg:px-8"
+      className={`flex-1 bg-[#001030] bg-cover bg-top bg-no-repeat px-4 pt-[92px] sm:pt-[116px] lg:px-8 ${
+        cartItemCount > 0 ? "pb-[132px] lg:pb-16" : "pb-16"
+      }`}
       style={{ backgroundImage: `url(${imgRectangle})` }}
     >
       <div className="mx-auto flex w-full max-w-[1854px] flex-col items-center">
@@ -266,6 +270,13 @@ export default function ShopPage() {
             onPageChange={setPage}
           />
         </section>
+
+        <ShopCartDock
+          count={cartItemCount}
+          total={cartTotal}
+          onOpen={() => setCartOpen(true)}
+          t={t}
+        />
 
         <ShopItemDialog
           item={selectedItem}
