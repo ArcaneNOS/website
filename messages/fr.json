@@ -11,6 +11,7 @@
     "download": "Télécharger",
     "logIn": "Connexion",
     "accountSettings": "Paramètres du compte",
+    "invoices": "Historique d'achats",
     "signUp": "S'inscrire",
     "support": "Support",
     "buyCoinsMenu": "Acheter des pièces",
@@ -79,6 +80,19 @@
     "savePassword": "Enregistrer le mot de passe",
     "emailChangeSuccess": "Adresse e-mail modifiée avec succès !",
     "passwordChangeSuccess": "Mot de passe modifié avec succès !"
+  },
+  "invoices": {
+    "title": "Historique d'achats",
+    "subtitle": "Consultez vos achats de coins et téléchargez vos factures",
+    "downloadPdf": "Télécharger le PDF",
+    "coinsAmount": "{amount} Coins",
+    "empty": "Aucun achat pour le moment",
+    "emptyHint": "Vos factures apparaîtront ici après votre premier achat de coins.",
+    "loadError": "Impossible de charger vos factures. Veuillez réessayer plus tard.",
+    "previous": "Précédent",
+    "next": "Suivant",
+    "pageOf": "Page {page} sur {totalPages}",
+    "termsNote": "Tous les achats sont définitifs. Les coins ne peuvent être ni remboursés ni échangés contre de l'argent réel."
   },
   "wheel": {
     "title": "Roue de la Fortune",

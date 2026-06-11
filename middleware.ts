@@ -30,6 +30,7 @@ export const config = {
     "/community-quests/:path*",
     "/gold-eater",
     "/gold-eater/:path*",
+    "/invoices",
     "/jewels",
     "/jewels/:path*",
     "/level-boxes",

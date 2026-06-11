@@ -11,6 +11,7 @@
     "download": "Scarica",
     "logIn": "Accedi",
     "accountSettings": "Impostazioni Account",
+    "invoices": "Cronologia acquisti",
     "signUp": "Registrati",
     "support": "Supporto",
     "buyCoinsMenu": "Acquista Monete",
@@ -79,6 +80,19 @@
     "savePassword": "Salva password",
     "emailChangeSuccess": "Email modificata con successo!",
     "passwordChangeSuccess": "Password modificata con successo!"
+  },
+  "invoices": {
+    "title": "Cronologia acquisti",
+    "subtitle": "Visualizza i tuoi acquisti di coins e scarica le tue fatture",
+    "downloadPdf": "Scarica PDF",
+    "coinsAmount": "{amount} Coins",
+    "empty": "Nessun acquisto",
+    "emptyHint": "Le tue fatture appariranno qui dopo l'acquisto di coins.",
+    "loadError": "Impossibile caricare le fatture. Riprova più tardi.",
+    "previous": "Precedente",
+    "next": "Successivo",
+    "pageOf": "Pagina {page} di {totalPages}",
+    "termsNote": "Tutti gli acquisti sono definitivi. I coins non possono essere rimborsati né scambiati con denaro reale."
   },
   "wheel": {
     "title": "Ruota della Fortuna",

@@ -11,6 +11,7 @@
     "download": "Herunterladen",
     "logIn": "Anmelden",
     "accountSettings": "Kontoeinstellungen",
+    "invoices": "Kaufverlauf",
     "signUp": "Registrieren",
     "support": "Support",
     "buyCoinsMenu": "Münzen Kaufen",
@@ -79,6 +80,19 @@
     "savePassword": "Passwort speichern",
     "emailChangeSuccess": "E-Mail-Adresse erfolgreich geändert!",
     "passwordChangeSuccess": "Passwort erfolgreich geändert!"
+  },
+  "invoices": {
+    "title": "Kaufverlauf",
+    "subtitle": "Sieh dir deine Coin-Käufe an und lade deine Rechnungen herunter",
+    "downloadPdf": "PDF herunterladen",
+    "coinsAmount": "{amount} Coins",
+    "empty": "Noch keine Käufe",
+    "emptyHint": "Deine Rechnungen erscheinen hier, nachdem du Coins gekauft hast.",
+    "loadError": "Rechnungen konnten nicht geladen werden. Bitte versuche es später erneut.",
+    "previous": "Zurück",
+    "next": "Weiter",
+    "pageOf": "Seite {page} von {totalPages}",
+    "termsNote": "Alle Käufe sind endgültig. Coins können nicht erstattet oder gegen echtes Geld getauscht werden."
   },
   "wheel": {
     "title": "Glücksrad",

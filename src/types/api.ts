@@ -190,6 +190,35 @@ export interface CheckoutResponse {
   error?: string;
 }
 
+// Invoices (coin purchase history)
+export interface InvoiceLineItem {
+  description: string;
+  quantity: number;
+  unitPriceCents: number;
+  totalPriceCents: number;
+  coins: number;
+}
+
+export interface Invoice {
+  id: number;
+  invoiceNumber: string;
+  createdAt: string;
+  provider: string;
+  currency: string;
+  totalCents: number;
+  totalCoins: number;
+  items: InvoiceLineItem[];
+}
+
+export interface InvoicesResponse {
+  success: boolean;
+  invoices: Invoice[];
+  total: number;
+  page: number;
+  totalPages: number;
+  error?: string;
+}
+
 // Shop Categories
 export interface ShopCategory {
   id: number;

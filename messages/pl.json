@@ -11,6 +11,7 @@
     "download": "Pobierz",
     "logIn": "Zaloguj się",
     "accountSettings": "Ustawienia Konta",
+    "invoices": "Historia zakupów",
     "signUp": "Zarejestruj się",
     "support": "Wsparcie",
     "buyCoinsMenu": "Kup Monety",
@@ -79,6 +80,19 @@
     "savePassword": "Zapisz hasło",
     "emailChangeSuccess": "Adres e-mail zmieniony pomyślnie!",
     "passwordChangeSuccess": "Hasło zmienione pomyślnie!"
+  },
+  "invoices": {
+    "title": "Historia zakupów",
+    "subtitle": "Przeglądaj zakupy coinów i pobieraj faktury",
+    "downloadPdf": "Pobierz PDF",
+    "coinsAmount": "{amount} Coins",
+    "empty": "Brak zakupów",
+    "emptyHint": "Twoje faktury pojawią się tutaj po zakupie coinów.",
+    "loadError": "Nie udało się załadować faktur. Spróbuj ponownie później.",
+    "previous": "Poprzednia",
+    "next": "Następna",
+    "pageOf": "Strona {page} z {totalPages}",
+    "termsNote": "Wszystkie zakupy są ostateczne. Coinów nie można zwrócić ani wymienić na prawdziwe pieniądze."
   },
   "wheel": {
     "title": "Koło Fortuny",

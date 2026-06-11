@@ -11,6 +11,7 @@
     "download": "Descargar",
     "logIn": "Iniciar Sesión",
     "accountSettings": "Configuración de Cuenta",
+    "invoices": "Historial de compras",
     "signUp": "Registrarse",
     "support": "Soporte",
     "buyCoinsMenu": "Comprar Monedas",
@@ -79,6 +80,19 @@
     "savePassword": "Guardar contraseña",
     "emailChangeSuccess": "¡Correo electrónico cambiado exitosamente!",
     "passwordChangeSuccess": "¡Contraseña cambiada exitosamente!"
+  },
+  "invoices": {
+    "title": "Historial de compras",
+    "subtitle": "Consulta tus compras de coins y descarga tus facturas",
+    "downloadPdf": "Descargar PDF",
+    "coinsAmount": "{amount} Coins",
+    "empty": "Aún no hay compras",
+    "emptyHint": "Tus facturas aparecerán aquí después de comprar coins.",
+    "loadError": "No se pudieron cargar tus facturas. Inténtalo de nuevo más tarde.",
+    "previous": "Anterior",
+    "next": "Siguiente",
+    "pageOf": "Página {page} de {totalPages}",
+    "termsNote": "Todas las compras son definitivas. Los coins no se pueden reembolsar ni canjear por dinero real."
   },
   "wheel": {
     "title": "Ruleta de la Fortuna",

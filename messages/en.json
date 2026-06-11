@@ -11,6 +11,7 @@
     "download": "Download",
     "logIn": "Log In",
     "accountSettings": "Account Settings",
+    "invoices": "Purchase History",
     "signUp": "Sign Up",
     "support": "Support",
     "buyCoinsMenu": "Buy Coins",
@@ -79,6 +80,19 @@
     "savePassword": "Save password",
     "emailChangeSuccess": "Email changed successfully!",
     "passwordChangeSuccess": "Password changed successfully!"
+  },
+  "invoices": {
+    "title": "Purchase History",
+    "subtitle": "View your coin purchases and download your invoices",
+    "downloadPdf": "Download PDF",
+    "coinsAmount": "{amount} Coins",
+    "empty": "No purchases yet",
+    "emptyHint": "Your invoices will appear here after you buy coins.",
+    "loadError": "Failed to load your invoices. Please try again later.",
+    "previous": "Previous",
+    "next": "Next",
+    "pageOf": "Page {page} of {totalPages}",
+    "termsNote": "All purchases are final. Coins cannot be refunded or exchanged for real-world money."
   },
   "wheel": {
     "title": "Fortune Wheel",

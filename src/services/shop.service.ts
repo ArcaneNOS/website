@@ -3,6 +3,7 @@ import type {
   CheckoutResponse,
   ShopCategoriesResponse,
   ShopItemsResponse,
+  InvoicesResponse,
   ItemInfoResponse,
   PurchaseResponse,
   CheckoutItem,
@@ -31,6 +32,22 @@ export async function checkout(
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ items, provider }),
   });
+  return res.json();
+}
+
+// --- Invoices ---
+
+export async function fetchInvoices(
+  page: number,
+  limit = 10,
+): Promise<InvoicesResponse> {
+  const res = await fetch(`/api/shop/invoices?page=${page}&limit=${limit}`, {
+    method: "GET",
+    headers: { "Content-Type": "application/json" },
+  });
+  if (!res.ok) {
+    throw new Error(`Failed to fetch invoices: ${res.status}`);
+  }
   return res.json();
 }
 

@@ -11,6 +11,7 @@
     "download": "Stáhnout",
     "logIn": "Přihlásit se",
     "accountSettings": "Nastavení Účtu",
+    "invoices": "Historie nákupů",
     "signUp": "Zaregistrovat se",
     "support": "Podpora",
     "buyCoinsMenu": "Koupit Mince",
@@ -79,6 +80,19 @@
     "savePassword": "Uložit heslo",
     "emailChangeSuccess": "E-mailová adresa úspěšně změněna!",
     "passwordChangeSuccess": "Heslo úspěšně změněno!"
+  },
+  "invoices": {
+    "title": "Historie nákupů",
+    "subtitle": "Prohlížejte si nákupy coinů a stahujte faktury",
+    "downloadPdf": "Stáhnout PDF",
+    "coinsAmount": "{amount} Coins",
+    "empty": "Zatím žádné nákupy",
+    "emptyHint": "Vaše faktury se zde zobrazí po nákupu coinů.",
+    "loadError": "Faktury se nepodařilo načíst. Zkuste to později.",
+    "previous": "Předchozí",
+    "next": "Další",
+    "pageOf": "Strana {page} z {totalPages}",
+    "termsNote": "Všechny nákupy jsou konečné. Coiny nelze vrátit ani vyměnit za skutečné peníze."
   },
   "wheel": {
     "title": "Kolo Štěstí",
