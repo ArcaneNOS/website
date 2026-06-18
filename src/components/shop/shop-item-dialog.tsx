@@ -16,6 +16,7 @@ import {
   SelectTrigger,
 } from "@/components/ui/select";
 import { ArcaneButton } from "@/components/ui/arcane-button";
+import { CharacterSelectionWarningDialog } from "@/components/character-selection-warning-dialog";
 import { imgIconCoins } from "@/lib/assets";
 import type { Character } from "@/types/api";
 import {
@@ -70,6 +71,7 @@ export function ShopItemDialog({
   const [selectedCharacterId, setSelectedCharacterId] = useState("");
   const [quantity, setQuantity] = useState(1);
   const [termsAgreed, setTermsAgreed] = useState(false);
+  const [characterWarningOpen, setCharacterWarningOpen] = useState(false);
 
   if (!item) return null;
 
@@ -80,10 +82,15 @@ export function ShopItemDialog({
   const descriptionLines = getDisplayDescriptionLines(item.description);
 
   const handleAddToCart = () => {
+    if (!selectedCharacterId) {
+      setCharacterWarningOpen(true);
+      return;
+    }
+
     onAddToCart(
       item,
       quantity,
-      selectedCharacterId ? Number(selectedCharacterId) : null,
+      Number(selectedCharacterId),
     );
     handleOpenChange(false);
   };
@@ -93,17 +100,19 @@ export function ShopItemDialog({
       setQuantity(1);
       setSelectedCharacterId("");
       setTermsAgreed(false);
+      setCharacterWarningOpen(false);
     }
 
     onOpenChange(next);
   };
 
   return (
-    <Dialog open={open} onOpenChange={handleOpenChange}>
-      <DialogContent
-        className="max-h-[calc(100dvh-24px)] overflow-y-auto rounded-[12px] border border-[#9cc7ff] bg-white p-0 sm:max-w-[480px]"
-        showCloseButton
-      >
+    <>
+      <Dialog open={open} onOpenChange={handleOpenChange}>
+        <DialogContent
+          className="max-h-[calc(100dvh-24px)] overflow-y-auto rounded-[12px] border border-[#9cc7ff] bg-white p-0 sm:max-w-[480px]"
+          showCloseButton
+        >
         <div className="flex items-center gap-3 px-5 pb-3 pt-4 sm:gap-4 sm:px-6 sm:pb-4 sm:pt-6">
           <div className="h-[44px] w-[44px] flex-shrink-0 sm:h-[50px] sm:w-[50px]">
             <Image
@@ -264,7 +273,15 @@ export function ShopItemDialog({
             {t("addToCart")}
           </ArcaneButton>
         </div>
-      </DialogContent>
-    </Dialog>
+        </DialogContent>
+      </Dialog>
+      <CharacterSelectionWarningDialog
+        open={characterWarningOpen}
+        onOpenChange={setCharacterWarningOpen}
+        title={t("noCharacterSelected")}
+        message={hasCharacters ? t("characterRequired") : t("noCharactersAvailable")}
+        actionLabel={t("selectOne")}
+      />
+    </>
   );
 }

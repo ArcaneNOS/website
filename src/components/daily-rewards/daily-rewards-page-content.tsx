@@ -15,6 +15,7 @@ import { useAuth } from "@/components/providers/auth-provider";
 import { createPreviewDailyRewardsStatus } from "@/lib/daily-rewards";
 import { useAuthGuard } from "@/hooks/use-auth-guard";
 import { useDailyRewards } from "@/hooks/use-daily-rewards";
+import { CharacterSelectionWarningDialog } from "@/components/character-selection-warning-dialog";
 import type { Character, DailyRewardEntry, DailyRewardState, DailyRewardTier } from "@/types/api";
 
 const chestFilters = [
@@ -218,9 +219,8 @@ export function DailyRewardsPageContent() {
   const isAuthenticated = Boolean(user);
   const characters = user?.characters ?? EMPTY_CHARACTERS;
   const [selectedCharacterId, setSelectedCharacterId] = useState<number | null>(null);
-  const activeSelectedCharacterId = isAuthenticated
-    ? characters.find((character) => character.id === selectedCharacterId)?.id ?? characters[0]?.id ?? null
-    : null;
+  const [characterWarningOpen, setCharacterWarningOpen] = useState(false);
+  const activeSelectedCharacterId = selectedCharacterId;
   const hasSelectedCharacter = !isAuthenticated || Boolean(activeSelectedCharacterId);
   const { status, error: statusError, isLoading, claim, isClaiming } = useDailyRewards(isAuthenticated, activeSelectedCharacterId);
   const [claimError, setClaimError] = useState<string | null>(null);
@@ -252,7 +252,8 @@ export function DailyRewardsPageContent() {
     setClaimMessage(null);
 
     if (!activeSelectedCharacterId) {
-      setClaimError(t("selectCharacter"));
+      setClaimError(t("noCharacterSelected"));
+      setCharacterWarningOpen(true);
       return;
     }
 
@@ -339,6 +340,13 @@ export function DailyRewardsPageContent() {
           <ResetNotice title={t("resetTitle")} body={t("resetBody")} />
         </div>
       </section>
+      <CharacterSelectionWarningDialog
+        open={characterWarningOpen}
+        onOpenChange={setCharacterWarningOpen}
+        title={t("selectCharacter")}
+        message={characters.length === 0 ? t("noCharactersAvailable") : t("noCharacterSelected")}
+        actionLabel={t("selectCharacter")}
+      />
     </div>
   );
 }

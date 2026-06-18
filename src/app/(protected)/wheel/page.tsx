@@ -12,6 +12,7 @@ import { RewardsCarousel } from "@/components/wheel/rewards-carousel";
 import { JackpotRewards } from "@/components/wheel/jackpot-rewards";
 import { HowItWorks } from "@/components/wheel/how-it-works";
 import { WheelSectionTitle } from "@/components/wheel/wheel-section-title";
+import { CharacterSelectionWarningDialog } from "@/components/character-selection-warning-dialog";
 import { getPrizeName } from "@/lib/wheel-utils";
 import type { SpinResponse, WheelSlice } from "@/types/api";
 import { imgWheelBg } from "@/lib/assets";
@@ -30,6 +31,7 @@ export default function WheelPage() {
   const [spinResult, setSpinResult] = useState<SpinResponse | null>(null);
   const [spinSlices, setSpinSlices] = useState<WheelSlice[]>([]);
   const [error, setError] = useState<string | null>(null);
+  const [characterWarningOpen, setCharacterWarningOpen] = useState(false);
   const spinTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   useEffect(() => {
@@ -48,11 +50,14 @@ export default function WheelPage() {
   );
   const characters = user?.characters ?? [];
 
-  const effectiveCharacterId = selectedCharacterId ?? characters[0]?.id ?? null;
+  const effectiveCharacterId = selectedCharacterId;
 
   const handleSpin = useCallback(async () => {
-    if (!config || !effectiveCharacterId) {
-      if (!effectiveCharacterId) setError(t("noCharacterSelected"));
+    if (!config) return;
+
+    if (!effectiveCharacterId) {
+      setError(null);
+      setCharacterWarningOpen(true);
       return;
     }
 
@@ -134,7 +139,7 @@ export default function WheelPage() {
               <div className="mt-5">
                 <CharacterSelector
                   characters={characters}
-                  selectedId={effectiveCharacterId}
+                  selectedId={selectedCharacterId}
                   onSelect={setSelectedCharacterId}
                 />
               </div>
@@ -162,7 +167,6 @@ export default function WheelPage() {
               spinning={spinning}
               onSpin={handleSpin}
               resultIndex={resultIndex}
-              disabled={!effectiveCharacterId}
             />
 
             <div className="flex w-full flex-col items-center gap-3">
@@ -192,6 +196,13 @@ export default function WheelPage() {
           <HowItWorks pityThreshold={config.pityThreshold} />
         </div>
       </div>
+      <CharacterSelectionWarningDialog
+        open={characterWarningOpen}
+        onOpenChange={setCharacterWarningOpen}
+        title={t("selectCharacter")}
+        message={characters.length === 0 ? t("noCharactersAvailable") : t("characterRequired")}
+        actionLabel={t("selectCharacter")}
+      />
     </div>
   );
 }

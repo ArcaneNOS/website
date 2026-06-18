@@ -61,7 +61,6 @@ export default function ShopPage() {
     locale,
   );
 
-  const defaultCharacterId = user?.characters?.[0]?.id ?? null;
   const userCoins = user?.coins ?? 0;
   const cartEntries = useMemo(() => Object.values(cart), [cart]);
   const cartItemCount = cartEntries.length;
@@ -103,13 +102,13 @@ export default function ShopPage() {
           [item.id]: {
             item,
             quantity: (existing?.quantity ?? 0) + quantity,
-            characterId: characterId ?? existing?.characterId ?? defaultCharacterId,
+            characterId: characterId ?? existing?.characterId ?? null,
           },
         };
       });
       setSelectedItem(null);
     },
-    [clearCartError, defaultCharacterId, setCart],
+    [clearCartError, setCart],
   );
 
   const handleCartQuantityChange = useCallback((itemId: number, delta: number) => {
@@ -158,9 +157,7 @@ export default function ShopPage() {
       return;
     }
 
-    const missingCharacter = cartEntries.some(
-      (entry) => !(entry.characterId ?? defaultCharacterId),
-    );
+    const missingCharacter = cartEntries.some((entry) => !entry.characterId);
 
     if (missingCharacter) {
       setCartError(t("noCharacterSelected"));
@@ -169,15 +166,14 @@ export default function ShopPage() {
 
     try {
       for (const entry of cartEntries) {
-        const characterId = entry.characterId ?? defaultCharacterId;
-        if (!characterId) {
+        if (!entry.characterId) {
           setCartError(t("noCharacterSelected"));
           return;
         }
 
         const result = await doPurchase({
           vnum: entry.item.vnum,
-          characterId,
+          characterId: entry.characterId,
           quantity: entry.quantity,
         });
 
@@ -193,7 +189,7 @@ export default function ShopPage() {
     } catch {
       setCartError(t("purchaseError"));
     }
-  }, [cartEntries, cartTotal, clearCartError, defaultCharacterId, doPurchase, refreshUser, setCart, t, userCoins]);
+  }, [cartEntries, cartTotal, clearCartError, doPurchase, refreshUser, setCart, t, userCoins]);
 
   const handleCartOpenChange = useCallback(
     (open: boolean) => {
