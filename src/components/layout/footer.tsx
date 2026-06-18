@@ -5,9 +5,6 @@ import {
   imgFooterSection,
   imgDiscordIcon,
   imgIcon2,
-  imgRectangle1,
-  imgRectangle2,
-  imgRectangle3,
 } from "@/lib/assets";
 import { DISCORD_INVITE_URL } from "@/lib/social-links";
 
@@ -29,30 +26,6 @@ function getPartners(t: (key: string) => string) {
       iconH: 36,
       href: "https://www.elitepvpers.com/",
     },
-    {
-      name: "ELITEPVPERS",
-      sub: t("clickLink"),
-      icon: imgRectangle1,
-      iconW: 34,
-      iconH: 34,
-      href: "https://www.elitepvpers.com/",
-    },
-    {
-      name: "CHEAT-GAM3",
-      sub: t("clickLink"),
-      icon: imgRectangle2,
-      iconW: 35,
-      iconH: 27,
-      href: "https://www.cheat-gam3.com/",
-    },
-    {
-      name: "RAGE ZONE",
-      sub: t("clickLink"),
-      icon: imgRectangle3,
-      iconW: 37,
-      iconH: 38,
-      href: "https://forum.ragezone.com/",
-    },
   ];
 }
 
@@ -71,7 +44,7 @@ export async function Footer() {
           className="object-cover object-bottom -z-10"
         />
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4 lg:gap-[70px] items-center justify-items-center">
+        <div className="mx-auto grid max-w-[520px] grid-cols-1 sm:grid-cols-2 gap-4 lg:gap-[70px] items-center justify-items-center">
           {partners.map((partner) => (
             <a
               key={`${partner.name}-${partner.icon}`}

@@ -24,3 +24,17 @@ test("footer has a visible top separation from page content", async () => {
   assert.match(source, /border-t border-\[rgba\(129,149,196,0\.18\)\]/);
   assert.match(source, /shadow-\[0_-4px_14px_rgba\(0,0,0,0\.14\)\]/);
 });
+
+test("footer only keeps Discord and the first Elitepvpers partner link", async () => {
+  const source = await readFile(new URL("../src/components/layout/footer.tsx", import.meta.url), "utf8");
+
+  assert.match(source, /DISCORD_INVITE_URL/);
+  assert.match(source, /imgDiscordIcon/);
+  assert.match(source, /imgIcon2/);
+  assert.match(source, /ELITEPVPERS/);
+  assert.doesNotMatch(source, /imgRectangle1/);
+  assert.doesNotMatch(source, /CHEAT-GAM3/);
+  assert.doesNotMatch(source, /RAGE ZONE/);
+  assert.doesNotMatch(source, /cheat-gam3\.com/);
+  assert.doesNotMatch(source, /forum\.ragezone\.com/);
+});
