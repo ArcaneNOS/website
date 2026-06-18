@@ -302,6 +302,7 @@
     "purchaseSuccess": "Nákup byl úspěšný!",
     "purchaseError": "Nákup se nezdařil. Zkuste to znovu.",
     "insufficientCoins": "Nedostatek mincí",
+    "insufficientCoinsBuyCoins": "Koupit mince",
     "noCharacterSelected": "Vyberte postavu",
     "loading": "Načítání...",
     "noItems": "Nebyly nalezeny žádné předměty",

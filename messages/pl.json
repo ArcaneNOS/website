@@ -302,6 +302,7 @@
     "purchaseSuccess": "Zakup udany!",
     "purchaseError": "Zakup nie powiódł się. Spróbuj ponownie.",
     "insufficientCoins": "Za mało monet",
+    "insufficientCoinsBuyCoins": "Kup monety",
     "noCharacterSelected": "Wybierz postać",
     "loading": "Ładowanie...",
     "noItems": "Nie znaleziono przedmiotów",

@@ -302,6 +302,7 @@
     "purchaseSuccess": "¡Compra realizada!",
     "purchaseError": "No se pudo completar la compra. Inténtalo de nuevo.",
     "insufficientCoins": "Monedas insuficientes",
+    "insufficientCoinsBuyCoins": "Comprar monedas",
     "noCharacterSelected": "Selecciona un personaje",
     "loading": "Cargando...",
     "noItems": "No se encontraron objetos",

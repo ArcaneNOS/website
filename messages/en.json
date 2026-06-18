@@ -302,6 +302,7 @@
     "purchaseSuccess": "Purchase successful!",
     "purchaseError": "Failed to purchase. Please try again.",
     "insufficientCoins": "Insufficient coins",
+    "insufficientCoinsBuyCoins": "Buy coins",
     "noCharacterSelected": "Please select a character",
     "loading": "Loading...",
     "noItems": "No items found",

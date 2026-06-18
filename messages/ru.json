@@ -302,6 +302,7 @@
     "purchaseSuccess": "Покупка успешна!",
     "purchaseError": "Не удалось завершить покупку. Попробуйте снова.",
     "insufficientCoins": "Недостаточно монет",
+    "insufficientCoinsBuyCoins": "Купить монеты",
     "noCharacterSelected": "Выберите персонажа",
     "loading": "Загрузка...",
     "noItems": "Предметы не найдены",

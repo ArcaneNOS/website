@@ -40,6 +40,10 @@ export default function ShopPage() {
   const [cart, setCart] = useSessionCart(user?.accountId ?? null);
   const [cartOpen, setCartOpen] = useState(false);
   const [cartError, setCartError] = useState<string | null>(null);
+  const [cartErrorAction, setCartErrorAction] = useState<{
+    href: string;
+    label: string;
+  } | null>(null);
   const { trigger: doPurchase, isMutating: purchaseLoading } = usePurchase();
 
   const { categories } = useCategories();
@@ -73,6 +77,11 @@ export default function ShopPage() {
     [cartEntries],
   );
 
+  const clearCartError = useCallback(() => {
+    setCartError(null);
+    setCartErrorAction(null);
+  }, []);
+
   const handleCategoryChange = useCallback((category: string | null) => {
     setSelectedCategory(category);
     setPage(1);
@@ -85,7 +94,7 @@ export default function ShopPage() {
 
   const handleAddToCart = useCallback(
     (item: ShopItemWithInfo, quantity: number, characterId: number | null) => {
-      setCartError(null);
+      clearCartError();
       setCart((current) => {
         const existing = current[item.id];
 
@@ -100,11 +109,11 @@ export default function ShopPage() {
       });
       setSelectedItem(null);
     },
-    [defaultCharacterId, setCart],
+    [clearCartError, defaultCharacterId, setCart],
   );
 
   const handleCartQuantityChange = useCallback((itemId: number, delta: number) => {
-    setCartError(null);
+    clearCartError();
     setCart((current) => {
       const existing = current[itemId];
       if (!existing) return current;
@@ -124,24 +133,28 @@ export default function ShopPage() {
         },
       };
     });
-  }, [setCart]);
+  }, [clearCartError, setCart]);
 
   const handleRemoveFromCart = useCallback((itemId: number) => {
-    setCartError(null);
+    clearCartError();
     setCart((current) => {
       const next = { ...current };
       delete next[itemId];
       return next;
     });
-  }, [setCart]);
+  }, [clearCartError, setCart]);
 
   const handleValidateCart = useCallback(async () => {
-    setCartError(null);
+    clearCartError();
 
     if (cartEntries.length === 0) return;
 
     if (userCoins < cartTotal) {
       setCartError(t("insufficientCoins"));
+      setCartErrorAction({
+        href: "/buy-coins",
+        label: t("insufficientCoinsBuyCoins"),
+      });
       return;
     }
 
@@ -180,14 +193,14 @@ export default function ShopPage() {
     } catch {
       setCartError(t("purchaseError"));
     }
-  }, [cartEntries, cartTotal, defaultCharacterId, doPurchase, refreshUser, setCart, t, userCoins]);
+  }, [cartEntries, cartTotal, clearCartError, defaultCharacterId, doPurchase, refreshUser, setCart, t, userCoins]);
 
   const handleCartOpenChange = useCallback(
     (open: boolean) => {
       setCartOpen(open);
-      if (open) setCartError(null);
+      if (open) clearCartError();
     },
-    [],
+    [clearCartError],
   );
 
   if (!user) return <ProtectedRouteFallback />;
@@ -295,6 +308,7 @@ export default function ShopPage() {
           characters={user.characters ?? []}
           loading={purchaseLoading}
           error={cartError}
+          errorAction={cartErrorAction}
           onQuantityChange={handleCartQuantityChange}
           onRemove={handleRemoveFromCart}
           onValidate={handleValidateCart}
