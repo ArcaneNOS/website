@@ -22,6 +22,7 @@ export function CharacterSelector({ characters, selectedId, onSelect }: Characte
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
   const safeCharacters = characters ?? [];
+  const hasCharacters = safeCharacters.length > 0;
   const selected = safeCharacters.find((c) => c.id === selectedId);
   const heroLevel = selected?.heroLevel ?? 0;
   const selectedAccountLabel = selected?.accountName || (selected ? `#${selected.accountId}` : "");
@@ -41,8 +42,10 @@ export function CharacterSelector({ characters, selectedId, onSelect }: Characte
       <Image src={imgCharacterSelectorBg} alt="" fill unoptimized className="object-fill" />
 
       <button
+        type="button"
+        disabled={!hasCharacters}
         onClick={() => setOpen((current) => !current)}
-        className="absolute left-1/2 top-1/2 flex w-[calc(100%-2px)] max-w-[444px] -translate-x-1/2 -translate-y-1/2 cursor-pointer items-center justify-center gap-3 px-5 outline-none"
+        className="absolute left-1/2 top-1/2 flex w-[calc(100%-2px)] max-w-[444px] -translate-x-1/2 -translate-y-1/2 cursor-pointer items-center justify-center gap-3 px-5 outline-none disabled:cursor-not-allowed disabled:opacity-75"
       >
         <div className="relative h-[41px] min-w-0 flex-1">
           <Image src={imgCharacterInputBg} alt="" fill unoptimized className="object-fill" />
@@ -62,7 +65,11 @@ export function CharacterSelector({ characters, selectedId, onSelect }: Characte
                 className="size-[6px] shrink-0"
               />
               <span className="truncate text-[14px] font-semibold leading-normal text-[#323d68]">
-                {selected ? selected.name : t("selectCharacter")}
+                {selected
+                  ? selected.name
+                  : hasCharacters
+                    ? t("selectCharacter")
+                    : t("noCharactersAvailable")}
               </span>
             </div>
             {selected && (
@@ -82,38 +89,32 @@ export function CharacterSelector({ characters, selectedId, onSelect }: Characte
         />
       </button>
 
-      {open && (
+      {open && hasCharacters && (
         <div className="absolute left-2 right-2 top-[78px] z-20 overflow-hidden rounded-[8px] border border-[#3a73bf] bg-[#0a1535] shadow-[0_18px_35px_rgba(0,0,0,0.35)]">
-          {safeCharacters.length === 0 ? (
-            <div className="px-4 py-3 text-[13px] font-semibold text-[#a4b4cb]">
-              {t("noCharacterSelected")}
-            </div>
-          ) : (
-            safeCharacters.map((char) => (
-              <button
-                key={char.id}
-                onClick={() => {
-                  onSelect(char.id);
-                  setOpen(false);
-                }}
-                className={`flex w-full cursor-pointer items-center justify-between gap-3 px-4 py-3 text-left transition-colors hover:bg-[#132653] ${
-                  char.id === selectedId ? "bg-[#193869]" : ""
-                }`}
-              >
-                <span className="min-w-0">
-                  <span className="block truncate text-[14px] font-semibold text-white">
-                    {char.name}
-                  </span>
-                  <span className="mt-0.5 block truncate text-[12px] font-semibold text-[#9cc7ff]">
-                    {char.accountName || `#${char.accountId}`}
-                  </span>
+          {safeCharacters.map((char) => (
+            <button
+              key={char.id}
+              onClick={() => {
+                onSelect(char.id);
+                setOpen(false);
+              }}
+              className={`flex w-full cursor-pointer items-center justify-between gap-3 px-4 py-3 text-left transition-colors hover:bg-[#132653] ${
+                char.id === selectedId ? "bg-[#193869]" : ""
+              }`}
+            >
+              <span className="min-w-0">
+                <span className="block truncate text-[14px] font-semibold text-white">
+                  {char.name}
                 </span>
-                <span className="shrink-0 text-[13px] font-semibold text-[#9cc7ff]">
-                  {t("level")} {char.level}
+                <span className="mt-0.5 block truncate text-[12px] font-semibold text-[#9cc7ff]">
+                  {char.accountName || `#${char.accountId}`}
                 </span>
-              </button>
-            ))
-          )}
+              </span>
+              <span className="shrink-0 text-[13px] font-semibold text-[#9cc7ff]">
+                {t("level")} {char.level}
+              </span>
+            </button>
+          ))}
         </div>
       )}
     </div>

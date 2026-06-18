@@ -164,9 +164,14 @@ function CharacterPicker({
 }) {
   if (characters.length === 0) {
     return (
-      <div className="mt-6 rounded-md border border-[rgba(129,149,196,0.22)] bg-[rgba(10,20,37,0.76)] px-4 py-3 text-[13px] font-semibold text-[#dce7ff]">
+      <button
+        type="button"
+        disabled
+        className="mt-6 flex w-full cursor-not-allowed items-center justify-between rounded-md border border-[rgba(129,149,196,0.22)] bg-[rgba(10,20,37,0.76)] px-4 py-3 text-left text-[13px] font-semibold text-[#dce7ff] opacity-75"
+      >
         {emptyLabel}
-      </div>
+        <span aria-hidden="true" className="text-[#7fa5ff]">0</span>
+      </button>
     );
   }
 
@@ -298,7 +303,7 @@ export function DailyRewardsPageContent() {
               setClaimMessage(null);
             }}
             selectLabel={t("selectCharacter")}
-            emptyLabel={t("noCharacters")}
+            emptyLabel={t("noCharactersAvailable")}
           />
         )}
 

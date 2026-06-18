@@ -73,6 +73,7 @@ export function ShopItemDialog({
 
   if (!item) return null;
 
+  const hasCharacters = characters.length > 0;
   const unitPrice = getDiscountedPrice(item.price, item.discountPercent);
   const totalPrice = unitPrice * quantity;
   const formattedTotalPrice = coinAmountFormatter.format(totalPrice);
@@ -131,14 +132,20 @@ export function ShopItemDialog({
 
         <div className="grid grid-cols-[minmax(0,1fr)_112px] items-center gap-2 px-5 pb-3 sm:gap-3 sm:px-6">
           <Select
+            disabled={!hasCharacters}
             value={selectedCharacterId}
             onValueChange={(value) => {
               if (value) setSelectedCharacterId(value);
             }}
           >
-            <SelectTrigger className="!h-[40px] w-full min-w-0 rounded-[6px] border-none bg-[#cad3e1] text-[13px] text-[#06142e]">
+            <SelectTrigger
+              disabled={!hasCharacters}
+              className="!h-[40px] w-full min-w-0 rounded-[6px] border-none bg-[#cad3e1] text-[13px] text-[#06142e]"
+            >
               <span className="flex flex-1 truncate text-left">
-                {selectedCharacterId
+                {!hasCharacters
+                  ? t("noCharactersAvailable")
+                  : selectedCharacterId
                   ? (() => {
                       const character = characters.find(
                         (entry) => String(entry.id) === selectedCharacterId,
@@ -151,13 +158,15 @@ export function ShopItemDialog({
                   : t("selectOne")}
               </span>
             </SelectTrigger>
-            <SelectContent className="border-[#cad3e1] bg-white">
-              {characters.map((character) => (
-                <SelectItem key={character.id} value={String(character.id)}>
-                  {formatCharacterLabel(character)}
-                </SelectItem>
-              ))}
-            </SelectContent>
+            {hasCharacters && (
+              <SelectContent className="border-[#cad3e1] bg-white">
+                {characters.map((character) => (
+                  <SelectItem key={character.id} value={String(character.id)}>
+                    {formatCharacterLabel(character)}
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            )}
           </Select>
 
           <div className="grid h-[40px] w-[112px] shrink-0 grid-cols-[36px_40px_36px] items-center overflow-hidden rounded-[6px] bg-gradient-to-b from-[#20b8ff] via-[#1589ee] to-[#2f6fd8] shadow-[inset_0_1px_0_rgba(255,255,255,0.48),0_3px_8px_rgba(34,95,170,0.25)]">
