@@ -1,4 +1,17 @@
-export const API_URL = process.env.API_URL || "http://localhost:5000";
+const DEFAULT_API_URL = "https://api.arcanegn.com";
+
+function resolveApiUrl(value = process.env.API_URL): string {
+  const apiUrl = (value?.trim() || DEFAULT_API_URL).replace(/\/+$/, "");
+  const parsedUrl = new URL(apiUrl);
+
+  if (parsedUrl.protocol !== "https:") {
+    throw new Error("API_URL must use HTTPS");
+  }
+
+  return apiUrl;
+}
+
+export const API_URL = resolveApiUrl();
 
 class ApiError extends Error {
   constructor(

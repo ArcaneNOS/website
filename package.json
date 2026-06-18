@@ -6,6 +6,7 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
+    "test": "node --test",
     "lint": "eslint",
     "build:cf": "next build --webpack && opennextjs-cloudflare build --skipBuild",
     "preview": "pnpm build:cf && opennextjs-cloudflare preview",

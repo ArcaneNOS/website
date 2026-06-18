@@ -23,15 +23,15 @@ Frontend application for the Arcane game server website. This project is built w
 Create a local environment file before running the app.
 
 ```env
-API_URL=http://localhost:5000
+API_URL=https://api.arcanegn.com
 NEXT_PUBLIC_TURNSTILE_SITE_KEY=your_turnstile_site_key
 ```
 
 Notes:
 
-- `API_URL` is used by the Next.js server routes to proxy requests to the backend API.
+- `API_URL` is used by the Next.js server routes to proxy requests to the backend API and must use HTTPS.
 - `NEXT_PUBLIC_TURNSTILE_SITE_KEY` is used on the login and registration pages.
-- If `API_URL` is not set, the app falls back to `http://localhost:5000`.
+- If `API_URL` is not set, the app falls back to `https://api.arcanegn.com`.
 
 ## Available Scripts
 
