@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { useTranslations } from "next-intl";
 import { ServerClock } from "@/components/home/server-clock";
+import { useAuth } from "@/components/providers/auth-provider";
 import { SectionTitle } from "@/components/shared/section-title";
 import { ArcaneLinkButton } from "@/components/ui/arcane-button";
 import { Badge } from "@/components/ui/badge";
@@ -137,6 +138,7 @@ function ServerStatusPanel({
 
 export function ServerSection() {
   const t = useTranslations("server");
+  const { user } = useAuth();
   const { servers, isLoading } = useServerStatus();
   const isPending = isLoading && servers.length === 0;
 
@@ -167,15 +169,17 @@ export function ServerSection() {
             <div className="absolute left-[34px] top-[140px]">
               <ServerClock />
             </div>
-            <div className="absolute bottom-0 left-[50px]">
-              <ArcaneLinkButton
-                href="/login"
-                variant="accent"
-                size="login"
-              >
-                {t("login")}
-              </ArcaneLinkButton>
-            </div>
+            {!user && (
+              <div className="absolute bottom-0 left-[50px]">
+                <ArcaneLinkButton
+                  href="/login"
+                  variant="accent"
+                  size="login"
+                >
+                  {t("login")}
+                </ArcaneLinkButton>
+              </div>
+            )}
           </div>
 
           <div className="flex flex-col items-center justify-center gap-6 w-[480px] py-[26px]">
@@ -207,13 +211,15 @@ export function ServerSection() {
             {t("serverTime")}
           </p>
           <ServerClock />
-          <ArcaneLinkButton
-            href="/login"
-            variant="accent"
-            size="login"
-          >
-            {t("login")}
-          </ArcaneLinkButton>
+          {!user && (
+            <ArcaneLinkButton
+              href="/login"
+              variant="accent"
+              size="login"
+            >
+              {t("login")}
+            </ArcaneLinkButton>
+          )}
         </div>
 
         <div className="bg-[#0b1530] rounded-xl p-6 border border-[rgba(255,255,255,0.08)]">
