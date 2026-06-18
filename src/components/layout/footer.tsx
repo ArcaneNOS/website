@@ -12,7 +12,7 @@ function getPartners(t: (key: string) => string) {
   return [
     {
       name: t("joinDiscord"),
-      sub: "#54775",
+      sub: DISCORD_INVITE_URL,
       icon: imgDiscordIcon,
       iconW: 36,
       iconH: 36,
@@ -68,7 +68,7 @@ export async function Footer() {
                   {partner.name}
                 </p>
                 <p
-                  className="font-normal text-[13px] text-[rgba(255,255,255,0.65)]"
+                  className="font-normal text-[13px] text-[rgba(255,255,255,0.65)] break-all"
                           >
                   {partner.sub}
                 </p>

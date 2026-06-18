@@ -29,9 +29,11 @@ test("footer only keeps Discord and the first Elitepvpers partner link", async (
   const source = await readFile(new URL("../src/components/layout/footer.tsx", import.meta.url), "utf8");
 
   assert.match(source, /DISCORD_INVITE_URL/);
+  assert.match(source, /sub:\s*DISCORD_INVITE_URL/);
   assert.match(source, /imgDiscordIcon/);
   assert.match(source, /imgIcon2/);
   assert.match(source, /ELITEPVPERS/);
+  assert.doesNotMatch(source, /#54775/);
   assert.doesNotMatch(source, /imgRectangle1/);
   assert.doesNotMatch(source, /CHEAT-GAM3/);
   assert.doesNotMatch(source, /RAGE ZONE/);
