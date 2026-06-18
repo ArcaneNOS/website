@@ -197,6 +197,8 @@
     "cartTotalPrice": "{price} total",
     "cartCoinsLabel": "Coins",
     "cartPriceLabel": "Total",
+    "cartClear": "Vider le panier",
+    "cartRemovePackage": "Retirer {amount} Coins",
     "increaseQuantity": "Increase quantity",
     "decreaseQuantity": "Decrease quantity",
     "selectPackage": "Please add at least one package to your cart",

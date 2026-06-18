@@ -23,11 +23,28 @@ test("buy coins exposes Stripe and PayPal checkout choices", async () => {
   assert.match(route, /paypal/);
 });
 
+test("buy coins order summary can edit and clear selected packages", async () => {
+  const page = await readFile(new URL("../src/app/(protected)/buy-coins/page.tsx", import.meta.url), "utf8");
+
+  assert.match(page, /onIncrement/);
+  assert.match(page, /onDecrement/);
+  assert.match(page, /onRemove/);
+  assert.match(page, /onClear/);
+  assert.match(page, /handleRemovePackage/);
+  assert.match(page, /handleClearCart/);
+  assert.match(page, /setCart\(\{\}\)/);
+  assert.match(page, /Trash2/);
+  assert.match(page, /cartClear/);
+  assert.match(page, /cartRemovePackage/);
+});
+
 test("payment provider labels exist for every supported locale", async () => {
   for (const locale of locales) {
     const messages = JSON.parse(await readFile(new URL(`../messages/${locale}.json`, import.meta.url), "utf8"));
 
     assert.equal(typeof messages.buyCoins.payWithStripe, "string", `${locale} payWithStripe`);
     assert.equal(typeof messages.buyCoins.payWithPaypal, "string", `${locale} payWithPaypal`);
+    assert.equal(typeof messages.buyCoins.cartClear, "string", `${locale} cartClear`);
+    assert.equal(typeof messages.buyCoins.cartRemovePackage, "string", `${locale} cartRemovePackage`);
   }
 });
