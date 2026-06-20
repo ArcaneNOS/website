@@ -55,6 +55,8 @@ test("checkout result pages exist with localized success and cancel copy", async
   const middleware = await readFile(new URL("../middleware.ts", import.meta.url), "utf8");
 
   assert.match(successPage, /getTranslations\("paymentResult"\)/);
+  assert.match(successPage, /getServerUser/);
+  assert.match(successPage, /redirect\(buildLoginHref\("\/shop\/success"\)\)/);
   assert.match(successPage, /successBody/);
   assert.doesNotMatch(successPage, /successTitle/);
   assert.doesNotMatch(successPage, /<Link\b/);
@@ -63,6 +65,8 @@ test("checkout result pages exist with localized success and cancel copy", async
   assert.doesNotMatch(successPage, /href=\{SUPPORT_URL\}/);
 
   assert.match(cancelPage, /getTranslations\("paymentResult"\)/);
+  assert.match(cancelPage, /getServerUser/);
+  assert.match(cancelPage, /redirect\(buildLoginHref\("\/shop\/cancel"\)\)/);
   assert.match(cancelPage, /cancelBody/);
   assert.doesNotMatch(cancelPage, /cancelTitle/);
   assert.doesNotMatch(cancelPage, /<Link\b/);

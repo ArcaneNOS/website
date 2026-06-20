@@ -1,9 +1,17 @@
+import { redirect } from "next/navigation";
 import { getTranslations } from "next-intl/server";
 import { Footer } from "@/components/layout/footer";
 import { Navbar } from "@/components/layout/navbar";
+import { buildLoginHref } from "@/lib/auth-redirect";
 import { imgRectangle } from "@/lib/assets";
+import { getServerUser } from "@/lib/server-auth";
 
 export default async function ShopCancelPage() {
+  const user = await getServerUser();
+  if (!user) {
+    redirect(buildLoginHref("/shop/cancel"));
+  }
+
   const t = await getTranslations("paymentResult");
 
   return (
