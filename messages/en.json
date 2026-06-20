@@ -207,6 +207,10 @@
     "agreeToTerms": "Please agree to the terms to continue",
     "checkoutError": "Failed to initiate checkout. Please try again."
   },
+  "paymentResult": {
+    "successBody": "Coins will be added in a few seconds. Please refresh the page.",
+    "cancelBody": "Payment was not completed. Please refresh the page or try again."
+  },
   "dailyRewards": {
     "title": "Daily Rewards",
     "subtitle": "Claim every day to keep your streak going and unlock epic rewards!",

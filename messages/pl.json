@@ -207,6 +207,10 @@
     "agreeToTerms": "Zaakceptuj warunki, aby kontynuować",
     "checkoutError": "Nie udało się rozpocząć płatności. Spróbuj ponownie."
   },
+  "paymentResult": {
+    "successBody": "Monety zostaną dodane za kilka sekund. Odśwież stronę.",
+    "cancelBody": "Płatność nie została ukończona. Odśwież stronę albo spróbuj ponownie."
+  },
   "dailyRewards": {
     "title": "Codzienne nagrody",
     "subtitle": "Odbieraj nagrodę każdego dnia, utrzymuj serię i odblokowuj epickie nagrody!",

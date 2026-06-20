@@ -207,6 +207,10 @@
     "agreeToTerms": "Bitte stimmen Sie den Bedingungen zu",
     "checkoutError": "Zahlung konnte nicht gestartet werden. Bitte versuchen Sie es erneut."
   },
+  "paymentResult": {
+    "successBody": "Die Coins werden in wenigen Sekunden hinzugefügt. Bitte aktualisiere die Seite.",
+    "cancelBody": "Die Zahlung wurde nicht abgeschlossen. Bitte aktualisiere die Seite oder versuche es erneut."
+  },
   "dailyRewards": {
     "title": "Tägliche Belohnungen",
     "subtitle": "Fordere jeden Tag eine Belohnung ein, halte deine Serie aktiv und schalte epische Belohnungen frei!",

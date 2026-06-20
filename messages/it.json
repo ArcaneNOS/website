@@ -207,6 +207,10 @@
     "agreeToTerms": "Accetta i termini per continuare",
     "checkoutError": "Impossibile avviare il pagamento. Riprova."
   },
+  "paymentResult": {
+    "successBody": "Le monete saranno aggiunte tra pochi secondi. Aggiorna la pagina.",
+    "cancelBody": "Il pagamento non è stato completato. Aggiorna la pagina o riprova."
+  },
   "dailyRewards": {
     "title": "Ricompense giornaliere",
     "subtitle": "Riscatta una ricompensa ogni giorno per mantenere la serie e sbloccare ricompense epiche!",

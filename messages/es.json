@@ -207,6 +207,10 @@
     "agreeToTerms": "Por favor acepta los términos para continuar",
     "checkoutError": "Error al iniciar el pago. Por favor inténtalo de nuevo."
   },
+  "paymentResult": {
+    "successBody": "Las monedas se añadirán en unos segundos. Actualiza la página.",
+    "cancelBody": "El pago no se completó. Actualiza la página o inténtalo de nuevo."
+  },
   "dailyRewards": {
     "title": "Recompensas diarias",
     "subtitle": "Reclama una recompensa cada día para mantener tu racha y desbloquear recompensas épicas.",

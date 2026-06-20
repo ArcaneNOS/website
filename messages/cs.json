@@ -207,6 +207,10 @@
     "agreeToTerms": "Pro pokračování přijměte podmínky",
     "checkoutError": "Nepodařilo se zahájit platbu. Zkuste to znovu."
   },
+  "paymentResult": {
+    "successBody": "Mince budou přidány během několika sekund. Obnovte stránku.",
+    "cancelBody": "Platba nebyla dokončena. Obnovte stránku nebo to zkuste znovu."
+  },
   "dailyRewards": {
     "title": "Denní odměny",
     "subtitle": "Vyzvedni si odměnu každý den, udrž sérii a odemkni epické odměny!",

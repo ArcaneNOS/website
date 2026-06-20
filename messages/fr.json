@@ -207,6 +207,10 @@
     "agreeToTerms": "Veuillez accepter les conditions pour continuer",
     "checkoutError": "Échec de l'initialisation du paiement. Veuillez réessayer."
   },
+  "paymentResult": {
+    "successBody": "Les pièces seront ajoutées dans quelques secondes. Veuillez rafraîchir la page.",
+    "cancelBody": "Le paiement n'a pas été terminé. Veuillez rafraîchir la page ou réessayer."
+  },
   "dailyRewards": {
     "title": "Récompenses quotidiennes",
     "subtitle": "Réclamez une récompense chaque jour pour garder votre série et débloquer des récompenses épiques !",

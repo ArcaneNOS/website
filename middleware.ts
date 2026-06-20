@@ -44,6 +44,8 @@ export const config = {
     "/seal-mechanics",
     "/seal-mechanics/:path*",
     "/shop",
+    "/shop/cancel",
+    "/shop/success",
     "/wheel",
     "/wiki",
     "/wiki/:path*",

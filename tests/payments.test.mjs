@@ -48,3 +48,46 @@ test("payment provider labels exist for every supported locale", async () => {
     assert.equal(typeof messages.buyCoins.cartRemovePackage, "string", `${locale} cartRemovePackage`);
   }
 });
+
+test("checkout result pages exist with localized success and cancel copy", async () => {
+  const successPage = await readFile(new URL("../src/app/shop/success/page.tsx", import.meta.url), "utf8");
+  const cancelPage = await readFile(new URL("../src/app/shop/cancel/page.tsx", import.meta.url), "utf8");
+  const middleware = await readFile(new URL("../middleware.ts", import.meta.url), "utf8");
+
+  assert.match(successPage, /getTranslations\("paymentResult"\)/);
+  assert.match(successPage, /successBody/);
+  assert.doesNotMatch(successPage, /successTitle/);
+  assert.doesNotMatch(successPage, /<Link\b/);
+  assert.doesNotMatch(successPage, /href="\/invoices"/);
+  assert.doesNotMatch(successPage, /href="\/buy-coins"/);
+  assert.doesNotMatch(successPage, /href=\{SUPPORT_URL\}/);
+
+  assert.match(cancelPage, /getTranslations\("paymentResult"\)/);
+  assert.match(cancelPage, /cancelBody/);
+  assert.doesNotMatch(cancelPage, /cancelTitle/);
+  assert.doesNotMatch(cancelPage, /<Link\b/);
+  assert.doesNotMatch(cancelPage, /href="\/buy-coins"/);
+  assert.doesNotMatch(cancelPage, /href=\{SUPPORT_URL\}/);
+
+  assert.match(middleware, /matcher:\s*\[[\s\S]*"\/shop\/success"/);
+  assert.match(middleware, /matcher:\s*\[[\s\S]*"\/shop\/cancel"/);
+});
+
+test("checkout result copy is short for every supported locale", async () => {
+  const keys = ["successBody", "cancelBody"];
+
+  for (const locale of locales) {
+    const messages = JSON.parse(await readFile(new URL(`../messages/${locale}.json`, import.meta.url), "utf8"));
+
+    for (const key of keys) {
+      assert.equal(typeof messages.paymentResult?.[key], "string", `${locale} paymentResult.${key}`);
+      assert.ok(messages.paymentResult[key].length <= 120, `${locale} paymentResult.${key} should stay concise`);
+    }
+
+    assert.equal(messages.paymentResult.successTitle, undefined, `${locale} paymentResult.successTitle should not be used`);
+    assert.equal(messages.paymentResult.cancelTitle, undefined, `${locale} paymentResult.cancelTitle should not be used`);
+    assert.equal(messages.paymentResult.viewHistory, undefined, `${locale} paymentResult.viewHistory should not be used`);
+    assert.equal(messages.paymentResult.buyCoins, undefined, `${locale} paymentResult.buyCoins should not be used`);
+    assert.equal(messages.paymentResult.contactSupport, undefined, `${locale} paymentResult.contactSupport should not be used`);
+  }
+});
