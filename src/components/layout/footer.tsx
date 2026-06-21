@@ -24,7 +24,7 @@ function getPartners(t: (key: string) => string) {
       icon: imgIcon2,
       iconW: 41,
       iconH: 36,
-      href: "https://www.elitepvpers.com/",
+      href: "https://www.elitepvpers.com/forum/nostale-pserver-advertising/5363984-arcane-international-server-opening-21-06-20h-cest.html",
     },
   ];
 }
