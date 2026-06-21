@@ -4,7 +4,7 @@ import { readFile } from "node:fs/promises";
 
 const locales = ["en", "fr", "it", "es", "de", "ru", "pl", "cs"];
 
-test("buy coins exposes Stripe and PayPal checkout choices", async () => {
+test("buy coins exposes only Stripe checkout while PayPal is disabled", async () => {
   const page = await readFile(new URL("../src/app/(protected)/buy-coins/page.tsx", import.meta.url), "utf8");
   const button = await readFile(new URL("../src/components/buy-coins/checkout-button.tsx", import.meta.url), "utf8");
   const service = await readFile(new URL("../src/services/shop.service.ts", import.meta.url), "utf8");
@@ -12,15 +12,15 @@ test("buy coins exposes Stripe and PayPal checkout choices", async () => {
 
   assert.match(page, /CheckoutProvider/);
   assert.match(page, /handleCheckout\("stripe"\)/);
-  assert.match(page, /handleCheckout\("paypal"\)/);
+  assert.doesNotMatch(page, /handleCheckout\("paypal"\)/);
   assert.match(page, /payWithStripe/);
-  assert.match(page, /payWithPaypal/);
+  assert.doesNotMatch(page, /payWithPaypal/);
   assert.match(button, /label: string/);
   assert.match(service, /provider: CheckoutProvider/);
   assert.match(service, /JSON\.stringify\(\{ items, provider \}\)/);
   assert.match(route, /provider\?: string/);
   assert.match(route, /stripe/);
-  assert.match(route, /paypal/);
+  assert.doesNotMatch(route, /paypal/);
 });
 
 test("buy coins order summary can edit and clear selected packages", async () => {

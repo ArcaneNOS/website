@@ -17,7 +17,7 @@ export async function POST(request: Request) {
     ? body.provider.trim().toLowerCase()
     : "stripe";
 
-  if (provider !== "stripe" && provider !== "paypal") {
+  if (provider !== "stripe") {
     return errorResponse("Invalid payment provider", 400);
   }
 

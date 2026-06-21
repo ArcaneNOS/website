@@ -358,12 +358,6 @@ export default function BuyCoinsPage() {
             label={t("payWithStripe")}
             onClick={() => handleCheckout("stripe")}
           />
-          <CheckoutButton
-            disabled={checkoutItems.length === 0 || !termsAgreed || checkoutLoading}
-            loading={checkoutLoading && pendingProvider === "paypal"}
-            label={t("payWithPaypal")}
-            onClick={() => handleCheckout("paypal")}
-          />
         </div>
       </div>
     </div>
