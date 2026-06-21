@@ -18,6 +18,7 @@ import {
 import { ArcaneButton } from "@/components/ui/arcane-button";
 import { CharacterSelectionWarningDialog } from "@/components/character-selection-warning-dialog";
 import { imgIconCoins } from "@/lib/assets";
+import { formatShopItemName } from "@/lib/shop-display";
 import type { Character } from "@/types/api";
 import {
   getDiscountedPrice,
@@ -80,6 +81,7 @@ export function ShopItemDialog({
   const totalPrice = unitPrice * quantity;
   const formattedTotalPrice = coinAmountFormatter.format(totalPrice);
   const descriptionLines = getDisplayDescriptionLines(item.description);
+  const displayName = formatShopItemName(item.name, item.quantity);
 
   const handleAddToCart = () => {
     if (!selectedCharacterId) {
@@ -117,7 +119,7 @@ export function ShopItemDialog({
           <div className="h-[44px] w-[44px] flex-shrink-0 sm:h-[50px] sm:w-[50px]">
             <Image
               src={item.iconUrl}
-              alt={item.name}
+              alt={displayName}
               width={44}
               height={44}
               unoptimized
@@ -125,7 +127,7 @@ export function ShopItemDialog({
             />
           </div>
           <DialogTitle className="pr-5 text-[22px] font-bold leading-[1.14] text-[#06142e] sm:pr-0 sm:text-[24px] lg:text-[32px]">
-            {item.name}
+            {displayName}
           </DialogTitle>
         </div>
 

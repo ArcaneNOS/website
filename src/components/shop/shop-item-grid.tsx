@@ -2,6 +2,7 @@
 
 import { LoadingSpinner } from "@/components/ui/loading-spinner";
 import { ShopItemCard } from "@/components/shop/shop-item-card";
+import { formatShopItemName } from "@/lib/shop-display";
 
 export function getDiscountedPrice(price: number, discountPercent: number | null): number {
   return discountPercent && discountPercent > 0
@@ -57,7 +58,7 @@ export function ShopItemGrid({
       {items.map((item) => (
         <ShopItemCard
           key={item.id}
-          name={item.name}
+          name={formatShopItemName(item.name, item.quantity)}
           iconUrl={item.iconUrl}
           price={item.price}
           discountPercent={item.discountPercent}

@@ -14,6 +14,7 @@ import {
   type ShopItemWithInfo,
 } from "@/components/shop/shop-item-grid";
 import { imgIconCoins } from "@/lib/assets";
+import { formatShopItemName } from "@/lib/shop-display";
 import type { Character } from "@/types/api";
 
 const coinAmountFormatter = new Intl.NumberFormat("fr-FR");
@@ -103,6 +104,7 @@ export function ShopCartDialog({
                 entry.item.discountPercent,
               );
               const lineTotal = unitPrice * entry.quantity;
+              const displayName = formatShopItemName(entry.item.name, entry.item.quantity);
 
               return (
                 <div
@@ -122,7 +124,7 @@ export function ShopCartDialog({
 
                   <div className="min-w-0">
                     <p className="truncate text-[15px] font-bold text-[#06142e]">
-                      {entry.item.name}
+                      {displayName}
                     </p>
                     <p className="mt-1 text-[12px] font-medium text-[#52618b]">
                       {getCharacterName(characters, entry.characterId, t)}
@@ -148,7 +150,7 @@ export function ShopCartDialog({
                       onClick={() => onQuantityChange(entry.item.id, -1)}
                       className="flex h-full w-[36px] cursor-pointer items-center justify-center text-[18px] font-bold text-white transition-colors hover:bg-[#0f74db]/65 active:bg-[#0b62bf]/75"
                       aria-label={t("cartDecreaseQuantity", {
-                        name: entry.item.name,
+                        name: displayName,
                       })}
                     >
                       -
@@ -161,7 +163,7 @@ export function ShopCartDialog({
                       onClick={() => onQuantityChange(entry.item.id, 1)}
                       className="flex h-full w-[36px] cursor-pointer items-center justify-center text-[18px] font-bold text-white transition-colors hover:bg-[#0f74db]/65 active:bg-[#0b62bf]/75"
                       aria-label={t("cartIncreaseQuantity", {
-                        name: entry.item.name,
+                        name: displayName,
                       })}
                     >
                       +
@@ -172,7 +174,7 @@ export function ShopCartDialog({
                     type="button"
                     onClick={() => onRemove(entry.item.id)}
                     className="col-start-2 row-start-1 ml-auto flex h-[34px] w-[34px] cursor-pointer items-center justify-center rounded-[7px] bg-[#e6edf8] text-[#06142e] transition-colors hover:bg-[#d7e3f5] sm:col-start-auto sm:row-start-auto sm:self-center"
-                    aria-label={t("cartRemoveItem", { name: entry.item.name })}
+                    aria-label={t("cartRemoveItem", { name: displayName })}
                   >
                     <Trash2 className="h-[16px] w-[16px]" />
                   </button>

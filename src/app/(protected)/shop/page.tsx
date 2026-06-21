@@ -22,6 +22,12 @@ import {
   imgShopBg,
   imgShopIconCart,
 } from "@/lib/assets";
+import {
+  DEFAULT_SHOP_CATALOG_LIMIT,
+  getShopItemTotalPages,
+  paginateShopItems,
+  sortShopItemsForDefaultPage,
+} from "@/lib/shop-display";
 import { useCategories, usePurchase, useShopItems } from "@/hooks/use-shop";
 import { useSessionCart } from "@/hooks/use-session-cart";
 
@@ -45,18 +51,20 @@ export default function ShopPage() {
     label: string;
   } | null>(null);
   const { trigger: doPurchase, isMutating: purchaseLoading } = usePurchase();
+  const normalizedSearchQuery = searchQuery.trim();
+  const isDefaultCatalogView = selectedCategory === null && normalizedSearchQuery.length === 0;
 
   const { categories } = useCategories();
   const {
     items,
-    totalPages,
+    totalPages: serverTotalPages,
     isLoading,
   } = useShopItems(
     {
       category: selectedCategory || undefined,
-      search: searchQuery || undefined,
-      page,
-      limit: ITEMS_PER_PAGE,
+      search: normalizedSearchQuery || undefined,
+      page: isDefaultCatalogView ? 1 : page,
+      limit: isDefaultCatalogView ? DEFAULT_SHOP_CATALOG_LIMIT : ITEMS_PER_PAGE,
     },
     locale,
   );
@@ -75,6 +83,20 @@ export default function ShopPage() {
       ),
     [cartEntries],
   );
+  const rankedItems = useMemo(
+    () => (isDefaultCatalogView ? sortShopItemsForDefaultPage(items) : items),
+    [isDefaultCatalogView, items],
+  );
+  const visibleItems = useMemo(
+    () =>
+      isDefaultCatalogView
+        ? paginateShopItems(rankedItems, page, ITEMS_PER_PAGE)
+        : rankedItems,
+    [isDefaultCatalogView, page, rankedItems],
+  );
+  const totalPages = isDefaultCatalogView
+    ? getShopItemTotalPages(rankedItems.length, ITEMS_PER_PAGE)
+    : serverTotalPages;
 
   const clearCartError = useCallback(() => {
     setCartError(null);
@@ -266,7 +288,7 @@ export default function ShopPage() {
 
           <div className="mt-6 lg:mt-[28px]">
             <ShopItemGrid
-              items={items}
+              items={visibleItems}
               onItemClick={setSelectedItem}
               loading={isLoading}
               emptyMessage={t("noItems")}
