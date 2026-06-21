@@ -9,6 +9,33 @@ test("ArcaneButton uses a pointer cursor while preserving disabled cursor state"
   assert.match(source, /disabled:cursor-default/);
 });
 
+test("ArcaneLinkButton preserves the same visual variant styles as ArcaneButton", async () => {
+  const source = await readFile(new URL("../src/components/ui/arcane-button.tsx", import.meta.url), "utf8");
+
+  assert.match(source, /<ButtonPrimitive[\s\S]*?className=\{cn\(arcaneButtonVariants\(\{ variant, tone, size \}\), className\)\}/);
+  assert.match(source, /<Link[\s\S]*?className=\{cn\(arcaneButtonVariants\(\{ variant, tone, size \}\), className\)\}/);
+  assert.match(source, /<ArcaneButtonContent isDisabled=\{false\} tone=\{resolvedTone\} variant=\{resolvedVariant\}>/);
+});
+
+test("navbar desktop download CTA keeps the primary button styling while linking to the installer", async () => {
+  const source = await readFile(new URL("../src/components/layout/navbar.tsx", import.meta.url), "utf8");
+
+  assert.match(
+    source,
+    /<ArcaneLinkButton href=\{DOWNLOAD_URL\} variant="primary" size="default">\s*\{t\("download"\)\}\s*<\/ArcaneLinkButton>/,
+  );
+});
+
+test("navbar account menu download rows keep the original menu item styling", async () => {
+  const source = await readFile(new URL("../src/components/layout/navbar.tsx", import.meta.url), "utf8");
+  const menuDownloadRows =
+    source.match(
+      /<a href=\{DOWNLOAD_URL\} onClick=\{onNavigate\} className="flex items-center gap-\[17px\] text-left hover:opacity-80 transition-opacity">/g,
+    ) ?? [];
+
+  assert.equal(menuDownloadRows.length, 2);
+});
+
 test("account dropdown has a visible fallback panel before the background image loads", async () => {
   const source = await readFile(new URL("../src/components/layout/navbar.tsx", import.meta.url), "utf8");
 
@@ -28,8 +55,10 @@ test("footer has a visible top separation from page content", async () => {
 test("footer only keeps Discord and the first Elitepvpers partner link", async () => {
   const source = await readFile(new URL("../src/components/layout/footer.tsx", import.meta.url), "utf8");
 
+  assert.match(source, /DISCORD_INVITE_CODE/);
   assert.match(source, /DISCORD_INVITE_URL/);
-  assert.match(source, /sub:\s*DISCORD_INVITE_URL/);
+  assert.match(source, /sub:\s*DISCORD_INVITE_CODE/);
+  assert.match(source, /href:\s*DISCORD_INVITE_URL/);
   assert.match(source, /imgDiscordIcon/);
   assert.match(source, /imgIcon2/);
   assert.match(source, /ELITEPVPERS/);

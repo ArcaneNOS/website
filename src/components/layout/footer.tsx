@@ -6,13 +6,13 @@ import {
   imgDiscordIcon,
   imgIcon2,
 } from "@/lib/assets";
-import { DISCORD_INVITE_URL } from "@/lib/social-links";
+import { DISCORD_INVITE_CODE, DISCORD_INVITE_URL } from "@/lib/social-links";
 
 function getPartners(t: (key: string) => string) {
   return [
     {
       name: t("joinDiscord"),
-      sub: DISCORD_INVITE_URL,
+      sub: DISCORD_INVITE_CODE,
       icon: imgDiscordIcon,
       iconW: 36,
       iconH: 36,

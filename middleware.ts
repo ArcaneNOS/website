@@ -3,7 +3,37 @@ import { NextResponse } from "next/server";
 import { AUTH_COOKIE_NAME } from "@/lib/auth";
 import { buildLoginHref } from "@/lib/auth-redirect";
 
+const protectedRoutePrefixes = [
+  "/account-settings",
+  "/accessories",
+  "/act4-rework",
+  "/akamur-coupons",
+  "/buy-coins",
+  "/community-quests",
+  "/gold-eater",
+  "/invoices",
+  "/jewels",
+  "/level-boxes",
+  "/passives",
+  "/quests",
+  "/raid-boxes",
+  "/seal-mechanics",
+  "/shop",
+  "/wheel",
+  "/wiki",
+] as const;
+
+function isProtectedPath(pathname: string): boolean {
+  return protectedRoutePrefixes.some((route) => pathname === route || pathname.startsWith(`${route}/`));
+}
+
 export function middleware(request: NextRequest) {
+  const { pathname } = request.nextUrl;
+
+  if (!isProtectedPath(pathname)) {
+    return NextResponse.next();
+  }
+
   const token = request.cookies.get(AUTH_COOKIE_NAME)?.value;
 
   if (token) {
