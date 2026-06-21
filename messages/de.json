@@ -346,6 +346,7 @@
       "overview": "Übersicht",
       "quests": "Quests",
       "passives": "Passive",
+      "arena": "Arena",
       "raidBoxes": "Raidboxen",
       "modules": "Module",
       "commands": "Befehle",
@@ -389,6 +390,40 @@
     "toc": {
       "guides": "Guides",
       "whatIsArcane": "Zweck"
+    }
+  },
+  "arenaGuide": {
+    "eyebrow": "Arcane Wiki",
+    "title": "Arena-Regeln",
+    "subtitle": "Kurze Regeln fuer normale Arena, Glory Arena und Familienarena vor dem PvP.",
+    "rulesTitle": "Arena-Typen",
+    "arenaTypeLabel": "Arena",
+    "cooldownLabel": "Cooldown",
+    "entryLabel": "Beim Betreten",
+    "petsLabel": "Pets und Partner",
+    "damageReductionLabel": "Schadensreduktion",
+    "partyLabel": "Gruppe",
+    "familyLabel": "Familienmitglieder",
+    "officialRulesLabel": "Offizielle Regeln",
+    "normalTitle": "Normale Arena",
+    "normalSummary": "Die normale Arena entfernt externe Hilfe und deaktiviert defensive Reduktionen, damit Kaempfe klarer bleiben.",
+    "normalCooldown": "Lebenstraenke und lebenssteigernde Nahrung teilen sich 10 Sekunden Cooldown.",
+    "normalEntry": "Beim Betreten bleiben nur Buffs deines eigenen Charakters. Externe Buffs werden entfernt.",
+    "normalPets": "Pets und Partner werden wie im Rainbow Battle ausgeblendet. Bereits gegebene Buffs bleiben aktiv.",
+    "normalDamageReduction": "50% Schadensreduktionen sind deaktiviert, inklusive aehnlicher Reduktionen wie AoT und AoC.",
+    "gloryTitle": "Glory Arena",
+    "glorySummary": "Glory Arena nutzt offizielle Regeln, mit Arcane-Bereinigung der Schadensreduktion und erlaubtem Gruppenspiel.",
+    "gloryOfficial": "Die offiziellen Glory-Arena-Regeln gelten.",
+    "gloryDamageReduction": "50% Schadensreduktionen sind deaktiviert, inklusive aehnlicher Reduktionen wie AoT und AoC.",
+    "gloryParty": "Du kannst in der Glory Arena eine Gruppe bilden.",
+    "familyTitle": "Familienarena",
+    "familySummary": "Die Familienarena folgt den Glory-Arena-Regeln, verhindert aber Schaden gegen eigene Familienmitglieder.",
+    "familyOfficial": "Glory-Arena-Regeln gelten als Basis.",
+    "familyParty": "Gruppen sind in der Familienarena deaktiviert.",
+    "familyRestriction": "Du kannst Spielern aus deiner eigenen Familie keinen Schaden zufuegen.",
+    "backLabel": "Zurueck zu",
+    "toc": {
+      "arenaTypes": "Arena-Typen"
     }
   },
   "sealMechanicsGuide": {

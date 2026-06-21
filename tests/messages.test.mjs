@@ -51,6 +51,7 @@ const wikiKeys = [
   "sidebar.overview",
   "sidebar.quests",
   "sidebar.passives",
+  "sidebar.arena",
   "sidebar.raidBoxes",
   "sidebar.sealMechanics",
   "sidebar.goldEater",
@@ -152,6 +153,46 @@ const sealMechanicsGuideKeys = [
   "groups.valakus",
   "groups.grenigas",
   "toc.sealBosses",
+];
+
+const arenaGuideKeys = [
+  "eyebrow",
+  "title",
+  "subtitle",
+  "rulesTitle",
+  "arenaTypeLabel",
+  "cooldownLabel",
+  "entryLabel",
+  "petsLabel",
+  "damageReductionLabel",
+  "partyLabel",
+  "familyLabel",
+  "officialRulesLabel",
+  "normalTitle",
+  "normalSummary",
+  "normalCooldown",
+  "normalEntry",
+  "normalPets",
+  "normalDamageReduction",
+  "gloryTitle",
+  "glorySummary",
+  "gloryOfficial",
+  "gloryDamageReduction",
+  "gloryParty",
+  "familyTitle",
+  "familySummary",
+  "familyOfficial",
+  "familyParty",
+  "familyRestriction",
+  "backLabel",
+  "toc.arenaTypes",
+];
+
+const removedArenaGuideKeys = [
+  "normalParty",
+  "normalFamily",
+  "gloryFamily",
+  "familyDamageReduction",
 ];
 
 const act4ReworkGuideKeys = [
@@ -360,6 +401,14 @@ test("daily rewards and wiki messages exist for every supported locale", async (
     }
 
     assert.equal(messages.raidBoxesGuide.searchButton, undefined, `${locale} raidBoxesGuide.searchButton should not be used`);
+
+    for (const key of arenaGuideKeys) {
+      assert.equal(typeof getNestedValue(messages.arenaGuide, key), "string", `${locale} arenaGuide.${key}`);
+    }
+
+    for (const key of removedArenaGuideKeys) {
+      assert.equal(getNestedValue(messages.arenaGuide, key), undefined, `${locale} arenaGuide.${key} should not be used`);
+    }
 
     for (const key of sealMechanicsGuideKeys) {
       assert.equal(typeof getNestedValue(messages.sealMechanicsGuide, key), "string", `${locale} sealMechanicsGuide.${key}`);

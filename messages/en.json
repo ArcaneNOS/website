@@ -346,6 +346,7 @@
       "overview": "Overview",
       "quests": "Quests",
       "passives": "Passives",
+      "arena": "Arena",
       "raidBoxes": "Raid Boxes",
       "modules": "Modules",
       "commands": "Commands",
@@ -389,6 +390,40 @@
     "toc": {
       "guides": "Guides",
       "whatIsArcane": "Purpose"
+    }
+  },
+  "arenaGuide": {
+    "eyebrow": "Arcane Wiki",
+    "title": "Arena Rules",
+    "subtitle": "Quick rules for Normal, Glory, and Family Arena before you queue or enter.",
+    "rulesTitle": "Arena types",
+    "arenaTypeLabel": "Arena",
+    "cooldownLabel": "Cooldown",
+    "entryLabel": "On entry",
+    "petsLabel": "Pets and partners",
+    "damageReductionLabel": "Damage reduction",
+    "partyLabel": "Party",
+    "familyLabel": "Family members",
+    "officialRulesLabel": "Official rules",
+    "normalTitle": "Normal Arena",
+    "normalSummary": "Normal Arena removes outside help and disables defensive reduction effects, so fights are easier to read.",
+    "normalCooldown": "Health potions and health-boosting food share a 10 second cooldown.",
+    "normalEntry": "When you enter, only buffs from your own character stay. External buffs are removed.",
+    "normalPets": "Pets and partners are hidden like in Rainbow Battle. Any buffs they already gave you remain active.",
+    "normalDamageReduction": "50% damage reduction effects are disabled, including similar reductions from AoT and AoC.",
+    "gloryTitle": "Glory Arena",
+    "glorySummary": "Glory Arena uses official rules, with Arcane damage reduction cleanup and party play enabled.",
+    "gloryOfficial": "Official Glory Arena rules apply.",
+    "gloryDamageReduction": "50% damage reduction effects are disabled, including similar reductions from AoT and AoC.",
+    "gloryParty": "You can form a party in Glory Arena.",
+    "familyTitle": "Family Arena",
+    "familySummary": "Family Arena follows Glory Arena rules, but it protects family members from hitting each other.",
+    "familyOfficial": "Glory Arena rules apply as the base rule set.",
+    "familyParty": "Parties are disabled in Family Arena.",
+    "familyRestriction": "You cannot damage players from your own family.",
+    "backLabel": "Back to",
+    "toc": {
+      "arenaTypes": "Arena types"
     }
   },
   "sealMechanicsGuide": {

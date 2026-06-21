@@ -1,7 +1,8 @@
 import Image from "next/image";
 import { getTranslations } from "next-intl/server";
-import { ArcaneButton } from "@/components/ui/arcane-button";
+import { ArcaneLinkButton } from "@/components/ui/arcane-button";
 import { imgHeader, imgMainLogo } from "@/lib/assets";
+import { ARCANE_INSTALLER_DOWNLOAD_URL, ARCANE_INSTALLER_FILE_NAME } from "@/lib/downloads";
 
 export async function HeroSection() {
   const t = await getTranslations("hero");
@@ -24,9 +25,15 @@ export async function HeroSection() {
       </div>
 
       <div className="absolute left-1/2 bottom-[8%] sm:bottom-[10%] lg:bottom-[12%] -translate-x-1/2">
-        <ArcaneButton variant="primary" size="lg">
+        <ArcaneLinkButton
+          href={ARCANE_INSTALLER_DOWNLOAD_URL}
+          download={ARCANE_INSTALLER_FILE_NAME}
+          prefetch={false}
+          variant="primary"
+          size="lg"
+        >
           {t("pcDownload")}
-        </ArcaneButton>
+        </ArcaneLinkButton>
       </div>
     </section>
   );

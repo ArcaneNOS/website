@@ -53,6 +53,8 @@ export const config = {
     "/accessories/:path*",
     "/act4-rework",
     "/act4-rework/:path*",
+    "/arena",
+    "/arena/:path*",
     "/akamur-coupons",
     "/akamur-coupons/:path*",
     "/buy-coins",

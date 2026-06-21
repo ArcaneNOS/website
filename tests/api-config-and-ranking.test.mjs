@@ -1,0 +1,24 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
+
+test("production builds use the public API URL", async () => {
+  const apiSource = await readFile(new URL("../src/lib/api.ts", import.meta.url), "utf8");
+  const wranglerSource = await readFile(new URL("../wrangler.jsonc", import.meta.url), "utf8");
+  const deployScript = await readFile(new URL("../scripts/deploy.ps1", import.meta.url), "utf8");
+  const workflowSource = await readFile(new URL("../.github/workflows/deploy.yml", import.meta.url), "utf8");
+
+  assert.match(apiSource, /DEFAULT_API_URL = "https:\/\/api\.arcanegn\.com"/);
+  assert.match(wranglerSource, /"API_URL": "https:\/\/api\.arcanegn\.com"/);
+  assert.match(deployScript, /\$env:API_URL = "https:\/\/api\.arcanegn\.com"/);
+  assert.match(workflowSource, /API_URL: https:\/\/api\.arcanegn\.com/);
+});
+
+test("ranking section fetches live data without fake player fallback", async () => {
+  const rankingSource = await readFile(new URL("../src/components/home/ranking-section.tsx", import.meta.url), "utf8");
+  const rankingServiceSource = await readFile(new URL("../src/services/ranking.service.ts", import.meta.url), "utf8");
+
+  assert.doesNotMatch(rankingSource, /fallbackRankings|NewOdin|Kawka|Pixel/);
+  assert.match(rankingSource, /rankings = \[\]/);
+  assert.match(rankingServiceSource, /cache: "no-store"/);
+});

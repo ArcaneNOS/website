@@ -75,7 +75,7 @@ test("akamur coupons are linked from the wiki sidebar, protected, and translated
   const sidebarSectionsSource = await readFile(new URL("../src/lib/wiki-sidebar-sections.ts", import.meta.url), "utf8");
   const middlewareSource = await readFile(new URL("../middleware.ts", import.meta.url), "utf8");
 
-  assert.match(sidebarSectionsSource, /WikiSidebarActiveItem = "introduction" \| "quests" \| "passives" \| "raidBoxes" \| "sealMechanics" \| "communityQuests" \| "akamurCoupons"/);
+  assert.match(sidebarSectionsSource, /WikiSidebarActiveItem = [^\n]*"akamurCoupons"/);
   assert.match(sidebarSectionsSource, /label: t\("sidebar\.akamurCoupons"\)/);
   assert.match(sidebarSectionsSource, /href: "\/akamur-coupons"/);
   assert.match(sidebarSectionsSource, /active: activeItem === "akamurCoupons"/);

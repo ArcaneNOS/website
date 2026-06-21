@@ -1,6 +1,6 @@
 import type { WikiSidebarSection } from "@/components/wiki/wiki-sidebar";
 
-export type WikiSidebarActiveItem = "introduction" | "quests" | "passives" | "raidBoxes" | "sealMechanics" | "communityQuests" | "akamurCoupons" | "goldEater" | "accessories" | "jewels" | "act4Rework" | "levelBoxes";
+export type WikiSidebarActiveItem = "introduction" | "quests" | "passives" | "arena" | "raidBoxes" | "sealMechanics" | "communityQuests" | "akamurCoupons" | "goldEater" | "accessories" | "jewels" | "act4Rework" | "levelBoxes";
 
 type WikiTranslator = (key: string) => string;
 
@@ -21,6 +21,7 @@ export function buildWikiSidebarSections(
       items: [
         { label: t("sidebar.quests"), icon: "scroll-text", href: "/quests", active: activeItem === "quests" },
         { label: t("sidebar.passives"), icon: "book-open", href: "/passives", active: activeItem === "passives" },
+        { label: t("sidebar.arena"), icon: "shield-check", href: "/arena", active: activeItem === "arena" },
         { label: t("sidebar.raidBoxes"), icon: "box", href: "/raid-boxes", active: activeItem === "raidBoxes" },
         { label: t("sidebar.sealMechanics"), icon: "key-round", href: "/seal-mechanics", active: activeItem === "sealMechanics" },
         { label: t("sidebar.communityQuests"), icon: "scroll-text", href: "/community-quests", active: activeItem === "communityQuests" },

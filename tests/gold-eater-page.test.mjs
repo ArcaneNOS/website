@@ -73,7 +73,7 @@ test("Fortuna's wheel is linked from the wiki sidebar, protected, translated, an
   const sidebarSectionsSource = await readFile(new URL("../src/lib/wiki-sidebar-sections.ts", import.meta.url), "utf8");
   const middlewareSource = await readFile(new URL("../middleware.ts", import.meta.url), "utf8");
 
-  assert.match(sidebarSectionsSource, /WikiSidebarActiveItem = "introduction" \| "quests" \| "passives" \| "raidBoxes" \| "sealMechanics" \| "communityQuests" \| "akamurCoupons" \| "goldEater"/);
+  assert.match(sidebarSectionsSource, /WikiSidebarActiveItem = [^\n]*"goldEater"/);
   assert.match(sidebarSectionsSource, /label: t\("sidebar\.goldEater"\)/);
   assert.match(sidebarSectionsSource, /href: "\/gold-eater"/);
   assert.match(sidebarSectionsSource, /active: activeItem === "goldEater"/);

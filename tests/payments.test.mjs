@@ -11,6 +11,7 @@ test("buy coins exposes only Stripe checkout while PayPal is disabled", async ()
   const route = await readFile(new URL("../src/app/api/shop/checkout/route.ts", import.meta.url), "utf8");
 
   assert.match(page, /CheckoutProvider/);
+  assert.doesNotMatch(page, /PAYPAL_CHECKOUT_ENABLED/);
   assert.match(page, /handleCheckout\("stripe"\)/);
   assert.doesNotMatch(page, /handleCheckout\("paypal"\)/);
   assert.match(page, /payWithStripe/);

@@ -30,7 +30,7 @@ NEXT_PUBLIC_TURNSTILE_SITE_KEY=your_turnstile_site_key
 Notes:
 
 - `API_URL` is used by the Next.js server routes to proxy requests to the backend API and must use HTTPS.
-- `NEXT_PUBLIC_TURNSTILE_SITE_KEY` is used on the login and registration pages.
+- `NEXT_PUBLIC_TURNSTILE_SITE_KEY` is used on the login and registration pages and is committed as a public site key.
 - If `API_URL` is not set, the app falls back to `https://api.arcanegn.com`.
 
 ## Available Scripts
@@ -68,10 +68,8 @@ Adapter configuration:
 
 Runtime variables are **not** committed. Set them as Worker variables/secrets:
 
-```bash
-wrangler secret put API_URL
-wrangler secret put NEXT_PUBLIC_TURNSTILE_SITE_KEY
-```
+`API_URL` and `NEXT_PUBLIC_TURNSTILE_SITE_KEY` are committed as non-secret Worker
+variables in `wrangler.jsonc`.
 
 (or via the Cloudflare dashboard → Workers → Settings → Variables). For local
 `pnpm preview`, copy `.dev.vars.example` to `.dev.vars`.

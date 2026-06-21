@@ -18,6 +18,12 @@ if (-not $env:CLOUDFLARE_API_TOKEN -or -not $env:CLOUDFLARE_ACCOUNT_ID) {
     exit 1
 }
 
+$restoreApiUrl = $false
+if (-not $env:API_URL) {
+    $env:API_URL = "https://api.arcanegn.com"
+    $restoreApiUrl = $true
+}
+
 $repoRoot = Split-Path -Parent $PSScriptRoot
 Set-Location $repoRoot
 
@@ -37,6 +43,9 @@ try {
 finally {
     Write-Host "==> Restoring linked node_modules..." -ForegroundColor Cyan
     pnpm install
+    if ($restoreApiUrl) {
+        Remove-Item Env:API_URL -ErrorAction SilentlyContinue
+    }
 }
 
 Write-Host "==> Done." -ForegroundColor Green

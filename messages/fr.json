@@ -346,6 +346,7 @@
       "overview": "Aperçu",
       "quests": "Quêtes",
       "passives": "Passifs",
+      "arena": "Arene",
       "raidBoxes": "Boites de raid",
       "modules": "Modules",
       "commands": "Commandes",
@@ -389,6 +390,40 @@
     "toc": {
       "guides": "Guides",
       "whatIsArcane": "But"
+    }
+  },
+  "arenaGuide": {
+    "eyebrow": "Wiki Arcane",
+    "title": "Regles d'arene",
+    "subtitle": "Les regles simples des arenes Normale, Gloire et Famille avant d'entrer en PvP.",
+    "rulesTitle": "Types d'arene",
+    "arenaTypeLabel": "Arene",
+    "cooldownLabel": "Cooldown",
+    "entryLabel": "A l'entree",
+    "petsLabel": "Familiers et partenaires",
+    "damageReductionLabel": "Reduction de degats",
+    "partyLabel": "Groupe",
+    "familyLabel": "Membres de famille",
+    "officialRulesLabel": "Regles officielles",
+    "normalTitle": "Arene normale",
+    "normalSummary": "L'arene normale retire l'aide externe et desactive les reductions defensives pour rendre les combats plus lisibles.",
+    "normalCooldown": "Les potions de vie et nourritures qui augmentent la vie partagent un cooldown de 10 secondes.",
+    "normalEntry": "En entrant, seuls les buffs venant de ton personnage restent. Les buffs externes sont retires.",
+    "normalPets": "Les familiers et partenaires sont caches comme en Rainbow Battle. Les buffs deja donnes restent actifs.",
+    "normalDamageReduction": "Les effets de reduction de degats de 50% sont desactives, y compris les reductions similaires comme AoT et AoC.",
+    "gloryTitle": "Arene Gloire",
+    "glorySummary": "L'arene Gloire garde les regles officielles, avec le nettoyage Arcane des reductions de degats et les groupes autorises.",
+    "gloryOfficial": "Les regles officielles de l'arene Gloire s'appliquent.",
+    "gloryDamageReduction": "Les effets de reduction de degats de 50% sont desactives, y compris les reductions similaires comme AoT et AoC.",
+    "gloryParty": "Tu peux former un groupe dans l'arene Gloire.",
+    "familyTitle": "Arene Famille",
+    "familySummary": "L'arene Famille suit les regles de Gloire, mais empeche les membres d'une meme famille de se frapper.",
+    "familyOfficial": "Les regles de l'arene Gloire servent de base.",
+    "familyParty": "Les groupes sont desactives dans l'arene Famille.",
+    "familyRestriction": "Tu ne peux pas infliger de degats aux joueurs de ta propre famille.",
+    "backLabel": "Retour a",
+    "toc": {
+      "arenaTypes": "Types d'arene"
     }
   },
   "sealMechanicsGuide": {

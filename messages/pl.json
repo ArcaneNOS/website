@@ -346,6 +346,7 @@
       "overview": "Przegląd",
       "quests": "Misje",
       "passives": "Pasywy",
+      "arena": "Arena",
       "raidBoxes": "Skrzynie rajdow",
       "modules": "Moduły",
       "commands": "Komendy",
@@ -389,6 +390,40 @@
     "toc": {
       "guides": "Poradniki",
       "whatIsArcane": "Cel"
+    }
+  },
+  "arenaGuide": {
+    "eyebrow": "Wiki Arcane",
+    "title": "Zasady aren",
+    "subtitle": "Proste zasady Areny normalnej, Chwaly i Rodzinnej przed wejsciem do PvP.",
+    "rulesTitle": "Typy aren",
+    "arenaTypeLabel": "Arena",
+    "cooldownLabel": "Cooldown",
+    "entryLabel": "Przy wejsciu",
+    "petsLabel": "Pety i partnerzy",
+    "damageReductionLabel": "Redukcja obrazen",
+    "partyLabel": "Grupa",
+    "familyLabel": "Czlonkowie rodziny",
+    "officialRulesLabel": "Oficjalne zasady",
+    "normalTitle": "Arena normalna",
+    "normalSummary": "Arena normalna usuwa zewnetrzna pomoc i wylacza defensywne redukcje, zeby walki byly czytelniejsze.",
+    "normalCooldown": "Mikstury zycia i jedzenie zwiekszajace zycie maja wspolny cooldown 10 sekund.",
+    "normalEntry": "Po wejsciu zostaja tylko buffy twojej postaci. Zewnetrzne buffy sa usuwane.",
+    "normalPets": "Pety i partnerzy sa ukryci jak w Rainbow Battle. Buffy, ktore juz dali, zostaja aktywne.",
+    "normalDamageReduction": "Efekty 50% redukcji obrazen sa wylaczone, razem z podobnymi redukcjami jak AoT i AoC.",
+    "gloryTitle": "Arena Chwaly",
+    "glorySummary": "Arena Chwaly uzywa oficjalnych zasad, czyszczenia redukcji obrazen Arcane i pozwala na grupy.",
+    "gloryOfficial": "Obowiazuja oficjalne zasady Areny Chwaly.",
+    "gloryDamageReduction": "Efekty 50% redukcji obrazen sa wylaczone, razem z podobnymi redukcjami jak AoT i AoC.",
+    "gloryParty": "Mozesz utworzyc grupe w Arenie Chwaly.",
+    "familyTitle": "Arena rodzinna",
+    "familySummary": "Arena rodzinna dziala na zasadach Areny Chwaly, ale chroni czlonkow tej samej rodziny przed wzajemnym biciem.",
+    "familyOfficial": "Zasady Areny Chwaly sa baza.",
+    "familyParty": "Grupy sa wylaczone w Arenie rodzinnej.",
+    "familyRestriction": "Nie mozesz zadac obrazen graczom z wlasnej rodziny.",
+    "backLabel": "Wroc do",
+    "toc": {
+      "arenaTypes": "Typy aren"
     }
   },
   "sealMechanicsGuide": {

@@ -38,8 +38,9 @@ jobs:
           pnpm exec next build --webpack
           pnpm exec opennextjs-cloudflare build --skipBuild
         env:
-          # Build-time public var (inlined into the client bundle).
-          NEXT_PUBLIC_TURNSTILE_SITE_KEY: ${{ secrets.NEXT_PUBLIC_TURNSTILE_SITE_KEY }}
+          API_URL: https://api.arcanegn.com
+          # Public site key, inlined into the client bundle.
+          NEXT_PUBLIC_TURNSTILE_SITE_KEY: 0x4AAAAAADnWqYBs3gJvQ_mb
 
       - name: Deploy
         run: pnpm exec opennextjs-cloudflare deploy

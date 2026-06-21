@@ -346,6 +346,7 @@
       "overview": "Přehled",
       "quests": "Úkoly",
       "passives": "Pasivy",
+      "arena": "Arena",
       "raidBoxes": "Raid boxy",
       "modules": "Moduly",
       "commands": "Příkazy",
@@ -389,6 +390,40 @@
     "toc": {
       "guides": "Průvodci",
       "whatIsArcane": "Ucel"
+    }
+  },
+  "arenaGuide": {
+    "eyebrow": "Wiki Arcane",
+    "title": "Pravidla aren",
+    "subtitle": "Rychla pravidla pro Normalni, Glory a Rodinnou arenu pred vstupem do PvP.",
+    "rulesTitle": "Typy aren",
+    "arenaTypeLabel": "Arena",
+    "cooldownLabel": "Cooldown",
+    "entryLabel": "Pri vstupu",
+    "petsLabel": "Peti a partneri",
+    "damageReductionLabel": "Redukce poskozeni",
+    "partyLabel": "Skupina",
+    "familyLabel": "Clenove rodiny",
+    "officialRulesLabel": "Oficialni pravidla",
+    "normalTitle": "Normalni arena",
+    "normalSummary": "Normalni arena odstrani externi pomoc a vypne defensivni redukce, aby byly souboje citelnejsi.",
+    "normalCooldown": "Lektvary na zivoty a jidlo zvysujici zivoty maji spolecny cooldown 10 sekund.",
+    "normalEntry": "Pri vstupu zustanou jen buffy z tve vlastni postavy. Externi buffy se odstrani.",
+    "normalPets": "Peti a partneri jsou skryti jako v Rainbow Battle. Buffy, ktere uz dali, zustanou aktivni.",
+    "normalDamageReduction": "Efekty 50% redukce poskozeni jsou vypnute, vcetne podobnych redukci jako AoT a AoC.",
+    "gloryTitle": "Glory arena",
+    "glorySummary": "Glory arena pouziva oficialni pravidla, Arcane cisteni redukce poskozeni a povolene skupiny.",
+    "gloryOfficial": "Plati oficialni pravidla Glory areny.",
+    "gloryDamageReduction": "Efekty 50% redukce poskozeni jsou vypnute, vcetne podobnych redukci jako AoT a AoC.",
+    "gloryParty": "V Glory arene muzes vytvorit skupinu.",
+    "familyTitle": "Rodinna arena",
+    "familySummary": "Rodinna arena se ridi pravidly Glory areny, ale chrani cleny stejne rodiny pred vzajemnym utokem.",
+    "familyOfficial": "Pravidla Glory areny slouzi jako zaklad.",
+    "familyParty": "Skupiny jsou v Rodinne arene vypnute.",
+    "familyRestriction": "Nemuzes poskodit hrace ze sve vlastni rodiny.",
+    "backLabel": "Zpet na",
+    "toc": {
+      "arenaTypes": "Typy aren"
     }
   },
   "sealMechanicsGuide": {

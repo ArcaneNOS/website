@@ -68,10 +68,9 @@ export default function WheelPage() {
     setSpinSlices([]);
 
     try {
-      const useFreeSpin = config.freeSpinAvailable;
       const result = await doSpin({
         characterId: effectiveCharacterId,
-        useFreeSpin,
+        useFreeSpin: false,
       });
 
       if (!result.success) {

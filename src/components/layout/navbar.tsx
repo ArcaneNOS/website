@@ -38,6 +38,7 @@ import {
 } from "@/lib/assets";
 import { useAuth } from "@/components/providers/auth-provider";
 import { buildLoginHref } from "@/lib/auth-redirect";
+import { ARCANE_INSTALLER_DOWNLOAD_URL, ARCANE_INSTALLER_FILE_NAME } from "@/lib/downloads";
 import { DISCORD_INVITE_URL, SUPPORT_URL } from "@/lib/social-links";
 
 const navLinkKeys = [
@@ -48,8 +49,6 @@ const navLinkKeys = [
   { key: "dailyRewards" as const, href: "/daily-rewards", protected: true },
   { key: "buyCoins" as const, href: "/buy-coins", protected: true },
 ];
-
-const DOWNLOAD_URL = "https://cdn.arcanegn.com/ArcaneSetup.exe";
 
 function getProtectedHref(href: string, isAuthenticated: boolean) {
   return isAuthenticated ? href : buildLoginHref(href);
@@ -147,7 +146,12 @@ function AccountMenuItems({
               {t("buyCoinsMenu")}
             </span>
           </Link>
-          <a href={DOWNLOAD_URL} onClick={onNavigate} className="flex items-center gap-[17px] text-left hover:opacity-80 transition-opacity">
+          <a
+            href={ARCANE_INSTALLER_DOWNLOAD_URL}
+            download={ARCANE_INSTALLER_FILE_NAME}
+            onClick={onNavigate}
+            className="flex items-center gap-[17px] text-left hover:opacity-80 transition-opacity"
+          >
             <Image src={imgIconDownloadArrow} alt="" width={14} height={18} unoptimized className="shrink-0 ml-[3px]" />
             <span className="font-semibold text-[14px] text-white whitespace-nowrap">
               {t("download")}
@@ -218,7 +222,12 @@ function AccountMenuItems({
             {t("buyCoinsMenu")}
           </span>
         </Link>
-        <a href={DOWNLOAD_URL} onClick={onNavigate} className="flex items-center gap-[17px] text-left hover:opacity-80 transition-opacity">
+        <a
+          href={ARCANE_INSTALLER_DOWNLOAD_URL}
+          download={ARCANE_INSTALLER_FILE_NAME}
+          onClick={onNavigate}
+          className="flex items-center gap-[17px] text-left hover:opacity-80 transition-opacity"
+        >
           <Image src={imgIconDownloadArrow} alt="" width={14} height={18} unoptimized className="shrink-0 ml-[3px]" />
           <span className="font-semibold text-[14px] text-white whitespace-nowrap">
             {t("download")}
@@ -360,7 +369,13 @@ export function Navbar() {
             <AccountButtonInner label={accountLabel} />
           )}
 
-          <ArcaneLinkButton href={DOWNLOAD_URL} variant="primary" size="default">
+          <ArcaneLinkButton
+            href={ARCANE_INSTALLER_DOWNLOAD_URL}
+            download={ARCANE_INSTALLER_FILE_NAME}
+            prefetch={false}
+            variant="primary"
+            size="default"
+          >
             {t("download")}
           </ArcaneLinkButton>
         </div>

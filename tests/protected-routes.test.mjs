@@ -6,6 +6,7 @@ const wikiRoutes = [
   "/wiki",
   "/quests",
   "/passives",
+  "/arena",
   "/raid-boxes",
   "/seal-mechanics",
   "/community-quests",
@@ -46,6 +47,15 @@ test("passives is protected by the auth middleware", async () => {
   assert.match(source, /matcher:\s*\[[\s\S]*"\/passives"/);
   assert.match(source, /matcher:\s*\[[\s\S]*"\/passives\/:path\*"/);
   assert.match(pageSource, /requireServerAuth\("\/passives"\)/);
+});
+
+test("arena is protected by the auth middleware", async () => {
+  const source = await readFile(new URL("../middleware.ts", import.meta.url), "utf8");
+  const pageSource = await readFile(new URL("../src/app/arena/page.tsx", import.meta.url), "utf8");
+
+  assert.match(source, /matcher:\s*\[[\s\S]*"\/arena"/);
+  assert.match(source, /matcher:\s*\[[\s\S]*"\/arena\/:path\*"/);
+  assert.match(pageSource, /requireServerAuth\("\/arena"\)/);
 });
 
 test("quests is protected by the auth middleware", async () => {

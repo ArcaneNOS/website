@@ -2,5 +2,5 @@
 # In production, set these as Worker variables/secrets in the Cloudflare
 # dashboard (or via `wrangler secret put`).
 
-API_URL=http://localhost:5000
-NEXT_PUBLIC_TURNSTILE_SITE_KEY=0x4AAAAAADYo1s1hfZiPVjZ-
+API_URL=https://api.arcanegn.com
+NEXT_PUBLIC_TURNSTILE_SITE_KEY=0x4AAAAAADnWqYBs3gJvQ_mb

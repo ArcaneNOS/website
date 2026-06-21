@@ -17,6 +17,13 @@ test("wheel page renders spin-selected slices only after the spin response", asy
   assert.doesNotMatch(source, /config\.slices/);
 });
 
+test("wheel page never requests a free spin", async () => {
+  const source = await readFile(new URL("../src/app/(protected)/wheel/page.tsx", import.meta.url), "utf8");
+
+  assert.doesNotMatch(source, /config\.freeSpinAvailable/);
+  assert.match(source, /useFreeSpin:\s*false/);
+});
+
 test("wheel errors render above the wheel", async () => {
   const source = await readFile(new URL("../src/app/(protected)/wheel/page.tsx", import.meta.url), "utf8");
 

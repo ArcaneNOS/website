@@ -4,6 +4,7 @@ import { readFile } from "node:fs/promises";
 
 const rightSidebarPages = [
   "passives",
+  "arena",
   "raid-boxes",
   "seal-mechanics",
   "community-quests",

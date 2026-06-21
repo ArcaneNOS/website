@@ -13,24 +13,15 @@ import { imgRankingBoard } from "@/lib/assets";
 import { getRankings } from "@/services/ranking.service";
 import type { RankingEntry } from "@/types/api";
 
-const fallbackRankings: RankingEntry[] = [
-  { rank: 1, characterName: "NewOdin", level: 90, class: "", reputation: 0, familyName: null, heroLevel: 98 },
-  { rank: 2, characterName: "Odin", level: 88, class: "", reputation: 0, familyName: null, heroLevel: 34 },
-  { rank: 3, characterName: "Ez", level: 84, class: "", reputation: 0, familyName: null, heroLevel: 64 },
-  { rank: 4, characterName: "Kawka", level: 72, class: "", reputation: 0, familyName: null, heroLevel: 76 },
-  { rank: 5, characterName: "Haruna", level: 40, class: "", reputation: 0, familyName: null, heroLevel: 45 },
-  { rank: 6, characterName: "Pixel", level: 60, class: "", reputation: 0, familyName: null, heroLevel: 89 },
-];
-
 export async function RankingSection() {
   const t = await getTranslations("ranking");
 
-  let rankings: RankingEntry[];
+  let rankings: RankingEntry[] = [];
   try {
     const data = await getRankings("level", 6);
     rankings = data.rankings;
   } catch {
-    rankings = fallbackRankings;
+    rankings = [];
   }
 
   const rankingTable = (mobile: boolean) => (

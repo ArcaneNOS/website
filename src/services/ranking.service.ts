@@ -7,6 +7,7 @@ export async function getRankings(
 ): Promise<RankingResponse> {
   const raw = await apiGet<{ rankings: RankingEntry[]; pagination: BackendPagination }>(
     `/api/ranking?type=${type}&limit=${limit}`,
+    { cache: "no-store" },
   );
   return {
     rankings: raw.rankings,

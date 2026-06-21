@@ -200,7 +200,7 @@ test("raid boxes are linked from the wiki sidebar, protected, and translated", a
   const sidebarSectionsSource = await readFile(new URL("../src/lib/wiki-sidebar-sections.ts", import.meta.url), "utf8");
   const middlewareSource = await readFile(new URL("../middleware.ts", import.meta.url), "utf8");
 
-  assert.match(sidebarSectionsSource, /WikiSidebarActiveItem = "introduction" \| "quests" \| "passives" \| "raidBoxes"/);
+  assert.match(sidebarSectionsSource, /WikiSidebarActiveItem = [^\n]*"raidBoxes"/);
   assert.match(sidebarSectionsSource, /label: t\("sidebar\.raidBoxes"\)/);
   assert.match(sidebarSectionsSource, /href: "\/raid-boxes"/);
   assert.match(sidebarSectionsSource, /active: activeItem === "raidBoxes"/);

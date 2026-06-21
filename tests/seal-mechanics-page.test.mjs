@@ -55,7 +55,7 @@ test("seal mechanics page uses the wiki layout and corrected server guide data",
 test("seal mechanics are linked from the wiki sidebar", async () => {
   const sidebarSectionsSource = await readFile(new URL("../src/lib/wiki-sidebar-sections.ts", import.meta.url), "utf8");
 
-  assert.match(sidebarSectionsSource, /WikiSidebarActiveItem = "introduction" \| "quests" \| "passives" \| "raidBoxes" \| "sealMechanics"/);
+  assert.match(sidebarSectionsSource, /WikiSidebarActiveItem = "introduction" \| "quests" \| "passives" \| "arena" \| "raidBoxes" \| "sealMechanics"/);
   assert.match(sidebarSectionsSource, /label: t\("sidebar\.sealMechanics"\)/);
   assert.match(sidebarSectionsSource, /href: "\/seal-mechanics"/);
   assert.match(sidebarSectionsSource, /active: activeItem === "sealMechanics"/);

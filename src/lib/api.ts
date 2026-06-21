@@ -1,4 +1,4 @@
-const DEFAULT_API_URL = "https://api.arcanegn.com";
+export const DEFAULT_API_URL = "https://api.arcanegn.com";
 
 function resolveApiUrl(value = process.env.API_URL): string {
   const apiUrl = (value?.trim() || DEFAULT_API_URL).replace(/\/+$/, "");

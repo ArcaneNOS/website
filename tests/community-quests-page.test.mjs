@@ -38,7 +38,7 @@ test("community quests are linked from the wiki sidebar, protected, and translat
   const sidebarSectionsSource = await readFile(new URL("../src/lib/wiki-sidebar-sections.ts", import.meta.url), "utf8");
   const middlewareSource = await readFile(new URL("../middleware.ts", import.meta.url), "utf8");
 
-  assert.match(sidebarSectionsSource, /WikiSidebarActiveItem = "introduction" \| "quests" \| "passives" \| "raidBoxes" \| "sealMechanics" \| "communityQuests"/);
+  assert.match(sidebarSectionsSource, /WikiSidebarActiveItem = [^\n]*"communityQuests"/);
   assert.match(sidebarSectionsSource, /label: t\("sidebar\.communityQuests"\)/);
   assert.match(sidebarSectionsSource, /href: "\/community-quests"/);
   assert.match(sidebarSectionsSource, /active: activeItem === "communityQuests"/);

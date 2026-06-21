@@ -346,6 +346,7 @@
       "overview": "Panoramica",
       "quests": "Missioni",
       "passives": "Passivi",
+      "arena": "Arena",
       "raidBoxes": "Scrigni raid",
       "modules": "Moduli",
       "commands": "Comandi",
@@ -389,6 +390,40 @@
     "toc": {
       "guides": "Guide",
       "whatIsArcane": "Scopo"
+    }
+  },
+  "arenaGuide": {
+    "eyebrow": "Wiki Arcane",
+    "title": "Regole arena",
+    "subtitle": "Regole rapide per Arena normale, Gloria e Famiglia prima di entrare in PvP.",
+    "rulesTitle": "Tipi di arena",
+    "arenaTypeLabel": "Arena",
+    "cooldownLabel": "Cooldown",
+    "entryLabel": "All'ingresso",
+    "petsLabel": "Pet e partner",
+    "damageReductionLabel": "Riduzione danni",
+    "partyLabel": "Gruppo",
+    "familyLabel": "Membri famiglia",
+    "officialRulesLabel": "Regole ufficiali",
+    "normalTitle": "Arena normale",
+    "normalSummary": "Arena normale rimuove gli aiuti esterni e disattiva le riduzioni difensive, cosi i combattimenti sono piu chiari.",
+    "normalCooldown": "Pozioni vita e cibo che aumenta la vita condividono 10 secondi di cooldown.",
+    "normalEntry": "Quando entri, restano solo i buff del tuo personaggio. I buff esterni vengono rimossi.",
+    "normalPets": "Pet e partner vengono nascosti come in Rainbow Battle. I buff gia applicati restano attivi.",
+    "normalDamageReduction": "Gli effetti di riduzione danni del 50% sono disattivati, incluse riduzioni simili come AoT e AoC.",
+    "gloryTitle": "Arena Gloria",
+    "glorySummary": "Arena Gloria usa le regole ufficiali, con pulizia Arcane della riduzione danni e gruppi abilitati.",
+    "gloryOfficial": "Si applicano le regole ufficiali di Arena Gloria.",
+    "gloryDamageReduction": "Gli effetti di riduzione danni del 50% sono disattivati, incluse riduzioni simili come AoT e AoC.",
+    "gloryParty": "Puoi formare un gruppo in Arena Gloria.",
+    "familyTitle": "Arena Famiglia",
+    "familySummary": "Arena Famiglia segue le regole di Gloria, ma impedisce ai membri della stessa famiglia di colpirsi.",
+    "familyOfficial": "Le regole di Arena Gloria sono la base.",
+    "familyParty": "I gruppi sono disattivati in Arena Famiglia.",
+    "familyRestriction": "Non puoi infliggere danni ai giocatori della tua famiglia.",
+    "backLabel": "Torna a",
+    "toc": {
+      "arenaTypes": "Tipi di arena"
     }
   },
   "sealMechanicsGuide": {

@@ -22,7 +22,7 @@ test("navbar desktop download CTA keeps the primary button styling while linking
 
   assert.match(
     source,
-    /<ArcaneLinkButton href=\{DOWNLOAD_URL\} variant="primary" size="default">\s*\{t\("download"\)\}\s*<\/ArcaneLinkButton>/,
+    /<ArcaneLinkButton[\s\S]*?href=\{ARCANE_INSTALLER_DOWNLOAD_URL\}[\s\S]*?download=\{ARCANE_INSTALLER_FILE_NAME\}[\s\S]*?variant="primary"[\s\S]*?size="default"[\s\S]*?>\s*\{t\("download"\)\}\s*<\/ArcaneLinkButton>/,
   );
 });
 
@@ -30,7 +30,7 @@ test("navbar account menu download rows keep the original menu item styling", as
   const source = await readFile(new URL("../src/components/layout/navbar.tsx", import.meta.url), "utf8");
   const menuDownloadRows =
     source.match(
-      /<a href=\{DOWNLOAD_URL\} onClick=\{onNavigate\} className="flex items-center gap-\[17px\] text-left hover:opacity-80 transition-opacity">/g,
+      /href=\{ARCANE_INSTALLER_DOWNLOAD_URL\}\s+download=\{ARCANE_INSTALLER_FILE_NAME\}\s+onClick=\{onNavigate\}\s+className="flex items-center gap-\[17px\] text-left hover:opacity-80 transition-opacity"/g,
     ) ?? [];
 
   assert.equal(menuDownloadRows.length, 2);
