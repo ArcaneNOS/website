@@ -17,3 +17,10 @@ test("navbar exposes wiki navigation in source and locales", async () => {
   assert.match(source, /key: "wiki" as const, href: "\/wiki"/);
   assert.equal(messages.nav.wiki, "Wiki");
 });
+
+test("navbar download controls point to the public setup installer", async () => {
+  const source = await readFile(new URL("../src/components/layout/navbar.tsx", import.meta.url), "utf8");
+
+  assert.match(source, /const DOWNLOAD_URL = "https:\/\/cdn\.arcanegn\.com\/ArcaneSetup\.exe"/);
+  assert.match(source, /href=\{DOWNLOAD_URL\}/);
+});

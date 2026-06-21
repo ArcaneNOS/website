@@ -6,7 +6,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { Menu } from "lucide-react";
-import { ArcaneButton } from "@/components/ui/arcane-button";
+import { ArcaneLinkButton } from "@/components/ui/arcane-button";
 import { LanguageSelector } from "@/components/layout/language-selector";
 import {
   Sheet,
@@ -48,6 +48,8 @@ const navLinkKeys = [
   { key: "dailyRewards" as const, href: "/daily-rewards", protected: true },
   { key: "buyCoins" as const, href: "/buy-coins", protected: true },
 ];
+
+const DOWNLOAD_URL = "https://cdn.arcanegn.com/ArcaneSetup.exe";
 
 function getProtectedHref(href: string, isAuthenticated: boolean) {
   return isAuthenticated ? href : buildLoginHref(href);
@@ -145,12 +147,12 @@ function AccountMenuItems({
               {t("buyCoinsMenu")}
             </span>
           </Link>
-          <button type="button" onClick={onNavigate} className="flex items-center gap-[17px] text-left hover:opacity-80 transition-opacity">
+          <a href={DOWNLOAD_URL} onClick={onNavigate} className="flex items-center gap-[17px] text-left hover:opacity-80 transition-opacity">
             <Image src={imgIconDownloadArrow} alt="" width={14} height={18} unoptimized className="shrink-0 ml-[3px]" />
             <span className="font-semibold text-[14px] text-white whitespace-nowrap">
               {t("download")}
             </span>
-          </button>
+          </a>
         </div>
 
         <div className="h-px bg-[rgba(255,255,255,0.2)] my-5" />
@@ -216,12 +218,12 @@ function AccountMenuItems({
             {t("buyCoinsMenu")}
           </span>
         </Link>
-        <button type="button" onClick={onNavigate} className="flex items-center gap-[17px] text-left hover:opacity-80 transition-opacity">
+        <a href={DOWNLOAD_URL} onClick={onNavigate} className="flex items-center gap-[17px] text-left hover:opacity-80 transition-opacity">
           <Image src={imgIconDownloadArrow} alt="" width={14} height={18} unoptimized className="shrink-0 ml-[3px]" />
           <span className="font-semibold text-[14px] text-white whitespace-nowrap">
             {t("download")}
           </span>
-        </button>
+        </a>
       </div>
     </>
   );
@@ -358,9 +360,9 @@ export function Navbar() {
             <AccountButtonInner label={accountLabel} />
           )}
 
-          <ArcaneButton type="button" variant="primary" size="default">
+          <ArcaneLinkButton href={DOWNLOAD_URL} variant="primary" size="default">
             {t("download")}
-          </ArcaneButton>
+          </ArcaneLinkButton>
         </div>
 
         <div className="xl:hidden">
