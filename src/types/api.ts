@@ -317,9 +317,19 @@ export interface DailyRewardsStatusResponse {
   error?: string;
 }
 
+export interface DailyRewardWonReward {
+  prizeId: number;
+  tier: DailyRewardTier;
+  itemVNum: number;
+  amount: number;
+  name: string;
+  icon?: string | null;
+}
+
 export interface DailyRewardClaimResponse {
   success: boolean;
   reward?: DailyRewardEntry | null;
+  wonReward?: DailyRewardWonReward | null;
   status?: DailyRewardsStatusResponse | null;
   error?: string;
 }

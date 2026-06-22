@@ -11,12 +11,18 @@ import {
 } from "@/lib/assets";
 import { ProtectedRouteFallback } from "@/components/layout/protected-route-fallback";
 import { ArcaneButton } from "@/components/ui/arcane-button";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogTitle,
+} from "@/components/ui/dialog";
 import { useAuth } from "@/components/providers/auth-provider";
 import { createPreviewDailyRewardsStatus } from "@/lib/daily-rewards";
 import { useAuthGuard } from "@/hooks/use-auth-guard";
 import { useDailyRewards } from "@/hooks/use-daily-rewards";
 import { CharacterSelectionWarningDialog } from "@/components/character-selection-warning-dialog";
-import type { Character, DailyRewardEntry, DailyRewardState, DailyRewardTier } from "@/types/api";
+import type { Character, DailyRewardEntry, DailyRewardState, DailyRewardTier, DailyRewardWonReward } from "@/types/api";
 
 const chestFilters = [
   "hue-rotate(202deg) saturate(1.25) brightness(1.12)",
@@ -150,6 +156,61 @@ function ResetNotice({ title, body }: { title: string; body: string }) {
   );
 }
 
+function DailyRewardWonDialog({
+  open,
+  onOpenChange,
+  reward,
+  title,
+  body,
+  closeLabel,
+}: {
+  open: boolean;
+  onOpenChange: (open: boolean) => void;
+  reward: DailyRewardWonReward | null;
+  title: string;
+  body: string;
+  closeLabel: string;
+}) {
+  const iconSrc = reward?.icon || imgDailyRewardChest;
+
+  return (
+    <Dialog open={open} onOpenChange={onOpenChange}>
+      <DialogContent
+        className="max-w-[390px] rounded-md border border-[#5d86ff] bg-[#07152d] px-6 py-6 text-center shadow-[0_24px_64px_rgba(0,0,0,0.46)]"
+        showCloseButton
+      >
+        <DialogTitle className="text-[24px] font-extrabold leading-tight text-white">
+          {title}
+        </DialogTitle>
+        <DialogDescription className="text-[13px] font-semibold leading-6 text-[#c9d6f1]">
+          {body}
+        </DialogDescription>
+        {reward && (
+          <div className="mt-5 rounded-md border border-[rgba(129,149,196,0.22)] bg-[rgba(11,24,44,0.84)] px-4 py-4">
+            <div className="mx-auto flex size-[86px] items-center justify-center rounded-md border border-[rgba(129,149,196,0.26)] bg-[#0b1830]">
+              <Image
+                src={iconSrc}
+                alt=""
+                width={64}
+                height={64}
+                unoptimized
+                className="h-[58px] w-[58px] object-contain"
+              />
+            </div>
+            <p className="mt-4 text-[16px] font-extrabold leading-6 text-white">{reward.name}</p>
+            <p className="mt-1 text-[15px] font-extrabold text-[#9f5cff]">x{reward.amount}</p>
+          </div>
+        )}
+        <div className="mt-5 flex justify-center">
+          <ArcaneButton type="button" size="sm" onClick={() => onOpenChange(false)}>
+            {closeLabel}
+          </ArcaneButton>
+        </div>
+      </DialogContent>
+    </Dialog>
+  );
+}
+
 function CharacterPicker({
   characters,
   selectedCharacterId,
@@ -225,6 +286,7 @@ export function DailyRewardsPageContent() {
   const { status, error: statusError, isLoading, claim, isClaiming } = useDailyRewards(isAuthenticated, activeSelectedCharacterId);
   const [claimError, setClaimError] = useState<string | null>(null);
   const [claimMessage, setClaimMessage] = useState<string | null>(null);
+  const [wonReward, setWonReward] = useState<DailyRewardWonReward | null>(null);
   const displayStatus = status ?? createPreviewDailyRewardsStatus();
   const continueText = !isAuthenticated
     ? t("loginToClaim")
@@ -250,6 +312,7 @@ export function DailyRewardsPageContent() {
   async function handleClaim() {
     setClaimError(null);
     setClaimMessage(null);
+    setWonReward(null);
 
     if (!activeSelectedCharacterId) {
       setClaimError(t("noCharacterSelected"));
@@ -266,6 +329,9 @@ export function DailyRewardsPageContent() {
 
       await refreshUser();
       setClaimMessage(t("claimSuccess"));
+      if (result.wonReward) {
+        setWonReward(result.wonReward);
+      }
     } catch {
       setClaimError(t("claimError"));
     }
@@ -346,6 +412,16 @@ export function DailyRewardsPageContent() {
         title={t("selectCharacter")}
         message={characters.length === 0 ? t("noCharactersAvailable") : t("noCharacterSelected")}
         actionLabel={t("selectCharacter")}
+      />
+      <DailyRewardWonDialog
+        open={Boolean(wonReward)}
+        onOpenChange={(open) => {
+          if (!open) setWonReward(null);
+        }}
+        reward={wonReward}
+        title={t("wonTodayTitle")}
+        body={t("wonTodayBody")}
+        closeLabel={t("wonTodayClose")}
       />
     </div>
   );
