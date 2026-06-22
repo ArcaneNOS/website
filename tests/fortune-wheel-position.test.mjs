@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { readFile } from "node:fs/promises";
+import { access, stat, readFile } from "node:fs/promises";
 
 test("fortune wheel reward icons use one shared radial distance from center", async () => {
   const source = await readFile(new URL("../src/components/wheel/fortune-wheel.tsx", import.meta.url), "utf8");
@@ -22,4 +22,14 @@ test("fortune wheel reward icons use one shared radial distance from center", as
   assert.match(source, /height: `\$\{REWARD_ICON_SIZE_PERCENT\}%`/);
   assert.match(source, /transform: "translate\(-50%, -50%\)"/);
   assert.doesNotMatch(source, /translateY\(clamp/);
+});
+
+test("fortune wheel ships Blue Iced Onyx item icons for vnum and client icon id", async () => {
+  for (const iconId of [5553, 32609]) {
+    const iconUrl = new URL(`../public/assets/img/items/${iconId}.webp`, import.meta.url);
+    await access(iconUrl);
+
+    const icon = await stat(iconUrl);
+    assert.ok(icon.size > 0, `expected non-empty icon ${iconId}`);
+  }
 });
