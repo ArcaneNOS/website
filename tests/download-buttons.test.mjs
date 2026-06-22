@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 
-const installerUrl = "https://cdn.arcanegn.com/client/ArcaneSetup.exe";
+const installerUrl = "https://cdn.arcanegn.com/ArcaneSetup.exe";
 
 test("download buttons point to the CDN installer", async () => {
   const downloadsSource = await readFile(new URL("../src/lib/downloads.ts", import.meta.url), "utf8");

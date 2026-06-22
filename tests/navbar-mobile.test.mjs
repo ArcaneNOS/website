@@ -22,7 +22,7 @@ test("navbar download controls point to the public setup installer", async () =>
   const source = await readFile(new URL("../src/components/layout/navbar.tsx", import.meta.url), "utf8");
   const downloads = await readFile(new URL("../src/lib/downloads.ts", import.meta.url), "utf8");
 
-  assert.match(downloads, /https:\/\/cdn\.arcanegn\.com\/client\/ArcaneSetup\.exe/);
+  assert.match(downloads, /https:\/\/cdn\.arcanegn\.com\/ArcaneSetup\.exe/);
   assert.match(source, /href=\{ARCANE_INSTALLER_DOWNLOAD_URL\}/);
   assert.match(source, /download=\{ARCANE_INSTALLER_FILE_NAME\}/);
 });

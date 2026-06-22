@@ -260,6 +260,7 @@ export default function ShopPage() {
                 value={searchQuery}
                 onChange={handleSearchChange}
                 placeholder={t("searchPlaceholder")}
+                clearLabel={t("clearSearch")}
                 className="min-w-0 flex-1"
                 inputClassName="rounded-r-none bg-transparent"
               />
