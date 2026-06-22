@@ -78,6 +78,37 @@ function AccountButtonInner({ label }: { label: string }) {
   );
 }
 
+function NavbarCoinBalance({
+  coins,
+  size = "default",
+}: {
+  coins: number;
+  size?: "compact" | "default";
+}) {
+  const isCompact = size === "compact";
+  const iconSize = isCompact ? 14 : 16;
+
+  return (
+    <span
+      className={`inline-flex items-center rounded-full bg-[#071a3f] text-[#ffda45] shadow-[inset_0_0_0_1px_rgba(255,255,255,0.14),0_3px_10px_rgba(7,26,63,0.16)] ${
+        isCompact ? "gap-[4px] px-2 py-[2px]" : "gap-[5px] px-2.5 py-[3px]"
+      }`}
+    >
+      <Image
+        src={imgIconCoins}
+        alt=""
+        width={iconSize}
+        height={iconSize}
+        unoptimized
+        className={`${isCompact ? "h-[14px] w-[14px]" : "h-[16px] w-[16px]"} shrink-0`}
+      />
+      <span className={`${isCompact ? "text-[12px]" : "text-[14px]"} font-bold leading-none tabular-nums`}>
+        {coins}
+      </span>
+    </span>
+  );
+}
+
 function AccountMenuItems({
   t,
   gap = "gap-[18px]",
@@ -105,8 +136,7 @@ function AccountMenuItems({
               className="flex w-fit items-center gap-1 transition-opacity hover:opacity-80"
               aria-label={t("buyCoinsMenu")}
             >
-              <Image src={imgIconCoins} alt="" width={14} height={14} unoptimized />
-              <span className="font-semibold text-[12px] text-[#fecc08]">{user.coins}</span>
+              <NavbarCoinBalance coins={user.coins} size="compact" />
             </Link>
           </div>
         </div>
@@ -347,8 +377,7 @@ export function Navbar() {
               className="flex items-center gap-1 transition-opacity hover:opacity-80"
               aria-label={t("buyCoinsMenu")}
             >
-              <Image src={imgIconCoins} alt="" width={16} height={16} unoptimized />
-              <span className="font-bold text-[14px] text-[#fecc08]">{user.coins}</span>
+              <NavbarCoinBalance coins={user.coins} />
             </Link>
           )}
 

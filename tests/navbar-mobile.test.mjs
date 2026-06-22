@@ -26,3 +26,14 @@ test("navbar download controls point to the public setup installer", async () =>
   assert.match(source, /href=\{ARCANE_INSTALLER_DOWNLOAD_URL\}/);
   assert.match(source, /download=\{ARCANE_INSTALLER_FILE_NAME\}/);
 });
+
+test("navbar coin balance uses a contrast-safe badge on light backgrounds", async () => {
+  const source = await readFile(new URL("../src/components/layout/navbar.tsx", import.meta.url), "utf8");
+
+  assert.match(source, /function NavbarCoinBalance/);
+  assert.match(source, /bg-\[#071a3f\]/);
+  assert.match(source, /text-\[#ffda45\]/);
+  assert.match(source, /<NavbarCoinBalance coins=\{user\.coins\} size="compact" \/>/);
+  assert.match(source, /<NavbarCoinBalance coins=\{user\.coins\} \/>/);
+  assert.doesNotMatch(source, /text-\[#fecc08\]\">\{user\.coins\}/);
+});
