@@ -17,7 +17,7 @@ import {
 } from "@/components/ui/select";
 import { ArcaneButton } from "@/components/ui/arcane-button";
 import { CharacterSelectionWarningDialog } from "@/components/character-selection-warning-dialog";
-import { imgIconCoins } from "@/lib/assets";
+import { ShopPriceBadge } from "@/components/shop/shop-price-badge";
 import { formatShopItemName } from "@/lib/shop-display";
 import type { Character } from "@/types/api";
 import {
@@ -25,7 +25,6 @@ import {
   type ShopItemWithInfo,
 } from "@/components/shop/shop-item-grid";
 
-const coinAmountFormatter = new Intl.NumberFormat("fr-FR");
 const metadataSectionPattern = /^\[[^\]]+\]$/;
 
 function formatCharacterLabel(character: Character): string {
@@ -79,7 +78,6 @@ export function ShopItemDialog({
   const hasCharacters = characters.length > 0;
   const unitPrice = getDiscountedPrice(item.price, item.discountPercent);
   const totalPrice = unitPrice * quantity;
-  const formattedTotalPrice = coinAmountFormatter.format(totalPrice);
   const descriptionLines = getDisplayDescriptionLines(item.description);
   const displayName = formatShopItemName(item.name, item.quantity);
 
@@ -257,12 +255,7 @@ export function ShopItemDialog({
           <span className="text-[18px] font-bold text-[#0e1838] lg:text-[20px]">
             {t("totalAmount")}
           </span>
-          <div className="flex items-center gap-2">
-            <Image src={imgIconCoins} alt="" width={26} height={26} unoptimized />
-            <span className="text-[28px] font-bold text-[#5c94db] lg:text-[32px]">
-              {formattedTotalPrice}
-            </span>
-          </div>
+          <ShopPriceBadge amount={totalPrice} />
         </div>
 
         <div className="flex justify-center px-5 pb-4 sm:px-6 sm:pb-6">

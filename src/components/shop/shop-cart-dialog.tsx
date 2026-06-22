@@ -13,11 +13,9 @@ import {
   getDiscountedPrice,
   type ShopItemWithInfo,
 } from "@/components/shop/shop-item-grid";
-import { imgIconCoins } from "@/lib/assets";
+import { ShopPriceBadge } from "@/components/shop/shop-price-badge";
 import { formatShopItemName } from "@/lib/shop-display";
 import type { Character } from "@/types/api";
-
-const coinAmountFormatter = new Intl.NumberFormat("fr-FR");
 
 export interface ShopCartEntry {
   item: ShopItemWithInfo;
@@ -129,18 +127,8 @@ export function ShopCartDialog({
                     <p className="mt-1 text-[12px] font-medium text-[#52618b]">
                       {getCharacterName(characters, entry.characterId, t)}
                     </p>
-                    <div className="mt-2 flex items-center gap-2">
-                      <Image
-                        src={imgIconCoins}
-                        alt=""
-                        width={18}
-                        height={18}
-                        unoptimized
-                        className="h-[18px] w-[18px]"
-                      />
-                      <span className="text-[13px] font-bold text-[#5c94db]">
-                        {coinAmountFormatter.format(lineTotal)}
-                      </span>
+                    <div className="mt-2">
+                      <ShopPriceBadge amount={lineTotal} size="sm" />
                     </div>
                   </div>
 
@@ -205,12 +193,7 @@ export function ShopCartDialog({
             <span className="text-[18px] font-bold text-[#0e1838]">
               {t("totalAmount")}
             </span>
-            <div className="flex items-center gap-2">
-              <Image src={imgIconCoins} alt="" width={26} height={26} unoptimized />
-              <span className="text-[28px] font-bold text-[#5c94db]">
-                {coinAmountFormatter.format(total)}
-              </span>
-            </div>
+            <ShopPriceBadge amount={total} />
           </div>
 
           <div className="flex justify-center">

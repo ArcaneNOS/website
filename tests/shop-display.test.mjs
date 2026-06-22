@@ -68,3 +68,17 @@ test("shop components use formatted item labels and default page local paginatio
   assert.match(dialog, /formatShopItemName\(item\.name,\s*item\.quantity\)/);
   assert.match(cartDialog, /formatShopItemName\(entry\.item\.name,\s*entry\.item\.quantity\)/);
 });
+
+test("shop coin totals use a contrast-safe price badge", async () => {
+  const priceBadge = await readFile(new URL("../src/components/shop/shop-price-badge.tsx", import.meta.url), "utf8");
+  const dialog = await readFile(new URL("../src/components/shop/shop-item-dialog.tsx", import.meta.url), "utf8");
+  const cartDialog = await readFile(new URL("../src/components/shop/shop-cart-dialog.tsx", import.meta.url), "utf8");
+
+  assert.match(priceBadge, /bg-\[#071a3f\]/);
+  assert.match(priceBadge, /text-\[#ffda45\]/);
+  assert.match(dialog, /<ShopPriceBadge\s+amount=\{totalPrice\}/);
+  assert.match(cartDialog, /<ShopPriceBadge\s+amount=\{lineTotal\}\s+size="sm"/);
+  assert.match(cartDialog, /<ShopPriceBadge\s+amount=\{total\}/);
+  assert.doesNotMatch(dialog, /text-\[#5c94db\]/);
+  assert.doesNotMatch(cartDialog, /text-\[#5c94db\]/);
+});
