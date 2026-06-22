@@ -17,7 +17,7 @@ const openSans = Open_Sans({
 
 const siteUrl = "https://arcanegn.com";
 const siteTitle = "Arcane - NosTale Private Server";
-const siteDescription = "Arcane is a NosTale private server with classic MMORPG progression, raids, PvP, custom systems, daily rewards and an active community.";
+const siteDescription = "Arcane is a fresh NosTale private server with faster early progression, fair shop packs, daily rewards, arena ranks, raids, and live account tools.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -33,8 +33,11 @@ export const metadata: Metadata = {
     "NosTale MMORPG",
     "ArcaneGN",
     "Arcane NosTale",
+    "fresh NosTale private server",
+    "fair NosTale private server",
     "NosTale raids",
     "NosTale PvP",
+    "NosTale specialist progression",
     "free NosTale server",
   ],
   alternates: {

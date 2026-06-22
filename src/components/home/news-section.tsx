@@ -130,7 +130,7 @@ function NewsArticle({
               <p
                 className="font-bold text-[14px] text-[#9cc7ff] truncate lg:whitespace-nowrap"
                       >
-                Lorem ipsum , consectetur adipiscing elit.
+                {article.author || "Arcane Team"}
               </p>
             </div>
             <ArcaneLinkButton

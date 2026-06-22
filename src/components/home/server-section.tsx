@@ -24,6 +24,21 @@ const offlineFallbackServers: Server[] = [
   { name: "Act 4", status: "offline" },
 ];
 
+const valueProps = [
+  {
+    title: "Faster early game",
+    body: "Less gold walling and clearer drops keep SP3 and SP4 progression moving.",
+  },
+  {
+    title: "Fair economy",
+    body: "NosMall focuses on comfort and useful packs, not locking power behind a paywall.",
+  },
+  {
+    title: "Daily goals",
+    body: "Rewards, wheel spins, arena ranks, raids, and updates give players reasons to log in.",
+  },
+];
+
 function ServerList({
   servers,
   onlineLabel,
@@ -145,7 +160,26 @@ export function ServerSection() {
   return (
     <section className="relative py-20">
       <div className="mb-12">
-        <SectionTitle title={t("title")} />
+        <SectionTitle title="Why Play Arcane" />
+      </div>
+
+      <div className="mx-auto mb-12 max-w-[1120px] px-4 text-center">
+        <p className="mx-auto max-w-[780px] text-[15px] sm:text-[17px] font-semibold leading-[1.7] text-[#d9ecff]">
+          Arcane is a fresh NosTale server for players who want a faster start, readable progression, and active systems that stay useful after the first rush.
+        </p>
+        <div className="mt-7 grid gap-3 sm:grid-cols-3">
+          {valueProps.map((item) => (
+            <div
+              key={item.title}
+              className="rounded-lg border border-[#7dbfff]/25 bg-[#061636]/70 px-5 py-4 text-left shadow-[0_16px_40px_rgba(0,0,0,0.18)]"
+            >
+              <h3 className="text-[16px] font-bold text-white">{item.title}</h3>
+              <p className="mt-2 text-[13px] font-semibold leading-[1.55] text-[#a9c6e8]">
+                {item.body}
+              </p>
+            </div>
+          ))}
+        </div>
       </div>
 
       <Card

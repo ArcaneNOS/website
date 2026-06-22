@@ -8,39 +8,39 @@ import type { Article } from "@/types/api";
 export const fallbackArticles: Article[] = [
   {
     id: "1",
-    title: "News from YaY !",
+    title: "Arcane is open",
     summary:
-      "Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s.",
+      "The server is online. Download the launcher, create your account, and start your first character.",
     content:
-      "It has survived not only five centuries, but also the leap into electronic typesetting, remaining essentially unchanged. It was popularised in the 1960s with the release of Letraset sheets containing.\n\nSince then, the same structure has been used to preview layouts, test readability, and showcase longer editorial content inside promotional websites.",
+      "Arcane is built around a faster early game, clearer progression, and daily systems that give you a reason to keep playing.\n\nStart with the launcher, check the wiki when you need drop or quest details, and follow news posts for patch notes and event updates.",
     image: imgImage,
-    author: "Admin",
-    publishedAt: "2025 - 09 - 07   16:18",
-    tags: ["standard", "essentially", "release"],
+    author: "Arcane Team",
+    publishedAt: "2026 - 06 - 22   12:00",
+    tags: ["launch", "download", "progression"],
   },
   {
     id: "2",
-    title: "Arcane is launching now",
+    title: "Progression without the old walls",
     summary:
-      "Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s.",
+      "Early specialist progression has been tuned so players spend less time stuck on gold walls and more time playing.",
     content:
-      "It has survived not only five centuries, but also the leap into electronic typesetting, remaining essentially unchanged. It was popularised in the 1960s with the release of Letraset sheets containing.\n\nOur team is now using this placeholder content to validate the news experience before final production articles are published by the backend.",
+      "SP3 and SP4 costs were reduced, quest drop descriptions are being cleaned up, and shop packs are being adjusted around useful quantities.\n\nThe goal is simple: progression should be readable, farmable, and fair for new players joining after launch.",
     image: imgNewsArcaneLaunching,
-    author: "Admin",
-    publishedAt: "2025 - 09 - 07   16:18",
-    tags: ["launch", "arcane", "release"],
+    author: "Arcane Team",
+    publishedAt: "2026 - 06 - 22   12:00",
+    tags: ["specialist", "quest", "shop"],
   },
   {
     id: "3",
-    title: "Behind the scenes of the website update",
+    title: "Daily goals and live systems",
     summary:
-      "A short look at the art direction, interface refresh, and news presentation improvements currently being rolled out.",
+      "Rewards, wheel spins, arena ranks, raids, and server status are connected directly to the website.",
     content:
-      "This preview article exists as fallback content so the news detail page can still be tested even when the backend is unavailable.\n\nIt covers the same kind of longer editorial formatting expected from real announcements: multiple paragraphs, supporting summaries, and highlighted metadata.",
+      "The website is not only a download page. It exposes live account features, shop purchases, rewards, rankings, wiki pages, and news.\n\nThose systems are meant to make the server easier to understand before players commit time to it.",
     image: imgRectangle,
     author: "Arcane Team",
-    publishedAt: "2025 - 09 - 10   11:00",
-    tags: ["website", "design", "update"],
+    publishedAt: "2026 - 06 - 22   12:00",
+    tags: ["rewards", "ranking", "wiki"],
   },
 ];
 
