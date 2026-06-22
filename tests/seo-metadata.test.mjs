@@ -6,7 +6,7 @@ test("root metadata targets NosTale private server search and text-only embeds",
   const source = await readFile(new URL("../src/app/layout.tsx", import.meta.url), "utf8");
 
   assert.match(source, /const siteTitle = "Arcane - NosTale Private Server";/);
-  assert.match(source, /const siteDescription = "Arcane is a NosTale private server/);
+  assert.match(source, /const siteDescription = "Arcane is a fresh NosTale private server/);
   assert.match(source, /metadataBase: new URL\(siteUrl\)/);
   assert.match(source, /alternates:\s*\{\s*canonical: "\/"/);
   assert.match(source, /"NosTale private server"/);

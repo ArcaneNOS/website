@@ -6,24 +6,19 @@ test("main quest data is generated with level gates and display details", async 
   const quests = JSON.parse(await readFile(new URL("../src/data/main-quests.json", import.meta.url), "utf8"));
 
   assert.ok(Array.isArray(quests));
-  assert.ok(quests.length >= 23);
+  assert.ok(quests.length >= 12);
+  assert.equal(Math.min(...quests.map((chapter) => chapter.requiredLevel)), 56);
+  assert.equal(quests.some((chapter) => chapter.requiredLevel <= 55), false);
+  assert.equal(quests.some((chapter) => chapter.scriptId === 1), false);
 
-  const opening = quests.find((chapter) => chapter.scriptId === 1);
-  const firstGate = quests.find((chapter) => chapter.scriptId === 2);
+  const firstVisibleChapter = quests.find((chapter) => chapter.scriptId === 12);
   const lateGate = quests.find((chapter) => chapter.scriptId === 23);
 
-  assert.equal(opening.requiredLevel, 1);
-  assert.equal(opening.map.id, 1);
-  assert.equal(opening.map.name, "NosVille");
-  assert.equal(opening.map.previewUrl, "/assets/img/maps/1.png");
-  await access(new URL("../public/assets/img/maps/1.png", import.meta.url));
-  assert.equal(opening.npc.vnum, 300);
-  assert.equal(opening.npc.name, "Mimi Mentor");
-  assert.equal(opening.npc.imageVnum, 300);
-  assert.equal(opening.npc.imageUrl, "/assets/img/npcs/300.png");
-  await access(new URL("../public/assets/img/npcs/300.png", import.meta.url));
-  assert.notEqual(opening.map.name, "Unknown map");
-  assert.equal(firstGate.requiredLevel, 19);
+  assert.equal(firstVisibleChapter.requiredLevel, 56);
+  assert.equal(firstVisibleChapter.map.id, 88);
+  assert.equal(firstVisibleChapter.map.name, "NosCamp Cave");
+  assert.equal(firstVisibleChapter.map.previewUrl, "/assets/img/maps/88.png");
+  await access(new URL("../public/assets/img/maps/88.png", import.meta.url));
   assert.equal(lateGate.requiredLevel, 81);
   assert.equal(quests.filter((chapter) => chapter.map.name === "Unknown map").length, 0);
 
@@ -70,12 +65,6 @@ test("main quest data is generated with level gates and display details", async 
 
   assert.ok(itemRichReward, "expected at least one reward with item name and local icon URL");
 
-  const openingQuest = opening.quests.find((quest) => quest.id === 1997);
-  assert.ok(openingQuest, "expected first rookie quest");
-  assert.equal(openingQuest.displayMap.id, 1);
-  assert.equal(openingQuest.displayMap.name, "NosVille");
-  assert.equal(openingQuest.displayMap.previewUrl, "/assets/img/maps/1.png");
-
   const mountainCaveQuest = quests
     .flatMap((chapter) => chapter.quests)
     .find((quest) => quest.id === 3004);
@@ -116,52 +105,15 @@ test("main quest data is generated with level gates and display details", async 
   assert.equal(flowerOilReward.itemName, "Strong Ice Flower Oil");
   assert.equal(flowerOilReward.itemIconUrl, "/assets/img/items/2456.webp");
 
-  const levelExpReward = quests
-    .flatMap((chapter) => chapter.quests)
-    .flatMap((quest) => quest.rewards)
-    .find((reward) => reward.rawType === 3 && reward.rawData[0] === 10 && reward.rawData[1] === 19);
-
-  assert.ok(levelExpReward, "expected percentage level EXP reward");
-  assert.equal(levelExpReward.type, "Level EXP");
-  assert.equal(levelExpReward.label, "10% Level EXP");
-  assert.equal(levelExpReward.detail, "Base: Lv. 19 XP table");
-
-  const jobExpReward = quests
-    .flatMap((chapter) => chapter.quests)
-    .flatMap((quest) => quest.rewards)
-    .find((reward) => reward.rawType === 5 && reward.rawData[0] === 10 && reward.rawData[1] === 2);
-
-  assert.ok(jobExpReward, "expected percentage job EXP reward");
-  assert.equal(jobExpReward.type, "Job EXP");
-  assert.equal(jobExpReward.label, "10% Job EXP");
-  assert.equal(jobExpReward.detail, "Base: Job Lv. 2 XP table");
-
   const afterLevelUpExpReward = quests
     .flatMap((chapter) => chapter.quests)
     .flatMap((quest) => quest.rewards)
-    .find((reward) => reward.rawType === 3 && reward.rawData[0] === 65 && reward.rawData[1] === 29);
+    .find((reward) => reward.rawType === 3 && reward.rawData[0] === 1 && reward.rawData[1] === 57);
 
-  assert.ok(afterLevelUpExpReward, "expected post-level-up EXP reward");
-  assert.equal(afterLevelUpExpReward.label, "65% Level EXP");
-  assert.equal(afterLevelUpExpReward.detail, "Base: Lv. 29 XP table");
-
-  const levelReward = quests
-    .flatMap((chapter) => chapter.quests)
-    .flatMap((quest) => quest.rewards)
-    .find((reward) => reward.rawType === 17 && reward.rawData[0] === 5);
-
-  assert.ok(levelReward, "expected level-up reward");
-  assert.equal(levelReward.type, "Level up");
-  assert.equal(levelReward.label, "Level up to Lv. 5");
-
-  const levelJobReward = quests
-    .flatMap((chapter) => chapter.quests)
-    .flatMap((quest) => quest.rewards)
-    .find((reward) => reward.rawType === 18 && reward.rawData[0] === 20 && reward.rawData[1] === 5);
-
-  assert.ok(levelJobReward, "expected level and job level reward");
-  assert.equal(levelJobReward.type, "Level and job up");
-  assert.equal(levelJobReward.label, "Level up to Lv. 20 / Job Lv. 5");
+  assert.ok(afterLevelUpExpReward, "expected visible percentage level EXP reward");
+  assert.equal(afterLevelUpExpReward.type, "Level EXP");
+  assert.equal(afterLevelUpExpReward.label, "1% Level EXP");
+  assert.equal(afterLevelUpExpReward.detail, "Base: Lv. 57 XP table");
 
   const rewardLabels = quests
     .flatMap((chapter) => chapter.quests)

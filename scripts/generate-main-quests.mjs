@@ -11,6 +11,7 @@ const itemAssetDir = path.join(repoRoot, "public", "assets", "img", "items");
 const npcAssetDir = path.join(repoRoot, "public", "assets", "img", "npcs");
 const mapAssetDir = path.join(repoRoot, "public", "assets", "img", "maps");
 const outputPath = path.join(repoRoot, "src", "data", "main-quests.json");
+const minimumVisibleQuestLevel = 56;
 
 function readText(filePath) {
   return decoder.decode(readFileSync(filePath));
@@ -790,7 +791,8 @@ function buildMainQuests() {
         quests: chapterQuests,
       };
     })
-    .filter((chapter) => chapter.quests.length > 0);
+    .filter((chapter) => chapter.quests.length > 0)
+    .filter((chapter) => chapter.requiredLevel >= minimumVisibleQuestLevel);
 
   return chapters;
 }
