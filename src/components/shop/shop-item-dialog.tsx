@@ -284,7 +284,7 @@ export function ShopItemDialog({
           </div>
         )}
 
-        <div className="flex flex-col items-center justify-center gap-3 px-5 pb-4 sm:flex-row sm:px-6 sm:pb-6">
+        <div className="flex flex-col items-center justify-center gap-3 px-5 pb-4 sm:px-6 sm:pb-6">
           <ArcaneButton
             type="button"
             onClick={handleAddToCart}
@@ -297,7 +297,7 @@ export function ShopItemDialog({
             type="button"
             onClick={handleBuyNow}
             size="login"
-            variant="accent"
+            variant="primary"
             disabled={directPurchaseLoading}
           >
             {directPurchaseLoading ? t("buyingNow") : t("buyNow")}

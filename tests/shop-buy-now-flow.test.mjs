@@ -13,6 +13,16 @@ test("shop item dialog exposes direct buy alongside add to cart", async () => {
   assert.match(dialog, /t\("buyingNow"\)/);
 });
 
+test("shop item dialog direct buy keeps the original button sizing and skin", async () => {
+  const dialog = await readFile(new URL("../src/components/shop/shop-item-dialog.tsx", import.meta.url), "utf8");
+
+  assert.match(dialog, /className="flex flex-col items-center justify-center gap-3 px-5 pb-4 sm:px-6 sm:pb-6"/);
+  assert.doesNotMatch(dialog, /sm:flex-row/);
+  assert.match(dialog, /onClick=\{handleAddToCart\}[\s\S]*?size="login"[\s\S]*?variant="primary"[\s\S]*?\{t\("addToCart"\)\}/);
+  assert.match(dialog, /onClick=\{handleBuyNow\}[\s\S]*?size="login"[\s\S]*?variant="primary"[\s\S]*?\{directPurchaseLoading \? t\("buyingNow"\) : t\("buyNow"\)\}/);
+  assert.doesNotMatch(dialog, /variant="accent"/);
+});
+
 test("shop page can redirect insufficient direct purchases to the right coin package", async () => {
   const page = await readFile(new URL("../src/app/(protected)/shop/page.tsx", import.meta.url), "utf8");
 
