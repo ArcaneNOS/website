@@ -1,8 +1,7 @@
 "use client";
 
-import { useId, useState } from "react";
+import { useState } from "react";
 import Image from "next/image";
-import Link from "next/link";
 import {
   Dialog,
   DialogContent,
@@ -78,10 +77,8 @@ export function ShopItemDialog({
   directPurchaseError,
   t,
 }: ShopItemDialogProps) {
-  const termsId = useId();
   const [selectedCharacterId, setSelectedCharacterId] = useState("");
   const [quantity, setQuantity] = useState(1);
-  const [termsAgreed, setTermsAgreed] = useState(false);
   const [characterWarningOpen, setCharacterWarningOpen] = useState(false);
 
   if (!item) return null;
@@ -119,7 +116,6 @@ export function ShopItemDialog({
     if (!next) {
       setQuantity(1);
       setSelectedCharacterId("");
-      setTermsAgreed(false);
       setCharacterWarningOpen(false);
     }
 
@@ -217,56 +213,6 @@ export function ShopItemDialog({
               +
             </button>
           </div>
-        </div>
-
-        <div className="px-5 pb-3 sm:px-6">
-          <label htmlFor={termsId} className="flex cursor-pointer items-start gap-2">
-            <input
-              id={termsId}
-              type="checkbox"
-              checked={termsAgreed}
-              onChange={(event) => {
-                setTermsAgreed(event.target.checked);
-              }}
-              className="sr-only"
-            />
-            <span
-              aria-hidden="true"
-              className={`mt-0.5 flex h-[18px] w-[18px] shrink-0 items-center justify-center rounded border-2 transition-colors ${
-                termsAgreed ? "border-[#37467f] bg-[#37467f]" : "border-[#c8d3e8] bg-white"
-              }`}
-            >
-              {termsAgreed && (
-                <svg width="10" height="8" viewBox="0 0 10 8" fill="none">
-                  <path
-                    d="M1 4L3.5 6.5L9 1"
-                    stroke="white"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth="2"
-                  />
-                </svg>
-              )}
-            </span>
-            <span className="text-[13px] font-medium leading-snug text-[#2e3a6b]">
-              {t("termsCheckbox")}{" "}
-              <Link
-                href="/terms-of-service"
-                onClick={(event) => event.stopPropagation()}
-                className="font-bold text-[#37467f] hover:underline"
-              >
-                {t("termsOfService")}
-              </Link>{" "}
-              {t("and")}{" "}
-              <Link
-                href="/privacy-policy"
-                onClick={(event) => event.stopPropagation()}
-                className="font-bold text-[#37467f] hover:underline"
-              >
-                {t("privacyPolicy")}
-              </Link>
-            </span>
-          </label>
         </div>
 
         <div className="mx-5 h-px bg-[#e0e7f1] sm:mx-6" />

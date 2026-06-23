@@ -23,6 +23,18 @@ test("shop item dialog direct buy keeps the original button sizing and skin", as
   assert.doesNotMatch(dialog, /variant="accent"/);
 });
 
+test("shop item dialog does not ask for terms again after coin checkout consent", async () => {
+  const dialog = await readFile(new URL("../src/components/shop/shop-item-dialog.tsx", import.meta.url), "utf8");
+  const buyCoinsPage = await readFile(new URL("../src/app/(protected)/buy-coins/page.tsx", import.meta.url), "utf8");
+
+  assert.doesNotMatch(dialog, /termsAgreed/);
+  assert.doesNotMatch(dialog, /setTermsAgreed/);
+  assert.doesNotMatch(dialog, /termsCheckbox/);
+  assert.doesNotMatch(dialog, /termsOfService/);
+  assert.doesNotMatch(dialog, /privacyPolicy/);
+  assert.match(buyCoinsPage, /<TermsSection agreed=\{termsAgreed\} onChange=\{setTermsAgreed\} \/>/);
+});
+
 test("shop page can redirect insufficient direct purchases to the right coin package", async () => {
   const page = await readFile(new URL("../src/app/(protected)/shop/page.tsx", import.meta.url), "utf8");
 
