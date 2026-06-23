@@ -13,6 +13,7 @@ interface ShopItemCardProps {
   iconUrl: string;
   price: number;
   discountPercent: number | null;
+  badge?: string | null;
   onClick: () => void;
 }
 
@@ -21,6 +22,7 @@ export function ShopItemCard({
   iconUrl,
   price,
   discountPercent,
+  badge,
   onClick,
 }: ShopItemCardProps) {
   const hasDiscount = discountPercent && discountPercent > 0;
@@ -35,6 +37,12 @@ export function ShopItemCard({
         backgroundSize: "100% 100%",
       }}
     >
+      {badge && (
+        <span className="absolute left-3 top-3 max-w-[calc(100%-24px)] rounded-[5px] border border-[#6bbcf3]/70 bg-[#06142e]/88 px-2 py-1 text-[10px] font-bold uppercase leading-none tracking-normal text-[#9cc7ff] shadow-[0_4px_12px_rgba(0,8,24,0.28)]">
+          {badge}
+        </span>
+      )}
+
       <div className="relative mb-3 flex h-[52px] w-[58px] items-center justify-center">
         <Image
           src={iconUrl}

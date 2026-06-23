@@ -29,6 +29,7 @@ interface ShopItemGridProps {
   onItemClick: (item: ShopItemWithInfo) => void;
   loading: boolean;
   emptyMessage?: string;
+  getItemBadge?: (item: ShopItemWithInfo) => string | null | undefined;
 }
 
 export function ShopItemGrid({
@@ -36,6 +37,7 @@ export function ShopItemGrid({
   onItemClick,
   loading,
   emptyMessage = "No items found",
+  getItemBadge,
 }: ShopItemGridProps) {
   if (loading) {
     return (
@@ -62,6 +64,7 @@ export function ShopItemGrid({
           iconUrl={item.iconUrl}
           price={item.price}
           discountPercent={item.discountPercent}
+          badge={getItemBadge?.(item)}
           onClick={() => onItemClick(item)}
         />
       ))}

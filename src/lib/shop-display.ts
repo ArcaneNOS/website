@@ -9,6 +9,66 @@ type ShopDisplayItem = {
   isFeatured: boolean;
 };
 
+export type ShopRecommendationLabelKey =
+  | "recommendedBestValue"
+  | "recommendedProgression"
+  | "recommendedUtility"
+  | "recommendedPetHelp";
+
+interface ShopRecommendation {
+  rank: number;
+  labelKey: ShopRecommendationLabelKey;
+}
+
+const recommendedVnumRanks = new Map<number, ShopRecommendation>([
+  [9283, { rank: 0, labelKey: "recommendedBestValue" }],
+  [30089, { rank: 5, labelKey: "recommendedBestValue" }],
+  [30087, { rank: 6, labelKey: "recommendedBestValue" }],
+  [30088, { rank: 7, labelKey: "recommendedBestValue" }],
+  [5797, { rank: 10, labelKey: "recommendedUtility" }],
+  [13757, { rank: 11, labelKey: "recommendedUtility" }],
+  [13446, { rank: 12, labelKey: "recommendedUtility" }],
+  [5060, { rank: 13, labelKey: "recommendedUtility" }],
+  [5061, { rank: 14, labelKey: "recommendedUtility" }],
+  [5839, { rank: 15, labelKey: "recommendedUtility" }],
+  [5838, { rank: 16, labelKey: "recommendedUtility" }],
+  [1218, { rank: 20, labelKey: "recommendedProgression" }],
+  [1219, { rank: 21, labelKey: "recommendedProgression" }],
+  [1363, { rank: 22, labelKey: "recommendedProgression" }],
+  [1364, { rank: 23, labelKey: "recommendedProgression" }],
+  [282, { rank: 24, labelKey: "recommendedProgression" }],
+  [283, { rank: 25, labelKey: "recommendedProgression" }],
+  [284, { rank: 26, labelKey: "recommendedProgression" }],
+  [4264, { rank: 27, labelKey: "recommendedProgression" }],
+  [4262, { rank: 28, labelKey: "recommendedProgression" }],
+  [1286, { rank: 29, labelKey: "recommendedProgression" }],
+  [1285, { rank: 30, labelKey: "recommendedProgression" }],
+  [1362, { rank: 31, labelKey: "recommendedProgression" }],
+  [5741, { rank: 32, labelKey: "recommendedProgression" }],
+  [5740, { rank: 33, labelKey: "recommendedProgression" }],
+  [5676, { rank: 40, labelKey: "recommendedPetHelp" }],
+  [5677, { rank: 41, labelKey: "recommendedPetHelp" }],
+  [5130, { rank: 42, labelKey: "recommendedPetHelp" }],
+  [5856, { rank: 43, labelKey: "recommendedPetHelp" }],
+  [5932, { rank: 44, labelKey: "recommendedPetHelp" }],
+  [5931, { rank: 45, labelKey: "recommendedPetHelp" }],
+  [286, { rank: 46, labelKey: "recommendedPetHelp" }],
+  [285, { rank: 47, labelKey: "recommendedPetHelp" }],
+]);
+
+const recommendedNameRanks: Array<[RegExp, ShopRecommendation]> = [
+  [/\bpremium\b.*\bbattle\s*pass\b/i, { rank: 0, labelKey: "recommendedBestValue" }],
+  [/\bauto[-\s]?loot\b/i, { rank: 6, labelKey: "recommendedBestValue" }],
+  [/\binventory\b.*\b(permanent|expansion)\b/i, { rank: 10, labelKey: "recommendedUtility" }],
+  [/\bwarehouse\b/i, { rank: 12, labelKey: "recommendedUtility" }],
+  [/\bprotection\s+scroll\b/i, { rank: 20, labelKey: "recommendedProgression" }],
+  [/\brelease\s+scroll\b/i, { rank: 21, labelKey: "recommendedProgression" }],
+  [/\bamulet\b/i, { rank: 24, labelKey: "recommendedProgression" }],
+  [/\bblessing\b/i, { rank: 29, labelKey: "recommendedProgression" }],
+  [/\bfxp\s+booster\b/i, { rank: 32, labelKey: "recommendedProgression" }],
+  [/\bpet\b|\bpartner\b/i, { rank: 40, labelKey: "recommendedPetHelp" }],
+];
+
 const highConversionVnumRanks = new Map<number, number>([
   [9283, 0],
   [1218, 10],
@@ -41,9 +101,42 @@ function getHighConversionRank(item: ShopDisplayItem): number {
   return nameRank?.[1] ?? Number.MAX_SAFE_INTEGER;
 }
 
+function getShopRecommendation(item: ShopDisplayItem): ShopRecommendation | null {
+  const vnumRecommendation = recommendedVnumRanks.get(item.vnum);
+  if (vnumRecommendation) return vnumRecommendation;
+
+  const nameRecommendation = recommendedNameRanks.find(([pattern]) => pattern.test(item.name));
+  return nameRecommendation?.[1] ?? null;
+}
+
 export function formatShopItemName(name: string, quantity: number): string {
   const normalizedQuantity = Number.isFinite(quantity) ? Math.trunc(quantity) : 1;
   return normalizedQuantity > 1 ? `${name} (x${normalizedQuantity})` : name;
+}
+
+export function getShopItemRecommendationLabelKey(
+  item: ShopDisplayItem,
+): ShopRecommendationLabelKey | null {
+  return getShopRecommendation(item)?.labelKey ?? null;
+}
+
+export function sortRecommendedShopItems<T extends ShopDisplayItem>(items: T[]): T[] {
+  return [...items]
+    .filter((item) => getShopRecommendation(item) !== null)
+    .sort((left, right) => {
+      const leftRecommendation = getShopRecommendation(left);
+      const rightRecommendation = getShopRecommendation(right);
+
+      if (leftRecommendation && rightRecommendation) {
+        if (leftRecommendation.rank !== rightRecommendation.rank) {
+          return leftRecommendation.rank - rightRecommendation.rank;
+        }
+      }
+
+      if (left.isFeatured !== right.isFeatured) return left.isFeatured ? -1 : 1;
+      if (left.sortOrder !== right.sortOrder) return left.sortOrder - right.sortOrder;
+      return left.id - right.id;
+    });
 }
 
 export function sortShopItemsForDefaultPage<T extends ShopDisplayItem>(items: T[]): T[] {

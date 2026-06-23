@@ -291,6 +291,7 @@
   "shop": {
     "title": "Магазин",
     "subtitle": "Откройте усиления и эксклюзивные скины",
+    "recommended": "Рекомендуемое",
     "all": "Все",
     "searchPlaceholder": "Поиск предметов...",
     "clearSearch": "Очистить поиск",
@@ -323,6 +324,10 @@
     "previousPage": "Назад",
     "nextPage": "Далее",
     "lastPage": "Последняя",
+    "recommendedBestValue": "Лучшая ценность",
+    "recommendedProgression": "Прогресс",
+    "recommendedUtility": "Удобство",
+    "recommendedPetHelp": "Питомцы",
     "featured": "Рекомендуемое",
     "cartTitle": "Корзина",
     "cartSubtitle": "Проверьте предметы перед подтверждением покупки.",

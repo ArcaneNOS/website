@@ -291,6 +291,7 @@
   "shop": {
     "title": "Shop",
     "subtitle": "Schalte Boosts und exklusive Skins frei",
+    "recommended": "Empfohlen",
     "all": "Alle",
     "searchPlaceholder": "Items suchen...",
     "clearSearch": "Suche leeren",
@@ -323,6 +324,10 @@
     "previousPage": "Zurück",
     "nextPage": "Weiter",
     "lastPage": "Letzte",
+    "recommendedBestValue": "Bester Wert",
+    "recommendedProgression": "Fortschritt",
+    "recommendedUtility": "Nützlich",
+    "recommendedPetHelp": "Pet-Hilfe",
     "featured": "Empfohlen",
     "cartTitle": "Warenkorb",
     "cartSubtitle": "Überprüfe deine Gegenstände, bevor du den Kauf bestätigst.",

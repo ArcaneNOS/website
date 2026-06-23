@@ -291,6 +291,7 @@
   "shop": {
     "title": "Negozio",
     "subtitle": "Sblocca potenziamenti e skin esclusive",
+    "recommended": "Consigliati",
     "all": "Tutti",
     "searchPlaceholder": "Cerca oggetti...",
     "clearSearch": "Cancella ricerca",
@@ -323,6 +324,10 @@
     "previousPage": "Precedente",
     "nextPage": "Successiva",
     "lastPage": "Ultima",
+    "recommendedBestValue": "Miglior valore",
+    "recommendedProgression": "Progressione",
+    "recommendedUtility": "Utilità",
+    "recommendedPetHelp": "Pet",
     "featured": "In evidenza",
     "cartTitle": "Carrello",
     "cartSubtitle": "Controlla gli oggetti prima di confermare l'acquisto.",

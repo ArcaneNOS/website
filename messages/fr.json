@@ -291,6 +291,7 @@
   "shop": {
     "title": "Boutique",
     "subtitle": "Débloquez des boosts et des skins exclusifs",
+    "recommended": "Recommandé",
     "all": "Tous",
     "searchPlaceholder": "Rechercher des objets...",
     "clearSearch": "Effacer la recherche",
@@ -323,6 +324,10 @@
     "previousPage": "Précédent",
     "nextPage": "Suivant",
     "lastPage": "Dernier",
+    "recommendedBestValue": "Meilleure valeur",
+    "recommendedProgression": "Progression",
+    "recommendedUtility": "Utilitaire",
+    "recommendedPetHelp": "Familiers",
     "featured": "Mis en avant",
     "cartTitle": "Panier",
     "cartSubtitle": "Vérifiez vos objets avant de valider l'achat.",

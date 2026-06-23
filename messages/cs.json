@@ -291,6 +291,7 @@
   "shop": {
     "title": "Obchod",
     "subtitle": "Odemkněte bonusy a exkluzivní skiny",
+    "recommended": "Doporučené",
     "all": "Vše",
     "searchPlaceholder": "Hledat předměty...",
     "clearSearch": "Vymazat hledání",
@@ -323,6 +324,10 @@
     "previousPage": "Předchozí",
     "nextPage": "Další",
     "lastPage": "Poslední",
+    "recommendedBestValue": "Nejlepší hodnota",
+    "recommendedProgression": "Postup",
+    "recommendedUtility": "Užitečné",
+    "recommendedPetHelp": "Mazlíčci",
     "featured": "Doporučené",
     "cartTitle": "Košík",
     "cartSubtitle": "Zkontrolujte předměty před potvrzením nákupu.",

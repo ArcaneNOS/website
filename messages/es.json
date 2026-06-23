@@ -291,6 +291,7 @@
   "shop": {
     "title": "Tienda",
     "subtitle": "Desbloquea mejoras y skins exclusivos",
+    "recommended": "Recomendado",
     "all": "Todo",
     "searchPlaceholder": "Buscar objetos...",
     "clearSearch": "Borrar búsqueda",
@@ -323,6 +324,10 @@
     "previousPage": "Anterior",
     "nextPage": "Siguiente",
     "lastPage": "Última",
+    "recommendedBestValue": "Mejor valor",
+    "recommendedProgression": "Progresión",
+    "recommendedUtility": "Utilidad",
+    "recommendedPetHelp": "Mascotas",
     "featured": "Destacado",
     "cartTitle": "Carrito",
     "cartSubtitle": "Revisa tus objetos antes de validar la compra.",

@@ -291,6 +291,7 @@
   "shop": {
     "title": "Shop",
     "subtitle": "Unlock boosts and exclusive skins",
+    "recommended": "Recommended",
     "all": "All",
     "searchPlaceholder": "Search items...",
     "clearSearch": "Clear search",
@@ -323,6 +324,10 @@
     "previousPage": "Previous",
     "nextPage": "Next",
     "lastPage": "Last",
+    "recommendedBestValue": "Best value",
+    "recommendedProgression": "Progression",
+    "recommendedUtility": "Utility",
+    "recommendedPetHelp": "Pet help",
     "featured": "Featured",
     "cartTitle": "Cart",
     "cartSubtitle": "Review your items before validating the purchase.",

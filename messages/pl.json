@@ -291,6 +291,7 @@
   "shop": {
     "title": "Sklep",
     "subtitle": "Odblokuj wzmocnienia i ekskluzywne skórki",
+    "recommended": "Polecane",
     "all": "Wszystko",
     "searchPlaceholder": "Szukaj przedmiotów...",
     "clearSearch": "Wyczyść wyszukiwanie",
@@ -323,6 +324,10 @@
     "previousPage": "Poprzednia",
     "nextPage": "Następna",
     "lastPage": "Ostatnia",
+    "recommendedBestValue": "Najlepsza wartość",
+    "recommendedProgression": "Progresja",
+    "recommendedUtility": "Użyteczne",
+    "recommendedPetHelp": "Pety",
     "featured": "Polecane",
     "cartTitle": "Koszyk",
     "cartSubtitle": "Sprawdź przedmioty przed zatwierdzeniem zakupu.",

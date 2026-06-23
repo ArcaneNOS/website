@@ -55,18 +55,72 @@ test("default shop page prioritizes high-conversion items before seed order", as
   assert.deepEqual(paginateShopItems(sorted, 2, 3).map((item) => item.vnum), [30089, 1270]);
 });
 
+test("recommended shop page filters and orders high-intent purchases", async () => {
+  const {
+    getShopItemRecommendationLabelKey,
+    sortRecommendedShopItems,
+  } = await importShopDisplayModule();
+  const items = [
+    createItem({ vnum: 1270, sortOrder: 1, name: "Reward Coupon" }),
+    createItem({ vnum: 1218, sortOrder: 82, name: "Equipment Protection Scroll" }),
+    createItem({ vnum: 9283, sortOrder: 97, name: "Premium Battle Pass" }),
+    createItem({ vnum: 30089, sortOrder: 96, name: "Auto-Loot Ticket (90 Days)" }),
+    createItem({ vnum: 5797, sortOrder: 85, name: "Inventory Expansion Ticket (Permanent)" }),
+    createItem({ vnum: 5676, sortOrder: 86, name: "Partner's Backpack (Permanent)" }),
+  ];
+
+  const sorted = sortRecommendedShopItems(items);
+
+  assert.deepEqual(sorted.map((item) => item.vnum), [9283, 30089, 5797, 1218, 5676]);
+  assert.equal(getShopItemRecommendationLabelKey(sorted[0]), "recommendedBestValue");
+  assert.equal(getShopItemRecommendationLabelKey(sorted[2]), "recommendedUtility");
+  assert.equal(getShopItemRecommendationLabelKey(sorted[3]), "recommendedProgression");
+  assert.equal(getShopItemRecommendationLabelKey(sorted[4]), "recommendedPetHelp");
+  assert.equal(getShopItemRecommendationLabelKey(items[0]), null);
+});
+
 test("shop components use formatted item labels and default page local pagination", async () => {
   const page = await readFile(new URL("../src/app/(protected)/shop/page.tsx", import.meta.url), "utf8");
   const grid = await readFile(new URL("../src/components/shop/shop-item-grid.tsx", import.meta.url), "utf8");
+  const card = await readFile(new URL("../src/components/shop/shop-item-card.tsx", import.meta.url), "utf8");
   const dialog = await readFile(new URL("../src/components/shop/shop-item-dialog.tsx", import.meta.url), "utf8");
   const cartDialog = await readFile(new URL("../src/components/shop/shop-cart-dialog.tsx", import.meta.url), "utf8");
 
   assert.match(page, /DEFAULT_SHOP_CATALOG_LIMIT/);
+  assert.match(page, /RECOMMENDED_SHOP_TAB/);
+  assert.match(page, /sortRecommendedShopItems/);
   assert.match(page, /sortShopItemsForDefaultPage/);
   assert.match(page, /paginateShopItems/);
+  assert.match(page, /getShopItemRecommendationLabelKey/);
+  assert.match(page, /recommendedSlug=\{RECOMMENDED_SHOP_TAB\}/);
+  assert.match(page, /getItemBadge=\{isRecommendedCatalogView \? getRecommendationBadge : undefined\}/);
   assert.match(grid, /formatShopItemName\(item\.name,\s*item\.quantity\)/);
+  assert.match(grid, /badge=\{getItemBadge\?\.\(item\)\}/);
+  assert.match(card, /badge\?: string \| null/);
   assert.match(dialog, /formatShopItemName\(item\.name,\s*item\.quantity\)/);
   assert.match(cartDialog, /formatShopItemName\(entry\.item\.name,\s*entry\.item\.quantity\)/);
+});
+
+test("shop recommended tab and badge labels exist in every locale", async () => {
+  const locales = ["cs", "de", "en", "es", "fr", "it", "pl", "ru"];
+  const keys = [
+    "recommended",
+    "recommendedBestValue",
+    "recommendedProgression",
+    "recommendedUtility",
+    "recommendedPetHelp",
+  ];
+
+  for (const locale of locales) {
+    const messages = JSON.parse(
+      await readFile(new URL(`../messages/${locale}.json`, import.meta.url), "utf8"),
+    );
+
+    for (const key of keys) {
+      assert.equal(typeof messages.shop[key], "string", `${locale} shop.${key}`);
+      assert.notEqual(messages.shop[key].trim(), "", `${locale} shop.${key}`);
+    }
+  }
 });
 
 test("shop pagination exposes full catalog context instead of a tiny page window", async () => {

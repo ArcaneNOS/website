@@ -26,8 +26,10 @@ import {
 } from "@/lib/assets";
 import {
   DEFAULT_SHOP_CATALOG_LIMIT,
+  getShopItemRecommendationLabelKey,
   getShopItemTotalPages,
   paginateShopItems,
+  sortRecommendedShopItems,
   sortShopItemsForDefaultPage,
 } from "@/lib/shop-display";
 import {
@@ -45,6 +47,7 @@ import { trackShopEvent } from "@/services/shop.service";
 import type { CoinPackage } from "@/types/api";
 
 const ITEMS_PER_PAGE = 10;
+const RECOMMENDED_SHOP_TAB = "__recommended__";
 
 interface TopUpRequest {
   item: ShopItemWithInfo;
@@ -62,7 +65,7 @@ export default function ShopPage() {
   const { refreshUser } = useAuth();
   const accountId = user?.accountId ?? null;
 
-  const [selectedCategory, setSelectedCategory] = useState<string | null>(null);
+  const [selectedCategory, setSelectedCategory] = useState<string | null>(RECOMMENDED_SHOP_TAB);
   const [searchQuery, setSearchQuery] = useState("");
   const [page, setPage] = useState(1);
   const [selectedItem, setSelectedItem] = useState<ShopItemWithInfo | null>(null);
@@ -83,7 +86,14 @@ export default function ShopPage() {
   const { packages } = usePackages();
   const { trigger: doCheckout, isMutating: checkoutLoading } = useCheckout();
   const normalizedSearchQuery = searchQuery.trim();
-  const isDefaultCatalogView = selectedCategory === null && normalizedSearchQuery.length === 0;
+  const isRecommendedCatalogView =
+    selectedCategory === RECOMMENDED_SHOP_TAB && normalizedSearchQuery.length === 0;
+  const isAllCatalogView = selectedCategory === null && normalizedSearchQuery.length === 0;
+  const isDefaultCatalogView = isRecommendedCatalogView || isAllCatalogView;
+  const apiCategory =
+    selectedCategory && selectedCategory !== RECOMMENDED_SHOP_TAB
+      ? selectedCategory
+      : undefined;
 
   const { categories } = useCategories();
   const {
@@ -93,7 +103,7 @@ export default function ShopPage() {
     isLoading,
   } = useShopItems(
     {
-      category: selectedCategory || undefined,
+      category: apiCategory,
       search: normalizedSearchQuery || undefined,
       page: isDefaultCatalogView ? 1 : page,
       limit: isDefaultCatalogView ? DEFAULT_SHOP_CATALOG_LIMIT : ITEMS_PER_PAGE,
@@ -116,8 +126,12 @@ export default function ShopPage() {
     [cartEntries],
   );
   const rankedItems = useMemo(
-    () => (isDefaultCatalogView ? sortShopItemsForDefaultPage(items) : items),
-    [isDefaultCatalogView, items],
+    () => {
+      if (isRecommendedCatalogView) return sortRecommendedShopItems(items);
+      if (isAllCatalogView) return sortShopItemsForDefaultPage(items);
+      return items;
+    },
+    [isAllCatalogView, isRecommendedCatalogView, items],
   );
   const visibleItems = useMemo(
     () =>
@@ -174,6 +188,14 @@ export default function ShopPage() {
     setSearchQuery(query);
     setPage(1);
   }, []);
+
+  const getRecommendationBadge = useCallback(
+    (item: ShopItemWithInfo) => {
+      const labelKey = getShopItemRecommendationLabelKey(item);
+      return labelKey ? t(labelKey) : null;
+    },
+    [t],
+  );
 
   const handleAddToCart = useCallback(
     (item: ShopItemWithInfo, quantity: number, characterId: number | null) => {
@@ -486,6 +508,9 @@ export default function ShopPage() {
           <ShopCategoryTabs
             categories={categories}
             activeSlug={selectedCategory}
+            recommendedSlug={RECOMMENDED_SHOP_TAB}
+            recommendedLabel={t("recommended")}
+            allLabel={t("all")}
             onSelect={handleCategoryChange}
           />
 
@@ -528,6 +553,7 @@ export default function ShopPage() {
               onItemClick={setSelectedItem}
               loading={isLoading}
               emptyMessage={t("noItems")}
+              getItemBadge={isRecommendedCatalogView ? getRecommendationBadge : undefined}
             />
           </div>
 
