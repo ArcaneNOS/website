@@ -4,16 +4,18 @@ import { readFile } from "node:fs/promises";
 
 const locales = ["en", "fr", "it", "es", "de", "ru", "pl", "cs"];
 
-test("shop cart insufficient coins error links to buy coins", async () => {
+test("shop cart insufficient coins opens the direct top-up dialog", async () => {
   const page = await readFile(new URL("../src/app/(protected)/shop/page.tsx", import.meta.url), "utf8");
   const dialog = await readFile(new URL("../src/components/shop/shop-cart-dialog.tsx", import.meta.url), "utf8");
 
-  assert.match(page, /cartErrorAction/);
-  assert.match(page, /href:\s*"\/buy-coins"/);
-  assert.match(page, /t\("insufficientCoinsBuyCoins"\)/);
-  assert.match(dialog, /import Link from "next\/link"/);
-  assert.match(dialog, /errorAction\?:/);
-  assert.match(dialog, /href=\{errorAction\.href\}/);
+  assert.match(page, /source:\s*"cart"/);
+  assert.match(page, /findCoinPackageForBalance\(packages,\s*userCoins,\s*cartTotal\)/);
+  assert.match(page, /setTopUpRequest\(\{[\s\S]*source:\s*"cart"[\s\S]*packageToBuy/);
+  assert.match(page, /source: topUpRequest\.source === "cart" \? "cart_top_up" : "shop_top_up"/);
+  assert.doesNotMatch(page, /cartErrorAction/);
+  assert.doesNotMatch(page, /href:\s*"\/buy-coins"/);
+  assert.doesNotMatch(dialog, /import Link from "next\/link"/);
+  assert.doesNotMatch(dialog, /errorAction\?:/);
 });
 
 test("shop insufficient coins action label exists in every locale", async () => {

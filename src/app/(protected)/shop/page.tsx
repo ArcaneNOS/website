@@ -49,7 +49,8 @@ import type { CoinPackage } from "@/types/api";
 const ITEMS_PER_PAGE = 10;
 const RECOMMENDED_SHOP_TAB = "__recommended__";
 
-interface TopUpRequest {
+interface DirectTopUpRequest {
+  source: "direct";
   item: ShopItemWithInfo;
   quantity: number;
   characterId: number;
@@ -57,6 +58,15 @@ interface TopUpRequest {
   missingCoins: number;
   packageToBuy: CoinPackage | null;
 }
+
+interface CartTopUpRequest {
+  source: "cart";
+  totalPrice: number;
+  missingCoins: number;
+  packageToBuy: CoinPackage | null;
+}
+
+type TopUpRequest = DirectTopUpRequest | CartTopUpRequest;
 
 export default function ShopPage() {
   const t = useTranslations("shop");
@@ -72,10 +82,6 @@ export default function ShopPage() {
   const [cart, setCart] = useSessionCart(accountId);
   const [cartOpen, setCartOpen] = useState(false);
   const [cartError, setCartError] = useState<string | null>(null);
-  const [cartErrorAction, setCartErrorAction] = useState<{
-    href: string;
-    label: string;
-  } | null>(null);
   const [directPurchaseError, setDirectPurchaseError] = useState<string | null>(null);
   const [topUpRequest, setTopUpRequest] = useState<TopUpRequest | null>(null);
   const [topUpError, setTopUpError] = useState<string | null>(null);
@@ -173,7 +179,6 @@ export default function ShopPage() {
 
   const clearCartError = useCallback(() => {
     setCartError(null);
-    setCartErrorAction(null);
     setDirectPurchaseError(null);
     setTopUpError(null);
     setPendingPurchaseError(null);
@@ -234,6 +239,7 @@ export default function ShopPage() {
       }
 
       setTopUpRequest({
+        source: "direct",
         item,
         quantity,
         characterId,
@@ -269,7 +275,7 @@ export default function ShopPage() {
     void trackShopEvent({
       eventType: "buy_coins_clicked",
       metadata: {
-        source: "shop_top_up",
+        source: topUpRequest.source === "cart" ? "cart_top_up" : "shop_top_up",
         provider: "stripe",
         packageCount: 1,
         packageId: topUpRequest.packageToBuy.id,
@@ -293,8 +299,11 @@ export default function ShopPage() {
       }
 
       if (result.url) {
-        writePendingShopDirectPurchase(createPendingShopDirectPurchase(topUpRequest));
-        setPendingPurchase(readPendingShopDirectPurchase());
+        if (topUpRequest.source === "direct") {
+          writePendingShopDirectPurchase(createPendingShopDirectPurchase(topUpRequest));
+          setPendingPurchase(readPendingShopDirectPurchase());
+        }
+
         window.location.href = result.url;
         return;
       }
@@ -383,10 +392,17 @@ export default function ShopPage() {
     if (cartEntries.length === 0) return;
 
     if (userCoins < cartTotal) {
-      setCartError(t("insufficientCoins"));
-      setCartErrorAction({
-        href: "/buy-coins",
-        label: t("insufficientCoinsBuyCoins"),
+      const packageToBuy = findCoinPackageForBalance(packages, userCoins, cartTotal);
+      if (!packageToBuy) {
+        setCartError(t("topUpNoPackage"));
+        return;
+      }
+
+      setTopUpRequest({
+        source: "cart",
+        totalPrice: cartTotal,
+        missingCoins: Math.ceil(cartTotal - userCoins),
+        packageToBuy,
       });
       return;
     }
@@ -423,7 +439,7 @@ export default function ShopPage() {
     } catch {
       setCartError(t("purchaseError"));
     }
-  }, [cartEntries, cartTotal, clearCartError, doPurchase, refreshUser, setCart, t, userCoins]);
+  }, [cartEntries, cartTotal, clearCartError, doPurchase, packages, refreshUser, setCart, t, userCoins]);
 
   const handleCartOpenChange = useCallback(
     (open: boolean) => {
@@ -601,7 +617,6 @@ export default function ShopPage() {
           characters={user.characters ?? []}
           loading={purchaseLoading}
           error={cartError}
-          errorAction={cartErrorAction}
           onQuantityChange={handleCartQuantityChange}
           onRemove={handleRemoveFromCart}
           onValidate={handleValidateCart}

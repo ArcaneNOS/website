@@ -1,7 +1,6 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
 import { Trash2 } from "lucide-react";
 import {
   Dialog,
@@ -30,10 +29,6 @@ interface ShopCartDialogProps {
   characters: Character[];
   loading: boolean;
   error: string | null;
-  errorAction?: {
-    href: string;
-    label: string;
-  } | null;
   onQuantityChange: (itemId: number, delta: number) => void;
   onRemove: (itemId: number) => void;
   onValidate: () => void;
@@ -61,7 +56,6 @@ export function ShopCartDialog({
   characters,
   loading,
   error,
-  errorAction,
   onQuantityChange,
   onRemove,
   onValidate,
@@ -176,16 +170,8 @@ export function ShopCartDialog({
 
         <div className="px-6 py-4">
           {error && (
-            <div className="mb-3 flex flex-col gap-2 rounded-[8px] border border-red-200 bg-red-50 px-3 py-2 text-[13px] font-semibold text-red-700 sm:flex-row sm:items-center sm:justify-between">
+            <div className="mb-3 rounded-[8px] border border-red-200 bg-red-50 px-3 py-2 text-[13px] font-semibold text-red-700">
               <p>{error}</p>
-              {errorAction && (
-                <Link
-                  href={errorAction.href}
-                  className="inline-flex h-[32px] items-center justify-center rounded-[6px] bg-[#5c94db] px-3 text-[12px] font-bold uppercase tracking-normal text-white transition-colors hover:bg-[#487ec1]"
-                >
-                  {errorAction.label}
-                </Link>
-              )}
             </div>
           )}
 
