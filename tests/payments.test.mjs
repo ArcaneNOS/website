@@ -24,6 +24,18 @@ test("buy coins exposes only Stripe checkout while PayPal is disabled", async ()
   assert.doesNotMatch(route, /paypal/);
 });
 
+test("buy coins keeps Stripe button clickable while terms are validated on submit", async () => {
+  const page = await readFile(new URL("../src/app/(protected)/buy-coins/page.tsx", import.meta.url), "utf8");
+  const checkoutButton = page.match(/<CheckoutButton[\s\S]*?\/>/)?.[0];
+
+  assert.ok(checkoutButton, "buy coins page should render CheckoutButton");
+  assert.match(page, /if \(!termsAgreed\) \{\s*setError\(t\("agreeToTerms"\)\);\s*return;\s*\}/);
+  assert.match(checkoutButton, /disabled=\{checkoutLoading\}/);
+  assert.match(checkoutButton, /loading=\{checkoutLoading && pendingProvider === "stripe"\}/);
+  assert.doesNotMatch(checkoutButton, /disabled=\{[^}]*checkoutItems/);
+  assert.doesNotMatch(checkoutButton, /disabled=\{[^}]*termsAgreed/);
+});
+
 test("buy coins order summary can edit and clear selected packages", async () => {
   const page = await readFile(new URL("../src/app/(protected)/buy-coins/page.tsx", import.meta.url), "utf8");
 

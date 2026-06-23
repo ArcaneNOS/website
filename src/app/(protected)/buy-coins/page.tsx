@@ -353,7 +353,7 @@ export default function BuyCoinsPage() {
 
         <div className="mt-[64px] flex w-full flex-col items-center justify-center gap-4 sm:flex-row">
           <CheckoutButton
-            disabled={checkoutItems.length === 0 || !termsAgreed || checkoutLoading}
+            disabled={checkoutLoading}
             loading={checkoutLoading && pendingProvider === "stripe"}
             label={t("payWithStripe")}
             onClick={() => handleCheckout("stripe")}
