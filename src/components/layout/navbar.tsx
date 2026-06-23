@@ -60,10 +60,10 @@ function AccountButtonInner({ label }: { label: string }) {
       <div className="absolute inset-0 flex items-center justify-center">
         <Image src={imgVector} alt="" width={132} height={30} unoptimized className="w-full h-full" />
       </div>
-      <span
-        className="absolute inset-0 flex items-center justify-center font-extrabold text-[16px] text-[color:var(--arcane-nav-text)]"
-      >
-        {label}
+      <span className="absolute inset-y-0 left-[29px] right-[29px] flex min-w-0 items-center justify-center font-extrabold text-[16px] leading-none text-[color:var(--arcane-nav-text)]">
+        <span className="block min-w-0 max-w-full truncate">
+          {label}
+        </span>
       </span>
       <div className="absolute bottom-[23%] left-[12%]">
         <Image src={imgEllipse3} alt="" width={11} height={8} unoptimized />
@@ -127,9 +127,9 @@ function AccountMenuItems({
     // Logged-in state
     return (
       <>
-        <div className="flex items-center gap-3 mb-5">
-          <div className="flex flex-col">
-            <span className="font-bold text-[14px] text-white">{user.accountName}</span>
+        <div className="flex min-w-0 items-center gap-3 mb-5">
+          <div className="flex min-w-0 flex-col">
+            <span className="max-w-[250px] truncate font-bold text-[14px] text-white">{user.accountName}</span>
             <Link
               href={buyCoinsHref}
               onClick={onNavigate}

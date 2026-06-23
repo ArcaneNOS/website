@@ -37,3 +37,11 @@ test("navbar coin balance uses a contrast-safe badge on light backgrounds", asyn
   assert.match(source, /<NavbarCoinBalance coins=\{user\.coins\} \/>/);
   assert.doesNotMatch(source, /text-\[#fecc08\]\">\{user\.coins\}/);
 });
+
+test("navbar account labels truncate before they overflow their frame", async () => {
+  const source = await readFile(new URL("../src/components/layout/navbar.tsx", import.meta.url), "utf8");
+
+  assert.match(source, /left-\[29px\] right-\[29px\]/);
+  assert.match(source, /<span className="block min-w-0 max-w-full truncate">\s*\{label\}\s*<\/span>/);
+  assert.match(source, /max-w-\[250px\] truncate/);
+});

@@ -55,8 +55,8 @@ function NewsArticle({
   reversed?: boolean;
   readMoreLabel: string;
 }) {
-  const fullText = `${article.summary ?? ""} \n\n${article.content ?? ""}`;
-  const parts = highlightKeywords(fullText, article.tags);
+  const previewText = article.summary ?? "";
+  const parts = highlightKeywords(previewText, article.tags);
 
   return (
     <Card className="relative w-full max-w-[1277px] mx-auto px-4 lg:px-0 bg-transparent border-none ring-0 shadow-none rounded-none p-0 gap-0">
