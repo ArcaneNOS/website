@@ -41,6 +41,7 @@ import {
 import { useCheckout, usePackages } from "@/hooks/use-buy-coins";
 import { useCategories, usePurchase, useShopItems } from "@/hooks/use-shop";
 import { useSessionCart } from "@/hooks/use-session-cart";
+import { trackShopEvent } from "@/services/shop.service";
 import type { CoinPackage } from "@/types/api";
 
 const ITEMS_PER_PAGE = 10;
@@ -59,12 +60,13 @@ export default function ShopPage() {
   const locale = useLocale();
   const { user } = useAuthGuard();
   const { refreshUser } = useAuth();
+  const accountId = user?.accountId ?? null;
 
   const [selectedCategory, setSelectedCategory] = useState<string | null>(null);
   const [searchQuery, setSearchQuery] = useState("");
   const [page, setPage] = useState(1);
   const [selectedItem, setSelectedItem] = useState<ShopItemWithInfo | null>(null);
-  const [cart, setCart] = useSessionCart(user?.accountId ?? null);
+  const [cart, setCart] = useSessionCart(accountId);
   const [cartOpen, setCartOpen] = useState(false);
   const [cartError, setCartError] = useState<string | null>(null);
   const [cartErrorAction, setCartErrorAction] = useState<{
@@ -126,6 +128,18 @@ export default function ShopPage() {
   const totalPages = isDefaultCatalogView
     ? getShopItemTotalPages(rankedItems.length, ITEMS_PER_PAGE)
     : serverTotalPages;
+
+  useEffect(() => {
+    if (accountId == null) return;
+
+    void trackShopEvent({
+      eventType: "shop_viewed",
+      metadata: {
+        accountId,
+        locale,
+      },
+    });
+  }, [accountId, locale]);
 
   useEffect(() => {
     const timeoutId = window.setTimeout(() => {
@@ -223,6 +237,18 @@ export default function ShopPage() {
 
   const handleTopUpCheckout = useCallback(async () => {
     if (!topUpRequest?.packageToBuy) return;
+
+    void trackShopEvent({
+      eventType: "buy_coins_clicked",
+      metadata: {
+        source: "shop_top_up",
+        provider: "stripe",
+        packageCount: 1,
+        packageId: topUpRequest.packageToBuy.id,
+        totalPriceCents: topUpRequest.packageToBuy.priceCents,
+        missingCoins: topUpRequest.missingCoins,
+      },
+    });
 
     setDirectPurchaseError(null);
     setTopUpError(null);

@@ -13,7 +13,7 @@ interface PackageGridProps {
 
 function getBadge(pkg: CoinPackage, index: number, total: number): "popular" | "bestPrice" | null {
   if (total <= 1) return null;
-  if (pkg.priceCents === 2500) return "popular";
+  if (pkg.priceCents === 2499) return "popular";
   if (index === (total >= 8 ? 7 : total - 1)) return "bestPrice";
   return null;
 }

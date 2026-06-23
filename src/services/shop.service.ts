@@ -10,6 +10,10 @@ import type {
   CheckoutProvider,
 } from "@/types/api";
 
+export type ShopAnalyticsEvent =
+  | "shop_viewed"
+  | "buy_coins_clicked";
+
 // --- Buy Coins ---
 
 export async function fetchPackages(): Promise<ShopPackagesResponse> {
@@ -33,6 +37,25 @@ export async function checkout(
     body: JSON.stringify({ items, provider }),
   });
   return res.json();
+}
+
+export async function trackShopEvent({
+  eventType,
+  metadata,
+}: {
+  eventType: ShopAnalyticsEvent;
+  metadata?: Record<string, unknown>;
+}): Promise<void> {
+  try {
+    await fetch("/api/shop/analytics", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ eventType, metadata }),
+      keepalive: true,
+    });
+  } catch {
+    // Analytics must never block shop or checkout flows.
+  }
 }
 
 // --- Invoices ---

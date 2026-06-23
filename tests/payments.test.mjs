@@ -50,11 +50,14 @@ test("buy coins checkout rail groups summary terms and payment action", async ()
 
 test("buy coins defaults to the popular package before checkout", async () => {
   const page = await readFile(new URL("../src/app/(protected)/buy-coins/page.tsx", import.meta.url), "utf8");
+  const packageGrid = await readFile(new URL("../src/components/buy-coins/package-grid.tsx", import.meta.url), "utf8");
 
   assert.match(page, /cartInteracted/);
   assert.match(page, /const defaultPackage = useMemo/);
   assert.match(page, /const effectiveCart = useMemo/);
-  assert.match(page, /packages\.find\(\(pkg\) => pkg\.priceCents === 2500\) \?\? packages\[0\]/);
+  assert.match(page, /packages\.find\(\(pkg\) => pkg\.priceCents === 2499\) \?\? packages\[0\]/);
+  assert.match(packageGrid, /pkg\.priceCents === 2499/);
+  assert.doesNotMatch(packageGrid, /pkg\.priceCents === 2500/);
   assert.match(page, /\{ \[defaultPackage\.id\]: 1 \}/);
   assert.match(page, /quantities=\{effectiveCart\}/);
 });

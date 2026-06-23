@@ -11,6 +11,7 @@ import { TermsSection } from "@/components/buy-coins/terms-section";
 import { CheckoutButton } from "@/components/buy-coins/checkout-button";
 import { usePackages, useCheckout } from "@/hooks/use-buy-coins";
 import { imgRectangle } from "@/lib/assets";
+import { trackShopEvent } from "@/services/shop.service";
 import type { CheckoutItem, CheckoutProvider, CoinPackage } from "@/types/api";
 
 const MAX_PACKAGE_QUANTITY = 99;
@@ -233,7 +234,7 @@ export default function BuyCoinsPage() {
   const [pendingProvider, setPendingProvider] = useState<CheckoutProvider | null>(null);
 
   const defaultPackage = useMemo(
-    () => packages.find((pkg) => pkg.priceCents === 2500) ?? packages[0],
+    () => packages.find((pkg) => pkg.priceCents === 2499) ?? packages[0],
     [packages],
   );
 
@@ -257,6 +258,14 @@ export default function BuyCoinsPage() {
         packageId: pkg.id,
         quantity,
       })),
+    [cartEntries],
+  );
+  const checkoutTotalPriceCents = useMemo(
+    () =>
+      cartEntries.reduce(
+        (total, entry) => total + entry.pkg.priceCents * entry.quantity,
+        0,
+      ),
     [cartEntries],
   );
 
@@ -328,6 +337,16 @@ export default function BuyCoinsPage() {
   }, []);
 
   const handleCheckout = useCallback(async (provider: CheckoutProvider) => {
+    void trackShopEvent({
+      eventType: "buy_coins_clicked",
+      metadata: {
+        provider,
+        packageCount: checkoutItems.length,
+        totalPriceCents: checkoutTotalPriceCents,
+        termsAgreed,
+      },
+    });
+
     if (checkoutItems.length === 0) {
       setError(t("selectPackage"));
       return;
@@ -354,7 +373,7 @@ export default function BuyCoinsPage() {
     } finally {
       setPendingProvider(null);
     }
-  }, [checkoutItems, termsAgreed, t, doCheckout]);
+  }, [checkoutItems, checkoutTotalPriceCents, termsAgreed, t, doCheckout]);
 
   const termsError = error === t("agreeToTerms");
 
