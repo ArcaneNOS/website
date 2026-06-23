@@ -78,6 +78,7 @@ test("shop pagination exposes full catalog context instead of a tiny page window
   assert.match(page, /itemRangeLabel=\{t\("itemRange"/);
   assert.match(page, /statusLabel=\{t\("pageStatus"/);
   assert.match(pagination, /getShopPaginationItems/);
+  assert.match(pagination, /xl:w-\[1509px\]/);
   assert.match(pagination, /ChevronsLeft/);
   assert.match(pagination, /ChevronsRight/);
   assert.match(pagination, /ELLIPSIS/);

@@ -77,7 +77,7 @@ export function ShopPagination({
   const isLastPage = currentPage >= totalPages;
 
   return (
-    <div className="mt-8 flex flex-col items-center justify-between gap-4 rounded-[10px] border border-[#b5c1d4]/70 bg-[#d8dfeb]/72 px-4 py-3 shadow-[0_10px_24px_rgba(0,16,48,0.10)] lg:flex-row">
+    <div className="mt-8 flex w-full max-w-full flex-col items-center justify-between gap-4 rounded-[10px] border border-[#b5c1d4]/70 bg-[#d8dfeb]/72 px-4 py-3 shadow-[0_10px_24px_rgba(0,16,48,0.10)] lg:flex-row xl:w-[1509px]">
       <div className="flex flex-col items-center gap-1 text-center lg:items-start lg:text-left">
         {itemRangeLabel && (
           <p className="text-[13px] font-bold text-[#06142e]">{itemRangeLabel}</p>
