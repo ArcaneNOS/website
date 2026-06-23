@@ -88,6 +88,7 @@ export default function ShopPage() {
   const { categories } = useCategories();
   const {
     items,
+    totalItems: serverTotalItems,
     totalPages: serverTotalPages,
     isLoading,
   } = useShopItems(
@@ -128,6 +129,11 @@ export default function ShopPage() {
   const totalPages = isDefaultCatalogView
     ? getShopItemTotalPages(rankedItems.length, ITEMS_PER_PAGE)
     : serverTotalPages;
+  const totalItems = isDefaultCatalogView ? rankedItems.length : serverTotalItems;
+  const firstVisibleItem =
+    totalItems === 0 ? 0 : Math.min(totalItems, (page - 1) * ITEMS_PER_PAGE + 1);
+  const lastVisibleItem =
+    totalItems === 0 ? 0 : Math.min(totalItems, firstVisibleItem + visibleItems.length - 1);
 
   useEffect(() => {
     if (accountId == null) return;
@@ -528,6 +534,16 @@ export default function ShopPage() {
           <ShopPagination
             page={page}
             totalPages={totalPages}
+            itemRangeLabel={t("itemRange", {
+              start: firstVisibleItem,
+              end: lastVisibleItem,
+              total: totalItems,
+            })}
+            statusLabel={t("pageStatus", { page, totalPages })}
+            firstLabel={t("firstPage")}
+            previousLabel={t("previousPage")}
+            nextLabel={t("nextPage")}
+            lastLabel={t("lastPage")}
             onPageChange={setPage}
           />
         </section>

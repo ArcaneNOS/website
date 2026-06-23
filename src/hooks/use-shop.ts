@@ -67,6 +67,7 @@ export function useShopItems(
 
       return {
         items: enriched,
+        totalItems: data.pagination.total,
         totalPages: data.pagination.totalPages,
       };
     },
@@ -74,6 +75,7 @@ export function useShopItems(
 
   return {
     items: data?.items ?? [],
+    totalItems: data?.totalItems ?? 0,
     totalPages: data?.totalPages ?? 1,
     isLoading,
     error,

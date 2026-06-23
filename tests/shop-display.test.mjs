@@ -69,6 +69,21 @@ test("shop components use formatted item labels and default page local paginatio
   assert.match(cartDialog, /formatShopItemName\(entry\.item\.name,\s*entry\.item\.quantity\)/);
 });
 
+test("shop pagination exposes full catalog context instead of a tiny page window", async () => {
+  const page = await readFile(new URL("../src/app/(protected)/shop/page.tsx", import.meta.url), "utf8");
+  const hook = await readFile(new URL("../src/hooks/use-shop.ts", import.meta.url), "utf8");
+  const pagination = await readFile(new URL("../src/components/shop/shop-pagination.tsx", import.meta.url), "utf8");
+
+  assert.match(hook, /totalItems:\s*data\.pagination\.total/);
+  assert.match(page, /itemRangeLabel=\{t\("itemRange"/);
+  assert.match(page, /statusLabel=\{t\("pageStatus"/);
+  assert.match(pagination, /getShopPaginationItems/);
+  assert.match(pagination, /ChevronsLeft/);
+  assert.match(pagination, /ChevronsRight/);
+  assert.match(pagination, /ELLIPSIS/);
+  assert.doesNotMatch(pagination, /page\s*-\s*2/);
+});
+
 test("shop coin totals use a contrast-safe price badge", async () => {
   const priceBadge = await readFile(new URL("../src/components/shop/shop-price-badge.tsx", import.meta.url), "utf8");
   const dialog = await readFile(new URL("../src/components/shop/shop-item-dialog.tsx", import.meta.url), "utf8");
