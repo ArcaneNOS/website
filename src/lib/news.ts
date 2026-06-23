@@ -87,7 +87,7 @@ export function buildNewsHref(articleId: string) {
 }
 
 export function getArticleParagraphs(article: Article) {
-  const text = [article.summary, article.content].filter(Boolean).join("\n\n");
+  const text = article.content ?? article.summary ?? "";
 
   return text
     .split(/\n{2,}/)
