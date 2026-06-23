@@ -1,6 +1,7 @@
 "use client";
 
-import { useCallback, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
+import Link from "next/link";
 import Image from "next/image";
 import { useLocale, useTranslations } from "next-intl";
 import { ProtectedRouteFallback } from "@/components/layout/protected-route-fallback";
@@ -16,6 +17,7 @@ import {
 import { ShopItemDialog } from "@/components/shop/shop-item-dialog";
 import { ShopCartDialog } from "@/components/shop/shop-cart-dialog";
 import { ShopCartDock } from "@/components/shop/shop-cart-dock";
+import { ShopCoinTopUpDialog } from "@/components/shop/shop-coin-top-up-dialog";
 import { ShopPagination } from "@/components/shop/shop-pagination";
 import {
   imgRectangle,
@@ -28,10 +30,29 @@ import {
   paginateShopItems,
   sortShopItemsForDefaultPage,
 } from "@/lib/shop-display";
+import {
+  clearPendingShopDirectPurchase,
+  createPendingShopDirectPurchase,
+  findCoinPackageForBalance,
+  readPendingShopDirectPurchase,
+  writePendingShopDirectPurchase,
+  type PendingShopDirectPurchase,
+} from "@/lib/shop-direct-purchase";
+import { useCheckout, usePackages } from "@/hooks/use-buy-coins";
 import { useCategories, usePurchase, useShopItems } from "@/hooks/use-shop";
 import { useSessionCart } from "@/hooks/use-session-cart";
+import type { CoinPackage } from "@/types/api";
 
 const ITEMS_PER_PAGE = 10;
+
+interface TopUpRequest {
+  item: ShopItemWithInfo;
+  quantity: number;
+  characterId: number;
+  totalPrice: number;
+  missingCoins: number;
+  packageToBuy: CoinPackage | null;
+}
 
 export default function ShopPage() {
   const t = useTranslations("shop");
@@ -50,7 +71,15 @@ export default function ShopPage() {
     href: string;
     label: string;
   } | null>(null);
+  const [directPurchaseError, setDirectPurchaseError] = useState<string | null>(null);
+  const [topUpRequest, setTopUpRequest] = useState<TopUpRequest | null>(null);
+  const [topUpError, setTopUpError] = useState<string | null>(null);
+  const [pendingPurchase, setPendingPurchase] = useState<PendingShopDirectPurchase | null>(null);
+  const [pendingPurchaseError, setPendingPurchaseError] = useState<string | null>(null);
+  const [pendingCompletionLoading, setPendingCompletionLoading] = useState(false);
   const { trigger: doPurchase, isMutating: purchaseLoading } = usePurchase();
+  const { packages } = usePackages();
+  const { trigger: doCheckout, isMutating: checkoutLoading } = useCheckout();
   const normalizedSearchQuery = searchQuery.trim();
   const isDefaultCatalogView = selectedCategory === null && normalizedSearchQuery.length === 0;
 
@@ -98,9 +127,22 @@ export default function ShopPage() {
     ? getShopItemTotalPages(rankedItems.length, ITEMS_PER_PAGE)
     : serverTotalPages;
 
+  useEffect(() => {
+    const timeoutId = window.setTimeout(() => {
+      setPendingPurchase(readPendingShopDirectPurchase());
+    }, 0);
+
+    return () => {
+      window.clearTimeout(timeoutId);
+    };
+  }, []);
+
   const clearCartError = useCallback(() => {
     setCartError(null);
     setCartErrorAction(null);
+    setDirectPurchaseError(null);
+    setTopUpError(null);
+    setPendingPurchaseError(null);
   }, []);
 
   const handleCategoryChange = useCallback((category: string | null) => {
@@ -132,6 +174,122 @@ export default function ShopPage() {
     },
     [clearCartError, setCart],
   );
+
+  const handleDirectPurchase = useCallback(async (
+    item: ShopItemWithInfo,
+    quantity: number,
+    characterId: number,
+    totalPrice: number,
+  ) => {
+    clearCartError();
+    setTopUpError(null);
+
+    if (userCoins < totalPrice) {
+      const packageToBuy = findCoinPackageForBalance(packages, userCoins, totalPrice);
+      if (!packageToBuy) {
+        setDirectPurchaseError(t("topUpNoPackage"));
+        return;
+      }
+
+      setTopUpRequest({
+        item,
+        quantity,
+        characterId,
+        totalPrice,
+        missingCoins: Math.ceil(totalPrice - userCoins),
+        packageToBuy,
+      });
+      return;
+    }
+
+    try {
+      const result = await doPurchase({
+        vnum: item.vnum,
+        characterId,
+        quantity,
+      });
+
+      if (!result.success) {
+        setDirectPurchaseError(result.error || t("purchaseError"));
+        return;
+      }
+
+      setSelectedItem(null);
+      await refreshUser();
+    } catch {
+      setDirectPurchaseError(t("purchaseError"));
+    }
+  }, [clearCartError, doPurchase, packages, refreshUser, t, userCoins]);
+
+  const handleTopUpCheckout = useCallback(async () => {
+    if (!topUpRequest?.packageToBuy) return;
+
+    setDirectPurchaseError(null);
+    setTopUpError(null);
+
+    try {
+      const result = await doCheckout({
+        items: [{ packageId: topUpRequest.packageToBuy.id, quantity: 1 }],
+        provider: "stripe",
+      });
+
+      if (!result.success) {
+        setTopUpError(result.error || t("topUpCheckoutError"));
+        return;
+      }
+
+      if (result.url) {
+        writePendingShopDirectPurchase(createPendingShopDirectPurchase(topUpRequest));
+        setPendingPurchase(readPendingShopDirectPurchase());
+        window.location.href = result.url;
+        return;
+      }
+
+      setTopUpError(t("topUpCheckoutError"));
+    } catch {
+      setTopUpError(t("topUpCheckoutError"));
+    }
+  }, [doCheckout, t, topUpRequest]);
+
+  const handleCompletePendingPurchase = useCallback(async () => {
+    if (!pendingPurchase) return;
+
+    clearCartError();
+
+    if (userCoins < pendingPurchase.totalPrice) {
+      setPendingPurchaseError(t("pendingPurchaseWaiting"));
+      return;
+    }
+
+    setPendingCompletionLoading(true);
+
+    try {
+      const result = await doPurchase({
+        vnum: pendingPurchase.vnum,
+        characterId: pendingPurchase.characterId,
+        quantity: pendingPurchase.quantity,
+      });
+
+      if (!result.success) {
+        setPendingPurchaseError(result.error || t("purchaseError"));
+        return;
+      }
+
+      clearPendingShopDirectPurchase();
+      setPendingPurchase(null);
+      await refreshUser();
+    } catch {
+      setPendingPurchaseError(t("purchaseError"));
+    } finally {
+      setPendingCompletionLoading(false);
+    }
+  }, [clearCartError, doPurchase, pendingPurchase, refreshUser, t, userCoins]);
+
+  const handleDismissPendingPurchase = useCallback(() => {
+    clearPendingShopDirectPurchase();
+    setPendingPurchase(null);
+    setPendingPurchaseError(null);
+  }, []);
 
   const handleCartQuantityChange = useCallback((itemId: number, delta: number) => {
     clearCartError();
@@ -248,6 +406,51 @@ export default function ShopPage() {
             backgroundPosition: "center",
           }}
         >
+          {pendingPurchase && (
+            <div className="mb-5 rounded-[10px] border border-[#2f7bd5]/60 bg-[#07183a]/90 px-4 py-4 shadow-[0_12px_28px_rgba(0,8,24,0.22)] sm:px-5">
+              <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
+                <div className="min-w-0">
+                  <p className="text-[15px] font-bold text-white">
+                    {t("pendingPurchaseTitle")}
+                  </p>
+                  <p className="mt-1 text-[13px] font-semibold leading-[1.45] text-[#a4b4cb]">
+                    {t("pendingPurchaseBody", { item: pendingPurchase.itemName })}
+                  </p>
+                  {pendingPurchaseError && (
+                    <p className="mt-2 text-[13px] font-semibold text-red-200">
+                      {pendingPurchaseError}
+                    </p>
+                  )}
+                </div>
+
+                <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
+                  <button
+                    type="button"
+                    disabled={pendingCompletionLoading}
+                    onClick={handleCompletePendingPurchase}
+                    className="h-[38px] cursor-pointer rounded-[7px] bg-[#5c94db] px-4 text-[12px] font-bold uppercase tracking-normal text-white transition-colors hover:bg-[#487ec1] disabled:cursor-default disabled:opacity-70"
+                  >
+                    {pendingCompletionLoading ? t("pendingPurchaseCompleting") : t("pendingPurchaseComplete")}
+                  </button>
+                  <Link
+                    href="/buy-coins"
+                    className="h-[38px] rounded-[7px] border border-[#2f7bd5]/55 px-4 py-[11px] text-center text-[12px] font-bold uppercase leading-none text-[#9cc7ff] transition-colors hover:bg-[#12336b]"
+                  >
+                    {t("insufficientCoinsBuyCoins")}
+                  </Link>
+                  <button
+                    type="button"
+                    disabled={pendingCompletionLoading}
+                    onClick={handleDismissPendingPurchase}
+                    className="h-[38px] cursor-pointer rounded-[7px] border border-[#2f7bd5]/55 px-4 text-[12px] font-bold uppercase text-[#a4b4cb] transition-colors hover:bg-[#12336b] disabled:cursor-default disabled:opacity-70"
+                  >
+                    {t("pendingPurchaseDismiss")}
+                  </button>
+                </div>
+              </div>
+            </div>
+          )}
+
           <ShopCategoryTabs
             categories={categories}
             activeSlug={selectedCategory}
@@ -318,6 +521,9 @@ export default function ShopPage() {
           }}
           characters={user.characters ?? []}
           onAddToCart={handleAddToCart}
+          onBuyNow={handleDirectPurchase}
+          directPurchaseLoading={purchaseLoading}
+          directPurchaseError={directPurchaseError}
           t={t}
         />
         <ShopCartDialog
@@ -331,6 +537,21 @@ export default function ShopPage() {
           onQuantityChange={handleCartQuantityChange}
           onRemove={handleRemoveFromCart}
           onValidate={handleValidateCart}
+          t={t}
+        />
+        <ShopCoinTopUpDialog
+          open={topUpRequest !== null}
+          onOpenChange={(open) => {
+            if (!open) {
+              setTopUpRequest(null);
+              setTopUpError(null);
+            }
+          }}
+          packageToBuy={topUpRequest?.packageToBuy ?? null}
+          missingCoins={topUpRequest?.missingCoins ?? 0}
+          loading={checkoutLoading}
+          error={topUpError}
+          onConfirm={handleTopUpCheckout}
           t={t}
         />
       </div>

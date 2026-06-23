@@ -2,6 +2,7 @@ import { redirect } from "next/navigation";
 import { getTranslations } from "next-intl/server";
 import { Footer } from "@/components/layout/footer";
 import { Navbar } from "@/components/layout/navbar";
+import { PendingShopPurchasePrompt } from "@/components/shop/pending-shop-purchase-prompt";
 import { buildLoginHref } from "@/lib/auth-redirect";
 import { imgRectangle } from "@/lib/assets";
 import { getServerUser } from "@/lib/server-auth";
@@ -25,6 +26,7 @@ export default async function ShopSuccessPage() {
           <p className="mx-auto max-w-[440px] text-[16px] font-semibold leading-[24px] text-white">
             {t("successBody")}
           </p>
+          <PendingShopPurchasePrompt />
         </div>
       </section>
       <Footer />

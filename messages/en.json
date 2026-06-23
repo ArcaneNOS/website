@@ -331,7 +331,22 @@
     "cartValidating": "VALIDATING...",
     "cartButtonLabel": "Cart ({count})",
     "cartDockItems": "{count, plural, one {# item} other {# items}}",
-    "cartDockView": "VIEW CART"
+    "cartDockView": "VIEW CART",
+    "buyNow": "BUY NOW",
+    "buyingNow": "BUYING...",
+    "directPurchaseSuccess": "Purchase successful.",
+    "topUpTitle": "Not enough coins",
+    "topUpBody": "You need {missing} more coins. Buy the {coins} coin pack for {price}, then come back to finish this purchase.",
+    "topUpConfirm": "BUY COINS",
+    "topUpCancel": "CANCEL",
+    "topUpCheckoutError": "Unable to start coin checkout. Please try again.",
+    "topUpNoPackage": "No coin pack can cover this purchase right now.",
+    "pendingPurchaseTitle": "Finish your shop purchase",
+    "pendingPurchaseBody": "{item} is still waiting. Complete it once your coins arrive.",
+    "pendingPurchaseWaiting": "Your coins are not available yet. Refresh in a few seconds, then complete the purchase.",
+    "pendingPurchaseComplete": "COMPLETE PURCHASE",
+    "pendingPurchaseDismiss": "DISMISS",
+    "pendingPurchaseCompleting": "COMPLETING..."
   },
   "wiki": {
     "searchPlaceholder": "Search the wiki...",

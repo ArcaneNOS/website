@@ -331,7 +331,22 @@
     "cartValidating": "Подтверждение...",
     "cartButtonLabel": "Корзина ({count})",
     "cartDockItems": "{count, plural, one {# предмет} few {# предмета} many {# предметов} other {# предмета}}",
-    "cartDockView": "К КОРЗИНЕ"
+    "cartDockView": "К КОРЗИНЕ",
+    "buyNow": "КУПИТЬ СЕЙЧАС",
+    "buyingNow": "ПОКУПКА...",
+    "directPurchaseSuccess": "Покупка выполнена.",
+    "topUpTitle": "Недостаточно монет",
+    "topUpBody": "Не хватает {missing} монет. Купите пакет на {coins} монет за {price}, затем вернитесь и завершите покупку.",
+    "topUpConfirm": "КУПИТЬ МОНЕТЫ",
+    "topUpCancel": "ОТМЕНА",
+    "topUpCheckoutError": "Не удалось начать оплату монет. Попробуйте еще раз.",
+    "topUpNoPackage": "Сейчас нет пакета монет, который покрывает эту покупку.",
+    "pendingPurchaseTitle": "Завершите покупку в магазине",
+    "pendingPurchaseBody": "{item} все еще ожидает. Завершите покупку, когда монеты поступят.",
+    "pendingPurchaseWaiting": "Монеты еще недоступны. Обновите страницу через несколько секунд и завершите покупку.",
+    "pendingPurchaseComplete": "ЗАВЕРШИТЬ ПОКУПКУ",
+    "pendingPurchaseDismiss": "СКРЫТЬ",
+    "pendingPurchaseCompleting": "ЗАВЕРШЕНИЕ..."
   },
   "wiki": {
     "searchPlaceholder": "Поиск по wiki...",

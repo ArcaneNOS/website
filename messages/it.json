@@ -331,7 +331,22 @@
     "cartValidating": "CONFERMA...",
     "cartButtonLabel": "Carrello ({count})",
     "cartDockItems": "{count, plural, one {# articolo} other {# articoli}}",
-    "cartDockView": "VEDI CARRELLO"
+    "cartDockView": "VEDI CARRELLO",
+    "buyNow": "ACQUISTA ORA",
+    "buyingNow": "ACQUISTO...",
+    "directPurchaseSuccess": "Acquisto completato.",
+    "topUpTitle": "Monete insufficienti",
+    "topUpBody": "Ti mancano {missing} monete. Acquista il pacchetto da {coins} monete per {price}, poi torna per completare questo acquisto.",
+    "topUpConfirm": "ACQUISTA MONETE",
+    "topUpCancel": "ANNULLA",
+    "topUpCheckoutError": "Impossibile avviare il pagamento delle monete. Riprova.",
+    "topUpNoPackage": "Nessun pacchetto di monete copre questo acquisto al momento.",
+    "pendingPurchaseTitle": "Completa il tuo acquisto nel negozio",
+    "pendingPurchaseBody": "{item} è ancora in attesa. Completalo quando arrivano le monete.",
+    "pendingPurchaseWaiting": "Le tue monete non sono ancora disponibili. Aggiorna tra qualche secondo, poi completa l'acquisto.",
+    "pendingPurchaseComplete": "COMPLETA ACQUISTO",
+    "pendingPurchaseDismiss": "IGNORA",
+    "pendingPurchaseCompleting": "COMPLETAMENTO..."
   },
   "wiki": {
     "searchPlaceholder": "Cerca nel wiki...",

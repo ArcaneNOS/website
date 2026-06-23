@@ -331,7 +331,22 @@
     "cartValidating": "VALIDATION...",
     "cartButtonLabel": "Panier ({count})",
     "cartDockItems": "{count, plural, one {# article} other {# articles}}",
-    "cartDockView": "VOIR LE PANIER"
+    "cartDockView": "VOIR LE PANIER",
+    "buyNow": "ACHETER",
+    "buyingNow": "ACHAT...",
+    "directPurchaseSuccess": "Achat réussi.",
+    "topUpTitle": "Pièces insuffisantes",
+    "topUpBody": "Il vous manque {missing} pièces. Achetez le pack de {coins} pièces pour {price}, puis revenez terminer cet achat.",
+    "topUpConfirm": "ACHETER DES PIÈCES",
+    "topUpCancel": "ANNULER",
+    "topUpCheckoutError": "Impossible de lancer le paiement des pièces. Veuillez réessayer.",
+    "topUpNoPackage": "Aucun pack de pièces ne couvre cet achat pour le moment.",
+    "pendingPurchaseTitle": "Terminer votre achat boutique",
+    "pendingPurchaseBody": "{item} est toujours en attente. Terminez l'achat quand vos pièces arrivent.",
+    "pendingPurchaseWaiting": "Vos pièces ne sont pas encore disponibles. Rafraîchissez dans quelques secondes, puis terminez l'achat.",
+    "pendingPurchaseComplete": "TERMINER L'ACHAT",
+    "pendingPurchaseDismiss": "IGNORER",
+    "pendingPurchaseCompleting": "VALIDATION..."
   },
   "wiki": {
     "searchPlaceholder": "Rechercher dans le wiki...",

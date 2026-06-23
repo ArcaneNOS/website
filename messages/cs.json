@@ -331,7 +331,22 @@
     "cartValidating": "POTVRZUJE SE...",
     "cartButtonLabel": "Košík ({count})",
     "cartDockItems": "{count, plural, one {# položka} few {# položky} other {# položek}}",
-    "cartDockView": "ZOBRAZIT KOŠÍK"
+    "cartDockView": "ZOBRAZIT KOŠÍK",
+    "buyNow": "KOUPIT HNED",
+    "buyingNow": "NAKUPUJI...",
+    "directPurchaseSuccess": "Nákup proběhl úspěšně.",
+    "topUpTitle": "Nedostatek mincí",
+    "topUpBody": "Chybí ti {missing} mincí. Kup balíček {coins} mincí za {price} a potom se vrať dokončit tento nákup.",
+    "topUpConfirm": "KOUPIT MINCE",
+    "topUpCancel": "ZRUŠIT",
+    "topUpCheckoutError": "Nepodařilo se spustit platbu za mince. Zkus to znovu.",
+    "topUpNoPackage": "Žádný balíček mincí teď tento nákup nepokryje.",
+    "pendingPurchaseTitle": "Dokonči nákup v obchodě",
+    "pendingPurchaseBody": "{item} stále čeká. Dokonči nákup, jakmile mince dorazí.",
+    "pendingPurchaseWaiting": "Tvoje mince ještě nejsou dostupné. Za pár sekund obnov stránku a dokonči nákup.",
+    "pendingPurchaseComplete": "DOKONČIT NÁKUP",
+    "pendingPurchaseDismiss": "SKRÝT",
+    "pendingPurchaseCompleting": "DOKONČUJI..."
   },
   "wiki": {
     "searchPlaceholder": "Hledat ve wiki...",

@@ -1,0 +1,65 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
+
+const locales = ["en", "fr", "it", "es", "de", "ru", "pl", "cs"];
+
+test("shop item dialog exposes direct buy alongside add to cart", async () => {
+  const dialog = await readFile(new URL("../src/components/shop/shop-item-dialog.tsx", import.meta.url), "utf8");
+
+  assert.match(dialog, /onBuyNow/);
+  assert.match(dialog, /directPurchaseLoading/);
+  assert.match(dialog, /t\("buyNow"\)/);
+  assert.match(dialog, /t\("buyingNow"\)/);
+});
+
+test("shop page can redirect insufficient direct purchases to the right coin package", async () => {
+  const page = await readFile(new URL("../src/app/(protected)/shop/page.tsx", import.meta.url), "utf8");
+
+  assert.match(page, /usePackages/);
+  assert.match(page, /useCheckout/);
+  assert.match(page, /findCoinPackageForBalance/);
+  assert.match(page, /writePendingShopDirectPurchase/);
+  assert.match(page, /readPendingShopDirectPurchase/);
+  assert.match(page, /ShopCoinTopUpDialog/);
+  assert.match(page, /handleDirectPurchase/);
+  assert.match(page, /handleTopUpCheckout/);
+});
+
+test("payment success page offers to finish a pending direct shop purchase", async () => {
+  const successPage = await readFile(new URL("../src/app/shop/success/page.tsx", import.meta.url), "utf8");
+  const prompt = await readFile(new URL("../src/components/shop/pending-shop-purchase-prompt.tsx", import.meta.url), "utf8");
+
+  assert.match(successPage, /PendingShopPurchasePrompt/);
+  assert.match(prompt, /readPendingShopDirectPurchase/);
+  assert.match(prompt, /href="\/shop\?completePurchase=1"/);
+  assert.match(prompt, /pendingPurchaseComplete/);
+});
+
+test("direct shop purchase labels exist in every locale", async () => {
+  const requiredShopKeys = [
+    "buyNow",
+    "buyingNow",
+    "directPurchaseSuccess",
+    "topUpTitle",
+    "topUpBody",
+    "topUpConfirm",
+    "topUpCancel",
+    "topUpCheckoutError",
+    "topUpNoPackage",
+    "pendingPurchaseTitle",
+    "pendingPurchaseBody",
+    "pendingPurchaseWaiting",
+    "pendingPurchaseComplete",
+    "pendingPurchaseDismiss",
+    "pendingPurchaseCompleting",
+  ];
+
+  for (const locale of locales) {
+    const messages = JSON.parse(await readFile(new URL(`../messages/${locale}.json`, import.meta.url), "utf8"));
+
+    for (const key of requiredShopKeys) {
+      assert.equal(typeof messages.shop[key], "string", `${locale} shop.${key}`);
+    }
+  }
+});

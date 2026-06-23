@@ -331,7 +331,22 @@
     "cartValidating": "WIRD BESTÄTIGT...",
     "cartButtonLabel": "Warenkorb ({count})",
     "cartDockItems": "{count, plural, one {# Artikel} other {# Artikel}}",
-    "cartDockView": "ZUM WARENKORB"
+    "cartDockView": "ZUM WARENKORB",
+    "buyNow": "JETZT KAUFEN",
+    "buyingNow": "KAUFE...",
+    "directPurchaseSuccess": "Kauf erfolgreich.",
+    "topUpTitle": "Nicht genug Münzen",
+    "topUpBody": "Dir fehlen {missing} Münzen. Kaufe das Paket mit {coins} Münzen für {price} und kehre dann zurück, um diesen Kauf abzuschließen.",
+    "topUpConfirm": "MÜNZEN KAUFEN",
+    "topUpCancel": "ABBRECHEN",
+    "topUpCheckoutError": "Der Münz-Checkout konnte nicht gestartet werden. Bitte versuche es erneut.",
+    "topUpNoPackage": "Derzeit kann kein Münzpaket diesen Kauf abdecken.",
+    "pendingPurchaseTitle": "Shop-Kauf abschließen",
+    "pendingPurchaseBody": "{item} wartet noch. Schließe den Kauf ab, sobald deine Münzen angekommen sind.",
+    "pendingPurchaseWaiting": "Deine Münzen sind noch nicht verfügbar. Aktualisiere in ein paar Sekunden und schließe den Kauf dann ab.",
+    "pendingPurchaseComplete": "KAUF ABSCHLIESSEN",
+    "pendingPurchaseDismiss": "AUSBLENDEN",
+    "pendingPurchaseCompleting": "WIRD ABGESCHLOSSEN..."
   },
   "wiki": {
     "searchPlaceholder": "Wiki durchsuchen...",

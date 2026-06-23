@@ -56,6 +56,14 @@ interface ShopItemDialogProps {
     quantity: number,
     characterId: number | null,
   ) => void;
+  onBuyNow: (
+    item: ShopItemWithInfo,
+    quantity: number,
+    characterId: number,
+    totalPrice: number,
+  ) => void;
+  directPurchaseLoading: boolean;
+  directPurchaseError: string | null;
   t: (key: string) => string;
 }
 
@@ -65,6 +73,9 @@ export function ShopItemDialog({
   onOpenChange,
   characters,
   onAddToCart,
+  onBuyNow,
+  directPurchaseLoading,
+  directPurchaseError,
   t,
 }: ShopItemDialogProps) {
   const termsId = useId();
@@ -93,6 +104,15 @@ export function ShopItemDialog({
       Number(selectedCharacterId),
     );
     handleOpenChange(false);
+  };
+
+  const handleBuyNow = () => {
+    if (!selectedCharacterId) {
+      setCharacterWarningOpen(true);
+      return;
+    }
+
+    onBuyNow(item, quantity, Number(selectedCharacterId), totalPrice);
   };
 
   const handleOpenChange = (next: boolean) => {
@@ -258,7 +278,13 @@ export function ShopItemDialog({
           <ShopPriceBadge amount={totalPrice} />
         </div>
 
-        <div className="flex justify-center px-5 pb-4 sm:px-6 sm:pb-6">
+        {directPurchaseError && (
+          <div className="mx-5 mb-3 rounded-[8px] border border-red-200 bg-red-50 px-3 py-2 text-[13px] font-semibold text-red-700 sm:mx-6">
+            {directPurchaseError}
+          </div>
+        )}
+
+        <div className="flex flex-col items-center justify-center gap-3 px-5 pb-4 sm:flex-row sm:px-6 sm:pb-6">
           <ArcaneButton
             type="button"
             onClick={handleAddToCart}
@@ -266,6 +292,15 @@ export function ShopItemDialog({
             variant="primary"
           >
             {t("addToCart")}
+          </ArcaneButton>
+          <ArcaneButton
+            type="button"
+            onClick={handleBuyNow}
+            size="login"
+            variant="accent"
+            disabled={directPurchaseLoading}
+          >
+            {directPurchaseLoading ? t("buyingNow") : t("buyNow")}
           </ArcaneButton>
         </div>
         </DialogContent>
