@@ -32,7 +32,7 @@ test("shop item dialog does not ask for terms again after coin checkout consent"
   assert.doesNotMatch(dialog, /termsCheckbox/);
   assert.doesNotMatch(dialog, /termsOfService/);
   assert.doesNotMatch(dialog, /privacyPolicy/);
-  assert.match(buyCoinsPage, /<TermsSection agreed=\{termsAgreed\} onChange=\{setTermsAgreed\} \/>/);
+  assert.match(buyCoinsPage, /<TermsSection[\s\S]*agreed=\{termsAgreed\}[\s\S]*onChange=\{onTermsChange\}/);
 });
 
 test("shop page can redirect insufficient direct purchases to the right coin package", async () => {

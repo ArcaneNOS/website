@@ -36,6 +36,29 @@ test("buy coins keeps Stripe button clickable while terms are validated on submi
   assert.doesNotMatch(checkoutButton, /disabled=\{[^}]*termsAgreed/);
 });
 
+test("buy coins checkout rail groups summary terms and payment action", async () => {
+  const page = await readFile(new URL("../src/app/(protected)/buy-coins/page.tsx", import.meta.url), "utf8");
+
+  assert.match(page, /function CheckoutRail/);
+  assert.match(page, /xl:sticky/);
+  assert.match(page, /const termsError = error === t\("agreeToTerms"\)/);
+  assert.match(page, /<TermsSection[\s\S]*invalid=\{termsError\}[\s\S]*errorMessage=\{termsError \? \(error \?\? undefined\) : undefined\}/);
+  assert.match(page, /<CheckoutButton[\s\S]*onClick=\{onCheckout\}/);
+  assert.match(page, /onCheckout=\{\(\) => handleCheckout\("stripe"\)\}/);
+  assert.match(page, /grid w-full max-w-\[1500px\][\s\S]*xl:grid-cols-\[minmax\(0,1fr\)_340px\]/);
+});
+
+test("buy coins defaults to the popular package before checkout", async () => {
+  const page = await readFile(new URL("../src/app/(protected)/buy-coins/page.tsx", import.meta.url), "utf8");
+
+  assert.match(page, /cartInteracted/);
+  assert.match(page, /const defaultPackage = useMemo/);
+  assert.match(page, /const effectiveCart = useMemo/);
+  assert.match(page, /packages\.find\(\(pkg\) => pkg\.priceCents === 2500\) \?\? packages\[0\]/);
+  assert.match(page, /\{ \[defaultPackage\.id\]: 1 \}/);
+  assert.match(page, /quantities=\{effectiveCart\}/);
+});
+
 test("buy coins order summary can edit and clear selected packages", async () => {
   const page = await readFile(new URL("../src/app/(protected)/buy-coins/page.tsx", import.meta.url), "utf8");
 
