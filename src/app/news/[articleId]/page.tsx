@@ -12,7 +12,8 @@ import {
   imgRectangle,
   imgRectangle4,
 } from "@/lib/assets";
-import { buildNewsHref, getArticleParagraphs } from "@/lib/news";
+import { getArticleContentBlocks } from "@/lib/article-content";
+import { buildNewsHref } from "@/lib/news";
 import { getArticleById, getArticlesWithFallback } from "@/services/news.service";
 import type { Article } from "@/types/api";
 
@@ -100,7 +101,7 @@ export default async function NewsArticlePage({ params }: NewsArticlePageProps) 
   }
 
   const relatedArticles = await getRelatedArticles(article.id);
-  const paragraphs = getArticleParagraphs(article);
+  const contentBlocks = getArticleContentBlocks(article);
 
   return (
     <main className="min-h-screen bg-[#001030]">
@@ -203,15 +204,24 @@ export default async function NewsArticlePage({ params }: NewsArticlePageProps) 
               <Image src={imgRectangle4} alt="" width={90} height={11} unoptimized />
             </div>
 
-            <div className="mt-8 space-y-6">
-              {paragraphs.map((paragraph, index) => (
-                <p
-                  key={`${article.id}-${index}`}
-                  className="text-[16px] leading-8 text-[#24345f] sm:text-[17px] sm:leading-9"
-                >
-                  {paragraph}
-                </p>
-              ))}
+            <div className="mx-auto mt-10 max-w-[820px] space-y-7">
+              {contentBlocks.map((block, index) =>
+                block.type === "heading" ? (
+                  <h2
+                    key={`${article.id}-${index}`}
+                    className="mt-11 border-l-4 border-[#6ea8ff] pl-4 text-[24px] font-bold leading-tight text-[#071d55] first:mt-0 sm:text-[28px]"
+                  >
+                    {block.text}
+                  </h2>
+                ) : (
+                  <p
+                    key={`${article.id}-${index}`}
+                    className="text-[16px] leading-8 text-[#24345f] sm:text-[17px] sm:leading-9"
+                  >
+                    {block.text}
+                  </p>
+                )
+              )}
             </div>
           </div>
         </div>
