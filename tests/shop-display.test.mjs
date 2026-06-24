@@ -44,15 +44,17 @@ test("default shop page prioritizes high-conversion items before seed order", as
     createItem({ vnum: 1270, sortOrder: 1, name: "Tree with Yellow Fruit" }),
     createItem({ vnum: 1218, sortOrder: 82, name: "Equipment Protection Scroll" }),
     createItem({ vnum: 9283, sortOrder: 97, name: "Premium Battle Pass" }),
+    createItem({ vnum: 30091, sortOrder: 98, name: "Paid Starter Pack" }),
+    createItem({ vnum: 30092, sortOrder: 99, name: "Premium Starter Bundle" }),
     createItem({ vnum: 30089, sortOrder: 96, name: "Auto-Loot Ticket (30 Days)" }),
     createItem({ vnum: 1363, sortOrder: 80, name: "Lower SP Protection Scroll" }),
   ];
 
   const sorted = sortShopItemsForDefaultPage(items);
 
-  assert.deepEqual(sorted.map((item) => item.vnum), [9283, 1218, 1363, 30089, 1270]);
-  assert.deepEqual(paginateShopItems(sorted, 1, 3).map((item) => item.vnum), [9283, 1218, 1363]);
-  assert.deepEqual(paginateShopItems(sorted, 2, 3).map((item) => item.vnum), [30089, 1270]);
+  assert.deepEqual(sorted.map((item) => item.vnum), [30091, 30092, 9283, 1218, 1363, 30089, 1270]);
+  assert.deepEqual(paginateShopItems(sorted, 1, 3).map((item) => item.vnum), [30091, 30092, 9283]);
+  assert.deepEqual(paginateShopItems(sorted, 2, 3).map((item) => item.vnum), [1218, 1363, 30089]);
 });
 
 test("recommended shop page filters and orders high-intent purchases", async () => {
@@ -64,6 +66,8 @@ test("recommended shop page filters and orders high-intent purchases", async () 
     createItem({ vnum: 1270, sortOrder: 1, name: "Reward Coupon" }),
     createItem({ vnum: 1218, sortOrder: 82, name: "Equipment Protection Scroll" }),
     createItem({ vnum: 9283, sortOrder: 97, name: "Premium Battle Pass" }),
+    createItem({ vnum: 30091, sortOrder: 98, name: "Paid Starter Pack" }),
+    createItem({ vnum: 30092, sortOrder: 99, name: "Premium Starter Bundle" }),
     createItem({ vnum: 30089, sortOrder: 96, name: "Auto-Loot Ticket (90 Days)" }),
     createItem({ vnum: 5797, sortOrder: 85, name: "Inventory Expansion Ticket (Permanent)" }),
     createItem({ vnum: 5676, sortOrder: 86, name: "Partner's Backpack (Permanent)" }),
@@ -71,12 +75,20 @@ test("recommended shop page filters and orders high-intent purchases", async () 
 
   const sorted = sortRecommendedShopItems(items);
 
-  assert.deepEqual(sorted.map((item) => item.vnum), [9283, 30089, 5797, 1218, 5676]);
+  assert.deepEqual(sorted.map((item) => item.vnum), [30091, 30092, 9283, 30089, 5797, 1218, 5676]);
   assert.equal(getShopItemRecommendationLabelKey(sorted[0]), "recommendedBestValue");
-  assert.equal(getShopItemRecommendationLabelKey(sorted[2]), "recommendedUtility");
-  assert.equal(getShopItemRecommendationLabelKey(sorted[3]), "recommendedProgression");
-  assert.equal(getShopItemRecommendationLabelKey(sorted[4]), "recommendedPetHelp");
+  assert.equal(getShopItemRecommendationLabelKey(sorted[4]), "recommendedUtility");
+  assert.equal(getShopItemRecommendationLabelKey(sorted[5]), "recommendedProgression");
+  assert.equal(getShopItemRecommendationLabelKey(sorted[6]), "recommendedPetHelp");
   assert.equal(getShopItemRecommendationLabelKey(items[0]), null);
+});
+
+test("paid starter bundle images are available by vnum", async () => {
+  const paidStarterImage = await readFile(new URL("../public/assets/img/items/30091.webp", import.meta.url));
+  const premiumStarterImage = await readFile(new URL("../public/assets/img/items/30092.webp", import.meta.url));
+
+  assert.ok(paidStarterImage.length > 0);
+  assert.ok(premiumStarterImage.length > 0);
 });
 
 test("shop components use formatted item labels and default page local pagination", async () => {

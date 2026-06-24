@@ -21,10 +21,12 @@ interface ShopRecommendation {
 }
 
 const recommendedVnumRanks = new Map<number, ShopRecommendation>([
-  [9283, { rank: 0, labelKey: "recommendedBestValue" }],
-  [30089, { rank: 5, labelKey: "recommendedBestValue" }],
-  [30087, { rank: 6, labelKey: "recommendedBestValue" }],
-  [30088, { rank: 7, labelKey: "recommendedBestValue" }],
+  [30091, { rank: 0, labelKey: "recommendedBestValue" }],
+  [30092, { rank: 1, labelKey: "recommendedBestValue" }],
+  [9283, { rank: 5, labelKey: "recommendedBestValue" }],
+  [30089, { rank: 6, labelKey: "recommendedBestValue" }],
+  [30087, { rank: 7, labelKey: "recommendedBestValue" }],
+  [30088, { rank: 8, labelKey: "recommendedBestValue" }],
   [5797, { rank: 10, labelKey: "recommendedUtility" }],
   [13757, { rank: 11, labelKey: "recommendedUtility" }],
   [13446, { rank: 12, labelKey: "recommendedUtility" }],
@@ -70,7 +72,9 @@ const recommendedNameRanks: Array<[RegExp, ShopRecommendation]> = [
 ];
 
 const highConversionVnumRanks = new Map<number, number>([
-  [9283, 0],
+  [30091, 0],
+  [30092, 1],
+  [9283, 5],
   [1218, 10],
   [1219, 11],
   [1363, 12],
