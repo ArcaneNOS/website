@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { readFile } from "node:fs/promises";
+import { access, readFile } from "node:fs/promises";
 
 test("daily rewards page content matches the 30-day grid layout", async () => {
   const source = await readFile(
@@ -81,4 +81,39 @@ test("daily reward definitions keep chest images while separating reward tiers",
   assert.match(source, /day % 7 === 0/);
   assert.match(source, /rewardMysteryFeathers/);
   assert.match(source, /rewardJackpotBundle/);
+});
+
+test("daily reward configured item icons exist for the claim dialog", async () => {
+  const iconIds = [
+    285,
+    397,
+    950,
+    1011,
+    1242,
+    1243,
+    1338,
+    1362,
+    1419,
+    1420,
+    1421,
+    1422,
+    1423,
+    1424,
+    1425,
+    1744,
+    1841,
+    2560,
+    2646,
+    2647,
+    2661,
+    2736,
+    4578,
+    10119,
+    10120,
+    31100,
+  ];
+
+  for (const iconId of iconIds) {
+    await access(new URL(`../public/assets/img/items/${iconId}.webp`, import.meta.url));
+  }
 });
