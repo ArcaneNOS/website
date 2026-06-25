@@ -365,7 +365,10 @@
     "sections": {
       "gettingStarted": "GETTING STARTED",
       "features": "FEATURES",
-      "developers": "DEVELOPERS"
+      "developers": "DEVELOPERS",
+      "progression": "PROGRESSION",
+      "activities": "RAIDS & ACTIVITIES",
+      "systems": "SYSTEMS & EQUIPMENT"
     },
     "sidebar": {
       "introduction": "Introduction",
@@ -394,7 +397,17 @@
       "accessories": "Accessories",
       "jewels": "Jewels",
       "act4Rework": "Act 4 Crafting",
-      "levelBoxes": "Level Boxes"
+      "levelBoxes": "Level Boxes",
+      "serverDifferences": "Arcane vs official",
+      "progression": "Progression guide",
+      "starterPacks": "Starter packs",
+      "goldAndDrops": "Gold & drops",
+      "specialists": "Specialists",
+      "instantCombat": "Instant Combat",
+      "landOfDeath": "Land of Death",
+      "battlePass": "Battle Pass",
+      "raids": "Raid changes",
+      "shopsCrafting": "Shops & crafting"
     },
     "changelog": {
       "title": "Changelog",
@@ -405,21 +418,32 @@
       "gettingStarted": "Getting Started",
       "introduction": "Introduction"
     },
-    "title": "Introduction",
-    "intro": "This wiki is the working reference for",
+    "title": "Arcane Player Wiki",
+    "intro": "Start with what you want to do next on",
     "introStrong": "Arcane",
-    "introSuffix": "Use it to check current systems, drops, requirements, and server-specific changes without digging through Discord or patch notes.",
-    "guidesTitle": "Guides",
-    "guidesIntro": "Pick a system to jump straight to its drops, costs, and exact values.",
-    "callout": "The pages are written for players who already know the game: short notes, exact values, and direct links from the sidebar.",
-    "whatIsTitle": "What this wiki is for",
-    "whatIsBody": "Each article covers one server system. If a value matters in game, the page should show it plainly: where it comes from, what it costs, what it drops, and what changed.",
-    "feedbackPrefix": "If you think the wiki is missing data for a system or a guide is incomplete,",
-    "feedbackLink": "ask about it on our Discord support",
+    "introSuffix": "These guides use the server’s current values instead of assuming official NosTale behavior.",
+    "guidesTitle": "Browse by goal",
+    "guidesIntro": "Choose a category, then open the exact system you need. Important costs, rates, drops, and exceptions are shown directly.",
+    "callout": "Live gameplay notes are treated as the source of truth. Proposed or unfinished systems are not presented as active features.",
+    "whatIsTitle": "How to use this wiki",
+    "whatIsBody": "Read Arcane vs official first, then use the progression guide for your next objective. Dedicated pages contain the detailed tables, while existing equipment and system pages remain available from the sidebar.",
+    "feedbackPrefix": "Found a value that changed in game or a missing source?",
+    "feedbackLink": "report it through Discord support",
     "tocTitle": "ON THIS PAGE",
     "toc": {
       "guides": "Guides",
-      "whatIsArcane": "Purpose"
+      "whatIsArcane": "Purpose",
+      "startRoute": "First steps"
+    },
+    "startRouteTitle": "Your first route",
+    "startRouteIntro": "New to Arcane: follow these steps before opening a long official guide.",
+    "startRouteSteps": {
+      "oneTitle": "Set up the starter pack",
+      "oneBody": "Equip the R7+7 class gear, choose a fairy, and keep both Specialist cards.",
+      "twoTitle": "Follow quests for unlocks",
+      "twoBody": "Use the main story as your map guide; grind, Instant Combat, and Land of Death fill the gaps.",
+      "threeTitle": "Check Arcane differences first",
+      "threeBody": "Costs, rates, drops, timers, and raid mechanics often differ from official NosTale."
     }
   },
   "arenaGuide": {

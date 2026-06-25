@@ -365,7 +365,10 @@
     "sections": {
       "gettingStarted": "ERSTE SCHRITTE",
       "features": "FUNKTIONEN",
-      "developers": "ENTWICKLER"
+      "developers": "ENTWICKLER",
+      "progression": "PROGRESSION",
+      "activities": "RAIDS & ACTIVITIES",
+      "systems": "SYSTEMS & EQUIPMENT"
     },
     "sidebar": {
       "introduction": "Einführung",
@@ -394,7 +397,17 @@
       "accessories": "Accessories",
       "jewels": "Juwelen",
       "act4Rework": "Akt 4 Crafting",
-      "levelBoxes": "Levelboxen"
+      "levelBoxes": "Levelboxen",
+      "serverDifferences": "Arcane vs official",
+      "progression": "Progression guide",
+      "starterPacks": "Starter packs",
+      "goldAndDrops": "Gold & drops",
+      "specialists": "Specialists",
+      "instantCombat": "Instant Combat",
+      "landOfDeath": "Land of Death",
+      "battlePass": "Battle Pass",
+      "raids": "Raid changes",
+      "shopsCrafting": "Shops & crafting"
     },
     "changelog": {
       "title": "Änderungsprotokoll",
@@ -419,7 +432,18 @@
     "tocTitle": "AUF DIESER SEITE",
     "toc": {
       "guides": "Guides",
-      "whatIsArcane": "Zweck"
+      "whatIsArcane": "Zweck",
+      "startRoute": "First steps"
+    },
+    "startRouteTitle": "Your first route",
+    "startRouteIntro": "New to Arcane: follow these steps before opening a long official guide.",
+    "startRouteSteps": {
+      "oneTitle": "Set up the starter pack",
+      "oneBody": "Equip the R7+7 class gear, choose a fairy, and keep both Specialist cards.",
+      "twoTitle": "Follow quests for unlocks",
+      "twoBody": "Use the main story as your map guide; grind, Instant Combat, and Land of Death fill the gaps.",
+      "threeTitle": "Check Arcane differences first",
+      "threeBody": "Costs, rates, drops, timers, and raid mechanics often differ from official NosTale."
     }
   },
   "arenaGuide": {
