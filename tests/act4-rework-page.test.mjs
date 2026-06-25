@@ -27,8 +27,10 @@ test("Act 4 rework wiki page presents only the server crafting exchanges", async
   assert.match(source, /outputIconId: 2451/);
   assert.match(source, /Dragon Health Potion/);
   assert.match(source, /outputIconId: 4607/);
-  assert.match(source, /Golden Wings/);
-  assert.match(source, /outputIconId: 2730/);
+  assert.match(source, /Blue Iced Onyx/);
+  assert.match(source, /outputIconId: 32609/);
+  assert.match(source, /materialName: "Demon's Lingering Soul", materialIconId: 30024, materialQuantity: 10, outputName: "Blue Iced Onyx", outputIconId: 32609, outputQuantity: 1/);
+  assert.doesNotMatch(source, /materialName: "Demon's Lingering Soul", materialIconId: 30024, materialQuantity: 10, outputName: "Golden Wings"/);
   assert.match(source, /Onyx Wings/);
   assert.match(source, /outputIconId: 2731/);
   assert.match(source, /Tattoo Safeguard Scroll/);

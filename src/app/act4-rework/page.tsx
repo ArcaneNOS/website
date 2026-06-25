@@ -44,7 +44,7 @@ const ACT4_CRAFTING_SIDES: CraftingSide[] = [
       { materialName: "Demon's Lingering Soul", materialIconId: 30024, materialQuantity: 3, outputName: "Archangel Wings", outputIconId: 2650, outputQuantity: 1 },
       { materialName: "Demon's Lingering Soul", materialIconId: 30024, materialQuantity: 3, outputName: "Ice Flower", outputIconId: 2451, outputQuantity: 5 },
       { materialName: "Demon's Lingering Soul", materialIconId: 30024, materialQuantity: 5, outputName: "Dragon Health Potion", outputIconId: 4607, outputQuantity: 10 },
-      { materialName: "Demon's Lingering Soul", materialIconId: 30024, materialQuantity: 10, outputName: "Golden Wings", outputIconId: 2730, outputQuantity: 1 },
+      { materialName: "Demon's Lingering Soul", materialIconId: 30024, materialQuantity: 10, outputName: "Blue Iced Onyx", outputIconId: 32609, outputQuantity: 1 },
       { materialName: "Demon's Lingering Soul", materialIconId: 30024, materialQuantity: 50, outputName: "Tattoo Safeguard Scroll", outputIconId: 4274, outputQuantity: 1 },
       { materialName: "Demon's Lingering Soul", materialIconId: 30024, materialQuantity: 50, outputName: "Rune of Fortune Scroll", outputIconId: 4278, outputQuantity: 1 },
       { materialName: "Demon's Lingering Soul", materialIconId: 30024, materialQuantity: 100, outputName: "Fafnir's Bugle", outputIconId: 2914, outputQuantity: 1 },
