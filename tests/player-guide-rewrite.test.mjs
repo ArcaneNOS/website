@@ -51,6 +51,33 @@ test("guide data contains the live progression and activity values", async () =>
   }
 });
 
+test("raids guide omits removed notable raid change entries", async () => {
+  const source = await readFile(new URL("../src/data/player-guide-pages.ts", import.meta.url), "utf8");
+  const raidsGuide = source.slice(source.indexOf("export const RAIDS_GUIDE"), source.indexOf("export const SHOPS_AND_CRAFTING_GUIDE"));
+
+  assert.match(raidsGuide, /"Chicken King", "Mounts are blocked\."/);
+
+  for (const removedText of [
+    "Laurena",
+    "All elemental resistances raised to 100",
+    "the route is reduced to four maps plus the boss room",
+    "Fernon",
+    "HP increased from 5,356,820 to 21,427,280; percentage damage from monsters is removed.",
+    "Carno",
+    "The jump skill receives an approximate 30-second cooldown.",
+    "Revenant Paimon",
+    "Shortened to one map plus the boss room, with minibosses used to unlock the portal.",
+    "Valehir and Alzanor",
+    "Additional miniboss objectives are used to unlock the portal.",
+    "Pollutus",
+    "Multi-mechanic overlap is blocked.",
+    "Asgobas",
+    "More miniboss unlocks; pillars receive clearer targeting marks and fixed positions; mechanics are separated to avoid double overlaps; failed pillars heal/reset the boss instead of instantly wiping the team.",
+  ]) {
+    assert.doesNotMatch(raidsGuide, new RegExp(removedText.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")));
+  }
+});
+
 test("wiki home and sidebar prioritize player goals", async () => {
   const home = await readFile(new URL("../src/app/wiki/page.tsx", import.meta.url), "utf8");
   const sidebar = await readFile(new URL("../src/lib/wiki-sidebar-sections.ts", import.meta.url), "utf8");

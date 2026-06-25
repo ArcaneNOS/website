@@ -883,8 +883,7 @@ export const RAIDS_GUIDE: WikiPlayerGuideDefinition = {
         {
           columns: ["Raid", "Main Arcane changes"],
           rows: [
-            ["Laurena", "All elemental resistances raised to 100; HP raised from 6,086,082 to 15,215,205; 90% chance to reduce incoming attack damage by 60%; percentage-damage effects removed from the raid."],
-            ["Chicken King", "Mounts are blocked; the route is reduced to four maps plus the boss room."],
+            ["Chicken King", "Mounts are blocked."],
             ["Ginseng", "The Ginseng Pot is removed from the boss room."],
             ["Giant Black Spider", "Four large spiders are removed from the square room with four buttons."],
             ["Massive Slade", "Slade's Howling skill is removed from the boss skill set."],
@@ -892,12 +891,6 @@ export const RAIDS_GUIDE: WikiPlayerGuideDefinition = {
             ["Glacerus", "Glacerus Fields spawn around players within a five-cell range."],
             ["Ibrahim", "The defence buff that appeared after the boss was first hit is removed; the route and monster count are reduced."],
             ["Grenigas", "Shortened to one map plus the boss room, with minibosses used to unlock progress."],
-            ["Fernon", "HP increased from 5,356,820 to 21,427,280; percentage damage from monsters is removed."],
-            ["Carno", "The jump skill receives an approximate 30-second cooldown."],
-            ["Revenant Paimon", "Shortened to one map plus the boss room, with minibosses used to unlock the portal."],
-            ["Valehir and Alzanor", "Additional miniboss objectives are used to unlock the portal."],
-            ["Pollutus", "Multi-mechanic overlap is blocked."],
-            ["Asgobas", "More miniboss unlocks; pillars receive clearer targeting marks and fixed positions; mechanics are separated to avoid double overlaps; failed pillars heal/reset the boss instead of instantly wiping the team."],
           ],
         },
       ],
