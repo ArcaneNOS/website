@@ -13,7 +13,7 @@ interface AuthResult {
 interface AuthContextType {
   user: User | null;
   login: (username: string, password: string, captchaToken?: string, rememberMe?: boolean, twoFactorCode?: string) => Promise<AuthResult>;
-  register: (username: string, email: string, password: string, captchaToken?: string) => Promise<AuthResult>;
+  register: (username: string, email: string, password: string, captchaToken?: string, referralCode?: string) => Promise<AuthResult>;
   logout: () => Promise<void>;
   refreshUser: () => Promise<void>;
 }
@@ -44,8 +44,8 @@ export function AuthProvider({
     return { success: res.success, error: res.error, requiresTwoFactor: res.requiresTwoFactor };
   }, []);
 
-  const register = useCallback(async (username: string, email: string, password: string, captchaToken?: string): Promise<AuthResult> => {
-    const res = await authService.register(username, email, password, captchaToken);
+  const register = useCallback(async (username: string, email: string, password: string, captchaToken?: string, referralCode?: string): Promise<AuthResult> => {
+    const res = await authService.register(username, email, password, captchaToken, referralCode);
     return { success: res.success, error: res.error };
   }, []);
 

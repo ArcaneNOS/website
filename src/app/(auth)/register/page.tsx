@@ -24,6 +24,7 @@ const registerSchema = z.object({
   username: z.string().min(3, "Username must be at least 3 characters"),
   email: z.email("Invalid email address"),
   password: z.string().min(8, "Password must be at least 8 characters"),
+  referralCode: z.string().trim().max(20, "Referral code must be at most 20 characters").regex(/^[a-zA-Z0-9_-]*$/, "Referral code can only contain letters, numbers, underscores, and hyphens"),
   agreedTerms: z.literal(true, { error: "You must agree to the terms" }),
 });
 
@@ -38,6 +39,7 @@ export default function RegisterPage() {
   const [captchaToken, setCaptchaToken] = useState<string | null>(null);
   const turnstileRef = useRef<TurnstileInstance>(null);
   const loginHref = buildLoginHref(searchParams.get("next"));
+  const initialReferralCode = searchParams.get("ref") ?? searchParams.get("referralCode") ?? "";
 
   const form = useForm<RegisterFormData>({
     resolver: standardSchemaResolver(registerSchema),
@@ -45,6 +47,7 @@ export default function RegisterPage() {
       username: "",
       email: "",
       password: "",
+      referralCode: initialReferralCode,
       agreedTerms: false as unknown as true,
     },
   });
@@ -58,7 +61,8 @@ export default function RegisterPage() {
     }
 
     try {
-      const result = await registerUser(data.username, data.email, data.password, captchaToken);
+      const referralCode = data.referralCode.trim() || undefined;
+      const result = await registerUser(data.username, data.email, data.password, captchaToken, referralCode);
       if (result.success) {
         router.push(loginHref);
       } else {
@@ -130,6 +134,24 @@ export default function RegisterPage() {
                 id={field.name}
                 type="password"
                 placeholder={t("password")}
+                aria-invalid={fieldState.invalid}
+                className={inputClassName}
+              />
+              {fieldState.invalid && <FieldError errors={[fieldState.error]} />}
+            </Field>
+          )}
+        />
+
+        <Controller
+          name="referralCode"
+          control={form.control}
+          render={({ field, fieldState }) => (
+            <Field data-invalid={fieldState.invalid} className="mb-4">
+              <Input
+                {...field}
+                id={field.name}
+                type="text"
+                placeholder="Referral code (optional)"
                 aria-invalid={fieldState.invalid}
                 className={inputClassName}
               />

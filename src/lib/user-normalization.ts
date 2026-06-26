@@ -51,6 +51,13 @@ export function normalizeUser(value: unknown): User | null {
     authority: toStringValue(user.authority),
     coins: toNumber(user.coins),
     twoFactorEnabled: Boolean(user.twoFactorEnabled),
+    referralCode: toNullableString(user.referralCode),
+    referredByAccountId: user.referredByAccountId == null ? null : toNumber(user.referredByAccountId),
+    referrerAccountName: toNullableString(user.referrerAccountName),
+    referredAtUtc: toNullableString(user.referredAtUtc),
+    referralRewardsBlocked: Boolean(user.referralRewardsBlocked),
+    referralRewardsBlockedReason: toNullableString(user.referralRewardsBlockedReason),
+    referralRewardsCheckedAtUtc: toNullableString(user.referralRewardsCheckedAtUtc),
     characters: normalizeCharacters(user.characters),
   };
 }

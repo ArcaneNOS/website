@@ -26,11 +26,12 @@ export async function register(
   email: string,
   password: string,
   captchaToken?: string,
+  referralCode?: string,
 ): Promise<{ success: boolean; error: string | null }> {
   const res = await fetch("/api/auth/register", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ username, email, password, captchaToken }),
+    body: JSON.stringify({ username, email, password, captchaToken, referralCode }),
   });
   return res.json();
 }

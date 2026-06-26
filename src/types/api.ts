@@ -63,6 +63,13 @@ export interface User {
   authority: string;
   coins: number;
   twoFactorEnabled: boolean;
+  referralCode?: string | null;
+  referredByAccountId?: number | null;
+  referrerAccountName?: string | null;
+  referredAtUtc?: string | null;
+  referralRewardsBlocked?: boolean;
+  referralRewardsBlockedReason?: string | null;
+  referralRewardsCheckedAtUtc?: string | null;
   characters: Character[];
 }
 
@@ -100,6 +107,7 @@ export interface RegisterRequest {
   email: string;
   password: string;
   captchaToken?: string;
+  referralCode?: string;
 }
 
 // User settings
