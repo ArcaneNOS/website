@@ -65,16 +65,6 @@ export function PersonalInfoCard() {
         </button>
       </div>
 
-      <div className="flex items-center justify-between py-3 border-b border-[#c8d3e8]">
-        <div>
-          <p className="text-[13px] text-[#2e3a6b]/60 font-medium">{t("mobileNumber")}</p>
-          <p className="text-[15px] font-semibold text-[#06142e]/40">{t("notSet")}</p>
-        </div>
-        <button className="text-[13px] font-semibold text-[#37467f] opacity-50 cursor-not-allowed" disabled>
-          {t("change")}
-        </button>
-      </div>
-
       <div className="py-3">
         <button
           type="button"

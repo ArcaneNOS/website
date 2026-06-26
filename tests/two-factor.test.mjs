@@ -23,8 +23,15 @@ test("account settings includes two factor management card", async () => {
   const service = await readFile(new URL("../src/services/user.service.ts", import.meta.url), "utf8");
 
   assert.match(page, /TwoFactorCard/);
+  assert.match(page, /<div className="flex flex-col gap-4">[\s\S]*<PersonalInfoCard \/>[\s\S]*<TwoFactorCard \/>[\s\S]*<\/div>[\s\S]*<PasswordCard \/>/);
   assert.match(service, /getTwoFactorStatus/);
   assert.match(service, /beginTwoFactorSetup/);
   assert.match(service, /enableTwoFactor/);
   assert.match(service, /disableTwoFactor/);
+});
+
+test("personal info card does not render mobile number details", async () => {
+  const card = await readFile(new URL("../src/components/account-settings/personal-info-card.tsx", import.meta.url), "utf8");
+
+  assert.doesNotMatch(card, /mobileNumber/);
 });

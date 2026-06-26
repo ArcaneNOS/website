@@ -32,9 +32,11 @@ export default function AccountSettingsPage() {
         </div>
 
         <div className="w-full max-w-[1300px] grid grid-cols-1 lg:grid-cols-2 gap-4 items-start">
-          <PersonalInfoCard />
+          <div className="flex flex-col gap-4">
+            <PersonalInfoCard />
+            <TwoFactorCard />
+          </div>
           <PasswordCard />
-          <TwoFactorCard />
         </div>
       </div>
     </div>
