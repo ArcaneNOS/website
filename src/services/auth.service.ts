@@ -6,11 +6,12 @@ export async function login(
   password: string,
   captchaToken?: string,
   rememberMe = false,
+  twoFactorCode?: string,
 ): Promise<AuthResponse> {
   const res = await fetch("/api/auth/login", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ username, password, captchaToken, rememberMe }),
+    body: JSON.stringify({ username, password, captchaToken, rememberMe, twoFactorCode }),
   });
   const data = await res.json();
 

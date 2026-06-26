@@ -7,11 +7,12 @@ import * as authService from "@/services/auth.service";
 interface AuthResult {
   success: boolean;
   error: string | null;
+  requiresTwoFactor?: boolean;
 }
 
 interface AuthContextType {
   user: User | null;
-  login: (username: string, password: string, captchaToken?: string, rememberMe?: boolean) => Promise<AuthResult>;
+  login: (username: string, password: string, captchaToken?: string, rememberMe?: boolean, twoFactorCode?: string) => Promise<AuthResult>;
   register: (username: string, email: string, password: string, captchaToken?: string) => Promise<AuthResult>;
   logout: () => Promise<void>;
   refreshUser: () => Promise<void>;
@@ -28,13 +29,19 @@ export function AuthProvider({
 }) {
   const [user, setUser] = useState<User | null>(initialUser);
 
-  const login = useCallback(async (username: string, password: string, captchaToken?: string, rememberMe = false): Promise<AuthResult> => {
-    const res = await authService.login(username, password, captchaToken, rememberMe);
+  const login = useCallback(async (
+    username: string,
+    password: string,
+    captchaToken?: string,
+    rememberMe = false,
+    twoFactorCode?: string,
+  ): Promise<AuthResult> => {
+    const res = await authService.login(username, password, captchaToken, rememberMe, twoFactorCode);
     if (res.success && res.user) {
       const refreshed = await authService.getMe();
       setUser(refreshed.user ?? res.user);
     }
-    return { success: res.success, error: res.error };
+    return { success: res.success, error: res.error, requiresTwoFactor: res.requiresTwoFactor };
   }, []);
 
   const register = useCallback(async (username: string, email: string, password: string, captchaToken?: string): Promise<AuthResult> => {

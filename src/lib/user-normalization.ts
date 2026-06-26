@@ -50,6 +50,7 @@ export function normalizeUser(value: unknown): User | null {
     email: toNullableString(user.email),
     authority: toStringValue(user.authority),
     coins: toNumber(user.coins),
+    twoFactorEnabled: Boolean(user.twoFactorEnabled),
     characters: normalizeCharacters(user.characters),
   };
 }

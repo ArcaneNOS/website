@@ -8,7 +8,7 @@ import {
 import { API_URL } from "@/lib/api";
 
 export async function POST(request: Request) {
-  let body: { username?: string; password?: string; captchaToken?: string; rememberMe?: boolean };
+  let body: { username?: string; password?: string; captchaToken?: string; rememberMe?: boolean; twoFactorCode?: string };
   try {
     body = await request.json();
   } catch {
@@ -30,7 +30,12 @@ export async function POST(request: Request) {
 
     if (!res.ok || !data.success) {
       return NextResponse.json(
-        { success: false, user: null, error: data.error || "Login failed" },
+        {
+          success: false,
+          user: null,
+          error: data.error || "Login failed",
+          requiresTwoFactor: Boolean(data.requiresTwoFactor),
+        },
         { status: res.status >= 400 ? res.status : 401 },
       );
     }
@@ -52,6 +57,7 @@ export async function POST(request: Request) {
       success: true,
       user: data.user,
       error: null,
+      requiresTwoFactor: false,
     });
   } catch {
     return NextResponse.json(

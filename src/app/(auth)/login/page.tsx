@@ -23,6 +23,7 @@ const TURNSTILE_SITE_KEY = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY || "0x4AAA
 const loginSchema = z.object({
   username: z.string().min(1, "Username is required"),
   password: z.string().min(1, "Password is required"),
+  twoFactorCode: z.string().optional(),
   rememberMe: z.boolean(),
 });
 
@@ -35,6 +36,7 @@ export default function LoginPage() {
   const { login } = useAuth();
   const [serverError, setServerError] = useState<string | null>(null);
   const [captchaToken, setCaptchaToken] = useState<string | null>(null);
+  const [needsTwoFactor, setNeedsTwoFactor] = useState(false);
   const turnstileRef = useRef<TurnstileInstance>(null);
   const nextPath = resolvePostLoginPath(searchParams.get("next"));
   const registerHref = buildRegisterHref(searchParams.get("next"));
@@ -44,9 +46,15 @@ export default function LoginPage() {
     defaultValues: {
       username: "",
       password: "",
+      twoFactorCode: "",
       rememberMe: false,
     },
   });
+
+  function resetCaptcha() {
+    setCaptchaToken(null);
+    turnstileRef.current?.reset();
+  }
 
   async function onSubmit(data: LoginFormData) {
     setServerError(null);
@@ -56,17 +64,33 @@ export default function LoginPage() {
       return;
     }
 
+    const twoFactorCode = data.twoFactorCode?.trim();
+    if (needsTwoFactor && !/^\d{6}$/.test(twoFactorCode ?? "")) {
+      setServerError("Enter the 6-digit code from Google Authenticator");
+      return;
+    }
+
     try {
-      const result = await login(data.username, data.password, captchaToken, data.rememberMe);
+      const result = await login(
+        data.username,
+        data.password,
+        captchaToken,
+        data.rememberMe,
+        needsTwoFactor ? twoFactorCode : undefined,
+      );
       if (result.success) {
         router.replace(nextPath);
+      } else if (result.requiresTwoFactor) {
+        setNeedsTwoFactor(true);
+        setServerError("Enter the 6-digit code from Google Authenticator");
+        resetCaptcha();
       } else {
         setServerError(result.error || "Login failed");
-        turnstileRef.current?.reset();
+        resetCaptcha();
       }
     } catch {
       setServerError("An unexpected error occurred");
-      turnstileRef.current?.reset();
+      resetCaptcha();
     }
   }
 
@@ -119,6 +143,30 @@ export default function LoginPage() {
           )}
         />
 
+        {needsTwoFactor && (
+          <Controller
+            name="twoFactorCode"
+            control={form.control}
+            render={({ field, fieldState }) => (
+              <Field data-invalid={fieldState.invalid} className="mb-4">
+                <Input
+                  {...field}
+                  id={field.name}
+                  type="text"
+                  inputMode="numeric"
+                  pattern="[0-9]{6}"
+                  maxLength={6}
+                  placeholder="Enter the 6-digit code"
+                  aria-invalid={fieldState.invalid}
+                  className={inputClassName}
+                  onChange={(event) => field.onChange(event.target.value.replace(/\D/g, "").slice(0, 6))}
+                />
+                {fieldState.invalid && <FieldError errors={[fieldState.error]} />}
+              </Field>
+            )}
+          />
+        )}
+
         <Controller
           name="rememberMe"
           control={form.control}
@@ -164,7 +212,7 @@ export default function LoginPage() {
         </div>
 
         <ArcaneButton type="submit" variant="primary" size="login" disabled={form.formState.isSubmitting || !captchaToken}>
-          {form.formState.isSubmitting ? "..." : t("loginButton")}
+          {form.formState.isSubmitting ? "..." : needsTwoFactor ? "VERIFY" : t("loginButton")}
         </ArcaneButton>
 
         <div className="mt-6 flex flex-col items-center gap-2">

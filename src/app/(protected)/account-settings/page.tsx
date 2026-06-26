@@ -5,6 +5,7 @@ import { ProtectedRouteFallback } from "@/components/layout/protected-route-fall
 import { useAuthGuard } from "@/hooks/use-auth-guard";
 import { PersonalInfoCard } from "@/components/account-settings/personal-info-card";
 import { PasswordCard } from "@/components/account-settings/password-card";
+import { TwoFactorCard } from "@/components/account-settings/two-factor-card";
 import { imgSignBg } from "@/lib/assets";
 
 export default function AccountSettingsPage() {
@@ -33,6 +34,7 @@ export default function AccountSettingsPage() {
         <div className="w-full max-w-[1300px] grid grid-cols-1 lg:grid-cols-2 gap-4 items-start">
           <PersonalInfoCard />
           <PasswordCard />
+          <TwoFactorCard />
         </div>
       </div>
     </div>

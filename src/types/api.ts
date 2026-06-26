@@ -62,6 +62,7 @@ export interface User {
   email: string | null;
   authority: string;
   coins: number;
+  twoFactorEnabled: boolean;
   characters: Character[];
 }
 
@@ -83,6 +84,7 @@ export interface AuthResponse {
   token?: string;
   user: User | null;
   error: string | null;
+  requiresTwoFactor?: boolean;
 }
 
 export interface LoginRequest {
@@ -90,6 +92,7 @@ export interface LoginRequest {
   password: string;
   captchaToken?: string;
   rememberMe?: boolean;
+  twoFactorCode?: string;
 }
 
 export interface RegisterRequest {
@@ -108,6 +111,19 @@ export interface ChangeEmailResponse {
 
 export interface ChangePasswordResponse {
   success: boolean;
+  error?: string;
+}
+
+export interface TwoFactorStatusResponse {
+  success: boolean;
+  enabled: boolean;
+  error?: string;
+}
+
+export interface TwoFactorSetupResponse {
+  success: boolean;
+  secret?: string;
+  provisioningUri?: string;
   error?: string;
 }
 
