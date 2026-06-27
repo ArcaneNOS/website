@@ -35,3 +35,13 @@ test("personal info card does not render mobile number details", async () => {
 
   assert.doesNotMatch(card, /mobileNumber/);
 });
+
+test("account settings displays the user's referral code", async () => {
+  const page = await readFile(new URL("../src/app/(protected)/account-settings/page.tsx", import.meta.url), "utf8");
+  const card = await readFile(new URL("../src/components/account-settings/referral-code-card.tsx", import.meta.url), "utf8");
+
+  assert.match(page, /ReferralCodeCard/);
+  assert.match(page, /<PersonalInfoCard \/>[\s\S]*<ReferralCodeCard \/>/);
+  assert.match(card, /user\?\.referralCode/);
+  assert.match(card, /navigator\.clipboard\.writeText/);
+});
