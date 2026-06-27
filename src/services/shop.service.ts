@@ -130,11 +130,12 @@ export async function purchase(
   vnum: number,
   characterId: number,
   quantity: number,
+  selectedFairies?: number[],
 ): Promise<PurchaseResponse> {
   const res = await fetch("/api/shop/purchase", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ vnum, characterId, quantity }),
+    body: JSON.stringify({ vnum, characterId, quantity, selectedFairies }),
   });
   return res.json();
 }

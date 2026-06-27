@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Image from "next/image";
 import {
   Dialog,
@@ -14,35 +14,28 @@ import {
   SelectItem,
   SelectTrigger,
 } from "@/components/ui/select";
+import { ArcaneCheckbox } from "@/components/ui/arcane-checkbox";
 import { ArcaneButton } from "@/components/ui/arcane-button";
 import { CharacterSelectionWarningDialog } from "@/components/character-selection-warning-dialog";
 import { ShopPriceBadge } from "@/components/shop/shop-price-badge";
-import { formatShopItemName } from "@/lib/shop-display";
+import {
+  formatShopItemName,
+  getShopItemDescriptionLines,
+} from "@/lib/shop-display";
+import {
+  isStarterPackVnum,
+  STARTER_PACK_FAIRIES,
+  STARTER_PACK_FAIRY_SELECTION_COUNT,
+} from "@/lib/starter-pack-fairies";
 import type { Character } from "@/types/api";
 import {
   getDiscountedPrice,
   type ShopItemWithInfo,
 } from "@/components/shop/shop-item-grid";
 
-const metadataSectionPattern = /^\[[^\]]+\]$/;
-
 function formatCharacterLabel(character: Character): string {
   const accountLabel = character.accountName || `#${character.accountId}`;
   return `${character.name} (${accountLabel}, Lv.${character.level})`;
-}
-
-function getDisplayDescriptionLines(description: string | null): string[] {
-  const lines = (description || "")
-    .replace(/\[n\]/gi, "\n")
-    .split(/\n+/)
-    .map((line) => line.trim())
-    .filter(Boolean);
-
-  const metadataStartIndex = lines.findIndex((line) =>
-    metadataSectionPattern.test(line),
-  );
-
-  return metadataStartIndex === -1 ? lines : lines.slice(0, metadataStartIndex);
 }
 
 interface ShopItemDialogProps {
@@ -54,16 +47,18 @@ interface ShopItemDialogProps {
     item: ShopItemWithInfo,
     quantity: number,
     characterId: number | null,
+    selectedFairies?: number[],
   ) => void;
   onBuyNow: (
     item: ShopItemWithInfo,
     quantity: number,
     characterId: number,
     totalPrice: number,
+    selectedFairies?: number[],
   ) => void;
   directPurchaseLoading: boolean;
   directPurchaseError: string | null;
-  t: (key: string) => string;
+  t: (key: string, values?: Record<string, string | number>) => string;
 }
 
 export function ShopItemDialog({
@@ -78,16 +73,47 @@ export function ShopItemDialog({
   t,
 }: ShopItemDialogProps) {
   const [selectedCharacterId, setSelectedCharacterId] = useState("");
+  const [selectedFairies, setSelectedFairies] = useState<number[]>([]);
+  const [starterPackSelectionError, setStarterPackSelectionError] = useState<string | null>(null);
   const [quantity, setQuantity] = useState(1);
   const [characterWarningOpen, setCharacterWarningOpen] = useState(false);
+
+  useEffect(() => {
+    setSelectedFairies([]);
+    setStarterPackSelectionError(null);
+  }, [item?.id]);
 
   if (!item) return null;
 
   const hasCharacters = characters.length > 0;
+  const isStarterPack = isStarterPackVnum(item.vnum);
   const unitPrice = getDiscountedPrice(item.price, item.discountPercent);
   const totalPrice = unitPrice * quantity;
-  const descriptionLines = getDisplayDescriptionLines(item.description);
+  const descriptionLines = getShopItemDescriptionLines(item.description, {
+    hiddenLines: isStarterPack ? ["1x Rainbow Pearl"] : undefined,
+    preserveMetadataSections: isStarterPack,
+  });
   const displayName = formatShopItemName(item.name, item.quantity);
+  const hasRequiredFairySelection =
+    !isStarterPack || selectedFairies.length === STARTER_PACK_FAIRY_SELECTION_COUNT;
+
+  const getSelectedFairiesForPurchase = () =>
+    isStarterPack ? [...selectedFairies] : undefined;
+
+  const toggleFairySelection = (vnum: number) => {
+    setStarterPackSelectionError(null);
+    setSelectedFairies((current) => {
+      if (current.includes(vnum)) {
+        return current.filter((entry) => entry !== vnum);
+      }
+
+      if (current.length >= STARTER_PACK_FAIRY_SELECTION_COUNT) {
+        return current;
+      }
+
+      return [...current, vnum];
+    });
+  };
 
   const handleAddToCart = () => {
     if (!selectedCharacterId) {
@@ -95,10 +121,16 @@ export function ShopItemDialog({
       return;
     }
 
+    if (!hasRequiredFairySelection) {
+      setStarterPackSelectionError(t("starterPackSelectionRequired"));
+      return;
+    }
+
     onAddToCart(
       item,
       quantity,
       Number(selectedCharacterId),
+      getSelectedFairiesForPurchase(),
     );
     handleOpenChange(false);
   };
@@ -109,13 +141,20 @@ export function ShopItemDialog({
       return;
     }
 
-    onBuyNow(item, quantity, Number(selectedCharacterId), totalPrice);
+    if (!hasRequiredFairySelection) {
+      setStarterPackSelectionError(t("starterPackSelectionRequired"));
+      return;
+    }
+
+    onBuyNow(item, quantity, Number(selectedCharacterId), totalPrice, getSelectedFairiesForPurchase());
   };
 
   const handleOpenChange = (next: boolean) => {
     if (!next) {
       setQuantity(1);
       setSelectedCharacterId("");
+      setSelectedFairies([]);
+      setStarterPackSelectionError(null);
       setCharacterWarningOpen(false);
     }
 
@@ -154,6 +193,54 @@ export function ShopItemDialog({
             </span>
           ))}
         </DialogDescription>
+
+        {isStarterPack && (
+          <div className="px-5 pb-3 sm:px-6">
+            <div className="flex items-center justify-between gap-3">
+              <p className="text-[13px] font-bold uppercase tracking-normal text-[#06142e]">
+                {t("starterPackFairiesTitle")}
+              </p>
+              <p className="text-[12px] font-bold text-[#52618b]">
+                {t("starterPackFairiesCount", {
+                  count: selectedFairies.length,
+                  total: STARTER_PACK_FAIRY_SELECTION_COUNT,
+                })}
+              </p>
+            </div>
+            <div className="mt-2 grid grid-cols-2 gap-2">
+              {STARTER_PACK_FAIRIES.map((fairy) => {
+                const checked = selectedFairies.includes(fairy.vnum);
+                const disabled =
+                  !checked && selectedFairies.length >= STARTER_PACK_FAIRY_SELECTION_COUNT;
+
+                return (
+                  <label
+                    key={fairy.vnum}
+                    className={`flex min-h-[46px] cursor-pointer items-center gap-2 rounded-[7px] border px-3 py-2 transition-colors ${
+                      checked
+                        ? "border-[#2f6fd8] bg-[#e8f1ff] text-[#06142e]"
+                        : "border-[#d7e3f5] bg-[#f7f9fe] text-[#52618b]"
+                    } ${disabled ? "cursor-default opacity-55" : "hover:border-[#5c94db]"}`}
+                  >
+                    <ArcaneCheckbox
+                      checked={checked}
+                      disabled={disabled}
+                      onCheckedChange={() => toggleFairySelection(fairy.vnum)}
+                    />
+                    <span className="min-w-0">
+                      <span className="block truncate text-[13px] font-bold">
+                        {fairy.name}
+                      </span>
+                      <span className="block text-[11px] font-semibold">
+                        {fairy.element}
+                      </span>
+                    </span>
+                  </label>
+                );
+              })}
+            </div>
+          </div>
+        )}
 
         <div className="grid grid-cols-[minmax(0,1fr)_112px] items-center gap-2 px-5 pb-3 sm:gap-3 sm:px-6">
           <Select
@@ -224,9 +311,9 @@ export function ShopItemDialog({
           <ShopPriceBadge amount={totalPrice} />
         </div>
 
-        {directPurchaseError && (
+        {(starterPackSelectionError || directPurchaseError) && (
           <div className="mx-5 mb-3 rounded-[8px] border border-red-200 bg-red-50 px-3 py-2 text-[13px] font-semibold text-red-700 sm:mx-6">
-            {directPurchaseError}
+            {starterPackSelectionError || directPurchaseError}
           </div>
         )}
 

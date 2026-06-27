@@ -91,6 +91,34 @@ test("paid starter bundle images are available by vnum", async () => {
   assert.ok(premiumStarterImage.length > 0);
 });
 
+test("starter pack descriptions can expose their contents section", async () => {
+  const { getShopItemDescriptionLines } = await importShopDisplayModule();
+  const description = [
+    "This pack contains starter items.",
+    "[Contents]",
+    "2x Divine Fairies selected on the website",
+    "Choose from Elkaim, Ladine, Rumial, or Varik.",
+    "1x Rainbow Pearl",
+    "2x Auto-Loot Ticket (7 Days)",
+    "1x Enchanting Unicorn Box",
+  ].join("[n]");
+
+  assert.deepEqual(getShopItemDescriptionLines(description), [
+    "This pack contains starter items.",
+  ]);
+  assert.deepEqual(getShopItemDescriptionLines(description, {
+    hiddenLines: ["1x Rainbow Pearl"],
+    preserveMetadataSections: true,
+  }), [
+    "This pack contains starter items.",
+    "Contents:",
+    "2x Divine Fairies selected on the website",
+    "Choose from Elkaim, Ladine, Rumial, or Varik.",
+    "2x Auto-Loot Ticket (7 Days)",
+    "1x Enchanting Unicorn Box",
+  ]);
+});
+
 test("shop components use formatted item labels and default page local pagination", async () => {
   const page = await readFile(new URL("../src/app/(protected)/shop/page.tsx", import.meta.url), "utf8");
   const grid = await readFile(new URL("../src/components/shop/shop-item-grid.tsx", import.meta.url), "utf8");

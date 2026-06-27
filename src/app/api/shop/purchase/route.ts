@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import { authenticatedProxy, errorResponse, readJsonBody } from "@/lib/api-proxy";
 
 export async function POST(request: Request) {
-  const body = await readJsonBody<{ vnum?: number; characterId?: number; quantity?: number }>(request);
+  const body = await readJsonBody<{ vnum?: number; characterId?: number; quantity?: number; selectedFairies?: number[] }>(request);
   if (!body) {
     return errorResponse("Invalid request body", 400);
   }

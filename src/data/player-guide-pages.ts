@@ -267,7 +267,7 @@ export const STARTER_PACKS_GUIDE: WikiPlayerGuideDefinition = {
         {
           columns: ["Pack", "Price", "Contents"],
           rows: [
-            ["Basic Starter Pack", "320 coins", "Fire Fairy 50%, Water Fairy 50%, Unicorn Box, and 14 days of Auto-Loot"],
+            ["Basic Starter Pack", "320 coins", "Choose 2 divine fairies from Elkaim, Ladine, Rumial, or Varik, plus Unicorn Box and 14 days of Auto-Loot"],
             ["Advanced Starter Pack", "850 coins", "Everything in the Basic pack, plus Aegir Specialist Partner Card and Premium Battle Pass"],
           ],
         },
@@ -285,7 +285,7 @@ export const STARTER_PACKS_GUIDE: WikiPlayerGuideDefinition = {
       icon: "scroll-text",
       steps: [
         { title: "Equip the class set", body: "Put on the prepared R7+7 equipment and check the fixed shell effects before comparing drops." },
-        { title: "Choose the correct fairy", body: "Match the fairy to the element of the Specialist you plan to use. All four starter fairies can be trained to 50%." },
+        { title: "Choose the correct fairy", body: "Match the fairy to the element of the Specialist you plan to use. Free starter fairies can be trained to 50%, and paid starter packs let you choose 2 divine fairies before purchase." },
         { title: "Store what you do not need", body: "Keep level-50 resistance gear, extra travel items, and the second Specialist card safe until they become useful." },
         { title: "Begin the main quest", body: "Use the quest route for unlocks while mixing in Instant Combat and grinding whenever you need gold or levels." },
       ],

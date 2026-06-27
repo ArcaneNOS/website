@@ -2,6 +2,11 @@
 
 import { useCallback, useSyncExternalStore } from "react";
 import type { ShopCartEntry } from "@/components/shop/shop-cart-dialog";
+import {
+  isStarterPackVnum,
+  normalizeStarterPackFairies,
+  STARTER_PACK_FAIRY_SELECTION_COUNT,
+} from "@/lib/starter-pack-fairies";
 
 type Cart = Record<number, ShopCartEntry>;
 
@@ -34,10 +39,19 @@ function normalizeEntry(value: unknown): ShopCartEntry | null {
     return null;
   }
 
+  const selectedFairies = normalizeStarterPackFairies(entry.selectedFairies);
+  if (
+    isStarterPackVnum(item.vnum) &&
+    selectedFairies.length !== STARTER_PACK_FAIRY_SELECTION_COUNT
+  ) {
+    return null;
+  }
+
   return {
     item: item as ShopCartEntry["item"],
     quantity: entry.quantity,
     characterId: typeof entry.characterId === "number" ? entry.characterId : null,
+    selectedFairies: selectedFairies.length > 0 ? selectedFairies : undefined,
   };
 }
 

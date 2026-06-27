@@ -90,8 +90,8 @@ export function usePurchase() {
       {
         arg,
       }: {
-        arg: { vnum: number; characterId: number; quantity: number };
+        arg: { vnum: number; characterId: number; quantity: number; selectedFairies?: number[] };
       },
-    ) => purchase(arg.vnum, arg.characterId, arg.quantity),
+    ) => purchase(arg.vnum, arg.characterId, arg.quantity, arg.selectedFairies),
   );
 }

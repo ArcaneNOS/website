@@ -40,6 +40,11 @@ import {
   writePendingShopDirectPurchase,
   type PendingShopDirectPurchase,
 } from "@/lib/shop-direct-purchase";
+import {
+  areStarterPackFairiesEqual,
+  isStarterPackVnum,
+  STARTER_PACK_FAIRY_SELECTION_COUNT,
+} from "@/lib/starter-pack-fairies";
 import { useCheckout, usePackages } from "@/hooks/use-buy-coins";
 import { useCategories, usePurchase, useShopItems } from "@/hooks/use-shop";
 import { useSessionCart } from "@/hooks/use-session-cart";
@@ -54,6 +59,7 @@ interface DirectTopUpRequest {
   item: ShopItemWithInfo;
   quantity: number;
   characterId: number;
+  selectedFairies?: number[];
   totalPrice: number;
   missingCoins: number;
   packageToBuy: CoinPackage | null;
@@ -203,23 +209,36 @@ export default function ShopPage() {
   );
 
   const handleAddToCart = useCallback(
-    (item: ShopItemWithInfo, quantity: number, characterId: number | null) => {
+    (item: ShopItemWithInfo, quantity: number, characterId: number | null, selectedFairies?: number[]) => {
       clearCartError();
+      const starterPackSelectedFairies = isStarterPackVnum(item.vnum) ? selectedFairies : undefined;
+      if (
+        isStarterPackVnum(item.vnum) &&
+        starterPackSelectedFairies?.length !== STARTER_PACK_FAIRY_SELECTION_COUNT
+      ) {
+        setDirectPurchaseError(t("starterPackSelectionRequired"));
+        return;
+      }
+
       setCart((current) => {
         const existing = current[item.id];
+        const canMerge =
+          !isStarterPackVnum(item.vnum) ||
+          areStarterPackFairiesEqual(existing?.selectedFairies, starterPackSelectedFairies);
 
         return {
           ...current,
           [item.id]: {
             item,
-            quantity: (existing?.quantity ?? 0) + quantity,
+            quantity: canMerge ? (existing?.quantity ?? 0) + quantity : quantity,
             characterId: characterId ?? existing?.characterId ?? null,
+            selectedFairies: starterPackSelectedFairies,
           },
         };
       });
       setSelectedItem(null);
     },
-    [clearCartError, setCart],
+    [clearCartError, setCart, t],
   );
 
   const handleDirectPurchase = useCallback(async (
@@ -227,9 +246,18 @@ export default function ShopPage() {
     quantity: number,
     characterId: number,
     totalPrice: number,
+    selectedFairies?: number[],
   ) => {
     clearCartError();
     setTopUpError(null);
+    const starterPackSelectedFairies = isStarterPackVnum(item.vnum) ? selectedFairies : undefined;
+    if (
+      isStarterPackVnum(item.vnum) &&
+      starterPackSelectedFairies?.length !== STARTER_PACK_FAIRY_SELECTION_COUNT
+    ) {
+      setDirectPurchaseError(t("starterPackSelectionRequired"));
+      return;
+    }
 
     if (userCoins < totalPrice) {
       const packageToBuy = findCoinPackageForBalance(packages, userCoins, totalPrice);
@@ -243,6 +271,7 @@ export default function ShopPage() {
         item,
         quantity,
         characterId,
+        selectedFairies: starterPackSelectedFairies,
         totalPrice,
         missingCoins: Math.ceil(totalPrice - userCoins),
         packageToBuy,
@@ -255,6 +284,7 @@ export default function ShopPage() {
         vnum: item.vnum,
         characterId,
         quantity,
+        selectedFairies: starterPackSelectedFairies,
       });
 
       if (!result.success) {
@@ -331,6 +361,7 @@ export default function ShopPage() {
         vnum: pendingPurchase.vnum,
         characterId: pendingPurchase.characterId,
         quantity: pendingPurchase.quantity,
+        selectedFairies: pendingPurchase.selectedFairies,
       });
 
       if (!result.success) {
@@ -414,6 +445,17 @@ export default function ShopPage() {
       return;
     }
 
+    const missingStarterPackFairies = cartEntries.some(
+      (entry) =>
+        isStarterPackVnum(entry.item.vnum) &&
+        entry.selectedFairies?.length !== STARTER_PACK_FAIRY_SELECTION_COUNT,
+    );
+
+    if (missingStarterPackFairies) {
+      setCartError(t("starterPackSelectionRequired"));
+      return;
+    }
+
     try {
       for (const entry of cartEntries) {
         if (!entry.characterId) {
@@ -425,6 +467,7 @@ export default function ShopPage() {
           vnum: entry.item.vnum,
           characterId: entry.characterId,
           quantity: entry.quantity,
+          selectedFairies: entry.selectedFairies,
         });
 
         if (!result.success) {

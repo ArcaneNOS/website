@@ -3,6 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useTranslations } from "next-intl";
+import { ArcaneCheckbox } from "@/components/ui/arcane-checkbox";
 import { cn } from "@/lib/utils";
 import { imgBuyCoinsLinkIcon } from "@/lib/assets";
 import { SUPPORT_URL } from "@/lib/social-links";
@@ -33,38 +34,12 @@ export function TermsSection({
           invalid && "bg-red-500/10 p-2 ring-1 ring-red-400/45",
         )}
       >
-        <span className="relative shrink-0">
-          <input
-            id="buyCoinsTerms"
-            type="checkbox"
-            checked={agreed}
-            onChange={(e) => onChange(e.target.checked)}
-            aria-invalid={invalid || undefined}
-            className="sr-only peer"
-          />
-          <span
-            aria-hidden="true"
-            className={`flex h-[18px] w-[18px] items-center justify-center rounded border-2 transition-colors ${
-              invalid
-                ? "border-red-300 bg-red-500/20"
-                : agreed
-                  ? "border-[#37467f] bg-[#37467f]"
-                  : "border-[#c8d3e8] bg-white"
-            }`}
-          >
-            {agreed && (
-              <svg width="10" height="8" viewBox="0 0 10 8" fill="none">
-                <path
-                  d="M1 4L3.5 6.5L9 1"
-                  stroke="white"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth="2"
-                />
-              </svg>
-            )}
-          </span>
-        </span>
+        <ArcaneCheckbox
+          id="buyCoinsTerms"
+          checked={agreed}
+          onCheckedChange={onChange}
+          invalid={invalid}
+        />
         <span
           className={cn(
             "min-w-0 text-[12px] font-semibold leading-[16px] transition-colors group-hover:text-[#dcecff] sm:text-[14px] sm:leading-[19px]",

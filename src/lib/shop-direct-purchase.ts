@@ -3,6 +3,8 @@ import type { ShopItemWithInfo } from "@/components/shop/shop-item-grid";
 
 export const PENDING_DIRECT_SHOP_PURCHASE_KEY = "arcane:pending-direct-shop-purchase";
 
+const starterPackFairyVnums = new Set([4129, 4130, 4131, 4132]);
+
 export interface PendingShopDirectPurchase {
   itemId: number;
   vnum: number;
@@ -10,6 +12,7 @@ export interface PendingShopDirectPurchase {
   iconUrl: string;
   quantity: number;
   characterId: number;
+  selectedFairies?: number[];
   totalPrice: number;
   createdAt: number;
 }
@@ -38,17 +41,31 @@ export function findCoinPackageForBalance(
     })[0] ?? null;
 }
 
+function normalizeStarterPackFairies(value: unknown): number[] {
+  if (!Array.isArray(value)) return [];
+
+  const selected = value
+    .filter((vnum): vnum is number => typeof vnum === "number")
+    .filter((vnum) => starterPackFairyVnums.has(vnum));
+
+  return [...new Set(selected)];
+}
+
 export function createPendingShopDirectPurchase({
   item,
   quantity,
   characterId,
+  selectedFairies,
   totalPrice,
 }: {
   item: Pick<ShopItemWithInfo, "id" | "vnum" | "name" | "iconUrl">;
   quantity: number;
   characterId: number;
+  selectedFairies?: number[];
   totalPrice: number;
 }): PendingShopDirectPurchase {
+  const normalizedSelectedFairies = normalizeStarterPackFairies(selectedFairies);
+
   return {
     itemId: item.id,
     vnum: item.vnum,
@@ -56,6 +73,7 @@ export function createPendingShopDirectPurchase({
     iconUrl: item.iconUrl,
     quantity,
     characterId,
+    selectedFairies: normalizedSelectedFairies.length > 0 ? normalizedSelectedFairies : undefined,
     totalPrice,
     createdAt: Date.now(),
   };
@@ -81,6 +99,8 @@ export function normalizePendingShopDirectPurchase(value: unknown): PendingShopD
     return null;
   }
 
+  const selectedFairies = normalizeStarterPackFairies(pending.selectedFairies);
+
   return {
     itemId: pending.itemId,
     vnum: pending.vnum,
@@ -88,6 +108,7 @@ export function normalizePendingShopDirectPurchase(value: unknown): PendingShopD
     iconUrl: pending.iconUrl,
     quantity: pending.quantity,
     characterId: pending.characterId,
+    selectedFairies: selectedFairies.length > 0 ? selectedFairies : undefined,
     totalPrice: pending.totalPrice,
     createdAt: pending.createdAt,
   };

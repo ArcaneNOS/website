@@ -14,12 +14,14 @@ import {
 } from "@/components/shop/shop-item-grid";
 import { ShopPriceBadge } from "@/components/shop/shop-price-badge";
 import { formatShopItemName } from "@/lib/shop-display";
+import { formatStarterPackFairies } from "@/lib/starter-pack-fairies";
 import type { Character } from "@/types/api";
 
 export interface ShopCartEntry {
   item: ShopItemWithInfo;
   quantity: number;
   characterId: number | null;
+  selectedFairies?: number[];
 }
 
 interface ShopCartDialogProps {
@@ -97,6 +99,7 @@ export function ShopCartDialog({
               );
               const lineTotal = unitPrice * entry.quantity;
               const displayName = formatShopItemName(entry.item.name, entry.item.quantity);
+              const selectedFairies = formatStarterPackFairies(entry.selectedFairies);
 
               return (
                 <div
@@ -121,6 +124,11 @@ export function ShopCartDialog({
                     <p className="mt-1 text-[12px] font-medium text-[#52618b]">
                       {getCharacterName(characters, entry.characterId, t)}
                     </p>
+                    {selectedFairies && (
+                      <p className="mt-1 text-[12px] font-semibold text-[#2f6fd8]">
+                        {t("starterPackSelectedFairies", { fairies: selectedFairies })}
+                      </p>
+                    )}
                     <div className="mt-2">
                       <ShopPriceBadge amount={lineTotal} size="sm" />
                     </div>

@@ -20,6 +20,13 @@ interface ShopRecommendation {
   labelKey: ShopRecommendationLabelKey;
 }
 
+type ShopDescriptionLineOptions = {
+  hiddenLines?: readonly string[];
+  preserveMetadataSections?: boolean;
+};
+
+const metadataSectionPattern = /^\[([^\]]+)\]$/;
+
 const recommendedVnumRanks = new Map<number, ShopRecommendation>([
   [30091, { rank: 0, labelKey: "recommendedBestValue" }],
   [30092, { rank: 1, labelKey: "recommendedBestValue" }],
@@ -116,6 +123,33 @@ function getShopRecommendation(item: ShopDisplayItem): ShopRecommendation | null
 export function formatShopItemName(name: string, quantity: number): string {
   const normalizedQuantity = Number.isFinite(quantity) ? Math.trunc(quantity) : 1;
   return normalizedQuantity > 1 ? `${name} (x${normalizedQuantity})` : name;
+}
+
+export function getShopItemDescriptionLines(
+  description: string | null,
+  options: ShopDescriptionLineOptions = {},
+): string[] {
+  const hiddenLineSet = new Set(
+    (options.hiddenLines ?? []).map((line) => line.trim().toLowerCase()),
+  );
+  const lines = (description || "")
+    .replace(/\[n\]/gi, "\n")
+    .split(/\n+/)
+    .map((line) => line.trim())
+    .filter((line) => line && !hiddenLineSet.has(line.toLowerCase()));
+
+  if (options.preserveMetadataSections) {
+    return lines.map((line) => {
+      const match = metadataSectionPattern.exec(line);
+      return match ? `${match[1]}:` : line;
+    });
+  }
+
+  const metadataStartIndex = lines.findIndex((line) =>
+    metadataSectionPattern.test(line),
+  );
+
+  return metadataStartIndex === -1 ? lines : lines.slice(0, metadataStartIndex);
 }
 
 export function getShopItemRecommendationLabelKey(
