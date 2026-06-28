@@ -3,6 +3,7 @@
 import { useEffect, useState, useCallback, useRef, useMemo } from "react";
 import { useTranslations } from "next-intl";
 import { ProtectedRouteFallback } from "@/components/layout/protected-route-fallback";
+import { useAuth } from "@/components/providers/auth-provider";
 import { useAuthGuard } from "@/hooks/use-auth-guard";
 import { LoadingSpinner } from "@/components/ui/loading-spinner";
 import { CharacterSelector } from "@/components/wheel/character-selector";
@@ -21,6 +22,7 @@ import { useWheelConfig, useSpinWheel } from "@/hooks/use-wheel";
 export default function WheelPage() {
   const t = useTranslations("wheel");
   const { user } = useAuthGuard();
+  const { updateUserCoins } = useAuth();
 
   const { config, error: configError, updateConfig } = useWheelConfig();
   const { trigger: doSpin } = useSpinWheel();
@@ -79,6 +81,10 @@ export default function WheelPage() {
         return;
       }
 
+      if (Number.isFinite(result.newBalance)) {
+        updateUserCoins(result.newBalance);
+      }
+
       const resultSlices = result.slices ?? [];
       setSpinSlices(resultSlices);
       setResultIndex(Number.isInteger(result.landingSliceIndex) ? result.landingSliceIndex : 0);
@@ -93,7 +99,7 @@ export default function WheelPage() {
       setError(t("spinError"));
       setSpinning(false);
     }
-  }, [config, effectiveCharacterId, t, doSpin, updateConfig]);
+  }, [config, effectiveCharacterId, t, doSpin, updateConfig, updateUserCoins]);
 
   if (!user) return <ProtectedRouteFallback />;
   if (configError) {

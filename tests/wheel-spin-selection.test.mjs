@@ -24,6 +24,17 @@ test("wheel page never requests a free spin", async () => {
   assert.match(source, /useFreeSpin:\s*false/);
 });
 
+test("wheel spin updates the shared auth coin balance from the spin response", async () => {
+  const source = await readFile(new URL("../src/app/(protected)/wheel/page.tsx", import.meta.url), "utf8");
+  const authProviderSource = await readFile(new URL("../src/components/providers/auth-provider.tsx", import.meta.url), "utf8");
+
+  assert.match(authProviderSource, /updateUserCoins: \(coins: number\) => void/);
+  assert.match(authProviderSource, /setUser\(\(current\) =>/);
+  assert.match(source, /useAuth/);
+  assert.match(source, /updateUserCoins/);
+  assert.match(source, /updateUserCoins\(result\.newBalance\)/);
+});
+
 test("wheel errors render above the wheel", async () => {
   const source = await readFile(new URL("../src/app/(protected)/wheel/page.tsx", import.meta.url), "utf8");
 
