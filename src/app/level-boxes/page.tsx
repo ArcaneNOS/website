@@ -110,12 +110,12 @@ const LEVEL_BOXES: LevelBox[] = [
     body: "Opens into class equipment from the Orc Warchief and Sekraz sets.",
     iconId: 1744,
     quest: {
-      title: "Angels vs. Demons 27",
-      objective: "Tell Graham the result.",
-      action: "Conversation with Crusader Graham.",
+      title: "The Burning Sword",
+      objective: "Ask Priestess Serizad to watch the seal and protect it with her life.",
+      action: "Conversation with Priestess Serizad.",
       reward: "Graham Equipment Box x1",
-      npc: "Crusader Graham",
-      map: "NosVille",
+      npc: "Priestess Serizad",
+      map: "Volcano Gate",
     },
     gear: [
       {

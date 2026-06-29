@@ -1020,8 +1020,8 @@
           "label": "Hunt the monsters in Mountain Cave 1 and recover the Dog Mask!",
           "rawData": [
             79,
-            10,
-            10,
+            5,
+            5,
             -1
           ],
           "target": {
@@ -1037,7 +1037,7 @@
             "name": "Mountain Cave 1",
             "previewUrl": "/assets/img/maps/23.png"
           },
-          "amount": 10
+          "amount": 5
         },
         "displayMap": {
           "id": 23,
@@ -1050,8 +1050,8 @@
             "label": "Hunt the monsters in Mountain Cave 1 and recover the Dog Mask!",
             "rawData": [
               79,
-              10,
-              10,
+              5,
+              5,
               -1
             ]
           },
@@ -7405,16 +7405,16 @@
           "type": "Defeat monsters",
           "label": "Defeat Kukukeen. Location: Eastern Exit.",
           "rawData": [
-            253,
+            266,
             1,
             1,
             -1
           ],
           "target": {
-            "vnum": 253,
-            "name": "Ugly Spearman",
-            "level": 63,
-            "imageVnum": 253,
+            "vnum": 266,
+            "name": "Kukukeen",
+            "level": 75,
+            "imageVnum": 266,
             "imageUrl": null
           },
           "item": null,
@@ -7435,7 +7435,7 @@
             "type": "Defeat monsters",
             "label": "Defeat Kukukeen. Location: Eastern Exit.",
             "rawData": [
-              253,
+              266,
               1,
               1,
               -1
@@ -12709,16 +12709,16 @@
           "type": "Collect dropped item",
           "label": "Find the second ingredient for the spell!",
           "rawData": [
-            368,
+            427,
             1260,
             7,
             750
           ],
           "target": null,
           "item": {
-            "vnum": 368,
-            "name": "Silence Mask C",
-            "iconUrl": "/assets/img/items/368.webp"
+            "vnum": 427,
+            "name": "Knight Mask",
+            "iconUrl": "/assets/img/items/427.webp"
           },
           "map": null,
           "amount": 7
@@ -12733,7 +12733,7 @@
             "type": "Collect dropped item",
             "label": "Find the second ingredient for the spell!",
             "rawData": [
-              368,
+              427,
               1260,
               7,
               750
@@ -15194,37 +15194,51 @@
         ],
         "rewards": [
           {
-            "type": "No direct reward",
-            "label": "No direct reward",
-            "itemVnum": null,
-            "itemName": null,
-            "itemIconUrl": null,
-            "amount": null,
-            "rawType": 0,
-            "rawData": []
+            "type": "Random item",
+            "label": "Random item: Divine Recovery Potion x1",
+            "itemVnum": 1244,
+            "itemName": "Divine Recovery Potion",
+            "itemIconUrl": "/assets/img/items/1244.webp",
+            "amount": 1,
+            "rawType": 7,
+            "rawData": [
+              1244,
+              -1,
+              -1,
+              -1,
+              1
+            ]
           }
         ],
-        "prizeIds": [],
+        "prizeIds": [
+          5915
+        ],
         "nextQuestId": -1
       },
       {
         "id": 3317,
         "title": "Where's the Truth?",
         "description": "Find the third ingredient for the vision spell!",
-        "type": "Craft item",
-        "rawType": 8,
+        "type": "Bring item to NPC",
+        "rawType": 14,
         "minLevel": 1,
         "maxLevel": 99,
         "objective": {
-          "type": "Craft item",
+          "type": "Bring item to NPC",
           "label": "Find the third ingredient for the vision spell!",
           "rawData": [
+            393,
             1244,
-            1,
             1,
             -1
           ],
-          "target": null,
+          "target": {
+            "vnum": 393,
+            "name": "Colly",
+            "level": 70,
+            "imageVnum": 393,
+            "imageUrl": null
+          },
           "item": {
             "vnum": 1244,
             "name": "Divine Recovery Potion",
@@ -15240,11 +15254,11 @@
         },
         "objectives": [
           {
-            "type": "Craft item",
+            "type": "Bring item to NPC",
             "label": "Find the third ingredient for the vision spell!",
             "rawData": [
+              393,
               1244,
-              1,
               1,
               -1
             ]
@@ -19477,7 +19491,7 @@
             1043,
             5925,
             10,
-            10
+            40
           ],
           "target": null,
           "item": {
@@ -19501,7 +19515,7 @@
               1043,
               5925,
               10,
-              10
+              40
             ]
           }
         ],
@@ -20426,44 +20440,48 @@
       {
         "id": 5502,
         "title": "The Burning Sword",
-        "description": "Defeat Keros and return to Priestess Serizad!",
-        "type": "Win raid and talk",
-        "rawType": 25,
+        "description": "Defeat Kertos' Shadow in Kertos' Jaws.",
+        "type": "Defeat monsters",
+        "rawType": 1,
         "minLevel": 81,
         "maxLevel": 99,
         "objective": {
-          "type": "Win raid and talk",
-          "label": "Defeat Keros and return to Priestess Serizad!",
+          "type": "Defeat monsters",
+          "label": "Defeat Kertos' Shadow in Kertos' Jaws.",
           "rawData": [
-            13,
+            1904,
             1,
-            1065,
+            1,
             -1
           ],
           "target": {
-            "vnum": 13,
-            "name": "Mufflon",
-            "level": 30,
-            "imageVnum": 12,
-            "imageUrl": null
+            "vnum": 1904,
+            "name": "Kertos' Shadow",
+            "level": 95,
+            "imageVnum": 1046,
+            "imageUrl": "/assets/img/npcs/1046.png"
           },
           "item": null,
-          "map": null,
-          "amount": null
+          "map": {
+            "id": 205,
+            "name": "Kertos' Jaws",
+            "previewUrl": null
+          },
+          "amount": 1
         },
         "displayMap": {
-          "id": 179,
-          "name": "Volcano Gate",
-          "previewUrl": "/assets/img/maps/179.png"
+          "id": 205,
+          "name": "Kertos' Jaws",
+          "previewUrl": null
         },
         "objectives": [
           {
-            "type": "Win raid and talk",
-            "label": "Defeat Keros and return to Priestess Serizad!",
+            "type": "Defeat monsters",
+            "label": "Defeat Kertos' Shadow in Kertos' Jaws.",
             "rawData": [
-              13,
+              1904,
               1,
-              1065,
+              1,
               -1
             ]
           }
@@ -20486,44 +20504,48 @@
       {
         "id": 5520,
         "title": "The Burning Sword",
-        "description": "Destroy Valakus and return to Serizad!",
-        "type": "Win raid and talk",
-        "rawType": 25,
+        "description": "Defeat Valakus' Shadow in Valakus' Claws.",
+        "type": "Defeat monsters",
+        "rawType": 1,
         "minLevel": 90,
         "maxLevel": 99,
         "objective": {
-          "type": "Win raid and talk",
-          "label": "Destroy Valakus and return to Serizad!",
+          "type": "Defeat monsters",
+          "label": "Defeat Valakus' Shadow in Valakus' Claws.",
           "rawData": [
-            14,
+            1905,
             1,
-            1065,
+            1,
             -1
           ],
           "target": {
-            "vnum": 14,
-            "name": "Big Mufflon",
-            "level": 32,
-            "imageVnum": 12,
-            "imageUrl": null
+            "vnum": 1905,
+            "name": "Valakus' Shadow",
+            "level": 95,
+            "imageVnum": 1044,
+            "imageUrl": "/assets/img/npcs/1044.png"
           },
           "item": null,
-          "map": null,
-          "amount": null
+          "map": {
+            "id": 208,
+            "name": "Valakus' Claws",
+            "previewUrl": "/assets/img/maps/208.png"
+          },
+          "amount": 1
         },
         "displayMap": {
-          "id": 179,
-          "name": "Volcano Gate",
-          "previewUrl": "/assets/img/maps/179.png"
+          "id": 208,
+          "name": "Valakus' Claws",
+          "previewUrl": "/assets/img/maps/208.png"
         },
         "objectives": [
           {
-            "type": "Win raid and talk",
-            "label": "Destroy Valakus and return to Serizad!",
+            "type": "Defeat monsters",
+            "label": "Defeat Valakus' Shadow in Valakus' Claws.",
             "rawData": [
-              14,
+              1905,
               1,
-              1065,
+              1,
               -1
             ]
           }
@@ -21366,44 +21388,48 @@
       {
         "id": 5512,
         "title": "The Burning Sword",
-        "description": "Destroy Fire God Grenigas and return to Priestess Serizad afterwards.",
-        "type": "Win raid and talk",
-        "rawType": 25,
+        "description": "Defeat Grenigas' Soul in Katol's Street.",
+        "type": "Defeat monsters",
+        "rawType": 1,
         "minLevel": 81,
         "maxLevel": 99,
         "objective": {
-          "type": "Win raid and talk",
-          "label": "Destroy Fire God Grenigas and return to Priestess Serizad afterwards.",
+          "type": "Defeat monsters",
+          "label": "Defeat Grenigas' Soul in Katol's Street.",
           "rawData": [
-            15,
+            1899,
             1,
-            1065,
+            1,
             -1
           ],
           "target": {
-            "vnum": 15,
-            "name": "Tired Ram",
-            "level": 24,
-            "imageVnum": 15,
-            "imageUrl": null
+            "vnum": 1899,
+            "name": "Grenigas' Soul",
+            "level": 95,
+            "imageVnum": 1058,
+            "imageUrl": "/assets/img/npcs/1058.png"
           },
           "item": null,
-          "map": null,
-          "amount": null
+          "map": {
+            "id": 212,
+            "name": "Katol's Street",
+            "previewUrl": null
+          },
+          "amount": 1
         },
         "displayMap": {
-          "id": 179,
-          "name": "Volcano Gate",
-          "previewUrl": "/assets/img/maps/179.png"
+          "id": 212,
+          "name": "Katol's Street",
+          "previewUrl": null
         },
         "objectives": [
           {
-            "type": "Win raid and talk",
-            "label": "Destroy Fire God Grenigas and return to Priestess Serizad afterwards.",
+            "type": "Defeat monsters",
+            "label": "Defeat Grenigas' Soul in Katol's Street.",
             "rawData": [
-              15,
+              1899,
               1,
-              1065,
+              1,
               -1
             ]
           }
@@ -21483,19 +21509,19 @@
             ]
           },
           {
-            "type": "Gold",
-            "label": "50000 Gold",
-            "itemVnum": null,
-            "itemName": "Gold",
-            "itemIconUrl": "/assets/img/items/1046.webp",
-            "amount": 50000,
-            "rawType": 1,
+            "type": "Random item",
+            "label": "Random item: Graham Equipment Box x1",
+            "itemVnum": 30021,
+            "itemName": "Graham Equipment Box",
+            "itemIconUrl": "/assets/img/items/1744.webp",
+            "amount": 1,
+            "rawType": 7,
             "rawData": [
-              50000,
+              30021,
               -1,
               -1,
               -1,
-              -1
+              1
             ]
           },
           {
@@ -21533,7 +21559,7 @@
         ],
         "prizeIds": [
           1558,
-          805,
+          1567,
           807,
           809
         ],
