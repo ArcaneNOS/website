@@ -62,6 +62,19 @@ test("buy coins defaults to the popular package before checkout", async () => {
   assert.match(page, /quantities=\{effectiveCart\}/);
 });
 
+test("buy coins package cards merge bonus into the displayed coin amount", async () => {
+  const page = await readFile(new URL("../src/app/(protected)/buy-coins/page.tsx", import.meta.url), "utf8");
+  const card = await readFile(new URL("../src/components/buy-coins/coin-package-card.tsx", import.meta.url), "utf8");
+
+  assert.match(card, /const amount = pkg\.coins\.toLocaleString\(\)/);
+  assert.doesNotMatch(card, /t\("bonus"/);
+  assert.doesNotMatch(card, /bonusPercent/);
+  assert.match(page, /amount: formatNumber\(pkg\.coins\)/);
+  assert.doesNotMatch(page, /getBonusCoins/);
+  assert.doesNotMatch(page, /baseCoins/);
+  assert.doesNotMatch(page, /bonusCoins/);
+});
+
 test("buy coins order summary can edit and clear selected packages", async () => {
   const page = await readFile(new URL("../src/app/(protected)/buy-coins/page.tsx", import.meta.url), "utf8");
 

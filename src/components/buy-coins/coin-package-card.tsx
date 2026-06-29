@@ -111,11 +111,7 @@ export function CoinPackageCard({
   artworkIndex = 0,
 }: CoinPackageCardProps) {
   const t = useTranslations("buyCoins");
-  const baseCoins = pkg.baseCoins ?? pkg.priceCents;
-  const bonus = pkg.bonusCoins ?? Math.max(0, pkg.coins - baseCoins);
-  const bonusPercent = bonus > 0 ? Math.round((bonus / baseCoins) * 100) : 0;
-  const amount = baseCoins.toLocaleString();
-  const baseAmount = baseCoins.toLocaleString();
+  const amount = pkg.coins.toLocaleString();
   const priceLabel = formatEuroPrice(pkg.priceCents);
 
   return (
@@ -195,22 +191,13 @@ export function CoinPackageCard({
               </span>
             </div>
 
-            <span className="mt-[2px] min-h-[17px] max-w-[200px] truncate text-[12px] font-semibold leading-[17px] text-[#a4b4cb]">
-              {bonus > 0
-                ? `${baseAmount} ${t("bonus", {
-                    bonus: bonus.toLocaleString(),
-                    percent: bonusPercent,
-                  })}`
-                : ""}
-            </span>
-
             <Image
               src={imgBuyCoinsCardSep}
               alt=""
               width={90}
               height={11}
               unoptimized
-              className="mt-[10px] h-[11px] w-[90px]"
+              className="mt-[24px] h-[11px] w-[90px]"
             />
 
             <div className="mt-[14px] flex items-center gap-[8px] py-[4px]">

@@ -49,14 +49,6 @@ function formatNumber(value: number) {
   return compactNumberFormatter.format(value);
 }
 
-function getBaseCoins(pkg: CoinPackage) {
-  return pkg.baseCoins ?? pkg.priceCents;
-}
-
-function getBonusCoins(pkg: CoinPackage) {
-  return pkg.bonusCoins ?? Math.max(0, pkg.coins - getBaseCoins(pkg));
-}
-
 function CheckoutRail({
   entries,
   onIncrement,
@@ -77,13 +69,11 @@ function CheckoutRail({
   const totals = entries.reduce(
     (acc, entry) => {
       acc.quantity += entry.quantity;
-      acc.baseCoins += getBaseCoins(entry.pkg) * entry.quantity;
-      acc.bonusCoins += getBonusCoins(entry.pkg) * entry.quantity;
       acc.coins += entry.pkg.coins * entry.quantity;
       acc.priceCents += entry.pkg.priceCents * entry.quantity;
       return acc;
     },
-    { quantity: 0, baseCoins: 0, bonusCoins: 0, coins: 0, priceCents: 0 },
+    { quantity: 0, coins: 0, priceCents: 0 },
   );
 
   return (
@@ -113,7 +103,6 @@ function CheckoutRail({
       {hasEntries && (
         <div className="mt-4 divide-y divide-[#2f7bd5]/30 border-y border-[#2f7bd5]/35">
           {entries.map(({ pkg, quantity }) => {
-            const baseCoins = getBaseCoins(pkg);
             const lineCoins = pkg.coins * quantity;
             const linePriceCents = pkg.priceCents * quantity;
 
@@ -123,7 +112,7 @@ function CheckoutRail({
                   <p className="text-[13px] font-bold leading-tight text-white">
                     {t("cartLine", {
                       quantity,
-                      amount: formatNumber(baseCoins),
+                      amount: formatNumber(pkg.coins),
                     })}
                   </p>
                   <p className="mt-1 text-[12px] font-semibold text-[#a4b4cb]">
@@ -157,7 +146,7 @@ function CheckoutRail({
                   <button
                     type="button"
                     aria-label={t("cartRemovePackage", {
-                      amount: formatNumber(baseCoins),
+                      amount: formatNumber(pkg.coins),
                     })}
                     onClick={() => onRemove(pkg.id)}
                     className="flex h-[34px] w-[34px] cursor-pointer items-center justify-center rounded-[7px] border border-[#2f7bd5]/55 bg-[#0b2454]/80 text-[#9cc7ff] transition-colors hover:bg-[#12336b] active:bg-[#17427f]"
