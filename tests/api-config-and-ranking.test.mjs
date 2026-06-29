@@ -22,3 +22,15 @@ test("ranking section fetches live data without fake player fallback", async () 
   assert.match(rankingSource, /rankings = \[\]/);
   assert.match(rankingServiceSource, /cache: "no-store"/);
 });
+
+test("home ranking links to the full leaderboard page", async () => {
+  const rankingSource = await readFile(new URL("../src/components/home/ranking-section.tsx", import.meta.url), "utf8");
+  const leaderboardPageSource = await readFile(new URL("../src/app/leaderboard/page.tsx", import.meta.url), "utf8");
+  const leaderboardServiceSource = await readFile(new URL("../src/services/leaderboard.service.ts", import.meta.url), "utf8");
+
+  assert.match(rankingSource, /href="\/leaderboard"/);
+  assert.match(rankingSource, /getLeaderboardOverview/);
+  assert.match(leaderboardPageSource, /getLeaderboardOverview/);
+  assert.match(leaderboardServiceSource, /\/api\/leaderboard/);
+  assert.match(leaderboardServiceSource, /cache: "no-store"/);
+});

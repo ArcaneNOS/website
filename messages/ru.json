@@ -38,7 +38,13 @@
     "pos": "Поз",
     "nameFamily": "Имя / Семья",
     "level": "Уровень",
-    "heroicLevel": "Героический Уровень"
+    "heroicLevel": "Героический Уровень",
+    "leaderboardTitle": "Leaderboard",
+    "leaderboardEyebrow": "Player Competition",
+    "leaderboardSubtitle": "Track top players by level, reputation, Act 4 performance, arena results, commends, and fastest raid clears.",
+    "seeMore": "See More",
+    "empty": "No leaderboard data yet.",
+    "home": "Home"
   },
   "auth": {
     "signInTitle": "Вход",
