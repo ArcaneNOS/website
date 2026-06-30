@@ -43,11 +43,11 @@ import { DISCORD_INVITE_URL, SUPPORT_URL } from "@/lib/social-links";
 
 const navLinkKeys = [
   { key: "home" as const, href: "/", protected: false },
-  { key: "wiki" as const, href: "/wiki", protected: true },
   { key: "shop" as const, href: "/shop", protected: true },
   { key: "wheel" as const, href: "/wheel", protected: true },
   { key: "dailyRewards" as const, href: "/daily-rewards", protected: true },
   { key: "buyCoins" as const, href: "/buy-coins", protected: true },
+  { key: "wiki" as const, href: "/wiki", protected: true },
 ];
 
 function getProtectedHref(href: string, isAuthenticated: boolean) {

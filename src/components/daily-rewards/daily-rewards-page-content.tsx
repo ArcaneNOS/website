@@ -1,12 +1,15 @@
 "use client";
 
 import Image from "next/image";
+import type { CSSProperties } from "react";
 import { useMemo, useState } from "react";
 import { useTranslations } from "next-intl";
 import { Check, Flame, Flag, Lock } from "lucide-react";
 import {
   imgDailyRewardChest,
-  imgDailyRewardJackpotChest,
+  imgDailyRewardDailyChest,
+  imgDailyRewardMonthlyChest,
+  imgDailyRewardWeeklyChest,
   imgWheelBg,
 } from "@/lib/assets";
 import { ProtectedRouteFallback } from "@/components/layout/protected-route-fallback";
@@ -24,44 +27,39 @@ import { useDailyRewards } from "@/hooks/use-daily-rewards";
 import { CharacterSelectionWarningDialog } from "@/components/character-selection-warning-dialog";
 import type { Character, DailyRewardEntry, DailyRewardState, DailyRewardTier, DailyRewardWonReward } from "@/types/api";
 
-const chestFilters = [
-  "hue-rotate(202deg) saturate(1.25) brightness(1.12)",
-  "hue-rotate(0deg) saturate(0.72) brightness(0.82)",
-  "hue-rotate(198deg) saturate(1.2) brightness(1.12)",
-  "hue-rotate(92deg) saturate(1.05) brightness(0.88)",
-  "hue-rotate(348deg) saturate(1.65) brightness(1.16)",
-  "hue-rotate(200deg) saturate(1.28) brightness(1.08)",
-  "hue-rotate(255deg) saturate(1.55) brightness(1.08)",
-  "hue-rotate(203deg) saturate(1.05) brightness(1.02)",
-  "hue-rotate(30deg) saturate(1.45) brightness(1.03)",
-  "hue-rotate(214deg) saturate(1.7) brightness(1.12)",
-  "hue-rotate(262deg) saturate(1.55) brightness(1.12)",
-  "hue-rotate(348deg) saturate(1.6) brightness(1.16)",
-  "hue-rotate(92deg) saturate(1.02) brightness(0.88)",
-  "hue-rotate(210deg) saturate(1.75) brightness(1.16)",
-  "hue-rotate(258deg) saturate(1.2) brightness(1.04)",
-  "hue-rotate(178deg) saturate(1.12) brightness(0.98)",
-  "hue-rotate(348deg) saturate(1.52) brightness(1.08)",
-  "hue-rotate(205deg) saturate(1.05) brightness(0.98)",
-  "hue-rotate(26deg) saturate(0.62) brightness(0.72)",
-  "hue-rotate(268deg) saturate(1.15) brightness(0.92)",
-  "hue-rotate(348deg) saturate(1.58) brightness(1.08)",
-  "hue-rotate(202deg) saturate(1.22) brightness(1.1)",
-  "hue-rotate(252deg) saturate(1.5) brightness(1.05)",
-  "hue-rotate(92deg) saturate(0.98) brightness(0.86)",
-  "hue-rotate(260deg) saturate(1.45) brightness(1.02)",
-  "hue-rotate(178deg) saturate(1.12) brightness(0.96)",
-  "hue-rotate(348deg) saturate(1.55) brightness(1.08)",
-  "hue-rotate(202deg) saturate(1.2) brightness(1.1)",
-  "hue-rotate(214deg) saturate(1.65) brightness(1.15)",
-  "hue-rotate(255deg) saturate(1.3) brightness(0.94)",
-];
+type DailyRewardVisual = {
+  imageSrc: string;
+  border: string;
+  borderGlow: string;
+  text: string;
+  panel: string;
+};
+
+const rewardVisuals: Record<DailyRewardTier, DailyRewardVisual> = {
+  daily: {
+    imageSrc: imgDailyRewardDailyChest,
+    border: "#4b9dff",
+    borderGlow: "rgba(75, 157, 255, 0.34)",
+    text: "#71b7ff",
+    panel: "rgba(13, 39, 78, 0.72)",
+  },
+  weekly: {
+    imageSrc: imgDailyRewardWeeklyChest,
+    border: "#a855f7",
+    borderGlow: "rgba(168, 85, 247, 0.34)",
+    text: "#c084fc",
+    panel: "rgba(50, 22, 79, 0.72)",
+  },
+  monthly: {
+    imageSrc: imgDailyRewardMonthlyChest,
+    border: "#facc15",
+    borderGlow: "rgba(250, 204, 21, 0.38)",
+    text: "#fde047",
+    panel: "rgba(89, 61, 7, 0.74)",
+  },
+};
 
 const EMPTY_CHARACTERS: Character[] = [];
-
-function getRewardImageSrc(day: number) {
-  return day === 30 || day === 10 || day === 14 || day === 29 ? imgDailyRewardJackpotChest : imgDailyRewardChest;
-}
 
 function StreakCard({
   streakLabel,
@@ -92,41 +90,44 @@ function RewardCard({
   claimLabel,
   tierLabel,
   state,
-  imageSrc,
-  filter,
+  visual,
   onClaim,
 }: {
   dayLabel: string;
   claimLabel: string;
   tierLabel: string;
   state: DailyRewardState;
-  imageSrc: string;
-  filter: string;
+  visual: DailyRewardVisual;
   onClaim: () => void;
 }) {
   return (
     <article
-      className={`flex h-[174px] min-w-0 flex-col items-center rounded-md border bg-[rgba(9,19,35,0.68)] px-2 pb-3 pt-4 ${
+      className={`flex h-[174px] min-w-0 flex-col items-center rounded-md border border-[var(--reward-tier-border)] bg-[var(--reward-tier-panel)] px-2 pb-3 pt-4 ${
         state === "available"
-          ? "border-[#4b7fff] shadow-[inset_0_0_0_1px_rgba(115,160,255,0.38)]"
+          ? "shadow-[inset_0_0_0_1px_var(--reward-tier-glow),0_0_18px_var(--reward-tier-glow)]"
           : state === "claimed"
-            ? "border-[#4ade80]/45 shadow-[inset_0_0_0_1px_rgba(74,222,128,0.12)]"
-            : "border-[rgba(129,149,196,0.17)]"
+            ? "shadow-[inset_0_0_0_1px_rgba(74,222,128,0.16)] opacity-90"
+            : "opacity-[0.78]"
       }`}
+      style={{
+        "--reward-tier-border": visual.border,
+        "--reward-tier-glow": visual.borderGlow,
+        "--reward-tier-text": visual.text,
+        "--reward-tier-panel": visual.panel,
+      } as CSSProperties}
     >
       <h3 className="text-[13px] font-extrabold leading-none text-white">{dayLabel}</h3>
-      <p className="mt-2 max-w-full truncate text-[10px] font-bold uppercase tracking-[0.08em] text-[#6f99ff]">
+      <p className="mt-2 max-w-full truncate text-[10px] font-bold uppercase tracking-[0.08em] text-[var(--reward-tier-text)]">
         {tierLabel}
       </p>
       <div className="mt-2 flex h-[72px] w-full items-center justify-center">
         <Image
-          src={imageSrc}
+          src={visual.imageSrc}
           alt=""
           width={92}
           height={92}
           unoptimized
           className="h-[76px] w-auto object-contain"
-          style={{ filter }}
         />
       </div>
       {state === "available" ? (
@@ -136,7 +137,7 @@ function RewardCard({
       ) : state === "claimed" ? (
         <Check size={16} strokeWidth={2.8} className="mt-auto text-[#4ade80]" />
       ) : (
-        <Lock size={16} strokeWidth={2.4} className="mt-auto text-white" />
+        <Lock size={16} strokeWidth={2.4} className="mt-auto text-[var(--reward-tier-text)] opacity-75" />
       )}
     </article>
   );
@@ -303,8 +304,7 @@ export function DailyRewardsPageContent() {
     () =>
       displayStatus.rewards.map((reward) => ({
         ...reward,
-        imageSrc: getRewardImageSrc(reward.day),
-        filter: chestFilters[reward.day - 1],
+        visual: rewardVisuals[reward.tier],
       })),
     [displayStatus.rewards],
   );
@@ -391,8 +391,7 @@ export function DailyRewardsPageContent() {
                 claimLabel={isClaiming ? t("claiming") : t("claimButton")}
                 tierLabel={tierLabels[reward.tier]}
                 state={getRewardState(reward, isAuthenticated, hasSelectedCharacter)}
-                imageSrc={reward.imageSrc}
-                filter={reward.filter}
+                visual={reward.visual}
                 onClaim={handleClaim}
               />
             ))}

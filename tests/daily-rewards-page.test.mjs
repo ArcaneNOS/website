@@ -83,6 +83,26 @@ test("daily reward definitions keep chest images while separating reward tiers",
   assert.match(source, /rewardJackpotBundle/);
 });
 
+test("daily reward cards use tier-specific chest art and color coding", async () => {
+  const pageSource = await readFile(
+    new URL("../src/components/daily-rewards/daily-rewards-page-content.tsx", import.meta.url),
+    "utf8",
+  );
+  const assetsSource = await readFile(new URL("../src/lib/assets.ts", import.meta.url), "utf8");
+
+  assert.match(assetsSource, /imgDailyRewardDailyChest/);
+  assert.match(assetsSource, /imgDailyRewardWeeklyChest/);
+  assert.match(assetsSource, /imgDailyRewardMonthlyChest/);
+  assert.match(pageSource, /Record<DailyRewardTier, DailyRewardVisual>/);
+  assert.match(pageSource, /rewardVisuals\[reward\.tier\]/);
+  assert.match(pageSource, /border-\[var\(--reward-tier-border\)\]/);
+  assert.match(pageSource, /text-\[var\(--reward-tier-text\)\]/);
+
+  await access(new URL("../public/assets/daily-rewards/chest-daily.webp", import.meta.url));
+  await access(new URL("../public/assets/daily-rewards/chest-weekly.webp", import.meta.url));
+  await access(new URL("../public/assets/daily-rewards/chest-monthly.webp", import.meta.url));
+});
+
 test("daily reward configured item icons exist for the claim dialog", async () => {
   const iconIds = [
     285,

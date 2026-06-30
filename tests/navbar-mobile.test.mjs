@@ -18,6 +18,13 @@ test("navbar exposes wiki navigation in source and locales", async () => {
   assert.equal(messages.nav.wiki, "Wiki");
 });
 
+test("navbar places wiki as the last navigation item", async () => {
+  const source = await readFile(new URL("../src/components/layout/navbar.tsx", import.meta.url), "utf8");
+  const navItems = [...source.matchAll(/\{ key: "([^"]+)" as const, href: "([^"]+)"/g)].map((match) => match[1]);
+
+  assert.deepEqual(navItems.slice(0, 6), ["home", "shop", "wheel", "dailyRewards", "buyCoins", "wiki"]);
+});
+
 test("navbar download controls point to the public setup installer", async () => {
   const source = await readFile(new URL("../src/components/layout/navbar.tsx", import.meta.url), "utf8");
   const downloads = await readFile(new URL("../src/lib/downloads.ts", import.meta.url), "utf8");

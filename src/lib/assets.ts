@@ -108,6 +108,9 @@ export const imgJackpotIcons = [
 // Daily rewards page
 export const imgDailyRewardChest = "/assets/daily-rewards/chest-standard-nostale.webp";
 export const imgDailyRewardJackpotChest = "/assets/daily-rewards/chest-jackpot-nostale.webp";
+export const imgDailyRewardDailyChest = "/assets/daily-rewards/chest-daily.webp";
+export const imgDailyRewardWeeklyChest = "/assets/daily-rewards/chest-weekly.webp";
+export const imgDailyRewardMonthlyChest = "/assets/daily-rewards/chest-monthly.webp";
 
 // Buy coins page
 export const imgBuyCoinsCardBg = "/assets/buy-coins/card-bg.webp";
