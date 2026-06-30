@@ -109,21 +109,27 @@ test("daily reward cards use tier-specific chest art and color coding", async ()
   assert.match(assetsSource, /imgDailyRewardDailyChest/);
   assert.match(assetsSource, /imgDailyRewardWeeklyChest/);
   assert.match(assetsSource, /imgDailyRewardMonthlyChest/);
+  assert.match(assetsSource, /chest-daily-transparent\.webp/);
+  assert.match(assetsSource, /chest-weekly-transparent\.webp/);
+  assert.match(assetsSource, /chest-monthly-transparent\.webp/);
+  assert.doesNotMatch(assetsSource, /chest-daily\.webp/);
+  assert.doesNotMatch(assetsSource, /chest-weekly\.webp/);
+  assert.doesNotMatch(assetsSource, /chest-monthly\.webp/);
   assert.match(pageSource, /Record<DailyRewardTier, DailyRewardVisual>/);
   assert.match(pageSource, /rewardVisuals\[reward\.tier\]/);
   assert.match(pageSource, /border-\[var\(--reward-tier-border\)\]/);
   assert.match(pageSource, /text-\[var\(--reward-tier-text\)\]/);
 
-  await access(new URL("../public/assets/daily-rewards/chest-daily.webp", import.meta.url));
-  await access(new URL("../public/assets/daily-rewards/chest-weekly.webp", import.meta.url));
-  await access(new URL("../public/assets/daily-rewards/chest-monthly.webp", import.meta.url));
+  await access(new URL("../public/assets/daily-rewards/chest-daily-transparent.webp", import.meta.url));
+  await access(new URL("../public/assets/daily-rewards/chest-weekly-transparent.webp", import.meta.url));
+  await access(new URL("../public/assets/daily-rewards/chest-monthly-transparent.webp", import.meta.url));
 });
 
 test("daily reward tier chest art keeps transparent backgrounds", async () => {
   const assetPaths = [
-    "../public/assets/daily-rewards/chest-daily.webp",
-    "../public/assets/daily-rewards/chest-weekly.webp",
-    "../public/assets/daily-rewards/chest-monthly.webp",
+    "../public/assets/daily-rewards/chest-daily-transparent.webp",
+    "../public/assets/daily-rewards/chest-weekly-transparent.webp",
+    "../public/assets/daily-rewards/chest-monthly-transparent.webp",
   ];
 
   for (const assetPath of assetPaths) {
