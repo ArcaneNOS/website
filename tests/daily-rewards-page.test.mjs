@@ -2,6 +2,22 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { access, readFile } from "node:fs/promises";
 
+function parseWebpChunks(buffer) {
+  assert.equal(buffer.subarray(0, 4).toString("ascii"), "RIFF");
+  assert.equal(buffer.subarray(8, 12).toString("ascii"), "WEBP");
+
+  const chunks = [];
+  let offset = 12;
+  while (offset + 8 <= buffer.length) {
+    const type = buffer.subarray(offset, offset + 4).toString("ascii");
+    const size = buffer.readUInt32LE(offset + 4);
+    const dataOffset = offset + 8;
+    chunks.push({ type, size, dataOffset });
+    offset = dataOffset + size + (size % 2);
+  }
+  return chunks;
+}
+
 test("daily rewards page content matches the 30-day grid layout", async () => {
   const source = await readFile(
     new URL("../src/components/daily-rewards/daily-rewards-page-content.tsx", import.meta.url),
@@ -101,6 +117,25 @@ test("daily reward cards use tier-specific chest art and color coding", async ()
   await access(new URL("../public/assets/daily-rewards/chest-daily.webp", import.meta.url));
   await access(new URL("../public/assets/daily-rewards/chest-weekly.webp", import.meta.url));
   await access(new URL("../public/assets/daily-rewards/chest-monthly.webp", import.meta.url));
+});
+
+test("daily reward tier chest art keeps transparent backgrounds", async () => {
+  const assetPaths = [
+    "../public/assets/daily-rewards/chest-daily.webp",
+    "../public/assets/daily-rewards/chest-weekly.webp",
+    "../public/assets/daily-rewards/chest-monthly.webp",
+  ];
+
+  for (const assetPath of assetPaths) {
+    const asset = await readFile(new URL(assetPath, import.meta.url));
+    const chunks = parseWebpChunks(asset);
+    const vp8xChunk = chunks.find((chunk) => chunk.type === "VP8X");
+    const vp8lChunk = chunks.find((chunk) => chunk.type === "VP8L");
+    const hasExtendedAlpha = vp8xChunk ? Boolean(asset[vp8xChunk.dataOffset] & 0x10) : false;
+    const hasLosslessAlpha = vp8lChunk ? Boolean((asset.readUInt32LE(vp8lChunk.dataOffset + 1) >>> 28) & 0x01) : false;
+
+    assert.ok(hasExtendedAlpha || hasLosslessAlpha, `${assetPath} must preserve alpha transparency`);
+  }
 });
 
 test("daily reward configured item icons exist for the claim dialog", async () => {
