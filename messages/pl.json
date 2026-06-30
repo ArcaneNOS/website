@@ -15,7 +15,8 @@
     "signUp": "Zarejestruj się",
     "support": "Wsparcie",
     "buyCoinsMenu": "Kup Monety",
-    "logOut": "Wyloguj się"
+    "logOut": "Wyloguj się",
+    "referrals": "Referrals"
   },
   "hero": {
     "pcDownload": "POBIERZ NA PC"
@@ -650,5 +651,31 @@
       "shells": "Stale shelle",
       "scaling": "Skalowanie ekwipunku"
     }
+  },
+  "referrals": {
+    "title": "Referrals",
+    "subtitle": "Track invited accounts, mission progress, and reward eligibility.",
+    "yourCode": "Your referral link",
+    "copyLink": "Copy referral link",
+    "copied": "Copied",
+    "notSet": "Not set",
+    "totalReferred": "Referred",
+    "eligible": "Eligible",
+    "missions": "Missions",
+    "blockedAccounts": "Blocked",
+    "loading": "Loading referral progress...",
+    "loadError": "Failed to load referral progress. Please try again later.",
+    "emptyTitle": "No referrals yet",
+    "emptyBody": "Accounts registered with your referral code will appear here.",
+    "blocked": "Blocked",
+    "complete": "Complete",
+    "active": "Active",
+    "referredAt": "Joined {date}",
+    "friendReward": "Friend",
+    "yourReward": "You",
+    "bestLevel": "Best level",
+    "raids": "Raids",
+    "kills": "Kills",
+    "done": "Done"
   }
 }

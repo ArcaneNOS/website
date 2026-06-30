@@ -5,7 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useTranslations } from "next-intl";
-import { Menu } from "lucide-react";
+import { Menu, Users } from "lucide-react";
 import { ArcaneLinkButton } from "@/components/ui/arcane-button";
 import { LanguageSelector } from "@/components/layout/language-selector";
 import {
@@ -122,6 +122,7 @@ function AccountMenuItems({
   const accountSettingsHref = getProtectedHref("/account-settings", Boolean(user));
   const buyCoinsHref = getProtectedHref("/buy-coins", Boolean(user));
   const invoicesHref = getProtectedHref("/invoices", Boolean(user));
+  const referralsHref = getProtectedHref("/referrals", Boolean(user));
 
   if (user) {
     // Logged-in state
@@ -146,6 +147,12 @@ function AccountMenuItems({
             <Image src={imgIconSettings} alt="" width={20} height={22} unoptimized className="shrink-0" />
             <span className="font-semibold text-[14px] text-white whitespace-nowrap">
               {t("accountSettings")}
+            </span>
+          </Link>
+          <Link href={referralsHref} onClick={onNavigate} className="flex items-center gap-3 hover:opacity-80 transition-opacity">
+            <Users className="h-5 w-5 shrink-0 text-white" aria-hidden="true" />
+            <span className="font-semibold text-[14px] text-white whitespace-nowrap">
+              {t("referrals")}
             </span>
           </Link>
           <Link href={invoicesHref} onClick={onNavigate} className="flex items-center gap-3 hover:opacity-80 transition-opacity">

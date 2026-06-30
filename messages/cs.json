@@ -15,7 +15,8 @@
     "signUp": "Zaregistrovat se",
     "support": "Podpora",
     "buyCoinsMenu": "Koupit Mince",
-    "logOut": "Odhlásit se"
+    "logOut": "Odhlásit se",
+    "referrals": "Referrals"
   },
   "hero": {
     "pcDownload": "STÁHNOUT PRO PC"
@@ -650,5 +651,31 @@
       "shells": "Pevne shelly",
       "scaling": "Scaling vybavy"
     }
+  },
+  "referrals": {
+    "title": "Referrals",
+    "subtitle": "Track invited accounts, mission progress, and reward eligibility.",
+    "yourCode": "Your referral link",
+    "copyLink": "Copy referral link",
+    "copied": "Copied",
+    "notSet": "Not set",
+    "totalReferred": "Referred",
+    "eligible": "Eligible",
+    "missions": "Missions",
+    "blockedAccounts": "Blocked",
+    "loading": "Loading referral progress...",
+    "loadError": "Failed to load referral progress. Please try again later.",
+    "emptyTitle": "No referrals yet",
+    "emptyBody": "Accounts registered with your referral code will appear here.",
+    "blocked": "Blocked",
+    "complete": "Complete",
+    "active": "Active",
+    "referredAt": "Joined {date}",
+    "friendReward": "Friend",
+    "yourReward": "You",
+    "bestLevel": "Best level",
+    "raids": "Raids",
+    "kills": "Kills",
+    "done": "Done"
   }
 }
