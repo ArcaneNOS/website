@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useCallback, useMemo } from "react";
+import { useState, useCallback, useEffect, useMemo } from "react";
 import { useTranslations } from "next-intl";
 import { Minus, Plus, Trash2 } from "lucide-react";
 import { ProtectedRouteFallback } from "@/components/layout/protected-route-fallback";
@@ -11,6 +11,7 @@ import { TermsSection } from "@/components/buy-coins/terms-section";
 import { CheckoutButton } from "@/components/buy-coins/checkout-button";
 import { usePackages, useCheckout } from "@/hooks/use-buy-coins";
 import { imgRectangle } from "@/lib/assets";
+import { loadStoredCart, saveStoredCart } from "@/lib/cart-storage";
 import { trackShopEvent } from "@/services/shop.service";
 import type { CheckoutItem, CheckoutProvider, CoinPackage } from "@/types/api";
 
@@ -221,6 +222,22 @@ export default function BuyCoinsPage() {
   const [termsAgreed, setTermsAgreed] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [pendingProvider, setPendingProvider] = useState<CheckoutProvider | null>(null);
+
+  // Restore the selection after a round-trip to the payment provider: a player coming
+  // back from the checkout cancel screen keeps their cart instead of starting over.
+  useEffect(() => {
+    const restored = loadStoredCart(MAX_PACKAGE_QUANTITY);
+    if (restored) {
+      setCart(restored);
+      setCartInteracted(true);
+    }
+  }, []);
+
+  useEffect(() => {
+    if (cartInteracted) {
+      saveStoredCart(cart);
+    }
+  }, [cart, cartInteracted]);
 
   const defaultPackage = useMemo(
     () => packages.find((pkg) => pkg.priceCents === 2499) ?? packages[0],

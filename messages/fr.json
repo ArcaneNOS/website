@@ -219,7 +219,8 @@
   },
   "paymentResult": {
     "successBody": "Les pièces seront ajoutées dans quelques secondes. Veuillez rafraîchir la page.",
-    "cancelBody": "Le paiement n'a pas été terminé. Veuillez rafraîchir la page ou réessayer."
+    "cancelBody": "Le paiement n'a pas été terminé. Veuillez rafraîchir la page ou réessayer.",
+    "cancelTryAgain": "Réessayer"
   },
   "dailyRewards": {
     "title": "Récompenses quotidiennes",

@@ -2,6 +2,7 @@ import { redirect } from "next/navigation";
 import { getTranslations } from "next-intl/server";
 import { Footer } from "@/components/layout/footer";
 import { Navbar } from "@/components/layout/navbar";
+import { ClearStoredCart } from "@/components/shop/clear-stored-cart";
 import { PendingShopPurchasePrompt } from "@/components/shop/pending-shop-purchase-prompt";
 import { buildLoginHref } from "@/lib/auth-redirect";
 import { imgRectangle } from "@/lib/assets";
@@ -27,6 +28,7 @@ export default async function ShopSuccessPage() {
             {t("successBody")}
           </p>
           <PendingShopPurchasePrompt />
+          <ClearStoredCart />
         </div>
       </section>
       <Footer />

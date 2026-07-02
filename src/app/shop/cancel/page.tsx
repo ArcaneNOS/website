@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { redirect } from "next/navigation";
 import { getTranslations } from "next-intl/server";
 import { Footer } from "@/components/layout/footer";
@@ -25,6 +26,13 @@ export default async function ShopCancelPage() {
           <p className="mx-auto max-w-[440px] text-[16px] font-semibold leading-[24px] text-white">
             {t("cancelBody")}
           </p>
+          {/* The abandoned cart is still in localStorage; buy-coins restores it on load. */}
+          <Link
+            href="/buy-coins"
+            className="mt-6 inline-flex items-center justify-center rounded-[8px] bg-[#2f7bd5] px-8 py-3 text-[15px] font-semibold text-white transition hover:bg-[#3f8be5]"
+          >
+            {t("cancelTryAgain")}
+          </Link>
         </div>
       </section>
       <Footer />

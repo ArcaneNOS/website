@@ -219,7 +219,8 @@
   },
   "paymentResult": {
     "successBody": "Mince budou přidány během několika sekund. Obnovte stránku.",
-    "cancelBody": "Platba nebyla dokončena. Obnovte stránku nebo to zkuste znovu."
+    "cancelBody": "Platba nebyla dokončena. Obnovte stránku nebo to zkuste znovu.",
+    "cancelTryAgain": "Zkusit znovu"
   },
   "dailyRewards": {
     "title": "Denní odměny",

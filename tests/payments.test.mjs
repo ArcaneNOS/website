@@ -121,8 +121,10 @@ test("checkout result pages exist with localized success and cancel copy", async
   assert.match(cancelPage, /redirect\(buildLoginHref\("\/shop\/cancel"\)\)/);
   assert.match(cancelPage, /cancelBody/);
   assert.doesNotMatch(cancelPage, /cancelTitle/);
-  assert.doesNotMatch(cancelPage, /<Link\b/);
-  assert.doesNotMatch(cancelPage, /href="\/buy-coins"/);
+  // An abandoned checkout must be recoverable: the cancel page links back to the
+  // shop, where the persisted cart restores the player's selection.
+  assert.match(cancelPage, /href="\/buy-coins"/);
+  assert.match(cancelPage, /cancelTryAgain/);
   assert.doesNotMatch(cancelPage, /href=\{SUPPORT_URL\}/);
 
   assert.match(middleware, /matcher:\s*\[[\s\S]*"\/shop\/success"/);
@@ -130,7 +132,7 @@ test("checkout result pages exist with localized success and cancel copy", async
 });
 
 test("checkout result copy is short for every supported locale", async () => {
-  const keys = ["successBody", "cancelBody"];
+  const keys = ["successBody", "cancelBody", "cancelTryAgain"];
 
   for (const locale of locales) {
     const messages = JSON.parse(await readFile(new URL(`../messages/${locale}.json`, import.meta.url), "utf8"));

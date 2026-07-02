@@ -219,7 +219,8 @@
   },
   "paymentResult": {
     "successBody": "Monety zostaną dodane za kilka sekund. Odśwież stronę.",
-    "cancelBody": "Płatność nie została ukończona. Odśwież stronę albo spróbuj ponownie."
+    "cancelBody": "Płatność nie została ukończona. Odśwież stronę albo spróbuj ponownie.",
+    "cancelTryAgain": "Spróbuj ponownie"
   },
   "dailyRewards": {
     "title": "Codzienne nagrody",

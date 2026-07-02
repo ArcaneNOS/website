@@ -219,7 +219,8 @@
   },
   "paymentResult": {
     "successBody": "Die Coins werden in wenigen Sekunden hinzugefügt. Bitte aktualisiere die Seite.",
-    "cancelBody": "Die Zahlung wurde nicht abgeschlossen. Bitte aktualisiere die Seite oder versuche es erneut."
+    "cancelBody": "Die Zahlung wurde nicht abgeschlossen. Bitte aktualisiere die Seite oder versuche es erneut.",
+    "cancelTryAgain": "Erneut versuchen"
   },
   "dailyRewards": {
     "title": "Tägliche Belohnungen",

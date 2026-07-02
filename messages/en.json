@@ -219,7 +219,8 @@
   },
   "paymentResult": {
     "successBody": "Coins will be added in a few seconds. Please refresh the page.",
-    "cancelBody": "Payment was not completed. Please refresh the page or try again."
+    "cancelBody": "Payment was not completed. Please refresh the page or try again.",
+    "cancelTryAgain": "Try again"
   },
   "dailyRewards": {
     "title": "Daily Rewards",

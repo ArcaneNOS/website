@@ -219,7 +219,8 @@
   },
   "paymentResult": {
     "successBody": "Le monete saranno aggiunte tra pochi secondi. Aggiorna la pagina.",
-    "cancelBody": "Il pagamento non è stato completato. Aggiorna la pagina o riprova."
+    "cancelBody": "Il pagamento non è stato completato. Aggiorna la pagina o riprova.",
+    "cancelTryAgain": "Riprova"
   },
   "dailyRewards": {
     "title": "Ricompense giornaliere",
