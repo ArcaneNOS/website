@@ -43,18 +43,59 @@ test("default shop page prioritizes high-conversion items before seed order", as
   const items = [
     createItem({ vnum: 1270, sortOrder: 1, name: "Tree with Yellow Fruit" }),
     createItem({ vnum: 1218, sortOrder: 82, name: "Equipment Protection Scroll" }),
-    createItem({ vnum: 9283, sortOrder: 97, name: "Premium Battle Pass" }),
-    createItem({ vnum: 30091, sortOrder: 98, name: "Paid Starter Pack" }),
-    createItem({ vnum: 30092, sortOrder: 99, name: "Premium Starter Bundle" }),
+    createItem({ vnum: 30091, sortOrder: 91, name: "Paid Starter Pack" }),
+    createItem({ vnum: 30092, sortOrder: 92, name: "Premium Starter Bundle" }),
+    createItem({ vnum: 31110, sortOrder: 93, name: "Basic Archer Class Change" }),
+    createItem({ vnum: 31111, sortOrder: 94, name: "Basic Mage Class Change" }),
+    createItem({ vnum: 31112, sortOrder: 95, name: "Basic Swordman Class Change" }),
+    createItem({ vnum: 31113, sortOrder: 96, name: "Basic Martial Artist Class Change" }),
+    createItem({ vnum: 31114, sortOrder: 97, name: "Premium Archer Class Change" }),
+    createItem({ vnum: 31115, sortOrder: 98, name: "Premium Mage Class Change" }),
+    createItem({ vnum: 31116, sortOrder: 99, name: "Premium Swordman Class Change" }),
+    createItem({ vnum: 31117, sortOrder: 100, name: "Premium Martial Artist Class Change" }),
+    createItem({ vnum: 9283, sortOrder: 101, name: "Premium Battle Pass" }),
     createItem({ vnum: 30089, sortOrder: 96, name: "Auto-Loot Ticket (30 Days)" }),
     createItem({ vnum: 1363, sortOrder: 80, name: "Lower SP Protection Scroll" }),
   ];
 
   const sorted = sortShopItemsForDefaultPage(items);
 
-  assert.deepEqual(sorted.map((item) => item.vnum), [30091, 30092, 9283, 1218, 1363, 30089, 1270]);
-  assert.deepEqual(paginateShopItems(sorted, 1, 3).map((item) => item.vnum), [30091, 30092, 9283]);
-  assert.deepEqual(paginateShopItems(sorted, 2, 3).map((item) => item.vnum), [1218, 1363, 30089]);
+  assert.deepEqual(sorted.map((item) => item.vnum), [
+    30091,
+    30092,
+    9283,
+    31114,
+    31115,
+    31116,
+    31117,
+    31110,
+    31111,
+    31112,
+    31113,
+    1218,
+    1363,
+    30089,
+    1270,
+  ]);
+  assert.deepEqual(paginateShopItems(sorted, 1, 10).map((item) => item.vnum), [
+    30091,
+    30092,
+    9283,
+    31114,
+    31115,
+    31116,
+    31117,
+    31110,
+    31111,
+    31112,
+  ]);
+  assert.deepEqual(paginateShopItems(sorted, 2, 10).map((item) => item.vnum), [
+    31113,
+    1218,
+    1363,
+    30089,
+    1270,
+  ]);
 });
 
 test("recommended shop page filters and orders high-intent purchases", async () => {
@@ -68,6 +109,14 @@ test("recommended shop page filters and orders high-intent purchases", async () 
     createItem({ vnum: 9283, sortOrder: 97, name: "Premium Battle Pass" }),
     createItem({ vnum: 30091, sortOrder: 98, name: "Paid Starter Pack" }),
     createItem({ vnum: 30092, sortOrder: 99, name: "Premium Starter Bundle" }),
+    createItem({ vnum: 31110, sortOrder: 93, name: "Basic Archer Class Change" }),
+    createItem({ vnum: 31111, sortOrder: 94, name: "Basic Mage Class Change" }),
+    createItem({ vnum: 31112, sortOrder: 95, name: "Basic Swordman Class Change" }),
+    createItem({ vnum: 31113, sortOrder: 96, name: "Basic Martial Artist Class Change" }),
+    createItem({ vnum: 31114, sortOrder: 97, name: "Premium Archer Class Change" }),
+    createItem({ vnum: 31115, sortOrder: 98, name: "Premium Mage Class Change" }),
+    createItem({ vnum: 31116, sortOrder: 99, name: "Premium Swordman Class Change" }),
+    createItem({ vnum: 31117, sortOrder: 100, name: "Premium Martial Artist Class Change" }),
     createItem({ vnum: 30089, sortOrder: 96, name: "Auto-Loot Ticket (90 Days)" }),
     createItem({ vnum: 5797, sortOrder: 85, name: "Inventory Expansion Ticket (Permanent)" }),
     createItem({ vnum: 5676, sortOrder: 86, name: "Partner's Backpack (Permanent)" }),
@@ -75,11 +124,28 @@ test("recommended shop page filters and orders high-intent purchases", async () 
 
   const sorted = sortRecommendedShopItems(items);
 
-  assert.deepEqual(sorted.map((item) => item.vnum), [30091, 30092, 9283, 30089, 5797, 1218, 5676]);
+  assert.deepEqual(sorted.map((item) => item.vnum), [
+    30091,
+    30092,
+    9283,
+    31114,
+    31115,
+    31116,
+    31117,
+    31110,
+    31111,
+    31112,
+    31113,
+    30089,
+    5797,
+    1218,
+    5676,
+  ]);
   assert.equal(getShopItemRecommendationLabelKey(sorted[0]), "recommendedBestValue");
-  assert.equal(getShopItemRecommendationLabelKey(sorted[4]), "recommendedUtility");
-  assert.equal(getShopItemRecommendationLabelKey(sorted[5]), "recommendedProgression");
-  assert.equal(getShopItemRecommendationLabelKey(sorted[6]), "recommendedPetHelp");
+  assert.equal(getShopItemRecommendationLabelKey(sorted[3]), "recommendedUtility");
+  assert.equal(getShopItemRecommendationLabelKey(sorted[12]), "recommendedUtility");
+  assert.equal(getShopItemRecommendationLabelKey(sorted[13]), "recommendedProgression");
+  assert.equal(getShopItemRecommendationLabelKey(sorted[14]), "recommendedPetHelp");
   assert.equal(getShopItemRecommendationLabelKey(items[0]), null);
 });
 
@@ -89,6 +155,13 @@ test("paid starter bundle images are available by vnum", async () => {
 
   assert.ok(paidStarterImage.length > 0);
   assert.ok(premiumStarterImage.length > 0);
+});
+
+test("class change item images are available by API icon id", async () => {
+  for (const iconId of [33010, 33011, 33012, 33013, 33014, 33015, 33016, 33017]) {
+    const image = await readFile(new URL(`../public/assets/img/items/${iconId}.webp`, import.meta.url));
+    assert.ok(image.length > 0, `${iconId}.webp`);
+  }
 });
 
 test("starter pack descriptions can expose their contents section", async () => {
