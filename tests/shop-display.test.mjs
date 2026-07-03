@@ -164,6 +164,12 @@ test("class change item images are available by API icon id", async () => {
   }
 });
 
+test("specialist point set unlock image is available by API icon id", async () => {
+  const image = await readFile(new URL("../public/assets/img/items/33018.webp", import.meta.url));
+
+  assert.ok(image.length > 0, "33018.webp");
+});
+
 test("starter pack descriptions can expose their contents section", async () => {
   const { getShopItemDescriptionLines } = await importShopDisplayModule();
   const description = [
