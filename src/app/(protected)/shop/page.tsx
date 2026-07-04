@@ -30,6 +30,7 @@ import {
   getShopItemTotalPages,
   paginateShopItems,
   sortRecommendedShopItems,
+  sortPetsPartnersShopItems,
   sortShopItemsForDefaultPage,
 } from "@/lib/shop-display";
 import {
@@ -53,6 +54,7 @@ import type { CoinPackage } from "@/types/api";
 
 const ITEMS_PER_PAGE = 10;
 const RECOMMENDED_SHOP_TAB = "__recommended__";
+const PETS_PARTNERS_SHOP_TAB = "pets-partners";
 
 interface DirectTopUpRequest {
   source: "direct";
@@ -101,7 +103,10 @@ export default function ShopPage() {
   const isRecommendedCatalogView =
     selectedCategory === RECOMMENDED_SHOP_TAB && normalizedSearchQuery.length === 0;
   const isAllCatalogView = selectedCategory === null && normalizedSearchQuery.length === 0;
+  const isPetsPartnersCatalogView =
+    selectedCategory === PETS_PARTNERS_SHOP_TAB && normalizedSearchQuery.length === 0;
   const isDefaultCatalogView = isRecommendedCatalogView || isAllCatalogView;
+  const isLocallyPaginatedCatalogView = isDefaultCatalogView || isPetsPartnersCatalogView;
   const apiCategory =
     selectedCategory && selectedCategory !== RECOMMENDED_SHOP_TAB
       ? selectedCategory
@@ -117,8 +122,8 @@ export default function ShopPage() {
     {
       category: apiCategory,
       search: normalizedSearchQuery || undefined,
-      page: isDefaultCatalogView ? 1 : page,
-      limit: isDefaultCatalogView ? DEFAULT_SHOP_CATALOG_LIMIT : ITEMS_PER_PAGE,
+      page: isLocallyPaginatedCatalogView ? 1 : page,
+      limit: isLocallyPaginatedCatalogView ? DEFAULT_SHOP_CATALOG_LIMIT : ITEMS_PER_PAGE,
     },
     locale,
   );
@@ -141,21 +146,22 @@ export default function ShopPage() {
     () => {
       if (isRecommendedCatalogView) return sortRecommendedShopItems(items);
       if (isAllCatalogView) return sortShopItemsForDefaultPage(items);
+      if (isPetsPartnersCatalogView) return sortPetsPartnersShopItems(items);
       return items;
     },
-    [isAllCatalogView, isRecommendedCatalogView, items],
+    [isAllCatalogView, isPetsPartnersCatalogView, isRecommendedCatalogView, items],
   );
   const visibleItems = useMemo(
     () =>
-      isDefaultCatalogView
+      isLocallyPaginatedCatalogView
         ? paginateShopItems(rankedItems, page, ITEMS_PER_PAGE)
         : rankedItems,
-    [isDefaultCatalogView, page, rankedItems],
+    [isLocallyPaginatedCatalogView, page, rankedItems],
   );
-  const totalPages = isDefaultCatalogView
+  const totalPages = isLocallyPaginatedCatalogView
     ? getShopItemTotalPages(rankedItems.length, ITEMS_PER_PAGE)
     : serverTotalPages;
-  const totalItems = isDefaultCatalogView ? rankedItems.length : serverTotalItems;
+  const totalItems = isLocallyPaginatedCatalogView ? rankedItems.length : serverTotalItems;
   const firstVisibleItem =
     totalItems === 0 ? 0 : Math.min(totalItems, (page - 1) * ITEMS_PER_PAGE + 1);
   const lastVisibleItem =

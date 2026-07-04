@@ -120,6 +120,10 @@ const highConversionNameRanks: Array<[RegExp, number]> = [
   [/\bblessing\b/i, 30],
 ];
 
+const petsPartnersCategoryRanks = new Map<number, number>([
+  [4800, 0],
+]);
+
 function getHighConversionRank(item: ShopDisplayItem): number {
   const vnumRank = highConversionVnumRanks.get(item.vnum);
   if (vnumRank !== undefined) return vnumRank;
@@ -134,6 +138,10 @@ function getShopRecommendation(item: ShopDisplayItem): ShopRecommendation | null
 
   const nameRecommendation = recommendedNameRanks.find(([pattern]) => pattern.test(item.name));
   return nameRecommendation?.[1] ?? null;
+}
+
+function getPetsPartnersCategoryRank(item: ShopDisplayItem): number {
+  return petsPartnersCategoryRanks.get(item.vnum) ?? Number.MAX_SAFE_INTEGER;
 }
 
 export function formatShopItemName(name: string, quantity: number): string {
@@ -200,6 +208,17 @@ export function sortShopItemsForDefaultPage<T extends ShopDisplayItem>(items: T[
 
     if (leftRank !== rightRank) return leftRank - rightRank;
     if (left.isFeatured !== right.isFeatured) return left.isFeatured ? -1 : 1;
+    if (left.sortOrder !== right.sortOrder) return left.sortOrder - right.sortOrder;
+    return left.id - right.id;
+  });
+}
+
+export function sortPetsPartnersShopItems<T extends ShopDisplayItem>(items: T[]): T[] {
+  return [...items].sort((left, right) => {
+    const leftRank = getPetsPartnersCategoryRank(left);
+    const rightRank = getPetsPartnersCategoryRank(right);
+
+    if (leftRank !== rightRank) return leftRank - rightRank;
     if (left.sortOrder !== right.sortOrder) return left.sortOrder - right.sortOrder;
     return left.id - right.id;
   });

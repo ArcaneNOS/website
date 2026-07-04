@@ -149,6 +149,29 @@ test("recommended shop page filters and orders high-intent purchases", async () 
   assert.equal(getShopItemRecommendationLabelKey(items[0]), null);
 });
 
+test("pets and partners shop page promotes Aegir specialist partner card first", async () => {
+  const { paginateShopItems, sortPetsPartnersShopItems } = await importShopDisplayModule();
+  const items = [
+    createItem({ vnum: 5676, id: 79, sortOrder: 79, name: "Partner's Backpack (Permanent)" }),
+    createItem({ vnum: 5677, id: 80, sortOrder: 80, name: "Pet Basket (Permanent)" }),
+    createItem({ vnum: 1103, id: 40, sortOrder: 40, name: "Skin for Bob" }),
+    createItem({ vnum: 4800, id: 101, sortOrder: 101, name: "Aegir's Specialist Partner Card" }),
+  ];
+
+  const sorted = sortPetsPartnersShopItems(items);
+
+  assert.deepEqual(sorted.map((item) => item.vnum), [
+    4800,
+    1103,
+    5676,
+    5677,
+  ]);
+  assert.deepEqual(paginateShopItems(sorted, 1, 2).map((item) => item.vnum), [
+    4800,
+    1103,
+  ]);
+});
+
 test("paid starter bundle images are available by vnum", async () => {
   const paidStarterImage = await readFile(new URL("../public/assets/img/items/30091.webp", import.meta.url));
   const premiumStarterImage = await readFile(new URL("../public/assets/img/items/30092.webp", import.meta.url));
@@ -207,8 +230,10 @@ test("shop components use formatted item labels and default page local paginatio
 
   assert.match(page, /DEFAULT_SHOP_CATALOG_LIMIT/);
   assert.match(page, /RECOMMENDED_SHOP_TAB/);
+  assert.match(page, /PETS_PARTNERS_SHOP_TAB/);
   assert.match(page, /sortRecommendedShopItems/);
   assert.match(page, /sortShopItemsForDefaultPage/);
+  assert.match(page, /sortPetsPartnersShopItems/);
   assert.match(page, /paginateShopItems/);
   assert.match(page, /getShopItemRecommendationLabelKey/);
   assert.match(page, /recommendedSlug=\{RECOMMENDED_SHOP_TAB\}/);
