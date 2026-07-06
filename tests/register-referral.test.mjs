@@ -16,7 +16,9 @@ test("register api retries without invalid referral codes", async () => {
   const route = await readFile(new URL("../src/app/api/auth/register/route.ts", import.meta.url), "utf8");
 
   assert.match(route, /const INVALID_REFERRAL_ERROR = "Invalid referral code"/);
-  assert.match(route, /data\.error === INVALID_REFERRAL_ERROR/);
+  assert.match(route, /function shouldRetryWithoutReferral/);
+  assert.match(route, /data\?\.error === INVALID_REFERRAL_ERROR/);
+  assert.match(route, /data === null && res\.status >= 500/);
   assert.match(route, /hasReferralCode\(body\)/);
   assert.match(route, /postRegistration\(withoutReferralCode\(body\)\)/);
   assert.match(route, /delete retryBody\.referralCode/);

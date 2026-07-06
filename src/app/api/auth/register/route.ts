@@ -11,9 +11,16 @@ async function postRegistration(body: unknown) {
     body: JSON.stringify(body),
   });
 
+  let data: { success?: boolean; error?: string } | null = null;
+  try {
+    data = await res.json();
+  } catch {
+    data = null;
+  }
+
   return {
     res,
-    data: await res.json(),
+    data,
   };
 }
 
@@ -31,17 +38,25 @@ function withoutReferralCode(body: unknown) {
   return retryBody;
 }
 
+function shouldRetryWithoutReferral(res: Response, data: { success?: boolean; error?: string } | null, body: unknown) {
+  if (!hasReferralCode(body) || (res.ok && data?.success)) {
+    return false;
+  }
+
+  return data?.error === INVALID_REFERRAL_ERROR || (data === null && res.status >= 500);
+}
+
 export async function POST(request: Request) {
   try {
     const body = await request.json();
     let { res, data } = await postRegistration(body);
 
-    if ((!res.ok || !data.success) && data.error === INVALID_REFERRAL_ERROR && hasReferralCode(body)) {
+    if (shouldRetryWithoutReferral(res, data, body)) {
       ({ res, data } = await postRegistration(withoutReferralCode(body)));
     }
 
-    if (!res.ok || !data.success) {
-      return errorResponse(data.error || "Registration failed", res.status >= 400 ? res.status : 400);
+    if (!res.ok || !data?.success) {
+      return errorResponse(data?.error || "Registration failed", res.status >= 400 ? res.status : 400);
     }
 
     return NextResponse.json({
