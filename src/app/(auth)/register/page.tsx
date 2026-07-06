@@ -19,16 +19,22 @@ import { buildLoginHref } from "@/lib/auth-redirect";
 import { DISCORD_INVITE_URL } from "@/lib/social-links";
 
 const TURNSTILE_SITE_KEY = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY || "0x4AAAAAADnWqYBs3gJvQ_mb";
+const REFERRAL_CODE_PATTERN = /^[a-zA-Z0-9_-]{1,20}$/;
 
 const registerSchema = z.object({
   username: z.string().min(3, "Username must be at least 3 characters"),
   email: z.email("Invalid email address"),
   password: z.string().min(8, "Password must be at least 8 characters"),
-  referralCode: z.string().trim().max(20, "Referral code must be at most 20 characters").regex(/^[a-zA-Z0-9_-]*$/, "Referral code can only contain letters, numbers, underscores, and hyphens"),
+  referralCode: z.string(),
   agreedTerms: z.literal(true, { error: "You must agree to the terms" }),
 });
 
 type RegisterFormData = z.infer<typeof registerSchema>;
+
+function getReferralCodeForRegistration(referralCode: string) {
+  const trimmed = referralCode.trim();
+  return REFERRAL_CODE_PATTERN.test(trimmed) ? trimmed : undefined;
+}
 
 export default function RegisterPage() {
   const t = useTranslations("auth");
@@ -61,7 +67,7 @@ export default function RegisterPage() {
     }
 
     try {
-      const referralCode = data.referralCode.trim() || undefined;
+      const referralCode = getReferralCodeForRegistration(data.referralCode);
       const result = await registerUser(data.username, data.email, data.password, captchaToken, referralCode);
       if (result.success) {
         router.push(loginHref);
