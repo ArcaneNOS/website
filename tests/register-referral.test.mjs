@@ -12,14 +12,15 @@ test("register page ignores malformed referral codes instead of blocking account
   assert.doesNotMatch(page, /Referral code can only contain/);
 });
 
-test("register api retries without invalid referral codes", async () => {
+test("register api forwards client identity without retrying consumed captcha tokens", async () => {
   const route = await readFile(new URL("../src/app/api/auth/register/route.ts", import.meta.url), "utf8");
 
-  assert.match(route, /const INVALID_REFERRAL_ERROR = "Invalid referral code"/);
-  assert.match(route, /function shouldRetryWithoutReferral/);
-  assert.match(route, /data\?\.error === INVALID_REFERRAL_ERROR/);
-  assert.match(route, /data === null && res\.status >= 500/);
-  assert.match(route, /hasReferralCode\(body\)/);
-  assert.match(route, /postRegistration\(withoutReferralCode\(body\)\)/);
-  assert.match(route, /delete retryBody\.referralCode/);
+  assert.match(route, /function buildBackendHeaders/);
+  assert.match(route, /headers\.set\("CF-Connecting-IP", clientIp\)/);
+  assert.match(route, /headers\.set\("X-Forwarded-For", clientIp\)/);
+  assert.match(route, /headers\.set\("X-ClientId", clientIp\)/);
+  assert.doesNotMatch(route, /Invalid referral code/);
+  assert.doesNotMatch(route, /shouldRetryWithoutReferral/);
+  assert.doesNotMatch(route, /withoutReferralCode/);
+  assert.match(route, /Too many registration attempts\. Please wait a minute and try again\./);
 });

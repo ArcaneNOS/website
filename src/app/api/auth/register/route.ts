@@ -2,12 +2,30 @@ import { NextResponse } from "next/server";
 import { errorResponse } from "@/lib/api-proxy";
 import { API_URL } from "@/lib/api";
 
-const INVALID_REFERRAL_ERROR = "Invalid referral code";
+function getClientIp(request: Request) {
+  return request.headers.get("cf-connecting-ip")
+    || request.headers.get("x-forwarded-for")?.split(",")[0]?.trim()
+    || request.headers.get("x-real-ip")
+    || null;
+}
 
-async function postRegistration(body: unknown) {
+function buildBackendHeaders(request: Request) {
+  const headers = new Headers({ "Content-Type": "application/json" });
+  const clientIp = getClientIp(request);
+
+  if (clientIp) {
+    headers.set("CF-Connecting-IP", clientIp);
+    headers.set("X-Forwarded-For", clientIp);
+    headers.set("X-ClientId", clientIp);
+  }
+
+  return headers;
+}
+
+async function postRegistration(body: unknown, headers: Headers) {
   const res = await fetch(`${API_URL}/api/auth/register`, {
     method: "POST",
-    headers: { "Content-Type": "application/json" },
+    headers,
     body: JSON.stringify(body),
   });
 
@@ -24,35 +42,14 @@ async function postRegistration(body: unknown) {
   };
 }
 
-function hasReferralCode(body: unknown) {
-  return typeof body === "object" && body !== null && "referralCode" in body;
-}
-
-function withoutReferralCode(body: unknown) {
-  if (typeof body !== "object" || body === null || Array.isArray(body)) {
-    return body;
-  }
-
-  const retryBody: Record<string, unknown> = { ...(body as Record<string, unknown>) };
-  delete retryBody.referralCode;
-  return retryBody;
-}
-
-function shouldRetryWithoutReferral(res: Response, data: { success?: boolean; error?: string } | null, body: unknown) {
-  if (!hasReferralCode(body) || (res.ok && data?.success)) {
-    return false;
-  }
-
-  return data?.error === INVALID_REFERRAL_ERROR || (data === null && res.status >= 500);
-}
-
 export async function POST(request: Request) {
   try {
     const body = await request.json();
-    let { res, data } = await postRegistration(body);
+    const headers = buildBackendHeaders(request);
+    let { res, data } = await postRegistration(body, headers);
 
-    if (shouldRetryWithoutReferral(res, data, body)) {
-      ({ res, data } = await postRegistration(withoutReferralCode(body)));
+    if (res.status === 429) {
+      return errorResponse("Too many registration attempts. Please wait a minute and try again.", 429);
     }
 
     if (!res.ok || !data?.success) {
