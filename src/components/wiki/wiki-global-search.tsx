@@ -101,8 +101,8 @@ export function WikiGlobalSearch({ placeholder, shortcut }: { placeholder: strin
   }
 
   return (
-    <div ref={rootRef} className="relative mb-4 lg:mb-7 lg:max-w-[235px]">
-      <div className="flex h-11 items-center gap-3 rounded-[6px] border border-[color:var(--wiki-border)] bg-[color:var(--wiki-panel)] px-3 focus-within:border-[color:var(--wiki-accent)]">
+    <div ref={rootRef} className="relative mb-4 lg:mb-6">
+      <div className="flex h-11 items-center gap-3 rounded-[5px] border border-[color:var(--wiki-border)] bg-[color:var(--wiki-panel)] px-3 outline-2 outline-transparent transition-colors hover:bg-[color:var(--wiki-panel-strong)] focus-within:border-[color:var(--wiki-accent)] focus-within:outline-[color:var(--wiki-focus)] focus-within:outline-offset-1">
         <Search size={17} className="shrink-0 text-[color:var(--wiki-muted)]" aria-hidden="true" />
         <input
           ref={inputRef}
@@ -117,13 +117,13 @@ export function WikiGlobalSearch({ placeholder, shortcut }: { placeholder: strin
           onFocus={() => setOpen(query.trim().length >= 2)}
           onKeyDown={handleKeyDown}
           placeholder={placeholder}
-          className="min-w-0 flex-1 bg-transparent text-[13px] font-semibold text-[color:var(--wiki-text)] outline-2 outline-transparent placeholder:text-[color:var(--wiki-muted)] focus-visible:outline-[color:var(--wiki-accent)] focus-visible:outline-offset-4"
+          className="min-w-0 flex-1 bg-transparent text-[13px] font-medium text-[color:var(--wiki-text)] outline-none placeholder:text-[color:var(--wiki-faint)]"
         />
         <kbd className="hidden shrink-0 rounded-[4px] border border-[color:var(--wiki-border-soft)] px-1.5 py-0.5 font-[family-name:var(--font-wiki-mono)] text-[10px] text-[color:var(--wiki-faint)] min-[1500px]:inline-flex">{shortcut}</kbd>
       </div>
 
       {open ? (
-        <div id="wiki-search-results" role="listbox" className="absolute left-0 top-[48px] z-50 w-[min(620px,calc(100vw-32px))] overflow-hidden rounded-[6px] border border-[color:var(--wiki-border)] bg-[color:var(--wiki-surface-strong)] shadow-[0_18px_60px_rgba(0,0,0,0.42)]">
+        <div id="wiki-search-results" role="listbox" className="absolute left-0 top-[48px] z-50 w-[min(640px,calc(100vw-32px))] overflow-hidden rounded-[6px] border border-[color:var(--wiki-border)] bg-[color:var(--wiki-surface-strong)] shadow-[0_18px_60px_var(--wiki-shadow)]">
           {loading ? <p className="px-4 py-4 text-[12px] text-[color:var(--wiki-muted)]">Searching...</p> : null}
           {!loading && results.length === 0 ? <p className="px-4 py-4 text-[12px] text-[color:var(--wiki-muted)]">No matching items, quests, or guides.</p> : null}
           {!loading ? results.map((result, index) => {

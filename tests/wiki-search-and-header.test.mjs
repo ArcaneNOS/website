@@ -5,7 +5,6 @@ import { readFile } from "node:fs/promises";
 const rightSidebarPages = [
   "passives",
   "arena",
-  "raid-boxes",
   "seal-mechanics",
   "community-quests",
   "akamur-coupons",
@@ -64,7 +63,7 @@ test("desktop wiki sidebars stay sticky while scrolling", async () => {
 
   assert.match(
     sidebarSource,
-    /<aside className="min-w-0 lg:sticky lg:top-\[98px\] lg:max-h-\[calc\(100dvh-122px\)\] lg:self-start lg:overflow-y-auto lg:border-r/,
+    /<aside className="min-w-0 lg:sticky lg:top-\[92px\] lg:max-h-\[calc\(100dvh-116px\)\] lg:self-start lg:overflow-y-auto lg:border-r/,
   );
   assert.doesNotMatch(sidebarSource, /<div className="lg:sticky lg:top-\[98px\]"/);
 
@@ -72,7 +71,7 @@ test("desktop wiki sidebars stay sticky while scrolling", async () => {
 
   assert.match(
     tocSource,
-    /<aside className="hidden xl:sticky xl:top-\[102px\] xl:block xl:max-h-\[calc\(100dvh-130px\)\] xl:self-start xl:overflow-y-auto xl:border-l/,
+    /<aside className="hidden xl:sticky xl:top-\[92px\] xl:block xl:max-h-\[calc\(100dvh-116px\)\] xl:self-start xl:overflow-y-auto xl:border-l/,
     "shared wiki table of contents should stay sticky on desktop",
   );
 

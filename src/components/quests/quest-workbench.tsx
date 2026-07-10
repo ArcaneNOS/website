@@ -17,6 +17,43 @@ function rewardTitle(reward: QuestReward) {
   return reward.label || reward.type;
 }
 
+function QuestTarget({ quest }: { quest: MainQuestStep }) {
+  const target = quest.objective.target;
+  const item = quest.objective.item;
+
+  if (!target && !item) return null;
+
+  return (
+    <div className="mt-3 flex min-w-0 flex-wrap gap-3">
+      {target ? (
+        <div className="flex min-w-0 items-center gap-3 rounded-[5px] border border-[color:var(--wiki-border-soft)] bg-[color:var(--wiki-panel)] px-3 py-2">
+          <span className="flex h-14 w-12 shrink-0 items-end justify-center overflow-hidden">
+            {target.imageUrl ? (
+              <Image src={target.imageUrl} alt={target.name} width={52} height={64} unoptimized className="max-h-14 w-auto object-contain [image-rendering:pixelated]" />
+            ) : (
+              <UserRound size={22} className="mb-3 text-[color:var(--wiki-faint)]" />
+            )}
+          </span>
+          <span className="min-w-0 pr-1">
+            <strong className="block break-words text-[12px] font-semibold text-[color:var(--wiki-text)]">{target.name}</strong>
+            <span className="mt-0.5 block text-[10px] uppercase text-[color:var(--wiki-faint)]">NPC{target.level ? ` | Level ${target.level}` : ""}</span>
+          </span>
+        </div>
+      ) : null}
+
+      {item ? (
+        <div className="flex min-w-0 items-center gap-3 rounded-[5px] border border-[color:var(--wiki-border-soft)] bg-[color:var(--wiki-panel)] px-3 py-2">
+          <Image src={item.iconUrl} alt={item.name} width={40} height={40} unoptimized className="size-10 shrink-0 object-contain [image-rendering:pixelated]" />
+          <span className="min-w-0 pr-1">
+            <strong className="block break-words text-[12px] font-semibold text-[color:var(--wiki-text)]">{item.name}</strong>
+            <span className="mt-0.5 block text-[10px] uppercase text-[color:var(--wiki-faint)]">Quest item{quest.objective.amount ? ` x${quest.objective.amount}` : ""}</span>
+          </span>
+        </div>
+      ) : null}
+    </div>
+  );
+}
+
 function QuestLine({ chapterId, quest, selected }: { chapterId: number; quest: MainQuestStep; selected: boolean }) {
   return (
     <article id={`quest-${quest.id}`} className={`scroll-mt-28 border-t px-1 py-6 first:border-t-0 ${selected ? "border-[color:var(--wiki-accent)] bg-[color:var(--wiki-accent-soft)] px-4" : "border-[color:var(--wiki-border-soft)]"}`}>
@@ -32,15 +69,17 @@ function QuestLine({ chapterId, quest, selected }: { chapterId: number; quest: M
           </div>
           {quest.description ? <p className="mt-3 text-[13px] leading-6 text-[color:var(--wiki-muted)]">{quest.description}</p> : null}
 
-          <div className="mt-4 grid gap-5 lg:grid-cols-2">
+          <div className="mt-4 grid min-w-0 gap-5 lg:grid-cols-[minmax(0,1.08fr)_minmax(0,0.92fr)]">
             <div>
               <p className="flex items-center gap-2 text-[11px] font-bold uppercase text-[color:var(--wiki-accent)]"><ScrollText size={14} /> Objective</p>
               <p className="mt-2 text-[13px] font-medium leading-6 text-[color:var(--wiki-text)]">{quest.objective.label}</p>
-              <div className="mt-2 flex flex-wrap gap-x-3 gap-y-1 text-[11px] text-[color:var(--wiki-muted)]">
-                {quest.objective.target ? <span>{quest.objective.target.name}</span> : null}
-                {quest.objective.item ? <span>{quest.objective.item.name}</span> : null}
-                {quest.objective.amount ? <span>x{quest.objective.amount}</span> : null}
-              </div>
+              <QuestTarget quest={quest} />
+              {quest.displayMap.previewUrl ? (
+                <div className="mt-3 flex min-w-0 items-center gap-3 border-t border-[color:var(--wiki-border-soft)] pt-3">
+                  <Image src={quest.displayMap.previewUrl} alt={quest.displayMap.name} width={72} height={48} unoptimized className="h-12 w-[72px] shrink-0 rounded-[4px] border border-[color:var(--wiki-border-soft)] object-contain" />
+                  <span className="min-w-0"><span className="block text-[10px] uppercase text-[color:var(--wiki-faint)]">Destination</span><strong className="mt-0.5 block break-words text-[12px] font-semibold text-[color:var(--wiki-text)]">{quest.displayMap.name}</strong></span>
+                </div>
+              ) : null}
             </div>
             <div>
               <p className="flex items-center gap-2 text-[11px] font-bold uppercase text-[color:var(--wiki-gold)]"><Package size={14} /> Rewards</p>
@@ -108,18 +147,27 @@ export function QuestWorkbench({
             </nav>
 
             <section className="min-w-0">
-              <header className="border-b border-[color:var(--wiki-border)] pb-5">
-                <div className="flex flex-wrap items-start justify-between gap-4">
-                  <div>
-                    <p className="font-[family-name:var(--font-wiki-mono)] text-[11px] text-[color:var(--wiki-accent)]">SCRIPT {selectedChapter.scriptId}</p>
-                    <h2 className="mt-2 text-[24px] font-semibold text-[color:var(--wiki-text)]">{selectedChapter.title}</h2>
-                  </div>
-                  <span className="inline-flex items-center gap-2 rounded-[4px] border border-[color:var(--wiki-border)] px-3 py-1.5 text-[11px] font-semibold text-[color:var(--wiki-accent)]">Level {selectedChapter.requiredLevel}</span>
+              <header className="grid min-w-0 gap-4 border-b border-[color:var(--wiki-border)] pb-5 sm:grid-cols-[72px_minmax(0,1fr)]">
+                <div className="flex h-[82px] w-[72px] items-end justify-center overflow-hidden rounded-[5px] border border-[color:var(--wiki-border)] bg-[color:var(--wiki-panel)]">
+                  {selectedChapter.npc.imageUrl ? (
+                    <Image src={selectedChapter.npc.imageUrl} alt={selectedChapter.npc.name} width={72} height={82} unoptimized className="max-h-[78px] w-auto object-contain [image-rendering:pixelated]" />
+                  ) : (
+                    <UserRound size={26} className="mb-6 text-[color:var(--wiki-faint)]" />
+                  )}
                 </div>
-                <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-[12px] text-[color:var(--wiki-muted)]">
-                  <span className="inline-flex items-center gap-1.5"><UserRound size={14} className="text-[color:var(--wiki-accent)]" />{selectedChapter.npc.name}</span>
-                  <span className="inline-flex items-center gap-1.5"><MapPin size={14} className="text-[color:var(--wiki-accent)]" />{selectedChapter.map.name}</span>
-                  <span>{selectedChapter.quests.length} quest steps</span>
+                <div className="min-w-0">
+                  <div className="flex flex-wrap items-start justify-between gap-4">
+                    <div className="min-w-0">
+                      <p className="font-[family-name:var(--font-wiki-mono)] text-[11px] text-[color:var(--wiki-accent)]">SCRIPT {selectedChapter.scriptId}</p>
+                      <h2 className="mt-2 text-[24px] font-semibold text-[color:var(--wiki-text)]">{selectedChapter.title}</h2>
+                    </div>
+                    <span className="inline-flex shrink-0 items-center gap-2 rounded-[4px] border border-[color:var(--wiki-border)] px-3 py-1.5 text-[11px] font-semibold text-[color:var(--wiki-accent)]">Level {selectedChapter.requiredLevel}</span>
+                  </div>
+                  <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-[12px] text-[color:var(--wiki-muted)]">
+                    <span className="inline-flex items-center gap-1.5"><UserRound size={14} className="text-[color:var(--wiki-accent)]" />Start with {selectedChapter.npc.name}</span>
+                    <span className="inline-flex items-center gap-1.5"><MapPin size={14} className="text-[color:var(--wiki-accent)]" />{selectedChapter.map.name}</span>
+                    <span>{selectedChapter.quests.length} quest steps</span>
+                  </div>
                 </div>
               </header>
 

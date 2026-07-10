@@ -1,19 +1,27 @@
-/* Hallmark | genre: modern-minimal | macrostructure: Workbench / Long Document | design-system: design.md | designed-as-app | pre-emit critique: P5 H5 E4 S5 R5 V4 | contrast: pass (46-50) | nav: existing Arcane | footer: existing Arcane | honest: pass (56) | chrome: pass (57) | tokens: pass (58) | mobile: pass (36, 59, 61-69) | icons: pass (60) */
+/* Hallmark | genre: modern-minimal | macrostructure: Field Guide / Workbench / Long Document | design-system: design.md | designed-as-app | pre-emit critique: P5 H5 E5 S5 R5 V5 | contrast: pass (46-50) | nav: existing Arcane | footer: existing Arcane | honest: pass (56) | chrome: pass (57) | tokens: pass (58) | mobile: pass at 320/375/414/768 (36, 59, 61-69) | icons: pass (60) */
 :root {
-  --wiki-canvas: oklch(0.145 0.035 258);
-  --wiki-surface: oklch(0.19 0.04 258 / 0.92);
-  --wiki-surface-strong: oklch(0.225 0.045 258);
-  --wiki-line: oklch(0.72 0.08 247 / 0.24);
-  --wiki-line-soft: oklch(0.72 0.08 247 / 0.14);
-  --wiki-text: oklch(0.97 0.012 247);
-  --wiki-muted: oklch(0.77 0.035 249);
-  --wiki-faint: oklch(0.64 0.04 251);
-  --wiki-accent: oklch(0.78 0.13 232);
-  --wiki-accent-ink: oklch(0.145 0.035 258);
-  --wiki-accent-soft: oklch(0.78 0.13 232 / 0.13);
+  --wiki-canvas: oklch(0.105 0.012 255);
+  --wiki-surface: oklch(0.145 0.018 255 / 0.96);
+  --wiki-surface-strong: oklch(0.19 0.025 250);
+  --wiki-surface-elevated: oklch(0.235 0.03 248);
+  --wiki-line: oklch(0.68 0.045 245 / 0.28);
+  --wiki-line-soft: oklch(0.68 0.045 245 / 0.14);
+  --wiki-text: oklch(0.965 0.012 248);
+  --wiki-muted: oklch(0.75 0.035 247);
+  --wiki-faint: oklch(0.59 0.04 247);
+  --wiki-accent: oklch(0.79 0.14 224);
+  --wiki-accent-ink: oklch(0.105 0.012 255);
+  --wiki-accent-soft: oklch(0.79 0.14 224 / 0.12);
   --wiki-gold: oklch(0.84 0.17 88);
+  --wiki-gold-soft: oklch(0.84 0.17 88 / 0.12);
+  --wiki-eclipse: oklch(0.72 0.17 300);
+  --wiki-eclipse-soft: oklch(0.72 0.17 300 / 0.12);
+  --wiki-sunrise: oklch(0.79 0.16 55);
+  --wiki-sunrise-soft: oklch(0.79 0.16 55 / 0.12);
   --wiki-danger: oklch(0.7 0.18 25);
   --wiki-success: oklch(0.73 0.14 155);
+  --wiki-focus: oklch(0.87 0.13 214);
+  --wiki-shadow: oklch(0.03 0.01 255 / 0.58);
   --wiki-radius-sm: 0.25rem;
   --wiki-radius-md: 0.5rem;
   --wiki-space-1: 0.25rem;
@@ -23,6 +31,8 @@
   --wiki-space-6: 1.5rem;
   --wiki-space-8: 2rem;
   --wiki-space-12: 3rem;
+  --wiki-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --wiki-duration-short: 180ms;
 }
 
 @theme inline {

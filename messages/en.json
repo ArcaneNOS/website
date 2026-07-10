@@ -132,7 +132,7 @@
   },
   "quests": {
     "title": "Quests",
-    "subtitle": "Browse the main quest line by account level. Quest chapters above your highest character level stay locked.",
+    "subtitle": "Browse every main quest chapter, NPC, destination, objective, and reward without signing in.",
     "selectCharacter": "Select Character",
     "noCharacters": "No characters found on this account.",
     "selectedCharacter": "Selected Character",
@@ -173,7 +173,13 @@
   "raidBoxesGuide": {
     "eyebrow": "Arcane Wiki",
     "title": "Raid Boxes",
-    "subtitle": "See every official raid box reward and the final per-draw chance used by the server.",
+    "subtitle": "Choose a raid and box to inspect its server-backed rewards without scrolling through the full catalog.",
+    "browseLabel": "Raid reward browser",
+    "raidsLabel": "raids",
+    "boxesLabel": "boxes",
+    "boxCountLabel": "{count, plural, one {# box} other {# boxes}}",
+    "chooseRaidLabel": "Choose a raid",
+    "chooseBoxLabel": "Choose a box",
     "overviewTitle": "{count} raid boxes tracked",
     "overviewBody": "Chances are computed from the server reward categories: the box rolls a weighted category, then picks one reward inside that category.",
     "normalBox": "Normal Box",
@@ -183,8 +189,8 @@
     "rollsLabel": "Rolls",
     "categoryLabel": "Pool",
     "backLabel": "Back to",
-    "searchPlaceholder": "Search raid box by name...",
-    "noSearchResults": "No raid box matches this search."
+    "searchPlaceholder": "Search raids, boxes, or reward items...",
+    "noSearchResults": "No raid or reward matches this search."
   },
   "buyCoins": {
     "title": "Purchase Arcane Coins",

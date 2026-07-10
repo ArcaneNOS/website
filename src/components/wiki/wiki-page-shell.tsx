@@ -22,9 +22,11 @@ export async function WikiPageShell({ activeItem, aside, children }: WikiPageShe
     <main className="wiki-theme min-h-screen overflow-x-clip bg-[color:var(--wiki-bg)] text-[color:var(--wiki-text)]">
       <Navbar />
 
+      <a href="#wiki-content" className="fixed left-3 top-3 z-[100] -translate-y-20 rounded-[4px] bg-[color:var(--wiki-accent)] px-3 py-2 text-[12px] font-semibold text-[color:var(--wiki-accent-ink)] outline-2 outline-transparent transition-transform focus:translate-y-0 focus-visible:outline-[color:var(--wiki-focus)]">Skip to wiki content</a>
+
       <section
-        className={`mx-auto grid w-full max-w-[1480px] grid-cols-1 gap-6 px-4 pb-12 pt-20 sm:px-6 lg:grid-cols-[248px_minmax(0,1fr)] lg:items-start lg:gap-10 lg:pt-[103px] ${
-          aside ? "xl:grid-cols-[248px_minmax(0,1fr)_216px] xl:gap-12" : ""
+        className={`mx-auto grid w-full max-w-[1540px] grid-cols-1 gap-6 px-4 pb-14 pt-20 sm:px-6 lg:grid-cols-[260px_minmax(0,1fr)] lg:items-start lg:gap-9 lg:pt-[94px] ${
+          aside ? "xl:grid-cols-[260px_minmax(0,1fr)_220px] xl:gap-10" : ""
         }`}
       >
         <WikiSidebar
@@ -33,7 +35,7 @@ export async function WikiPageShell({ activeItem, aside, children }: WikiPageShe
           searchShortcut={t("searchShortcut")}
         />
 
-        <article className="min-w-0 pb-6">{children}</article>
+        <article id="wiki-content" className="min-w-0 pb-8">{children}</article>
 
         {aside}
       </section>

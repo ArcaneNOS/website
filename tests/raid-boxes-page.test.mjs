@@ -137,7 +137,7 @@ test("raid boxes wiki page uses the wiki layout and renders generated rewards", 
   const liveSearchSource = await readFile(new URL("../src/components/wiki/wiki-live-search-input.tsx", import.meta.url), "utf8");
 
   assert.match(source, /<WikiPageShell\b/);
-  assert.match(source, /<WikiToc\b/);
+  assert.doesNotMatch(source, /<WikiToc\b/);
   assert.doesNotMatch(source, /requireServerAuth/);
   assert.match(source, /getTranslations\("raidBoxesGuide"\)/);
   assert.match(source, /activeItem="raidBoxes"/);
@@ -152,15 +152,21 @@ test("raid boxes wiki page uses the wiki layout and renders generated rewards", 
   assert.doesNotMatch(source, /function TableOfContents/);
   assert.match(source, /RAID_BOX_CONTENT_GROUPS/);
   assert.match(source, /filterRaidBoxGroups/);
+  assert.match(source, /reward\.itemName\.toLocaleLowerCase\(\)\.includes\(normalizedQuery\)/);
   assert.match(source, /resolveSearchQuery/);
   assert.match(source, /WikiLiveSearchInput/);
   assert.match(source, /initialValue=\{searchQuery\}/);
   assert.match(source, /t\("searchPlaceholder"\)/);
   assert.match(source, /t\("noSearchResults"\)/);
-  assert.match(source, /HIDDEN_RAID_BOX_LABELS/);
-  assert.match(source, /const RAID_BOX_CONTENT_GROUPS = RAID_BOX_GROUPS\.filter/);
+  assert.match(source, /HIDDEN_RAID_BOX_VNUMS/);
+  assert.match(source, /RAID_NAME_OVERRIDES/);
+  assert.match(source, /RAID_BOXES\.filter\(\(box\) => !HIDDEN_RAID_BOX_VNUMS\.has\(box\.boxVnum\)\)/);
   assert.match(source, /visibleGroups\.map\(\(group\) =>/);
-  assert.match(source, /<WikiToc title=\{wikiT\("tocTitle"\)\} items=\{tocItems\} \/>/);
+  assert.match(source, /const selectedGroup =/);
+  assert.match(source, /const selectedBox =/);
+  assert.match(source, /buildRaidBoxHref/);
+  assert.match(source, /<RaidBoxCard box=\{selectedBox\} labels=\{labels\} \/>/);
+  assert.equal((source.match(/<RaidBoxCard\b/g) ?? []).length, 1, "only the selected raid box should render");
   assert.doesNotMatch(source, /t\("searchButton"\)/);
   assert.doesNotMatch(source, /type="submit"/);
   assert.match(liveSearchSource, /"use client"/);
@@ -171,26 +177,15 @@ test("raid boxes wiki page uses the wiki layout and renders generated rewards", 
   assert.match(liveSearchSource, /type="search"/);
   assert.match(liveSearchSource, /name=\{paramName\}/);
   assert.doesNotMatch(liveSearchSource, /<button/);
-  assert.doesNotMatch(source, /RAID_BOX_GROUPS\.map\(\(group\) =>/);
+  assert.doesNotMatch(source, /group\.boxes\.map\(\(box\) => \(\s*<RaidBoxCard/);
   assert.doesNotMatch(source, /RAID_BOX_CONTENT_COUNT/);
   assert.doesNotMatch(source, /overviewTitle/);
   assert.doesNotMatch(source, /overviewBody/);
   assert.doesNotMatch(source, /categoryLabel/);
   assert.doesNotMatch(source, /reward\.categoryChance/);
   assert.doesNotMatch(source, /reward\.categorySize/);
-  for (const hiddenLabel of [
-    "Arma",
-    "Belial",
-    "Carno",
-    "Kirollas",
-    "Legendary Raid Box of Ice Dragon Alzanor",
-    "Legendary Raid Box of Zombie Dragon Valehir",
-    "Overlord Paimon",
-    "Pollutus",
-    "Revenant Paimon",
-    "Simple Raid Box of Valehir",
-  ]) {
-    assert.match(source, new RegExp(JSON.stringify(hiddenLabel).slice(1, -1)));
+  for (const hiddenBoxVnum of [9932, 13721, 9850, 13714, 9849, 13713, 9848, 13712, 9854, 13718, 9853, 13717, 9851, 13715, 1112, 13720, 9852, 13716]) {
+    assert.match(source, new RegExp(`\\b${hiddenBoxVnum}\\b`));
   }
   assert.doesNotMatch(source, /Raw data/);
   assert.doesNotMatch(source, /source/i);
@@ -214,6 +209,12 @@ test("raid boxes are linked from the public wiki sidebar and translated", async 
     assert.ok(messages.wiki.sidebar.raidBoxes.length > 0, `${locale} wiki.sidebar.raidBoxes is empty`);
     assert.equal(typeof messages.raidBoxesGuide.title, "string", `${locale} raidBoxesGuide.title`);
     assert.equal(typeof messages.raidBoxesGuide.subtitle, "string", `${locale} raidBoxesGuide.subtitle`);
+    assert.equal(typeof messages.raidBoxesGuide.browseLabel, "string", `${locale} raidBoxesGuide.browseLabel`);
+    assert.equal(typeof messages.raidBoxesGuide.raidsLabel, "string", `${locale} raidBoxesGuide.raidsLabel`);
+    assert.equal(typeof messages.raidBoxesGuide.boxesLabel, "string", `${locale} raidBoxesGuide.boxesLabel`);
+    assert.equal(typeof messages.raidBoxesGuide.boxCountLabel, "string", `${locale} raidBoxesGuide.boxCountLabel`);
+    assert.equal(typeof messages.raidBoxesGuide.chooseRaidLabel, "string", `${locale} raidBoxesGuide.chooseRaidLabel`);
+    assert.equal(typeof messages.raidBoxesGuide.chooseBoxLabel, "string", `${locale} raidBoxesGuide.chooseBoxLabel`);
     assert.equal(typeof messages.raidBoxesGuide.normalBox, "string", `${locale} raidBoxesGuide.normalBox`);
     assert.equal(typeof messages.raidBoxesGuide.legendaryBox, "string", `${locale} raidBoxesGuide.legendaryBox`);
     assert.equal(typeof messages.raidBoxesGuide.chanceLabel, "string", `${locale} raidBoxesGuide.chanceLabel`);

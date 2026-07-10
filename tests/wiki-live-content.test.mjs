@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { readFile } from "node:fs/promises";
+import { access, readFile } from "node:fs/promises";
 
 test("requested live wiki sections use authoritative typed data", async () => {
   const data = await readFile(new URL("../src/data/wiki-live-content.ts", import.meta.url), "utf8");
@@ -56,4 +56,21 @@ test("wiki item search indexes where items come from", async () => {
   assert.match(index, /terms\.every/);
   assert.match(route, /searchWiki\(query\)/);
   assert.match(search, /result\.source/);
+});
+
+test("Eclipse and Sunrise use the custom client item icons", async () => {
+  const data = await readFile(new URL("../src/data/wiki-live-content.ts", import.meta.url), "utf8");
+  const table = await readFile(new URL("../src/components/wiki/wiki-data-table.tsx", import.meta.url), "utf8");
+  const eventGuide = await readFile(new URL("../src/components/wiki/wiki-event-guide.tsx", import.meta.url), "utf8");
+
+  for (const itemId of [31005, 31006, 31007, 31008, 31009, 31016, 31017, 31018]) {
+    assert.match(data, new RegExp(`vnum: ${itemId},[^\\n]+iconId: ${itemId}`));
+    await access(new URL(`../public/assets/img/items/${itemId}.webp`, import.meta.url));
+  }
+
+  assert.match(table, /<WikiItemLine item=\{ingredient\.item\} amount=\{ingredient\.amount\} \/>/);
+  assert.match(table, /Produces x\{entry\.amount\}/);
+  assert.doesNotMatch(table, /item \{entry\.output\.vnum\}/);
+  assert.match(eventGuide, /<WikiItemIcon item=\{event\.sigil\} size="lg" \/>/);
+  assert.match(eventGuide, /box\.guaranteed\.map/);
 });

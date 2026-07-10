@@ -132,7 +132,7 @@
   },
   "quests": {
     "title": "Misje",
-    "subtitle": "Przegladaj glowna linie zadan wedlug poziomu konta. Rozdzialy powyzej poziomu najwyzszej postaci pozostaja zablokowane.",
+    "subtitle": "Przeglądaj wszystkie rozdziały głównej linii zadań, NPC, cele, miejsca i nagrody bez logowania.",
     "selectCharacter": "Wybierz postać",
     "noCharacters": "Nie znaleziono postaci na tym koncie.",
     "selectedCharacter": "Wybrana postać",
@@ -173,7 +173,13 @@
   "raidBoxesGuide": {
     "eyebrow": "Wiki Arcane",
     "title": "Skrzynie rajdow",
-    "subtitle": "Zobacz wszystkie nagrody oficjalnych skrzyn rajdowych i koncowa szanse na losowanie uzywana przez serwer.",
+    "subtitle": "Wybierz rajd i skrzynie, aby sprawdzic nagrody serwera bez przewijania calego katalogu.",
+    "browseLabel": "Przeglad nagrod rajdowych",
+    "raidsLabel": "rajdy",
+    "boxesLabel": "skrzynie",
+    "boxCountLabel": "{count, plural, one {# skrzynia} few {# skrzynie} many {# skrzyn} other {# skrzyni}}",
+    "chooseRaidLabel": "Wybierz rajd",
+    "chooseBoxLabel": "Wybierz skrzynie",
     "overviewTitle": "Sledzone skrzynie rajdowe: {count}",
     "overviewBody": "Szanse sa liczone z kategorii nagrod serwera: skrzynia losuje wazona kategorie, a potem jedna nagrode z tej kategorii.",
     "normalBox": "Skrzynia zwykla",
@@ -183,8 +189,8 @@
     "rollsLabel": "Losowania",
     "categoryLabel": "Grupa",
     "backLabel": "Powrot do",
-    "searchPlaceholder": "Szukaj skrzyni rajdu po nazwie...",
-    "noSearchResults": "Zadna skrzynia rajdu nie pasuje do tego wyszukiwania."
+    "searchPlaceholder": "Szukaj rajdow, skrzyn lub nagrod...",
+    "noSearchResults": "Zaden rajd ani nagroda nie pasuje do wyszukiwania."
   },
   "buyCoins": {
     "title": "Kup monety Arcane",

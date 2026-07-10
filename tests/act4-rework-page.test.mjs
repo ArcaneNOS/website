@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { readFile } from "node:fs/promises";
+import { access, readFile } from "node:fs/promises";
 
 const localeFiles = ["cs", "de", "en", "es", "fr", "it", "pl", "ru"];
 
@@ -21,6 +21,30 @@ test("Act 4 wiki uses Fairy Powder drops and current crafting", async () => {
   assert.match(data, /Champion Amulet/);
   assert.match(data, /Rumial/);
   assert.equal((data.match(/material\(items\.fairyPowder/g) ?? []).length, 17);
+});
+
+test("Act 4 recipes use their verified client images", async () => {
+  const data = await readFile(new URL("../src/data/wiki-live-content.ts", import.meta.url), "utf8");
+  const essenceImages = new Map([
+    [4262, 2805],
+    [278, 274],
+    [279, 275],
+    [280, 276],
+    [281, 277],
+    [2436, 2842],
+    [2437, 2843],
+    [2438, 2844],
+    [2439, 2845],
+    [2440, 2846],
+    [2441, 2847],
+    [2442, 2848],
+    [2443, 2849],
+  ]);
+
+  for (const [vnum, imageId] of essenceImages) {
+    assert.match(data, new RegExp(`vnum: ${vnum},[^\\n]+iconId: ${imageId}`));
+    await access(new URL(`../public/assets/img/items/${imageId}.webp`, import.meta.url));
+  }
 });
 
 test("Act 4 crafting is linked publicly and free of removed copy", async () => {

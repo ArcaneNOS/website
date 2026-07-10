@@ -132,7 +132,7 @@
   },
   "quests": {
     "title": "Quêtes",
-    "subtitle": "Parcourez la quete principale selon le niveau du compte. Les chapitres au-dessus du niveau de votre meilleur personnage restent verrouilles.",
+    "subtitle": "Parcourez chaque chapitre de la quête principale, ses PNJ, destinations, objectifs et récompenses sans vous connecter.",
     "selectCharacter": "Sélectionner un personnage",
     "noCharacters": "Aucun personnage trouvé sur ce compte.",
     "selectedCharacter": "Personnage sélectionné",
@@ -173,7 +173,13 @@
   "raidBoxesGuide": {
     "eyebrow": "Wiki Arcane",
     "title": "Boites de raid",
-    "subtitle": "Consultez chaque recompense des boites de raid officielles et la chance finale par tirage utilisee par le serveur.",
+    "subtitle": "Choisissez un raid et une boite pour consulter ses recompenses serveur sans parcourir tout le catalogue.",
+    "browseLabel": "Explorateur de recompenses de raid",
+    "raidsLabel": "raids",
+    "boxesLabel": "boites",
+    "boxCountLabel": "{count, plural, one {# boite} other {# boites}}",
+    "chooseRaidLabel": "Choisir un raid",
+    "chooseBoxLabel": "Choisir une boite",
     "overviewTitle": "{count} boites de raid suivies",
     "overviewBody": "Les chances sont calculees depuis les categories de recompenses du serveur : la boite tire une categorie ponderee, puis choisit une recompense dans cette categorie.",
     "normalBox": "Boite normale",
@@ -183,8 +189,8 @@
     "rollsLabel": "Tirages",
     "categoryLabel": "Groupe",
     "backLabel": "Retour a",
-    "searchPlaceholder": "Rechercher une boite de raid par nom...",
-    "noSearchResults": "Aucune boite de raid ne correspond a cette recherche."
+    "searchPlaceholder": "Rechercher un raid, une boite ou une recompense...",
+    "noSearchResults": "Aucun raid ni aucune recompense ne correspond a cette recherche."
   },
   "buyCoins": {
     "title": "Acheter des pièces Arcane",

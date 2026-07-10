@@ -132,7 +132,7 @@
   },
   "quests": {
     "title": "Úkoly",
-    "subtitle": "Prochazej hlavni linii ukolu podle urovne uctu. Kapitoly nad urovni tve nejvyssi postavy zustanou zamcene.",
+    "subtitle": "Procházej všechny kapitoly hlavní řady úkolů, NPC, cíle, místa a odměny bez přihlášení.",
     "selectCharacter": "Vybrat postavu",
     "noCharacters": "Na tomto účtu nebyly nalezeny žádné postavy.",
     "selectedCharacter": "Vybraná postava",
@@ -173,7 +173,13 @@
   "raidBoxesGuide": {
     "eyebrow": "Wiki Arcane",
     "title": "Raid boxy",
-    "subtitle": "Zobrazte vsechny odmeny oficialnich raid boxu a konecnou sanci na losovani, kterou pouziva server.",
+    "subtitle": "Vyberte raid a box a prohlednete si odmeny serveru bez prochazeni celeho katalogu.",
+    "browseLabel": "Prehled raid odmen",
+    "raidsLabel": "raidu",
+    "boxesLabel": "boxu",
+    "boxCountLabel": "{count, plural, one {# box} few {# boxy} other {# boxu}}",
+    "chooseRaidLabel": "Vyberte raid",
+    "chooseBoxLabel": "Vyberte box",
     "overviewTitle": "Sledovanych raid boxu: {count}",
     "overviewBody": "Sance se pocitaji z kategorii odmen serveru: box vybere vazenou kategorii a potom jednu odmenu uvnitr teto kategorie.",
     "normalBox": "Normalni box",
@@ -183,8 +189,8 @@
     "rollsLabel": "Losovani",
     "categoryLabel": "Skupina",
     "backLabel": "Zpet na",
-    "searchPlaceholder": "Hledat raid box podle nazvu...",
-    "noSearchResults": "Zadny raid box neodpovida tomuto hledani."
+    "searchPlaceholder": "Hledat raidy, boxy nebo odmeny...",
+    "noSearchResults": "Zadny raid ani odmena neodpovida hledani."
   },
   "buyCoins": {
     "title": "Koupit mince Arcane",

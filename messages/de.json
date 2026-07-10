@@ -132,7 +132,7 @@
   },
   "quests": {
     "title": "Quests",
-    "subtitle": "Durchsuche die Hauptquestreihe nach Account-Level. Kapitel oberhalb des Levels deines hochsten Charakters bleiben gesperrt.",
+    "subtitle": "Durchsuche alle Hauptquest-Kapitel mit NPCs, Zielen, Orten und Belohnungen ohne Anmeldung.",
     "selectCharacter": "Charakter auswählen",
     "noCharacters": "Auf diesem Konto wurden keine Charaktere gefunden.",
     "selectedCharacter": "Ausgewählter Charakter",
@@ -173,7 +173,13 @@
   "raidBoxesGuide": {
     "eyebrow": "Arcane Wiki",
     "title": "Raidboxen",
-    "subtitle": "Sieh jede Belohnung der offiziellen Raidboxen und die finale Chance pro Wurf, die der Server nutzt.",
+    "subtitle": "Waehle einen Raid und eine Box, um die Server-Belohnungen ohne den gesamten Katalog zu durchsuchen.",
+    "browseLabel": "Raid-Belohnungen durchsuchen",
+    "raidsLabel": "Raids",
+    "boxesLabel": "Boxen",
+    "boxCountLabel": "{count, plural, one {# Box} other {# Boxen}}",
+    "chooseRaidLabel": "Raid waehlen",
+    "chooseBoxLabel": "Box waehlen",
     "overviewTitle": "{count} Raidboxen erfasst",
     "overviewBody": "Die Chancen werden aus den Belohnungskategorien des Servers berechnet: Die Box zieht eine gewichtete Kategorie und danach eine Belohnung aus dieser Kategorie.",
     "normalBox": "Normale Box",
@@ -183,8 +189,8 @@
     "rollsLabel": "Wurfe",
     "categoryLabel": "Gruppe",
     "backLabel": "Zuruck zu",
-    "searchPlaceholder": "Raidbox nach Name suchen...",
-    "noSearchResults": "Keine Raidbox passt zu dieser Suche."
+    "searchPlaceholder": "Raids, Boxen oder Belohnungen suchen...",
+    "noSearchResults": "Kein Raid und keine Belohnung passt zu dieser Suche."
   },
   "buyCoins": {
     "title": "Arcane-Münzen kaufen",

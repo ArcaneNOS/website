@@ -236,35 +236,40 @@ export async function WikiPlayerGuide({ guide }: { guide: WikiPlayerGuideDefinit
     >
       <WikiPageHeader eyebrow={guide.eyebrow} title={guide.title} subtitle={guide.subtitle} subtitleMaxWidthClassName="max-w-[760px]" />
 
-      <div className="mt-4 inline-flex text-[10px] uppercase text-[color:var(--wiki-faint)]">
-        Live values checked {guide.lastUpdated}
+      <div className="mt-4 inline-flex items-center gap-2 rounded-[4px] border border-[color:var(--wiki-border-soft)] bg-[color:var(--wiki-panel)] px-2.5 py-1.5 text-[10px] uppercase text-[color:var(--wiki-faint)]">
+        <CheckCircle2 size={12} className="text-[color:var(--wiki-success)]" /> Live values checked {guide.lastUpdated}
       </div>
 
-      <div className="mt-8 grid gap-10">
-        {guide.sections.map((section) => {
+      <div className="mt-8 border-b border-[color:var(--wiki-border)]">
+        {guide.sections.map((section, sectionIndex) => {
           const Icon = wikiIcons[section.icon];
 
           return (
-            <section key={section.id} id={section.id} className="scroll-mt-28">
-              <WikiSectionHeading icon={Icon} title={section.title} />
+            <section key={section.id} id={section.id} className="grid scroll-mt-28 gap-5 border-t border-[color:var(--wiki-border)] py-8 lg:grid-cols-[185px_minmax(0,1fr)] lg:gap-7">
+              <header className="min-w-0 lg:border-r lg:border-[color:var(--wiki-border-soft)] lg:pr-6">
+                <p className="mb-3 font-[family-name:var(--font-wiki-mono)] text-[10px] text-[color:var(--wiki-faint)]">{String(sectionIndex + 1).padStart(2, "0")} / {String(guide.sections.length).padStart(2, "0")}</p>
+                <WikiSectionHeading icon={Icon} title={section.title} />
+              </header>
 
-              {section.intro?.length ? (
-                <div className="mt-3 grid gap-2">
-                  {section.intro.map((paragraph, index) => (
-                    <p key={`${section.id}-intro-${index}`} className="max-w-[820px] text-[14px] font-semibold leading-7 text-[color:var(--wiki-muted)]">
-                      {paragraph}
-                    </p>
-                  ))}
+              <div className="min-w-0">
+                {section.intro?.length ? (
+                  <div className="mb-4 grid gap-2">
+                    {section.intro.map((paragraph, index) => (
+                      <p key={`${section.id}-intro-${index}`} className="max-w-[820px] text-[14px] leading-7 text-[color:var(--wiki-muted)]">
+                        {paragraph}
+                      </p>
+                    ))}
+                  </div>
+                ) : null}
+
+                <div className="grid min-w-0 gap-4">
+                  {section.stats?.length ? <StatGrid stats={section.stats} /> : null}
+                  {section.callout ? <GuideCallout callout={section.callout} /> : null}
+                  {section.steps?.length ? <StepList steps={section.steps} /> : null}
+                  {section.bullets?.length ? <BulletList bullets={section.bullets} /> : null}
+                  {section.tables?.map((table, index) => <GuideTable key={`${section.id}-table-${index}`} table={table} />)}
+                  {section.links?.length ? <GuideLinks links={section.links} /> : null}
                 </div>
-              ) : null}
-
-              <div className="mt-4 grid gap-4">
-                {section.stats?.length ? <StatGrid stats={section.stats} /> : null}
-                {section.callout ? <GuideCallout callout={section.callout} /> : null}
-                {section.steps?.length ? <StepList steps={section.steps} /> : null}
-                {section.bullets?.length ? <BulletList bullets={section.bullets} /> : null}
-                {section.tables?.map((table, index) => <GuideTable key={`${section.id}-table-${index}`} table={table} />)}
-                {section.links?.length ? <GuideLinks links={section.links} /> : null}
               </div>
             </section>
           );

@@ -132,7 +132,7 @@
   },
   "quests": {
     "title": "Missioni",
-    "subtitle": "Consulta la missione principale in base al livello dell'account. I capitoli sopra il livello del tuo personaggio piu alto restano bloccati.",
+    "subtitle": "Consulta tutti i capitoli della missione principale, gli NPC, le destinazioni, gli obiettivi e le ricompense senza accedere.",
     "selectCharacter": "Seleziona personaggio",
     "noCharacters": "Nessun personaggio trovato su questo account.",
     "selectedCharacter": "Personaggio selezionato",
@@ -173,7 +173,13 @@
   "raidBoxesGuide": {
     "eyebrow": "Wiki Arcane",
     "title": "Scrigni raid",
-    "subtitle": "Vedi tutte le ricompense degli scrigni raid ufficiali e la probabilita finale per estrazione usata dal server.",
+    "subtitle": "Scegli un raid e uno scrigno per vedere le ricompense del server senza scorrere tutto il catalogo.",
+    "browseLabel": "Esplora ricompense raid",
+    "raidsLabel": "raid",
+    "boxesLabel": "scrigni",
+    "boxCountLabel": "{count, plural, one {# scrigno} other {# scrigni}}",
+    "chooseRaidLabel": "Scegli un raid",
+    "chooseBoxLabel": "Scegli uno scrigno",
     "overviewTitle": "{count} scrigni raid tracciati",
     "overviewBody": "Le probabilita sono calcolate dalle categorie ricompensa del server: lo scrigno estrae una categoria pesata, poi sceglie una ricompensa in quella categoria.",
     "normalBox": "Scrigno normale",
@@ -183,8 +189,8 @@
     "rollsLabel": "Estrazioni",
     "categoryLabel": "Gruppo",
     "backLabel": "Torna a",
-    "searchPlaceholder": "Cerca una scatola raid per nome...",
-    "noSearchResults": "Nessuna scatola raid corrisponde a questa ricerca."
+    "searchPlaceholder": "Cerca raid, scrigni o ricompense...",
+    "noSearchResults": "Nessun raid o ricompensa corrisponde alla ricerca."
   },
   "buyCoins": {
     "title": "Acquista monete Arcane",

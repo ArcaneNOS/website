@@ -39,7 +39,7 @@
             "name": "Koaren Chief",
             "level": 75,
             "imageVnum": 392,
-            "imageUrl": null
+            "imageUrl": "/assets/img/npcs/392.png"
           },
           "item": null,
           "map": null,
@@ -124,7 +124,7 @@
             "name": "Shinebone Statue",
             "level": 0,
             "imageVnum": 906,
-            "imageUrl": null
+            "imageUrl": "/assets/img/npcs/906.png"
           },
           "item": {
             "vnum": 1199,
@@ -188,7 +188,7 @@
             "name": "Broken Shinebone Statue",
             "level": 0,
             "imageVnum": 917,
-            "imageUrl": null
+            "imageUrl": "/assets/img/npcs/917.png"
           },
           "item": null,
           "map": null,
@@ -248,7 +248,7 @@
             "name": "Colly",
             "level": 70,
             "imageVnum": 393,
-            "imageUrl": null
+            "imageUrl": "/assets/img/npcs/393.png"
           },
           "item": null,
           "map": null,
@@ -316,7 +316,7 @@
             "name": "Gargs",
             "level": 54,
             "imageVnum": 90,
-            "imageUrl": null
+            "imageUrl": "/assets/img/npcs/90.png"
           },
           "item": null,
           "map": {
@@ -516,7 +516,7 @@
             "name": "Broken Shinebone Statue",
             "level": 0,
             "imageVnum": 917,
-            "imageUrl": null
+            "imageUrl": "/assets/img/npcs/917.png"
           },
           "item": {
             "vnum": 1199,
@@ -590,7 +590,7 @@
             "name": "Colly",
             "level": 70,
             "imageVnum": 393,
-            "imageUrl": null
+            "imageUrl": "/assets/img/npcs/393.png"
           },
           "item": null,
           "map": null,
@@ -760,7 +760,7 @@
             "name": "Damaged Guard Post",
             "level": 0,
             "imageVnum": 907,
-            "imageUrl": null
+            "imageUrl": "/assets/img/npcs/907.png"
           },
           "item": {
             "vnum": 1202,
@@ -824,7 +824,7 @@
             "name": "Soft Ground",
             "level": 0,
             "imageVnum": 908,
-            "imageUrl": null
+            "imageUrl": "/assets/img/npcs/908.png"
           },
           "item": {
             "vnum": 1203,
@@ -888,7 +888,7 @@
             "name": "Rough Ground",
             "level": 0,
             "imageVnum": 909,
-            "imageUrl": null
+            "imageUrl": "/assets/img/npcs/909.png"
           },
           "item": {
             "vnum": 1204,
@@ -1029,7 +1029,7 @@
             "name": "Large Devil Imp",
             "level": 56,
             "imageVnum": 78,
-            "imageUrl": null
+            "imageUrl": "/assets/img/npcs/78.png"
           },
           "item": null,
           "map": {
@@ -1215,7 +1215,7 @@
             "name": "Colly",
             "level": 70,
             "imageVnum": 393,
-            "imageUrl": null
+            "imageUrl": "/assets/img/npcs/393.png"
           },
           "item": null,
           "map": null,
@@ -1275,7 +1275,7 @@
             "name": "Earthworm",
             "level": 58,
             "imageVnum": 396,
-            "imageUrl": null
+            "imageUrl": "/assets/img/npcs/396.png"
           },
           "item": null,
           "map": {
@@ -1345,7 +1345,7 @@
             "name": "Terramonster",
             "level": 59,
             "imageVnum": 397,
-            "imageUrl": null
+            "imageUrl": "/assets/img/npcs/397.png"
           },
           "item": null,
           "map": {
@@ -1415,7 +1415,7 @@
             "name": "Earthworm",
             "level": 58,
             "imageVnum": 396,
-            "imageUrl": null
+            "imageUrl": "/assets/img/npcs/396.png"
           },
           "item": null,
           "map": {
@@ -1485,7 +1485,7 @@
             "name": "Terramonster",
             "level": 59,
             "imageVnum": 397,
-            "imageUrl": null
+            "imageUrl": "/assets/img/npcs/397.png"
           },
           "item": null,
           "map": {
@@ -1613,7 +1613,7 @@
             "name": "Colly",
             "level": 70,
             "imageVnum": 393,
-            "imageUrl": null
+            "imageUrl": "/assets/img/npcs/393.png"
           },
           "item": null,
           "map": null,
@@ -1678,7 +1678,7 @@
             "name": "Warepard",
             "level": 53,
             "imageVnum": 134,
-            "imageUrl": null
+            "imageUrl": "/assets/img/npcs/134.png"
           },
           "item": null,
           "map": {
@@ -1969,7 +1969,7 @@
             "name": "Large Mole Cricket",
             "level": 60,
             "imageVnum": 398,
-            "imageUrl": null
+            "imageUrl": "/assets/img/npcs/398.png"
           },
           "item": null,
           "map": null,
@@ -2211,7 +2211,7 @@
             "name": "Large Mole Cricket",
             "level": 60,
             "imageVnum": 398,
-            "imageUrl": null
+            "imageUrl": "/assets/img/npcs/398.png"
           },
           "item": null,
           "map": null,
@@ -2468,7 +2468,7 @@
             "name": "Large Mole Cricket",
             "level": 60,
             "imageVnum": 398,
-            "imageUrl": null
+            "imageUrl": "/assets/img/npcs/398.png"
           },
           "item": null,
           "map": null,
@@ -2710,7 +2710,7 @@
             "name": "Large Mole Cricket",
             "level": 60,
             "imageVnum": 398,
-            "imageUrl": null
+            "imageUrl": "/assets/img/npcs/398.png"
           },
           "item": null,
           "map": null,
@@ -2836,7 +2836,7 @@
             "name": "Skeleton Warrior",
             "level": 60,
             "imageVnum": 235,
-            "imageUrl": null
+            "imageUrl": "/assets/img/npcs/235.png"
           },
           "item": null,
           "map": {
@@ -3079,7 +3079,7 @@
             "name": "Skeleton Warrior",
             "level": 60,
             "imageVnum": 235,
-            "imageUrl": null
+            "imageUrl": "/assets/img/npcs/235.png"
           },
           "item": null,
           "map": {
@@ -3322,7 +3322,7 @@
             "name": "Sparkling Rock",
             "level": 0,
             "imageVnum": 910,
-            "imageUrl": null
+            "imageUrl": "/assets/img/npcs/910.png"
           },
           "item": {
             "vnum": 1208,
@@ -3597,7 +3597,7 @@
             "name": "Skeleton Warrior",
             "level": 60,
             "imageVnum": 235,
-            "imageUrl": null
+            "imageUrl": "/assets/img/npcs/235.png"
           },
           "item": null,
           "map": {
@@ -3763,7 +3763,7 @@
             "name": "Red Stone",
             "level": 0,
             "imageVnum": 916,
-            "imageUrl": null
+            "imageUrl": "/assets/img/npcs/916.png"
           },
           "item": {
             "vnum": 2044,
@@ -3969,7 +3969,7 @@
             "name": "Foggy Colossus",
             "level": 64,
             "imageVnum": 399,
-            "imageUrl": null
+            "imageUrl": "/assets/img/npcs/399.png"
           },
           "item": null,
           "map": {
@@ -4039,7 +4039,7 @@
             "name": "Foggy Colossus",
             "level": 64,
             "imageVnum": 399,
-            "imageUrl": null
+            "imageUrl": "/assets/img/npcs/399.png"
           },
           "item": null,
           "map": {
@@ -4169,7 +4169,7 @@
             "name": "Carven",
             "level": 65,
             "imageVnum": 327,
-            "imageUrl": null
+            "imageUrl": "/assets/img/npcs/327.png"
           },
           "item": null,
           "map": null,
@@ -4312,7 +4312,7 @@
             "name": "Carven",
             "level": 65,
             "imageVnum": 327,
-            "imageUrl": null
+            "imageUrl": "/assets/img/npcs/327.png"
           },
           "item": null,
           "map": null,
@@ -4377,7 +4377,7 @@
             "name": "Skeleton Warrior",
             "level": 60,
             "imageVnum": 235,
-            "imageUrl": null
+            "imageUrl": "/assets/img/npcs/235.png"
           },
           "item": null,
           "map": {
@@ -4511,7 +4511,7 @@
             "name": "Large Wasp",
             "level": 63,
             "imageVnum": 223,
-            "imageUrl": null
+            "imageUrl": "/assets/img/npcs/223.png"
           },
           "item": null,
           "map": {
@@ -4667,7 +4667,7 @@
             "name": "Skeleton Warrior",
             "level": 60,
             "imageVnum": 235,
-            "imageUrl": null
+            "imageUrl": "/assets/img/npcs/235.png"
           },
           "item": null,
           "map": {
@@ -4837,7 +4837,7 @@
             "name": "Lion Wolf",
             "level": 60,
             "imageVnum": 202,
-            "imageUrl": null
+            "imageUrl": "/assets/img/npcs/202.png"
           },
           "item": null,
           "map": {
@@ -5003,7 +5003,7 @@
             "name": "Colly",
             "level": 70,
             "imageVnum": 393,
-            "imageUrl": null
+            "imageUrl": "/assets/img/npcs/393.png"
           },
           "item": null,
           "map": null,
@@ -5063,7 +5063,7 @@
             "name": "Koaren Chief",
             "level": 75,
             "imageVnum": 392,
-            "imageUrl": null
+            "imageUrl": "/assets/img/npcs/392.png"
           },
           "item": null,
           "map": null,
@@ -5123,7 +5123,7 @@
             "name": "Kenko Spy",
             "level": 65,
             "imageVnum": 403,
-            "imageUrl": null
+            "imageUrl": "/assets/img/npcs/403.png"
           },
           "item": null,
           "map": {
@@ -5195,7 +5195,7 @@
             "name": "Kenko Spy",
             "level": 65,
             "imageVnum": 403,
-            "imageUrl": null
+            "imageUrl": "/assets/img/npcs/403.png"
           },
           "item": null,
           "map": {
@@ -5267,7 +5267,7 @@
             "name": "Kenko Spy",
             "level": 65,
             "imageVnum": 403,
-            "imageUrl": null
+            "imageUrl": "/assets/img/npcs/403.png"
           },
           "item": null,
           "map": {
@@ -5339,7 +5339,7 @@
             "name": "Kenko Spy",
             "level": 65,
             "imageVnum": 403,
-            "imageUrl": null
+            "imageUrl": "/assets/img/npcs/403.png"
           },
           "item": null,
           "map": {
@@ -5411,7 +5411,7 @@
             "name": "Koaren Chief",
             "level": 75,
             "imageVnum": 392,
-            "imageUrl": null
+            "imageUrl": "/assets/img/npcs/392.png"
           },
           "item": {
             "vnum": 1215,
@@ -5475,7 +5475,7 @@
             "name": "Kenko Flailman",
             "level": 55,
             "imageVnum": 316,
-            "imageUrl": null
+            "imageUrl": "/assets/img/npcs/316.png"
           },
           "item": null,
           "map": {
@@ -5843,7 +5843,7 @@
             "name": "Lava Golem",
             "level": 61,
             "imageVnum": 241,
-            "imageUrl": null
+            "imageUrl": "/assets/img/npcs/241.png"
           },
           "item": null,
           "map": null,
@@ -5933,7 +5933,7 @@
             "name": "Strong Spider",
             "level": 62,
             "imageVnum": 214,
-            "imageUrl": null
+            "imageUrl": "/assets/img/npcs/214.png"
           },
           "item": null,
           "map": {
@@ -6023,7 +6023,7 @@
             "name": "Broom",
             "level": 0,
             "imageVnum": 911,
-            "imageUrl": null
+            "imageUrl": "/assets/img/npcs/911.png"
           },
           "item": null,
           "map": null,
@@ -6141,7 +6141,7 @@
             "name": "Rosebud Witch",
             "level": 0,
             "imageVnum": 325,
-            "imageUrl": null
+            "imageUrl": "/assets/img/npcs/325.png"
           },
           "item": null,
           "map": null,
@@ -6201,7 +6201,7 @@
             "name": "Strong Whitewitch",
             "level": 72,
             "imageVnum": 325,
-            "imageUrl": null
+            "imageUrl": "/assets/img/npcs/325.png"
           },
           "item": null,
           "map": null,
@@ -6319,7 +6319,7 @@
             "name": "Strong Lava Golem",
             "level": 64,
             "imageVnum": 241,
-            "imageUrl": null
+            "imageUrl": "/assets/img/npcs/241.png"
           },
           "item": null,
           "map": null,
@@ -6434,7 +6434,7 @@
             "name": "Strong Skeleton Warrior",
             "level": 63,
             "imageVnum": 235,
-            "imageUrl": null
+            "imageUrl": "/assets/img/npcs/235.png"
           },
           "item": null,
           "map": {
@@ -6607,7 +6607,7 @@
             "name": "Ugly Spearman",
             "level": 63,
             "imageVnum": 253,
-            "imageUrl": null
+            "imageUrl": "/assets/img/npcs/253.png"
           },
           "item": null,
           "map": null,
@@ -6717,7 +6717,7 @@
             "name": "Ugly Spearman",
             "level": 63,
             "imageVnum": 253,
-            "imageUrl": null
+            "imageUrl": "/assets/img/npcs/253.png"
           },
           "item": null,
           "map": {
@@ -7001,7 +7001,7 @@
             "name": "Statue of Terror",
             "level": 0,
             "imageVnum": 913,
-            "imageUrl": null
+            "imageUrl": "/assets/img/npcs/913.png"
           },
           "item": null,
           "map": null,
@@ -7061,7 +7061,7 @@
             "name": "Pinching Torturer",
             "level": 68,
             "imageVnum": 404,
-            "imageUrl": null
+            "imageUrl": "/assets/img/npcs/404.png"
           },
           "item": null,
           "map": {
@@ -7177,7 +7177,7 @@
             "name": "Strong Darkwitch",
             "level": 65,
             "imageVnum": 247,
-            "imageUrl": null
+            "imageUrl": "/assets/img/npcs/247.png"
           },
           "item": null,
           "map": {
@@ -7269,7 +7269,7 @@
             "name": "Soraya Style",
             "level": 35,
             "imageVnum": 303,
-            "imageUrl": null
+            "imageUrl": "/assets/img/npcs/303.png"
           },
           "item": {
             "vnum": 1228,
@@ -7351,7 +7351,7 @@
             "name": "Ghastly Spearman",
             "level": 65,
             "imageVnum": 253,
-            "imageUrl": null
+            "imageUrl": "/assets/img/npcs/253.png"
           },
           "item": null,
           "map": {
@@ -7415,7 +7415,7 @@
             "name": "Kukukeen",
             "level": 75,
             "imageVnum": 266,
-            "imageUrl": null
+            "imageUrl": "/assets/img/npcs/266.png"
           },
           "item": null,
           "map": {
@@ -7520,7 +7520,7 @@
             "name": "Koaren Chief",
             "level": 75,
             "imageVnum": 392,
-            "imageUrl": null
+            "imageUrl": "/assets/img/npcs/392.png"
           },
           "item": null,
           "map": null,
@@ -7703,7 +7703,7 @@
             "name": "Weak Spike Boing",
             "level": 68,
             "imageVnum": 172,
-            "imageUrl": null
+            "imageUrl": "/assets/img/npcs/172.png"
           },
           "item": null,
           "map": {
@@ -7872,7 +7872,7 @@
             "name": "Doggo",
             "level": 40,
             "imageVnum": 395,
-            "imageUrl": null
+            "imageUrl": "/assets/img/npcs/395.png"
           },
           "item": null,
           "map": null,
@@ -7937,7 +7937,7 @@
             "name": "Strong Spike Boing",
             "level": 71,
             "imageVnum": 172,
-            "imageUrl": null
+            "imageUrl": "/assets/img/npcs/172.png"
           },
           "item": null,
           "map": {
@@ -8310,7 +8310,7 @@
             "name": "Soraya Style",
             "level": 35,
             "imageVnum": 303,
-            "imageUrl": null
+            "imageUrl": "/assets/img/npcs/303.png"
           },
           "item": {
             "vnum": 323,
@@ -8388,7 +8388,7 @@
             "name": "Koaren Chief",
             "level": 75,
             "imageVnum": 392,
-            "imageUrl": null
+            "imageUrl": "/assets/img/npcs/392.png"
           },
           "item": null,
           "map": null,
@@ -8448,7 +8448,7 @@
             "name": "Calvin Coach",
             "level": 35,
             "imageVnum": 302,
-            "imageUrl": null
+            "imageUrl": "/assets/img/npcs/302.png"
           },
           "item": null,
           "map": {
@@ -8581,7 +8581,7 @@
             "name": "Stone Axe Stump",
             "level": 72,
             "imageVnum": 186,
-            "imageUrl": null
+            "imageUrl": "/assets/img/npcs/186.png"
           },
           "item": null,
           "map": {
@@ -8655,7 +8655,7 @@
             "name": "Soraya Style",
             "level": 35,
             "imageVnum": 303,
-            "imageUrl": null
+            "imageUrl": "/assets/img/npcs/303.png"
           },
           "item": null,
           "map": null,
@@ -8920,7 +8920,7 @@
             "name": "Chrysos Statue",
             "level": 0,
             "imageVnum": 938,
-            "imageUrl": null
+            "imageUrl": "/assets/img/npcs/938.png"
           },
           "item": null,
           "map": null,
@@ -8985,7 +8985,7 @@
             "name": "Weakened Chrysos",
             "level": 77,
             "imageVnum": 445,
-            "imageUrl": null
+            "imageUrl": "/assets/img/npcs/445.png"
           },
           "item": null,
           "map": {
@@ -9552,7 +9552,7 @@
             "name": "Small Lizard",
             "level": 72,
             "imageVnum": 292,
-            "imageUrl": null
+            "imageUrl": "/assets/img/npcs/292.png"
           },
           "item": null,
           "map": null,
@@ -9829,7 +9829,7 @@
             "name": "Calvin Coach",
             "level": 35,
             "imageVnum": 302,
-            "imageUrl": null
+            "imageUrl": "/assets/img/npcs/302.png"
           },
           "item": null,
           "map": null,
@@ -9889,7 +9889,7 @@
             "name": "Stone Hammer Stump",
             "level": 73,
             "imageVnum": 184,
-            "imageUrl": null
+            "imageUrl": "/assets/img/npcs/184.png"
           },
           "item": null,
           "map": null,
@@ -9965,7 +9965,7 @@
             "name": "Calvin Coach",
             "level": 35,
             "imageVnum": 302,
-            "imageUrl": null
+            "imageUrl": "/assets/img/npcs/302.png"
           },
           "item": null,
           "map": null,
@@ -10025,7 +10025,7 @@
             "name": "Strong Tree Zombie",
             "level": 73,
             "imageVnum": 188,
-            "imageUrl": null
+            "imageUrl": "/assets/img/npcs/188.png"
           },
           "item": null,
           "map": null,
@@ -10091,7 +10091,7 @@
             "name": "Calvin Coach",
             "level": 35,
             "imageVnum": 302,
-            "imageUrl": null
+            "imageUrl": "/assets/img/npcs/302.png"
           },
           "item": null,
           "map": null,
@@ -10209,7 +10209,7 @@
             "name": "Giant Leech",
             "level": 72,
             "imageVnum": 467,
-            "imageUrl": null
+            "imageUrl": "/assets/img/npcs/467.png"
           },
           "item": null,
           "map": null,
@@ -10284,7 +10284,7 @@
             "name": "Fire Golem",
             "level": 72,
             "imageVnum": 197,
-            "imageUrl": null
+            "imageUrl": "/assets/img/npcs/197.png"
           },
           "item": null,
           "map": null,
@@ -10547,7 +10547,7 @@
             "name": "Calvin Coach",
             "level": 35,
             "imageVnum": 302,
-            "imageUrl": null
+            "imageUrl": "/assets/img/npcs/302.png"
           },
           "item": null,
           "map": {
@@ -10631,7 +10631,7 @@
             "name": "Jack Lumber",
             "level": 72,
             "imageVnum": 456,
-            "imageUrl": null
+            "imageUrl": "/assets/img/npcs/456.png"
           },
           "item": null,
           "map": {
@@ -10695,7 +10695,7 @@
             "name": "Rody Windsinger",
             "level": 75,
             "imageVnum": 457,
-            "imageUrl": null
+            "imageUrl": "/assets/img/npcs/457.png"
           },
           "item": null,
           "map": null,
@@ -10755,7 +10755,7 @@
             "name": "Jack Lumber",
             "level": 72,
             "imageVnum": 456,
-            "imageUrl": null
+            "imageUrl": "/assets/img/npcs/456.png"
           },
           "item": null,
           "map": null,
@@ -10873,7 +10873,7 @@
             "name": "Yak Warrior",
             "level": 75,
             "imageVnum": 446,
-            "imageUrl": null
+            "imageUrl": "/assets/img/npcs/446.png"
           },
           "item": null,
           "map": null,
@@ -10951,7 +10951,7 @@
             "name": "Jack Lumber",
             "level": 72,
             "imageVnum": 456,
-            "imageUrl": null
+            "imageUrl": "/assets/img/npcs/456.png"
           },
           "item": {
             "vnum": 1257,
@@ -11015,7 +11015,7 @@
             "name": "Yak Warrior",
             "level": 75,
             "imageVnum": 446,
-            "imageUrl": null
+            "imageUrl": "/assets/img/npcs/446.png"
           },
           "item": null,
           "map": null,
@@ -11120,7 +11120,7 @@
             "name": "Strong Tree Zombie",
             "level": 73,
             "imageVnum": 188,
-            "imageUrl": null
+            "imageUrl": "/assets/img/npcs/188.png"
           },
           "item": null,
           "map": null,
@@ -11190,7 +11190,7 @@
             "name": "Treekun",
             "level": 80,
             "imageVnum": 466,
-            "imageUrl": null
+            "imageUrl": "/assets/img/npcs/466.png"
           },
           "item": null,
           "map": {
@@ -11275,7 +11275,7 @@
             "name": "Jack Lumber",
             "level": 72,
             "imageVnum": 456,
-            "imageUrl": null
+            "imageUrl": "/assets/img/npcs/456.png"
           },
           "item": null,
           "map": null,
@@ -11335,7 +11335,7 @@
             "name": "Rody Windsinger",
             "level": 75,
             "imageVnum": 457,
-            "imageUrl": null
+            "imageUrl": "/assets/img/npcs/457.png"
           },
           "item": null,
           "map": null,
@@ -11513,7 +11513,7 @@
             "name": "Giant Larva",
             "level": 77,
             "imageVnum": 470,
-            "imageUrl": null
+            "imageUrl": "/assets/img/npcs/470.png"
           },
           "item": null,
           "map": null,
@@ -11573,7 +11573,7 @@
             "name": "Fire Golem",
             "level": 72,
             "imageVnum": 197,
-            "imageUrl": null
+            "imageUrl": "/assets/img/npcs/197.png"
           },
           "item": null,
           "map": null,
@@ -11633,7 +11633,7 @@
             "name": "Basilisk",
             "level": 75,
             "imageVnum": 469,
-            "imageUrl": null
+            "imageUrl": "/assets/img/npcs/469.png"
           },
           "item": null,
           "map": null,
@@ -11698,7 +11698,7 @@
             "name": "Basilisk",
             "level": 75,
             "imageVnum": 469,
-            "imageUrl": null
+            "imageUrl": "/assets/img/npcs/469.png"
           },
           "item": null,
           "map": {
@@ -11883,7 +11883,7 @@
             "name": "Calvin Coach",
             "level": 35,
             "imageVnum": 302,
-            "imageUrl": null
+            "imageUrl": "/assets/img/npcs/302.png"
           },
           "item": null,
           "map": null,
@@ -11943,7 +11943,7 @@
             "name": "Soraya Style",
             "level": 35,
             "imageVnum": 303,
-            "imageUrl": null
+            "imageUrl": "/assets/img/npcs/303.png"
           },
           "item": null,
           "map": null,
@@ -12003,7 +12003,7 @@
             "name": "Eva Energy",
             "level": 35,
             "imageVnum": 304,
-            "imageUrl": null
+            "imageUrl": "/assets/img/npcs/304.png"
           },
           "item": null,
           "map": null,
@@ -12183,7 +12183,7 @@
             "name": "Doggo",
             "level": 40,
             "imageVnum": 395,
-            "imageUrl": null
+            "imageUrl": "/assets/img/npcs/395.png"
           },
           "item": null,
           "map": null,
@@ -12243,7 +12243,7 @@
             "name": "Soty Bystander",
             "level": 77,
             "imageVnum": 461,
-            "imageUrl": null
+            "imageUrl": "/assets/img/npcs/461.png"
           },
           "item": null,
           "map": null,
@@ -12481,7 +12481,7 @@
             "name": "Soty Bystander",
             "level": 77,
             "imageVnum": 461,
-            "imageUrl": null
+            "imageUrl": "/assets/img/npcs/461.png"
           },
           "item": null,
           "map": null,
@@ -12599,7 +12599,7 @@
             "name": "Soty Bystander",
             "level": 77,
             "imageVnum": 461,
-            "imageUrl": null
+            "imageUrl": "/assets/img/npcs/461.png"
           },
           "item": null,
           "map": null,
@@ -12777,7 +12777,7 @@
             "name": "Soty Bystander",
             "level": 77,
             "imageVnum": 461,
-            "imageUrl": null
+            "imageUrl": "/assets/img/npcs/461.png"
           },
           "item": null,
           "map": null,
@@ -13024,7 +13024,7 @@
             "name": "Soty Bystander",
             "level": 77,
             "imageVnum": 461,
-            "imageUrl": null
+            "imageUrl": "/assets/img/npcs/461.png"
           },
           "item": null,
           "map": null,
@@ -13202,7 +13202,7 @@
             "name": "Soty Bystander",
             "level": 77,
             "imageVnum": 461,
-            "imageUrl": null
+            "imageUrl": "/assets/img/npcs/461.png"
           },
           "item": null,
           "map": null,
@@ -13262,7 +13262,7 @@
             "name": "Koaren Chief",
             "level": 75,
             "imageVnum": 392,
-            "imageUrl": null
+            "imageUrl": "/assets/img/npcs/392.png"
           },
           "item": null,
           "map": null,
@@ -13380,7 +13380,7 @@
             "name": "Soty Bystander",
             "level": 77,
             "imageVnum": 461,
-            "imageUrl": null
+            "imageUrl": "/assets/img/npcs/461.png"
           },
           "item": null,
           "map": null,
@@ -13440,7 +13440,7 @@
             "name": "Doggo",
             "level": 40,
             "imageVnum": 395,
-            "imageUrl": null
+            "imageUrl": "/assets/img/npcs/395.png"
           },
           "item": null,
           "map": null,
@@ -13558,7 +13558,7 @@
             "name": "Soty Bystander",
             "level": 77,
             "imageVnum": 461,
-            "imageUrl": null
+            "imageUrl": "/assets/img/npcs/461.png"
           },
           "item": null,
           "map": null,
@@ -13681,7 +13681,7 @@
             "name": "Weak Raccoon Bird",
             "level": 68,
             "imageVnum": 182,
-            "imageUrl": null
+            "imageUrl": "/assets/img/npcs/182.png"
           },
           "item": null,
           "map": null,
@@ -13741,7 +13741,7 @@
             "name": "Soty Bystander",
             "level": 77,
             "imageVnum": 461,
-            "imageUrl": null
+            "imageUrl": "/assets/img/npcs/461.png"
           },
           "item": null,
           "map": null,
@@ -13806,7 +13806,7 @@
             "name": "Cog Boing A",
             "level": 71,
             "imageVnum": 192,
-            "imageUrl": null
+            "imageUrl": "/assets/img/npcs/192.png"
           },
           "item": null,
           "map": null,
@@ -14033,7 +14033,7 @@
             "name": "Mole Cricket",
             "level": 74,
             "imageVnum": 479,
-            "imageUrl": null
+            "imageUrl": "/assets/img/npcs/479.png"
           },
           "item": null,
           "map": null,
@@ -14118,7 +14118,7 @@
             "name": "Young Mole",
             "level": 75,
             "imageVnum": 480,
-            "imageUrl": null
+            "imageUrl": "/assets/img/npcs/480.png"
           },
           "item": null,
           "map": null,
@@ -14325,7 +14325,7 @@
             "name": "Cog Boing A",
             "level": 71,
             "imageVnum": 192,
-            "imageUrl": null
+            "imageUrl": "/assets/img/npcs/192.png"
           },
           "item": null,
           "map": {
@@ -14463,7 +14463,7 @@
             "name": "Maple Devil",
             "level": 78,
             "imageVnum": 190,
-            "imageUrl": null
+            "imageUrl": "/assets/img/npcs/190.png"
           },
           "item": null,
           "map": {
@@ -14601,7 +14601,7 @@
             "name": "Old Tree Spirit",
             "level": 79,
             "imageVnum": 474,
-            "imageUrl": null
+            "imageUrl": "/assets/img/npcs/474.png"
           },
           "item": null,
           "map": {
@@ -14723,7 +14723,7 @@
             "name": "Greylander",
             "level": 79,
             "imageVnum": 475,
-            "imageUrl": null
+            "imageUrl": "/assets/img/npcs/475.png"
           },
           "item": null,
           "map": {
@@ -14908,7 +14908,7 @@
             "name": "Weak^Guardian",
             "level": 72,
             "imageVnum": 477,
-            "imageUrl": null
+            "imageUrl": "/assets/img/npcs/477.png"
           },
           "item": null,
           "map": {
@@ -15053,7 +15053,7 @@
             "name": "Colly",
             "level": 70,
             "imageVnum": 393,
-            "imageUrl": null
+            "imageUrl": "/assets/img/npcs/393.png"
           },
           "item": null,
           "map": null,
@@ -15237,7 +15237,7 @@
             "name": "Colly",
             "level": 70,
             "imageVnum": 393,
-            "imageUrl": null
+            "imageUrl": "/assets/img/npcs/393.png"
           },
           "item": {
             "vnum": 1244,
@@ -15301,7 +15301,7 @@
             "name": "Colly",
             "level": 70,
             "imageVnum": 393,
-            "imageUrl": null
+            "imageUrl": "/assets/img/npcs/393.png"
           },
           "item": null,
           "map": null,
@@ -15366,7 +15366,7 @@
             "name": "Weakened Chrysos",
             "level": 77,
             "imageVnum": 445,
-            "imageUrl": null
+            "imageUrl": "/assets/img/npcs/445.png"
           },
           "item": null,
           "map": {
@@ -15594,7 +15594,7 @@
             "name": "Weak^Guardian",
             "level": 72,
             "imageVnum": 477,
-            "imageUrl": null
+            "imageUrl": "/assets/img/npcs/477.png"
           },
           "item": null,
           "map": {
@@ -15737,7 +15737,7 @@
             "name": "Weak^Guardian",
             "level": 72,
             "imageVnum": 477,
-            "imageUrl": null
+            "imageUrl": "/assets/img/npcs/477.png"
           },
           "item": null,
           "map": null,
@@ -15855,7 +15855,7 @@
             "name": "Sentinel",
             "level": 75,
             "imageVnum": 477,
-            "imageUrl": null
+            "imageUrl": "/assets/img/npcs/477.png"
           },
           "item": null,
           "map": null,
@@ -15973,7 +15973,7 @@
             "name": "Strong^Guardian",
             "level": 78,
             "imageVnum": 477,
-            "imageUrl": null
+            "imageUrl": "/assets/img/npcs/477.png"
           },
           "item": null,
           "map": null,
@@ -16126,7 +16126,7 @@
             "name": "Archtheridon Hellduke",
             "level": 70,
             "imageVnum": 510,
-            "imageUrl": null
+            "imageUrl": "/assets/img/npcs/510.png"
           },
           "item": null,
           "map": {
@@ -16350,7 +16350,7 @@
             "name": "Benito Butler",
             "level": 35,
             "imageVnum": 534,
-            "imageUrl": null
+            "imageUrl": "/assets/img/npcs/534.png"
           },
           "item": {
             "vnum": 1378,
@@ -16414,7 +16414,7 @@
             "name": "Leika Passage",
             "level": 45,
             "imageVnum": 541,
-            "imageUrl": null
+            "imageUrl": "/assets/img/npcs/541.png"
           },
           "item": null,
           "map": null,
@@ -16542,7 +16542,7 @@
             "name": "Leika Passage",
             "level": 45,
             "imageVnum": 541,
-            "imageUrl": null
+            "imageUrl": "/assets/img/npcs/541.png"
           },
           "item": null,
           "map": null,
@@ -16670,7 +16670,7 @@
             "name": "Leika Passage",
             "level": 45,
             "imageVnum": 541,
-            "imageUrl": null
+            "imageUrl": "/assets/img/npcs/541.png"
           },
           "item": null,
           "map": null,
@@ -16730,7 +16730,7 @@
             "name": "Leika Passage",
             "level": 45,
             "imageVnum": 541,
-            "imageUrl": null
+            "imageUrl": "/assets/img/npcs/541.png"
           },
           "item": null,
           "map": null,
@@ -16798,7 +16798,7 @@
             "name": "Rudin Albisco",
             "level": 50,
             "imageVnum": 539,
-            "imageUrl": null
+            "imageUrl": "/assets/img/npcs/539.png"
           },
           "item": {
             "vnum": 1387,
@@ -16862,7 +16862,7 @@
             "name": "Aurelius Roshu",
             "level": 50,
             "imageVnum": 538,
-            "imageUrl": null
+            "imageUrl": "/assets/img/npcs/538.png"
           },
           "item": {
             "vnum": 1379,
@@ -16926,7 +16926,7 @@
             "name": "Rudin Albisco",
             "level": 50,
             "imageVnum": 539,
-            "imageUrl": null
+            "imageUrl": "/assets/img/npcs/539.png"
           },
           "item": null,
           "map": null,
@@ -16986,7 +16986,7 @@
             "name": "Jackpen",
             "level": 30,
             "imageVnum": 545,
-            "imageUrl": null
+            "imageUrl": "/assets/img/npcs/545.png"
           },
           "item": null,
           "map": null,
@@ -17046,7 +17046,7 @@
             "name": "Kangpen",
             "level": 35,
             "imageVnum": 544,
-            "imageUrl": null
+            "imageUrl": "/assets/img/npcs/544.png"
           },
           "item": null,
           "map": null,
@@ -17106,7 +17106,7 @@
             "name": "Cappen",
             "level": 43,
             "imageVnum": 543,
-            "imageUrl": null
+            "imageUrl": "/assets/img/npcs/543.png"
           },
           "item": null,
           "map": null,
@@ -17174,7 +17174,7 @@
             "name": "Rudin Albisco",
             "level": 50,
             "imageVnum": 539,
-            "imageUrl": null
+            "imageUrl": "/assets/img/npcs/539.png"
           },
           "item": {
             "vnum": 1388,
@@ -17238,7 +17238,7 @@
             "name": "Gnoll Warrior",
             "level": 60,
             "imageVnum": 547,
-            "imageUrl": null
+            "imageUrl": "/assets/img/npcs/547.png"
           },
           "item": null,
           "map": null,
@@ -17298,7 +17298,7 @@
             "name": "Gnoll Scout",
             "level": 50,
             "imageVnum": 546,
-            "imageUrl": null
+            "imageUrl": "/assets/img/npcs/546.png"
           },
           "item": null,
           "map": null,
@@ -17366,7 +17366,7 @@
             "name": "Rudin Albisco",
             "level": 50,
             "imageVnum": 539,
-            "imageUrl": null
+            "imageUrl": "/assets/img/npcs/539.png"
           },
           "item": {
             "vnum": 1389,
@@ -17430,7 +17430,7 @@
             "name": "Prota",
             "level": 45,
             "imageVnum": 551,
-            "imageUrl": null
+            "imageUrl": "/assets/img/npcs/551.png"
           },
           "item": null,
           "map": null,
@@ -17498,7 +17498,7 @@
             "name": "Ice Worm",
             "level": 60,
             "imageVnum": 555,
-            "imageUrl": null
+            "imageUrl": "/assets/img/npcs/555.png"
           },
           "item": null,
           "map": null,
@@ -17566,7 +17566,7 @@
             "name": "Lace",
             "level": 70,
             "imageVnum": 553,
-            "imageUrl": null
+            "imageUrl": "/assets/img/npcs/553.png"
           },
           "item": null,
           "map": null,
@@ -17634,7 +17634,7 @@
             "name": "Ice Witch",
             "level": 70,
             "imageVnum": 552,
-            "imageUrl": null
+            "imageUrl": "/assets/img/npcs/552.png"
           },
           "item": null,
           "map": null,
@@ -17702,7 +17702,7 @@
             "name": "Snow Lion",
             "level": 68,
             "imageVnum": 745,
-            "imageUrl": null
+            "imageUrl": "/assets/img/npcs/745.png"
           },
           "item": null,
           "map": null,
@@ -17836,7 +17836,7 @@
             "name": "Rudin Albisco",
             "level": 50,
             "imageVnum": 539,
-            "imageUrl": null
+            "imageUrl": "/assets/img/npcs/539.png"
           },
           "item": {
             "vnum": 1395,
@@ -17900,7 +17900,7 @@
             "name": "Aurelius Roshu",
             "level": 50,
             "imageVnum": 538,
-            "imageUrl": null
+            "imageUrl": "/assets/img/npcs/538.png"
           },
           "item": null,
           "map": null,
@@ -17960,7 +17960,7 @@
             "name": "Little Suspicious Gnoll Scout",
             "level": 35,
             "imageVnum": 546,
-            "imageUrl": null
+            "imageUrl": "/assets/img/npcs/546.png"
           },
           "item": null,
           "map": null,
@@ -18020,7 +18020,7 @@
             "name": "Suspicious Gnoll Scout",
             "level": 35,
             "imageVnum": 546,
-            "imageUrl": null
+            "imageUrl": "/assets/img/npcs/546.png"
           },
           "item": null,
           "map": null,
@@ -18080,7 +18080,7 @@
             "name": "Very Suspicious Gnoll Scout",
             "level": 35,
             "imageVnum": 546,
-            "imageUrl": null
+            "imageUrl": "/assets/img/npcs/546.png"
           },
           "item": null,
           "map": null,
@@ -18148,7 +18148,7 @@
             "name": "Aurelius Roshu",
             "level": 50,
             "imageVnum": 538,
-            "imageUrl": null
+            "imageUrl": "/assets/img/npcs/538.png"
           },
           "item": {
             "vnum": 1396,
@@ -18212,7 +18212,7 @@
             "name": "Extremely Suspicious Gnoll Scout",
             "level": 35,
             "imageVnum": 546,
-            "imageUrl": null
+            "imageUrl": "/assets/img/npcs/546.png"
           },
           "item": null,
           "map": null,
@@ -18277,7 +18277,7 @@
             "name": "Jackpen",
             "level": 30,
             "imageVnum": 545,
-            "imageUrl": null
+            "imageUrl": "/assets/img/npcs/545.png"
           },
           "item": null,
           "map": {
@@ -18389,7 +18389,7 @@
             "name": "Aurelius Roshu",
             "level": 50,
             "imageVnum": 538,
-            "imageUrl": null
+            "imageUrl": "/assets/img/npcs/538.png"
           },
           "item": {
             "vnum": 1397,
@@ -18453,7 +18453,7 @@
             "name": "Rudin Albisco",
             "level": 50,
             "imageVnum": 539,
-            "imageUrl": null
+            "imageUrl": "/assets/img/npcs/539.png"
           },
           "item": {
             "vnum": 1386,
@@ -18545,7 +18545,7 @@
             "name": "John the Adventurer",
             "level": 85,
             "imageVnum": 1092,
-            "imageUrl": null
+            "imageUrl": "/assets/img/npcs/1092.png"
           },
           "item": null,
           "map": null,
@@ -18613,7 +18613,7 @@
             "name": "Blaze Hound",
             "level": 88,
             "imageVnum": 1045,
-            "imageUrl": null
+            "imageUrl": "/assets/img/npcs/1045.png"
           },
           "item": null,
           "map": null,
@@ -18673,7 +18673,7 @@
             "name": "John the Adventurer",
             "level": 85,
             "imageVnum": 1092,
-            "imageUrl": null
+            "imageUrl": "/assets/img/npcs/1092.png"
           },
           "item": null,
           "map": null,
@@ -18799,7 +18799,7 @@
             "name": "Michol",
             "level": 50,
             "imageVnum": 1089,
-            "imageUrl": null
+            "imageUrl": "/assets/img/npcs/1089.png"
           },
           "item": null,
           "map": {
@@ -18903,7 +18903,7 @@
             "name": "Dune Mage",
             "level": 87,
             "imageVnum": 1040,
-            "imageUrl": null
+            "imageUrl": "/assets/img/npcs/1040.png"
           },
           "item": null,
           "map": null,
@@ -19037,7 +19037,7 @@
             "name": "Michol",
             "level": 50,
             "imageVnum": 1089,
-            "imageUrl": null
+            "imageUrl": "/assets/img/npcs/1089.png"
           },
           "item": {
             "vnum": 5913,
@@ -19213,7 +19213,7 @@
             "name": "John the Adventurer",
             "level": 85,
             "imageVnum": 1092,
-            "imageUrl": null
+            "imageUrl": "/assets/img/npcs/1092.png"
           },
           "item": null,
           "map": null,
@@ -19273,7 +19273,7 @@
             "name": "Magmaros",
             "level": 89,
             "imageVnum": 1042,
-            "imageUrl": null
+            "imageUrl": "/assets/img/npcs/1042.png"
           },
           "item": null,
           "map": null,
@@ -19343,7 +19343,7 @@
             "name": "John the Adventurer",
             "level": 85,
             "imageVnum": 1092,
-            "imageUrl": null
+            "imageUrl": "/assets/img/npcs/1092.png"
           },
           "item": null,
           "map": null,
@@ -19409,7 +19409,7 @@
             "name": "Fire Alchemist",
             "level": 85,
             "imageVnum": 1098,
-            "imageUrl": null
+            "imageUrl": "/assets/img/npcs/1098.png"
           },
           "item": null,
           "map": {
@@ -19556,7 +19556,7 @@
             "name": "Fire Alchemist",
             "level": 85,
             "imageVnum": 1098,
-            "imageUrl": null
+            "imageUrl": "/assets/img/npcs/1098.png"
           },
           "item": null,
           "map": null,
@@ -19656,7 +19656,7 @@
             "name": "John the Adventurer",
             "level": 85,
             "imageVnum": 1092,
-            "imageUrl": null
+            "imageUrl": "/assets/img/npcs/1092.png"
           },
           "item": null,
           "map": null,
@@ -19776,7 +19776,7 @@
             "name": "Magmaros",
             "level": 89,
             "imageVnum": 1042,
-            "imageUrl": null
+            "imageUrl": "/assets/img/npcs/1042.png"
           },
           "item": null,
           "map": null,
@@ -19970,7 +19970,7 @@
             "name": "John the Adventurer",
             "level": 85,
             "imageVnum": 1092,
-            "imageUrl": null
+            "imageUrl": "/assets/img/npcs/1092.png"
           },
           "item": null,
           "map": null,
@@ -20038,7 +20038,7 @@
             "name": "Phoenix",
             "level": 94,
             "imageVnum": 1051,
-            "imageUrl": null
+            "imageUrl": "/assets/img/npcs/1051.png"
           },
           "item": null,
           "map": null,
@@ -20108,7 +20108,7 @@
             "name": "John the Adventurer",
             "level": 85,
             "imageVnum": 1092,
-            "imageUrl": null
+            "imageUrl": "/assets/img/npcs/1092.png"
           },
           "item": null,
           "map": null,
@@ -20295,7 +20295,7 @@
             "name": "High Priest Eladin",
             "level": 99,
             "imageVnum": 1066,
-            "imageUrl": null
+            "imageUrl": "/assets/img/npcs/1066.png"
           },
           "item": null,
           "map": {
@@ -20703,7 +20703,7 @@
             "name": "John the Adventurer",
             "level": 85,
             "imageVnum": 1092,
-            "imageUrl": null
+            "imageUrl": "/assets/img/npcs/1092.png"
           },
           "item": null,
           "map": null,
@@ -20763,7 +20763,7 @@
             "name": "Fire Alchemist",
             "level": 85,
             "imageVnum": 1098,
-            "imageUrl": null
+            "imageUrl": "/assets/img/npcs/1098.png"
           },
           "item": null,
           "map": null,
@@ -20921,7 +20921,7 @@
             "name": "Fire Alchemist",
             "level": 85,
             "imageVnum": 1098,
-            "imageUrl": null
+            "imageUrl": "/assets/img/npcs/1098.png"
           },
           "item": null,
           "map": null,
@@ -21038,7 +21038,7 @@
             "name": "John the Adventurer",
             "level": 85,
             "imageVnum": 1092,
-            "imageUrl": null
+            "imageUrl": "/assets/img/npcs/1092.png"
           },
           "item": {
             "vnum": 5928,
@@ -21219,7 +21219,7 @@
             "name": "Strong Burning Leash",
             "level": 93,
             "imageVnum": 1048,
-            "imageUrl": null
+            "imageUrl": "/assets/img/npcs/1048.png"
           },
           "item": null,
           "map": null,

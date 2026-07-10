@@ -2,16 +2,16 @@
 
 ## Product frame
 
-- Audience: existing Arcane players who need an exact answer while playing.
-- Primary jobs: find an item source, check a changed mechanic, or follow the next quest step.
+- Audience: prospective and existing Arcane players deciding what to do next or checking an exact live value.
+- Primary jobs: choose a progression route, find an item source, check a changed mechanic, or follow the next quest step.
 - Genre: modern-minimal, game-native reference tool.
-- Macrostructures: Workbench for search, index, and quest browsing; Long Document for system guides.
+- Macrostructures: Field Guide for the task-first home; Workbench for search, index, and quest browsing; Long Document for system guides.
 - Density: compact, scan-first, with tables for exact values and rules between related rows.
 
 ## Visual language
 
 - Display: Tomorrow. Body: IBM Plex Sans. Data: IBM Plex Mono.
-- Dark neutral navy surfaces; cyan marks navigation and links; gold is reserved for rewards and progression.
+- Near-black neutral surfaces; cyan marks navigation and links; gold is reserved for rewards and progression. Eclipse violet and sunrise orange identify only their respective live events.
 - Corners are 4-8px. Only repeated records, callouts, and framed tools use containers.
 - The wiki sidebar and page table of contents remain pinned on wide screens. Mobile uses a compact disclosure.
 - Motion is limited to search-result appearance, disclosure rotation, and short hover/focus feedback.
@@ -19,23 +19,29 @@
 ## Component rules
 
 - Search is a combobox backed by the complete wiki index. Each result states the item or topic and its source.
-- Guide sections are unframed. Bullets use rules, steps use a numbered sequence, and tables use a single framed sheet.
-- Quest pages show one chapter at a time with chapter navigation and deep links to individual quests.
+- The wiki home begins with routes a player can act on, then exposes live rates and events before the complete guide directory.
+- Guide sections are unframed and numbered in a persistent editorial rail. Bullets use rules, steps use a numbered sequence, and tables use a single framed sheet.
+- Quest pages show one chapter at a time with chapter navigation, deep links, start and target NPC sprites, destination art, and reward icons.
+- Large catalogs use a searchable master-detail browser. Raid boxes select one canonical raid, then one box, and render only that box's rewards.
+- Player-facing item records use real client artwork resolved from the client's vnum-to-image ID mapping. Never assume the vnum is the image ID.
+- Internal item and NPC IDs are data keys, not visible labels.
 - Never nest cards. A framed table, callout, or repeated result owns its own surface.
 
 ## CSS tokens
 
 ```css
 :root {
-  --wiki-canvas: oklch(0.145 0.035 258);
-  --wiki-surface: oklch(0.19 0.04 258 / 0.92);
-  --wiki-surface-strong: oklch(0.225 0.045 258);
-  --wiki-line: oklch(0.72 0.08 247 / 0.24);
-  --wiki-text: oklch(0.97 0.012 247);
-  --wiki-muted: oklch(0.77 0.035 249);
-  --wiki-accent: oklch(0.78 0.13 232);
-  --wiki-accent-ink: oklch(0.145 0.035 258);
+  --wiki-canvas: oklch(0.105 0.012 255);
+  --wiki-surface: oklch(0.145 0.018 255 / 0.96);
+  --wiki-surface-strong: oklch(0.19 0.025 250);
+  --wiki-line: oklch(0.68 0.045 245 / 0.28);
+  --wiki-text: oklch(0.965 0.012 248);
+  --wiki-muted: oklch(0.75 0.035 247);
+  --wiki-accent: oklch(0.79 0.14 224);
+  --wiki-accent-ink: oklch(0.105 0.012 255);
   --wiki-gold: oklch(0.84 0.17 88);
+  --wiki-eclipse: oklch(0.72 0.17 300);
+  --wiki-sunrise: oklch(0.79 0.16 55);
   --wiki-danger: oklch(0.7 0.18 25);
   --wiki-success: oklch(0.73 0.14 155);
   --wiki-radius-sm: 0.25rem;
@@ -74,13 +80,15 @@
 {
   "wiki": {
     "color": {
-      "canvas": { "$type": "color", "$value": "oklch(0.145 0.035 258)" },
-      "surface": { "$type": "color", "$value": "oklch(0.19 0.04 258 / 0.92)" },
-      "text": { "$type": "color", "$value": "oklch(0.97 0.012 247)" },
-      "muted": { "$type": "color", "$value": "oklch(0.77 0.035 249)" },
-      "accent": { "$type": "color", "$value": "oklch(0.78 0.13 232)" },
-      "accentInk": { "$type": "color", "$value": "oklch(0.145 0.035 258)" },
-      "gold": { "$type": "color", "$value": "oklch(0.84 0.17 88)" }
+      "canvas": { "$type": "color", "$value": "oklch(0.105 0.012 255)" },
+      "surface": { "$type": "color", "$value": "oklch(0.145 0.018 255 / 0.96)" },
+      "text": { "$type": "color", "$value": "oklch(0.965 0.012 248)" },
+      "muted": { "$type": "color", "$value": "oklch(0.75 0.035 247)" },
+      "accent": { "$type": "color", "$value": "oklch(0.79 0.14 224)" },
+      "accentInk": { "$type": "color", "$value": "oklch(0.105 0.012 255)" },
+      "gold": { "$type": "color", "$value": "oklch(0.84 0.17 88)" },
+      "eclipse": { "$type": "color", "$value": "oklch(0.72 0.17 300)" },
+      "sunrise": { "$type": "color", "$value": "oklch(0.79 0.16 55)" }
     },
     "radius": {
       "sm": { "$type": "dimension", "$value": "4px" },

@@ -5,12 +5,12 @@ export type WikiTocItem = {
 
 export function WikiToc({ title, items }: { title: string; items: WikiTocItem[] }) {
   return (
-    <aside className="hidden xl:sticky xl:top-[102px] xl:block xl:max-h-[calc(100dvh-130px)] xl:self-start xl:overflow-y-auto xl:border-l xl:border-[color:var(--wiki-border)] xl:pl-8">
+    <aside className="hidden xl:sticky xl:top-[92px] xl:block xl:max-h-[calc(100dvh-116px)] xl:self-start xl:overflow-y-auto xl:border-l xl:border-[color:var(--wiki-border)] xl:pl-6">
       <div className="pt-[2px]">
-        <h2 className="mb-6 text-[11px] font-bold uppercase text-[color:var(--wiki-faint)]">{title}</h2>
-        <nav className="space-y-4 text-[13px] font-semibold text-[color:var(--wiki-muted)]">
+        <h2 className="mb-4 text-[10px] font-bold uppercase text-[color:var(--wiki-faint)]">{title}</h2>
+        <nav className="space-y-1 text-[12px] font-medium text-[color:var(--wiki-muted)]">
           {items.map((item) => (
-            <a key={item.href} href={item.href} className="block transition-colors hover:text-[color:var(--wiki-link)]">
+            <a key={item.href} href={item.href} className="block min-h-9 rounded-[4px] border-l border-transparent px-3 py-2 outline-2 outline-transparent transition-colors hover:border-[color:var(--wiki-accent)] hover:bg-[color:var(--wiki-panel)] hover:text-[color:var(--wiki-link)] focus-visible:outline-[color:var(--wiki-focus)] focus-visible:outline-offset-2 active:bg-[color:var(--wiki-accent-soft)]">
               {item.label}
             </a>
           ))}

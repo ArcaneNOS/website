@@ -132,7 +132,7 @@
   },
   "quests": {
     "title": "Misiones",
-    "subtitle": "Consulta la linea principal de misiones segun el nivel de la cuenta. Los capitulos por encima del nivel de tu personaje mas alto permanecen bloqueados.",
+    "subtitle": "Consulta todos los capítulos de la misión principal, sus NPC, destinos, objetivos y recompensas sin iniciar sesión.",
     "selectCharacter": "Seleccionar personaje",
     "noCharacters": "No se encontraron personajes en esta cuenta.",
     "selectedCharacter": "Personaje seleccionado",
@@ -173,7 +173,13 @@
   "raidBoxesGuide": {
     "eyebrow": "Wiki Arcane",
     "title": "Cajas de raid",
-    "subtitle": "Consulta todas las recompensas de las cajas de raid oficiales y la probabilidad final por tirada usada por el servidor.",
+    "subtitle": "Elige un raid y una caja para consultar sus recompensas del servidor sin recorrer todo el catalogo.",
+    "browseLabel": "Explorador de recompensas de raid",
+    "raidsLabel": "raids",
+    "boxesLabel": "cajas",
+    "boxCountLabel": "{count, plural, one {# caja} other {# cajas}}",
+    "chooseRaidLabel": "Elegir un raid",
+    "chooseBoxLabel": "Elegir una caja",
     "overviewTitle": "{count} cajas de raid registradas",
     "overviewBody": "Las probabilidades se calculan desde las categorias de recompensa del servidor: la caja tira una categoria ponderada y luego elige una recompensa dentro de ella.",
     "normalBox": "Caja normal",
@@ -183,8 +189,8 @@
     "rollsLabel": "Tiradas",
     "categoryLabel": "Grupo",
     "backLabel": "Volver a",
-    "searchPlaceholder": "Buscar caja de raid por nombre...",
-    "noSearchResults": "Ninguna caja de raid coincide con esta busqueda."
+    "searchPlaceholder": "Buscar raids, cajas o recompensas...",
+    "noSearchResults": "Ningun raid ni recompensa coincide con esta busqueda."
   },
   "buyCoins": {
     "title": "Comprar monedas Arcane",

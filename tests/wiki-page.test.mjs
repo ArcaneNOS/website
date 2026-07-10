@@ -14,6 +14,9 @@ test("wiki route composes the shared wiki page shell", async () => {
   assert.match(source, /activeItem="introduction"/);
   assert.match(source, /<WikiToc\b/);
   assert.match(source, /<WikiGuideGrid\b/);
+  assert.match(source, /LIVE_VALUES/);
+  assert.match(source, /WIKI_EVENTS\.map/);
+  assert.match(source, /id="current-events"/);
   assert.match(source, /t\("title"\)/);
   assert.match(source, /t\("intro"\)/);
   assert.match(source, /t\("guidesTitle"\)/);
@@ -46,7 +49,9 @@ test("wiki page shell provides the shared frame in the home and shop style", asy
   assert.match(source, /bg-\[color:var\(--wiki-bg\)\]/);
   assert.match(source, /buildWikiSidebarSections\(t, activeItem\)/);
   assert.match(source, /<WikiSidebar\b/);
-  assert.match(source, /xl:grid-cols-\[248px_minmax\(0,1fr\)_216px\]/);
+  assert.match(source, /xl:grid-cols-\[260px_minmax\(0,1fr\)_220px\]/);
+  assert.match(source, /id="wiki-content"/);
+  assert.match(source, /Skip to wiki content/);
 });
 
 test("wiki sidebar still links to quests without promoting quests in the introduction", async () => {

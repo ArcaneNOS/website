@@ -37,6 +37,10 @@ test("main quest data is generated with level gates and display details", async 
     assert.ok(chapter.npc.imageUrl === null || typeof chapter.npc.imageUrl === "string");
     assert.ok(Array.isArray(chapter.quests));
     assert.ok(chapter.quests.length > 0);
+    if (chapter.npc.imageVnum !== null) {
+      assert.equal(typeof chapter.npc.imageUrl, "string", `${chapter.npc.name} chapter image URL`);
+      await access(new URL(`../public${chapter.npc.imageUrl}`, import.meta.url));
+    }
 
     for (const quest of chapter.quests) {
       assert.equal(typeof quest.id, "number");
@@ -49,6 +53,11 @@ test("main quest data is generated with level gates and display details", async 
       assert.ok(quest.displayMap.previewUrl === null || typeof quest.displayMap.previewUrl === "string");
       assert.ok(Array.isArray(quest.rewards));
       assert.ok(quest.rewards.length > 0);
+
+      if (quest.objective.target?.imageVnum != null) {
+        assert.equal(typeof quest.objective.target.imageUrl, "string", `${quest.objective.target.name} objective image URL`);
+        await access(new URL(`../public${quest.objective.target.imageUrl}`, import.meta.url));
+      }
 
       for (const reward of quest.rewards) {
         if ("detail" in reward) {
@@ -105,6 +114,14 @@ test("main quest data is generated with level gates and display details", async 
   assert.equal(flowerOilReward.itemName, "Strong Ice Flower Oil");
   assert.equal(flowerOilReward.itemIconUrl, "/assets/img/items/2456.webp");
 
+  const johnQuest = quests
+    .flatMap((chapter) => chapter.quests)
+    .find((quest) => quest.id === 5478);
+
+  assert.equal(johnQuest.objective.target.name, "John the Adventurer");
+  assert.equal(johnQuest.objective.target.imageUrl, "/assets/img/npcs/1092.png");
+  await access(new URL("../public/assets/img/npcs/1092.png", import.meta.url));
+
   const afterLevelUpExpReward = quests
     .flatMap((chapter) => chapter.quests)
     .flatMap((quest) => quest.rewards)
@@ -159,6 +176,9 @@ test("public quests page uses a chapter workbench with deep links", async () => 
   assert.match(workbench, /id=\{`quest-\$\{quest\.id\}`\}/);
   assert.match(workbench, /Lv\. \{chapter\.requiredLevel\}/);
   assert.match(workbench, /reward\.itemIconUrl/);
+  assert.match(workbench, /selectedChapter\.npc\.imageUrl/);
+  assert.match(workbench, /target\.imageUrl/);
+  assert.match(workbench, /quest\.displayMap\.previewUrl/);
   assert.doesNotMatch(workbench, /QuestCharacterPicker/);
   assert.doesNotMatch(workbench, /selectedCharacterId/);
   assert.doesNotMatch(navbar, /\{ key: "quests" as const, href: "\/quests", protected: true \}/);
