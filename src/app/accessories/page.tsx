@@ -10,7 +10,6 @@ import { WikiPageHeader } from "@/components/wiki/wiki-page-header";
 import { WikiPageShell } from "@/components/wiki/wiki-page-shell";
 import { WikiSectionHeading } from "@/components/wiki/wiki-section-heading";
 import { WikiToc } from "@/components/wiki/wiki-toc";
-import { requireServerAuth } from "@/lib/require-server-auth";
 import { resolveSearchQuery, type PageSearchParams } from "@/lib/search-params";
 import { filterBySearch, groupByCategory } from "@/lib/wiki-search";
 
@@ -183,8 +182,6 @@ function AccessoryCard({
 }
 
 export default async function AccessoriesPage({ searchParams }: AccessoriesPageProps) {
-  await requireServerAuth("/accessories");
-
   const t = await getTranslations("accessoriesGuide");
   const wikiT = await getTranslations("wiki");
   const searchQuery = await resolveSearchQuery(searchParams);

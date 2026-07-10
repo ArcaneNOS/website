@@ -11,7 +11,7 @@ test("akamur coupons wiki page presents player-facing NPC and recipe data", asyn
 
   assert.match(source, /<WikiPageShell\b/);
   assert.match(source, /<WikiToc\b/);
-  assert.match(source, /requireServerAuth\("\/akamur-coupons"\)/);
+  assert.doesNotMatch(source, /requireServerAuth/);
   assert.match(source, /getTranslations\("akamurCouponsGuide"\)/);
   assert.match(source, /activeItem="akamurCoupons"/);
   assert.match(source, /npcDisplayName: "Akamur"/);
@@ -71,7 +71,7 @@ test("akamur coupons wiki page presents player-facing NPC and recipe data", asyn
   }
 });
 
-test("akamur coupons are linked from the wiki sidebar, protected, and translated", async () => {
+test("akamur coupons are linked from the public wiki sidebar and translated", async () => {
   const sidebarSectionsSource = await readFile(new URL("../src/lib/wiki-sidebar-sections.ts", import.meta.url), "utf8");
   const middlewareSource = await readFile(new URL("../middleware.ts", import.meta.url), "utf8");
 
@@ -79,8 +79,8 @@ test("akamur coupons are linked from the wiki sidebar, protected, and translated
   assert.match(sidebarSectionsSource, /label: t\("sidebar\.akamurCoupons"\)/);
   assert.match(sidebarSectionsSource, /href: "\/akamur-coupons"/);
   assert.match(sidebarSectionsSource, /active: activeItem === "akamurCoupons"/);
-  assert.match(middlewareSource, /matcher:\s*\[[\s\S]*"\/akamur-coupons"/);
-  assert.match(middlewareSource, /matcher:\s*\[[\s\S]*"\/akamur-coupons\/:path\*"/);
+  assert.doesNotMatch(middlewareSource, /"\/akamur-coupons"/);
+  assert.doesNotMatch(middlewareSource, /"\/akamur-coupons\/:path\*"/);
 
   await access(new URL("../public/assets/wiki/akamur-coupons/akamur-npc.png", import.meta.url));
 

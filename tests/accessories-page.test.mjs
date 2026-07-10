@@ -10,7 +10,7 @@ test("accessories wiki page documents selectable accessories with live search", 
   assert.match(source, /<WikiPageShell\b/);
   assert.match(source, /<WikiToc\b/);
   assert.match(source, /WikiLiveSearchInput/);
-  assert.match(source, /requireServerAuth\("\/accessories"\)/);
+  assert.doesNotMatch(source, /requireServerAuth/);
   assert.match(source, /getTranslations\("accessoriesGuide"\)/);
   assert.match(source, /activeItem="accessories"/);
   assert.match(source, /searchParams/);
@@ -76,7 +76,7 @@ test("accessories wiki page documents selectable accessories with live search", 
   assert.doesNotMatch(source, /Raw data/);
 });
 
-test("accessories are linked from the wiki sidebar, protected, and translated", async () => {
+test("accessories are linked from the public wiki sidebar and translated", async () => {
   const sidebarSectionsSource = await readFile(new URL("../src/lib/wiki-sidebar-sections.ts", import.meta.url), "utf8");
   const middlewareSource = await readFile(new URL("../middleware.ts", import.meta.url), "utf8");
 
@@ -84,8 +84,8 @@ test("accessories are linked from the wiki sidebar, protected, and translated", 
   assert.match(sidebarSectionsSource, /label: t\("sidebar\.accessories"\)/);
   assert.match(sidebarSectionsSource, /href: "\/accessories"/);
   assert.match(sidebarSectionsSource, /active: activeItem === "accessories"/);
-  assert.match(middlewareSource, /matcher:\s*\[[\s\S]*"\/accessories"/);
-  assert.match(middlewareSource, /matcher:\s*\[[\s\S]*"\/accessories\/:path\*"/);
+  assert.doesNotMatch(middlewareSource, /"\/accessories"/);
+  assert.doesNotMatch(middlewareSource, /"\/accessories\/:path\*"/);
 
   for (const locale of localeFiles) {
     const messages = JSON.parse(await readFile(new URL(`../messages/${locale}.json`, import.meta.url), "utf8"));

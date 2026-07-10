@@ -1,6 +1,6 @@
 import type { WikiSidebarSection } from "@/components/wiki/wiki-sidebar";
 
-export type WikiSidebarActiveItem = "introduction" | "quests" | "passives" | "arena" | "raidBoxes" | "sealMechanics" | "communityQuests" | "akamurCoupons" | "goldEater" | "accessories" | "jewels" | "act4Rework" | "levelBoxes" | "serverDifferences" | "progression" | "starterPacks" | "goldAndDrops" | "specialists" | "instantCombat" | "landOfDeath" | "battlePass" | "raids" | "shopsCrafting";
+export type WikiSidebarActiveItem = "introduction" | "quests" | "passives" | "arena" | "raidBoxes" | "sealMechanics" | "communityQuests" | "akamurCoupons" | "goldEater" | "accessories" | "jewels" | "act4Rework" | "levelBoxes" | "serverDifferences" | "progression" | "starterPacks" | "goldAndDrops" | "specialists" | "instantCombat" | "landOfDeath" | "battlePass" | "raids" | "shopsCrafting" | "eclipse" | "sunrise" | "act61" | "companions";
 
 type WikiTranslator = (key: string) => string;
 
@@ -23,7 +23,6 @@ export function buildWikiSidebarSections(
       items: [
         { label: t("sidebar.goldAndDrops"), icon: "sparkles", href: "/gold-and-drops", active: activeItem === "goldAndDrops" },
         { label: t("sidebar.specialists"), icon: "book-open", href: "/specialists", active: activeItem === "specialists" },
-        { label: t("sidebar.instantCombat"), icon: "shield-check", href: "/instant-combat", active: activeItem === "instantCombat" },
         { label: t("sidebar.landOfDeath"), icon: "database", href: "/land-of-death", active: activeItem === "landOfDeath" },
         { label: t("sidebar.battlePass"), icon: "ticket", href: "/battle-pass", active: activeItem === "battlePass" },
         { label: t("sidebar.quests"), icon: "scroll-text", href: "/quests", active: activeItem === "quests" },
@@ -32,6 +31,9 @@ export function buildWikiSidebarSections(
     {
       title: t("sections.activities"),
       items: [
+        { label: t("sidebar.instantCombat"), icon: "shield-check", href: "/instant-combat", active: activeItem === "instantCombat" },
+        { label: t("sidebar.eclipse"), icon: "sparkles", href: "/eclipse", active: activeItem === "eclipse" },
+        { label: t("sidebar.sunrise"), icon: "sparkles", href: "/sunrise", active: activeItem === "sunrise" },
         { label: t("sidebar.raids"), icon: "shield-check", href: "/raids", active: activeItem === "raids" },
         { label: t("sidebar.raidBoxes"), icon: "box", href: "/raid-boxes", active: activeItem === "raidBoxes" },
         { label: t("sidebar.sealMechanics"), icon: "key-round", href: "/seal-mechanics", active: activeItem === "sealMechanics" },
@@ -48,6 +50,8 @@ export function buildWikiSidebarSections(
         { label: t("sidebar.accessories"), icon: "shield-check", href: "/accessories", active: activeItem === "accessories" },
         { label: t("sidebar.jewels"), icon: "sparkles", href: "/jewels", active: activeItem === "jewels" },
         { label: t("sidebar.passives"), icon: "book-open", href: "/passives", active: activeItem === "passives" },
+        { label: t("sidebar.act61"), icon: "scroll-text", href: "/act-6-1", active: activeItem === "act61" },
+        { label: t("sidebar.companions"), icon: "users", href: "/companions", active: activeItem === "companions" },
         { label: t("sidebar.akamurCoupons"), icon: "ticket", href: "/akamur-coupons", active: activeItem === "akamurCoupons" },
         { label: t("sidebar.goldEater"), icon: "sparkles", href: "/gold-eater", active: activeItem === "goldEater" },
       ],

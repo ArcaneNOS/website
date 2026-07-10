@@ -11,7 +11,7 @@ test("community quests wiki page presents every PDF requirement", async () => {
 
   assert.match(source, /<WikiPageShell\b/);
   assert.match(source, /<WikiToc\b/);
-  assert.match(source, /requireServerAuth\("\/community-quests"\)/);
+  assert.doesNotMatch(source, /requireServerAuth/);
   assert.match(source, /getTranslations\("communityQuestsGuide"\)/);
   assert.match(source, /activeItem="communityQuests"/);
   assert.match(source, /communityQuestGoals/);
@@ -34,7 +34,7 @@ test("community quests wiki page presents every PDF requirement", async () => {
   assert.equal(createHash("sha256").update(buttonImage).digest("hex"), buttonImageSha256);
 });
 
-test("community quests are linked from the wiki sidebar, protected, and translated", async () => {
+test("community quests are linked from the public wiki sidebar and translated", async () => {
   const sidebarSectionsSource = await readFile(new URL("../src/lib/wiki-sidebar-sections.ts", import.meta.url), "utf8");
   const middlewareSource = await readFile(new URL("../middleware.ts", import.meta.url), "utf8");
 
@@ -42,8 +42,8 @@ test("community quests are linked from the wiki sidebar, protected, and translat
   assert.match(sidebarSectionsSource, /label: t\("sidebar\.communityQuests"\)/);
   assert.match(sidebarSectionsSource, /href: "\/community-quests"/);
   assert.match(sidebarSectionsSource, /active: activeItem === "communityQuests"/);
-  assert.match(middlewareSource, /matcher:\s*\[[\s\S]*"\/community-quests"/);
-  assert.match(middlewareSource, /matcher:\s*\[[\s\S]*"\/community-quests\/:path\*"/);
+  assert.doesNotMatch(middlewareSource, /"\/community-quests"/);
+  assert.doesNotMatch(middlewareSource, /"\/community-quests\/:path\*"/);
 
   await access(new URL("../public/assets/wiki/community-quests-button.png", import.meta.url));
 

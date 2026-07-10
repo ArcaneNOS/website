@@ -7,7 +7,7 @@ test("seal mechanics page uses the wiki layout and corrected server guide data",
   const dataSource = await readFile(new URL("../src/data/seal-mechanics.ts", import.meta.url), "utf8");
   const liveSearchSource = await readFile(new URL("../src/components/wiki/wiki-live-search-input.tsx", import.meta.url), "utf8");
 
-  assert.match(pageSource, /requireServerAuth\("\/seal-mechanics"\)/);
+  assert.doesNotMatch(pageSource, /requireServerAuth/);
   assert.match(pageSource, /getTranslations\("sealMechanicsGuide"\)/);
   assert.match(pageSource, /activeItem="sealMechanics"/);
   assert.match(pageSource, /<WikiPageShell\b/);

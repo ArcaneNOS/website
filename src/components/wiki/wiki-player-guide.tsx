@@ -68,18 +68,18 @@ export type WikiPlayerGuideDefinition = {
 
 function StatGrid({ stats }: { stats: WikiGuideStat[] }) {
   return (
-    <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+    <dl className="grid border-y border-[color:var(--wiki-border)] sm:grid-cols-2 xl:grid-cols-4">
       {stats.map((stat) => (
         <div
           key={`${stat.label}-${stat.value}`}
-          className="rounded-md border border-[color:var(--wiki-border-soft)] bg-[color:var(--wiki-panel)] px-4 py-4"
+          className="border-b border-[color:var(--wiki-border-soft)] px-4 py-4 sm:border-r xl:last:border-r-0"
         >
-          <p className="text-[11px] font-extrabold uppercase tracking-[0.06em] text-[color:var(--wiki-faint)]">
+          <dt className="text-[11px] font-bold uppercase text-[color:var(--wiki-faint)]">
             {stat.label}
-          </p>
-          <p className="mt-2 text-[24px] font-extrabold leading-none text-[color:var(--wiki-accent)]">
+          </dt>
+          <dd className="mt-2 text-[23px] font-semibold leading-none text-[color:var(--wiki-accent)]">
             {stat.value}
-          </p>
+          </dd>
           {stat.detail ? (
             <p className="mt-2 text-[12px] font-semibold leading-5 text-[color:var(--wiki-muted)]">
               {stat.detail}
@@ -87,7 +87,7 @@ function StatGrid({ stats }: { stats: WikiGuideStat[] }) {
           ) : null}
         </div>
       ))}
-    </div>
+    </dl>
   );
 }
 
@@ -114,11 +114,11 @@ function GuideCallout({ callout }: { callout: WikiGuideCallout }) {
 
 function BulletList({ bullets }: { bullets: WikiGuideBullet[] }) {
   return (
-    <ul className="grid gap-3">
+    <ul className="border-y border-[color:var(--wiki-border)]">
       {bullets.map((bullet, index) => (
         <li
           key={`${bullet.title ?? "item"}-${index}`}
-          className="flex gap-3 rounded-md border border-[color:var(--wiki-border-soft)] bg-[color:var(--wiki-panel)] px-4 py-3"
+          className="flex gap-3 border-b border-[color:var(--wiki-border-soft)] px-1 py-4 last:border-b-0"
         >
           <CheckCircle2 size={17} strokeWidth={2} className="mt-0.5 shrink-0 text-[color:var(--wiki-accent)]" />
           <p className="text-[13px] font-semibold leading-6 text-[color:var(--wiki-muted)]">
@@ -133,13 +133,13 @@ function BulletList({ bullets }: { bullets: WikiGuideBullet[] }) {
 
 function StepList({ steps }: { steps: WikiGuideStep[] }) {
   return (
-    <ol className="grid gap-3">
+    <ol className="border-l border-[color:var(--wiki-border)] pl-5">
       {steps.map((step, index) => (
         <li
           key={`${step.title}-${index}`}
-          className="grid grid-cols-[38px_minmax(0,1fr)] gap-3 rounded-md border border-[color:var(--wiki-border-soft)] bg-[color:var(--wiki-panel)] px-4 py-4"
+          className="relative border-b border-[color:var(--wiki-border-soft)] py-4 last:border-b-0"
         >
-          <span className="flex size-9 items-center justify-center rounded-full bg-[color:var(--wiki-accent-soft)] text-[13px] font-extrabold text-[color:var(--wiki-accent)]">
+          <span className="absolute -left-[29px] top-4 flex size-4 items-center justify-center rounded-full bg-[color:var(--wiki-accent)] text-[9px] font-bold text-[color:var(--wiki-accent-ink)]">
             {index + 1}
           </span>
           <div className="min-w-0">
@@ -171,7 +171,7 @@ function GuideTable({ table }: { table: WikiGuideTable }) {
                 <th
                   key={column}
                   scope="col"
-                  className="border-b border-[color:var(--wiki-border-soft)] px-4 py-3 text-[11px] font-extrabold uppercase tracking-[0.06em] text-[color:var(--wiki-faint)]"
+                  className="border-b border-[color:var(--wiki-border-soft)] px-4 py-3 text-[11px] font-extrabold uppercase text-[color:var(--wiki-faint)]"
                 >
                   {column}
                 </th>
@@ -207,12 +207,12 @@ function GuideTable({ table }: { table: WikiGuideTable }) {
 
 function GuideLinks({ links }: { links: WikiGuideLink[] }) {
   return (
-    <div className="grid gap-3 sm:grid-cols-2">
+    <div className="grid border-y border-[color:var(--wiki-border)] sm:grid-cols-2">
       {links.map((link) => (
         <Link
           key={link.href}
           href={link.href}
-          className="group flex min-h-[84px] items-center justify-between gap-4 rounded-md border border-[color:var(--wiki-border-soft)] bg-[color:var(--wiki-panel)] px-4 py-4 transition-colors hover:border-[color:var(--wiki-accent)]"
+          className="group flex min-h-[78px] items-center justify-between gap-4 border-b border-[color:var(--wiki-border-soft)] px-3 py-4 odd:sm:border-r hover:bg-white/[0.025]"
         >
           <span className="min-w-0">
             <span className="block text-[14px] font-extrabold text-[color:var(--wiki-text)]">{link.label}</span>
@@ -236,7 +236,7 @@ export async function WikiPlayerGuide({ guide }: { guide: WikiPlayerGuideDefinit
     >
       <WikiPageHeader eyebrow={guide.eyebrow} title={guide.title} subtitle={guide.subtitle} subtitleMaxWidthClassName="max-w-[760px]" />
 
-      <div className="mt-4 inline-flex rounded-md border border-[color:var(--wiki-border-soft)] bg-[color:var(--wiki-panel)] px-3 py-1.5 text-[11px] font-extrabold uppercase tracking-[0.06em] text-[color:var(--wiki-faint)]">
+      <div className="mt-4 inline-flex text-[10px] uppercase text-[color:var(--wiki-faint)]">
         Live values checked {guide.lastUpdated}
       </div>
 

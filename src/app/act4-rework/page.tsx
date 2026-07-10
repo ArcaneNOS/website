@@ -1,250 +1,47 @@
-import Image from "next/image";
+import { Package, ScrollText } from "lucide-react";
 import { getTranslations } from "next-intl/server";
-import type { LucideIcon } from "lucide-react";
-import { ArrowRight, MapPin, Package, ScrollText, UserRound } from "lucide-react";
 import { WikiBackLink } from "@/components/wiki/wiki-back-link";
+import { WikiRecipeTable } from "@/components/wiki/wiki-data-table";
 import { WikiPageHeader } from "@/components/wiki/wiki-page-header";
 import { WikiPageShell } from "@/components/wiki/wiki-page-shell";
 import { WikiSectionHeading } from "@/components/wiki/wiki-section-heading";
 import { WikiToc } from "@/components/wiki/wiki-toc";
-import { getItemIconUrl } from "@/lib/item-icons";
-import { requireServerAuth } from "@/lib/require-server-auth";
-
-type CraftingRecipe = {
-  materialName: string;
-  materialIconId?: number;
-  materialQuantity: number;
-  outputName: string;
-  outputIconId?: number;
-  outputQuantity: number;
-};
-
-type CraftingSide = {
-  side: string;
-  craftingNpc: string;
-  mapName: string;
-  position: string;
-  materialName: string;
-  materialIconId: number;
-  acquisition: string;
-  recipes: CraftingRecipe[];
-};
-
-const ACT4_CRAFTING_SIDES: CraftingSide[] = [
-  {
-    side: "Angel Side",
-    craftingNpc: "Aurelius Roshu",
-    mapName: "Citadel (Angel)",
-    position: "X 40 / Y 49",
-    materialName: "Demon's Lingering Soul",
-    materialIconId: 30024,
-    acquisition: "Kill Demon faction players in Act 4.",
-    recipes: [
-      { materialName: "Demon's Lingering Soul", materialIconId: 30024, materialQuantity: 1, outputName: "Angel Wings", outputIconId: 1685, outputQuantity: 1 },
-      { materialName: "Demon's Lingering Soul", materialIconId: 30024, materialQuantity: 3, outputName: "Archangel Wings", outputIconId: 2650, outputQuantity: 1 },
-      { materialName: "Demon's Lingering Soul", materialIconId: 30024, materialQuantity: 3, outputName: "Ice Flower", outputIconId: 2451, outputQuantity: 5 },
-      { materialName: "Demon's Lingering Soul", materialIconId: 30024, materialQuantity: 5, outputName: "Dragon Health Potion", outputIconId: 4607, outputQuantity: 10 },
-      { materialName: "Demon's Lingering Soul", materialIconId: 30024, materialQuantity: 10, outputName: "Blue Iced Onyx", outputIconId: 32609, outputQuantity: 1 },
-      { materialName: "Demon's Lingering Soul", materialIconId: 30024, materialQuantity: 50, outputName: "Tattoo Safeguard Scroll", outputIconId: 4274, outputQuantity: 1 },
-      { materialName: "Demon's Lingering Soul", materialIconId: 30024, materialQuantity: 50, outputName: "Rune of Fortune Scroll", outputIconId: 4278, outputQuantity: 1 },
-      { materialName: "Demon's Lingering Soul", materialIconId: 30024, materialQuantity: 100, outputName: "Fafnir's Bugle", outputIconId: 2914, outputQuantity: 1 },
-      { materialName: "Demon's Lingering Soul", materialIconId: 30024, materialQuantity: 999, outputName: "Skytaker Title", outputQuantity: 1 },
-    ],
-  },
-  {
-    side: "Demon Side",
-    craftingNpc: "Aurelius Roshu",
-    mapName: "Citadel (Demon)",
-    position: "X 40 / Y 49",
-    materialName: "Angel's Lingering Soul",
-    materialIconId: 30023,
-    acquisition: "Kill Angel faction players in Act 4.",
-    recipes: [
-      { materialName: "Angel's Lingering Soul", materialIconId: 30023, materialQuantity: 1, outputName: "Devil Wings", outputIconId: 1686, outputQuantity: 1 },
-      { materialName: "Angel's Lingering Soul", materialIconId: 30023, materialQuantity: 3, outputName: "Archdaemon Wings", outputIconId: 2651, outputQuantity: 1 },
-      { materialName: "Angel's Lingering Soul", materialIconId: 30023, materialQuantity: 3, outputName: "Ice Flower", outputIconId: 2451, outputQuantity: 5 },
-      { materialName: "Angel's Lingering Soul", materialIconId: 30023, materialQuantity: 5, outputName: "Dragon Health Potion", outputIconId: 4607, outputQuantity: 10 },
-      { materialName: "Angel's Lingering Soul", materialIconId: 30023, materialQuantity: 10, outputName: "Onyx Wings", outputIconId: 2731, outputQuantity: 1 },
-      { materialName: "Angel's Lingering Soul", materialIconId: 30023, materialQuantity: 50, outputName: "Tattoo Safeguard Scroll", outputIconId: 4274, outputQuantity: 1 },
-      { materialName: "Angel's Lingering Soul", materialIconId: 30023, materialQuantity: 50, outputName: "Rune of Fortune Scroll", outputIconId: 4278, outputQuantity: 1 },
-      { materialName: "Angel's Lingering Soul", materialIconId: 30023, materialQuantity: 100, outputName: "Fafnir's Bugle", outputIconId: 2914, outputQuantity: 1 },
-      { materialName: "Angel's Lingering Soul", materialIconId: 30023, materialQuantity: 999, outputName: "Helltaker Title", outputQuantity: 1 },
-    ],
-  },
-];
-
-function getInitials(name: string) {
-  return name
-    .split(/\s+/)
-    .filter(Boolean)
-    .slice(0, 2)
-    .map((part) => part[0])
-    .join("")
-    .toUpperCase();
-}
-
-function ItemIcon({ iconId, name }: { iconId?: number; name: string }) {
-  if (!iconId) {
-    return (
-      <span className="flex size-[38px] items-center justify-center rounded-md border border-[color:var(--wiki-border-soft)] bg-[color:var(--wiki-accent-soft)] text-[11px] font-extrabold text-[color:var(--wiki-accent)]">
-        {getInitials(name)}
-      </span>
-    );
-  }
-
-  return (
-    <span className="flex size-[42px] items-center justify-center rounded-md border border-[color:var(--wiki-border-soft)] bg-[color:var(--wiki-panel-strong)]">
-      <Image
-        src={getItemIconUrl(iconId)}
-        alt={name}
-        width={34}
-        height={34}
-        unoptimized
-        className="object-contain drop-shadow-[0_6px_8px_rgba(0,0,0,0.35)] [image-rendering:pixelated]"
-      />
-    </span>
-  );
-}
-
-function ItemStack({
-  name,
-  iconId,
-  quantity,
-  label,
-}: {
-  name: string;
-  iconId?: number;
-  quantity: number;
-  label: string;
-}) {
-  return (
-    <div className="flex min-w-0 items-center gap-3">
-      <ItemIcon iconId={iconId} name={name} />
-      <div className="min-w-0">
-        <p className="text-[11px] font-extrabold uppercase tracking-[0.06em] text-[color:var(--wiki-faint)]">{label}</p>
-        <p className="mt-1 break-words text-[13px] font-extrabold leading-4 text-[color:var(--wiki-text)]">{name}</p>
-        <p className="mt-1 text-[12px] font-extrabold text-[color:var(--wiki-accent)]">x{quantity}</p>
-      </div>
-    </div>
-  );
-}
-
-function InfoPill({ icon: Icon, label, value }: { icon: LucideIcon; label: string; value: string }) {
-  return (
-    <div className="flex min-w-0 items-center gap-3 rounded-md border border-[color:var(--wiki-border-soft)] bg-[color:var(--wiki-panel-strong)] px-3 py-2">
-      <Icon size={17} strokeWidth={2} className="shrink-0 text-[color:var(--wiki-accent)]" />
-      <span className="min-w-0">
-        <span className="block text-[10px] font-extrabold uppercase tracking-[0.06em] text-[color:var(--wiki-faint)]">{label}</span>
-        <span className="block break-words text-[12px] font-extrabold leading-4 text-[color:var(--wiki-text)]">{value}</span>
-      </span>
-    </div>
-  );
-}
-
-function CraftingSideCard({
-  side,
-  labels,
-}: {
-  side: CraftingSide;
-  labels: {
-    npcLabel: string;
-    mapLabel: string;
-    positionLabel: string;
-    acquisitionLabel: string;
-    materialLabel: string;
-    outputLabel: string;
-  };
-}) {
-  return (
-    <article className="rounded-md border border-[color:var(--wiki-border)] bg-[color:var(--wiki-panel)] p-4 sm:p-5">
-      <div className="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
-        <div className="min-w-0">
-          <span className="inline-flex rounded-md bg-[color:var(--wiki-accent-soft)] px-2.5 py-1 text-[11px] font-extrabold text-[color:var(--wiki-accent)]">
-            {side.side}
-          </span>
-          <h3 className="mt-3 break-words text-[24px] font-extrabold leading-tight text-[color:var(--wiki-text)]">
-            {side.materialName}
-          </h3>
-          <p className="mt-3 rounded-md bg-[color:var(--wiki-accent-soft)] px-3 py-2 text-[12px] font-extrabold leading-5 text-[color:var(--wiki-accent)]">
-            {labels.acquisitionLabel}: {side.acquisition}
-          </p>
-        </div>
-        <div className="grid gap-2 sm:grid-cols-3 lg:w-[520px]">
-          <InfoPill icon={UserRound} label={labels.npcLabel} value={side.craftingNpc} />
-          <InfoPill icon={MapPin} label={labels.mapLabel} value={side.mapName} />
-          <InfoPill icon={Package} label={labels.positionLabel} value={side.position} />
-        </div>
-      </div>
-
-      <div className="mt-5 grid gap-3">
-        {side.recipes.map((recipe) => (
-          <div
-            key={`${side.side}-${recipe.materialQuantity}-${recipe.outputName}`}
-            className="grid gap-3 rounded-md border border-[color:var(--wiki-border-soft)] bg-[color:var(--wiki-panel-strong)] p-3 sm:grid-cols-[minmax(0,1fr)_34px_minmax(0,1fr)] sm:items-center"
-          >
-            <ItemStack
-              name={recipe.materialName}
-              iconId={recipe.materialIconId}
-              quantity={recipe.materialQuantity}
-              label={labels.materialLabel}
-            />
-            <div className="hidden justify-center sm:flex">
-              <ArrowRight size={17} strokeWidth={2.1} className="text-[color:var(--wiki-faint)]" />
-            </div>
-            <ItemStack
-              name={recipe.outputName}
-              iconId={recipe.outputIconId}
-              quantity={recipe.outputQuantity}
-              label={labels.outputLabel}
-            />
-          </div>
-        ))}
-      </div>
-    </article>
-  );
-}
+import { FAIRY_POWDER_RECIPES } from "@/data/wiki-live-content";
 
 export default async function Act4ReworkPage() {
-  await requireServerAuth("/act4-rework");
-
-  const t = await getTranslations("act4ReworkGuide");
   const wikiT = await getTranslations("wiki");
-
-  const tocItems = [{ label: t("toc.crafting"), href: "#crafting" }];
+  const tocItems = [
+    { label: "Fairy Powder", href: "#fairy-powder" },
+    { label: "Crafting", href: "#crafting" },
+  ];
 
   return (
-    <WikiPageShell
-      activeItem="act4Rework"
-      aside={<WikiToc title={wikiT("tocTitle")} items={tocItems} />}
-    >
+    <WikiPageShell activeItem="act4Rework" aside={<WikiToc title={wikiT("tocTitle")} items={tocItems} />}>
       <WikiPageHeader
-        eyebrow={t("eyebrow")}
-        title={t("title")}
-        subtitle={t("subtitle")}
+        eyebrow="Act 4"
+        title="Fairy Powder crafting"
+        subtitle="Fairy Powder is the current Act 4 crafting material. Farm it from monsters, then use Amelia Glacia to make scrolls, stones, amulets, essences, and fairies."
         subtitleMaxWidthClassName="max-w-[680px]"
       />
 
-      <section id="crafting" className="mt-8 scroll-mt-28">
-        <WikiSectionHeading icon={ScrollText} title={t("craftingTitle")} />
-        <div className="mt-4 grid gap-5">
-          {ACT4_CRAFTING_SIDES.map((side) => (
-            <CraftingSideCard
-              key={side.side}
-              side={side}
-              labels={{
-                npcLabel: t("npcLabel"),
-                mapLabel: t("mapLabel"),
-                positionLabel: t("positionLabel"),
-                acquisitionLabel: t("acquisitionLabel"),
-                materialLabel: t("materialLabel"),
-                outputLabel: t("outputLabel"),
-              }}
-            />
+      <section id="fairy-powder" className="mt-8 scroll-mt-28">
+        <WikiSectionHeading icon={Package} title="Where Fairy Powder drops" />
+        <dl className="mt-4 grid border-y border-[color:var(--wiki-border)] sm:grid-cols-3">
+          {[["Drop source", "Every Act 4 monster"], ["Drop chance", "5% per monster"], ["Crafting NPC", "Amelia Glacia (NPC 566)"]].map(([label, value]) => (
+            <div key={label} className="border-b border-[color:var(--wiki-border-soft)] px-4 py-4 sm:border-b-0 sm:border-r sm:last:border-r-0">
+              <dt className="text-[11px] font-bold uppercase text-[color:var(--wiki-faint)]">{label}</dt>
+              <dd className="mt-1 text-[14px] font-semibold text-[color:var(--wiki-text)]">{value}</dd>
+            </div>
           ))}
-        </div>
+        </dl>
       </section>
 
-      <WikiBackLink label={t("backLabel")} title={wikiT("title")} />
+      <section id="crafting" className="mt-10 scroll-mt-28">
+        <WikiSectionHeading icon={ScrollText} title="What Fairy Powder crafts" />
+        <div className="mt-4"><WikiRecipeTable recipes={FAIRY_POWDER_RECIPES} /></div>
+      </section>
+
+      <WikiBackLink label="Back to" title={wikiT("title")} />
     </WikiPageShell>
   );
 }

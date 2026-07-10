@@ -9,7 +9,7 @@ test("level boxes wiki page documents level box quest gates and equipment scalin
 
   assert.match(source, /<WikiPageShell\b/);
   assert.match(source, /<WikiToc\b/);
-  assert.match(source, /requireServerAuth\("\/level-boxes"\)/);
+  assert.doesNotMatch(source, /requireServerAuth/);
   assert.match(source, /getTranslations\("levelBoxesGuide"\)/);
   assert.match(source, /activeItem="levelBoxes"/);
   assert.match(source, /WikiShellPopover/);
@@ -36,9 +36,9 @@ test("level boxes wiki page documents level box quest gates and equipment scalin
   assert.match(source, /Glacernon/);
   assert.match(source, /Go to Rudin Albisco!/);
   assert.match(source, /Talk to Rudin Albisco when you have 1 Latheore's Egg/);
-  assert.match(source, /Angels vs\. Demons 27/);
-  assert.match(source, /Tell Graham the result/);
-  assert.match(source, /Conversation with Crusader Graham/);
+  assert.match(source, /The Burning Sword/);
+  assert.match(source, /Ask Priestess Serizad to watch the seal/);
+  assert.match(source, /Conversation with Priestess Serizad/);
   assert.match(source, /Anti Magic Disorder/);
   assert.match(source, /MAGE_MAIN_WEAPON_SHELL_RULE/);
   assert.match(source, /includeMageWandRule/);
@@ -87,7 +87,7 @@ test("shell popover closes on outside click and when another popover opens", asy
   assert.match(source, /onToggle=\{closeOtherPopovers\}/);
 });
 
-test("level boxes are linked from the wiki sidebar, protected, and translated", async () => {
+test("level boxes are linked from the public wiki sidebar and translated", async () => {
   const sidebarSectionsSource = await readFile(new URL("../src/lib/wiki-sidebar-sections.ts", import.meta.url), "utf8");
   const middlewareSource = await readFile(new URL("../middleware.ts", import.meta.url), "utf8");
 
@@ -95,8 +95,8 @@ test("level boxes are linked from the wiki sidebar, protected, and translated", 
   assert.match(sidebarSectionsSource, /label: t\("sidebar\.levelBoxes"\)/);
   assert.match(sidebarSectionsSource, /href: "\/level-boxes"/);
   assert.match(sidebarSectionsSource, /active: activeItem === "levelBoxes"/);
-  assert.match(middlewareSource, /matcher:\s*\[[\s\S]*"\/level-boxes"/);
-  assert.match(middlewareSource, /matcher:\s*\[[\s\S]*"\/level-boxes\/:path\*"/);
+  assert.doesNotMatch(middlewareSource, /"\/level-boxes"/);
+  assert.doesNotMatch(middlewareSource, /"\/level-boxes\/:path\*"/);
 
   for (const locale of localeFiles) {
     const messages = JSON.parse(await readFile(new URL(`../messages/${locale}.json`, import.meta.url), "utf8"));

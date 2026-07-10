@@ -9,7 +9,7 @@ test("Fortuna's wheel wiki page presents the wheel rewards and Crusader partner 
 
   assert.match(source, /<WikiPageShell\b/);
   assert.match(source, /<WikiToc\b/);
-  assert.match(source, /requireServerAuth\("\/gold-eater"\)/);
+  assert.doesNotMatch(source, /requireServerAuth/);
   assert.match(source, /getTranslations\("goldEaterGuide"\)/);
   assert.match(source, /activeItem="goldEater"/);
   assert.match(source, /GOLD_EATER_REWARDS/);
@@ -69,7 +69,7 @@ test("Fortuna's wheel wiki page presents the wheel rewards and Crusader partner 
   assert.doesNotMatch(source, /Raw data/);
 });
 
-test("Fortuna's wheel is linked from the wiki sidebar, protected, translated, and has extracted PDF assets", async () => {
+test("Fortuna's wheel is linked from the public wiki sidebar, translated, and has extracted PDF assets", async () => {
   const sidebarSectionsSource = await readFile(new URL("../src/lib/wiki-sidebar-sections.ts", import.meta.url), "utf8");
   const middlewareSource = await readFile(new URL("../middleware.ts", import.meta.url), "utf8");
 
@@ -77,8 +77,8 @@ test("Fortuna's wheel is linked from the wiki sidebar, protected, translated, an
   assert.match(sidebarSectionsSource, /label: t\("sidebar\.goldEater"\)/);
   assert.match(sidebarSectionsSource, /href: "\/gold-eater"/);
   assert.match(sidebarSectionsSource, /active: activeItem === "goldEater"/);
-  assert.match(middlewareSource, /matcher:\s*\[[\s\S]*"\/gold-eater"/);
-  assert.match(middlewareSource, /matcher:\s*\[[\s\S]*"\/gold-eater\/:path\*"/);
+  assert.doesNotMatch(middlewareSource, /"\/gold-eater"/);
+  assert.doesNotMatch(middlewareSource, /"\/gold-eater\/:path\*"/);
 
   for (const assetName of ["crusader-partner.png", "crusader-icon.png", "crusader-effect.png"]) {
     await access(new URL(`../public/assets/wiki/gold-eater/${assetName}`, import.meta.url));

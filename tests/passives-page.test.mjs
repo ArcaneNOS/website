@@ -11,7 +11,7 @@ test("passives wiki page presents the first pact passives with NPC and correct m
 
   assert.match(source, /<WikiPageShell\b/);
   assert.match(source, /<WikiToc\b/);
-  assert.match(source, /requireServerAuth\("\/passives"\)/);
+  assert.doesNotMatch(source, /requireServerAuth/);
   assert.match(source, /getTranslations\("passivesGuide"\)/);
   assert.match(source, /activeItem="passives"/);
 

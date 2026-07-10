@@ -10,7 +10,6 @@ import { WikiPageHeader } from "@/components/wiki/wiki-page-header";
 import { WikiPageShell } from "@/components/wiki/wiki-page-shell";
 import { WikiSectionHeading } from "@/components/wiki/wiki-section-heading";
 import { WikiToc } from "@/components/wiki/wiki-toc";
-import { requireServerAuth } from "@/lib/require-server-auth";
 import { resolveSearchQuery, type PageSearchParams } from "@/lib/search-params";
 import { filterBySearch, groupByCategory } from "@/lib/wiki-search";
 
@@ -207,8 +206,6 @@ function JewelCard({
 }
 
 export default async function JewelsPage({ searchParams }: JewelsPageProps) {
-  await requireServerAuth("/jewels");
-
   const t = await getTranslations("jewelsGuide");
   const wikiT = await getTranslations("wiki");
   const searchQuery = await resolveSearchQuery(searchParams);

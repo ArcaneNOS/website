@@ -2,11 +2,12 @@ import { getTranslations } from "next-intl/server";
 import type { LucideIcon } from "lucide-react";
 import { Clock3, ShieldCheck, Sparkles, UsersRound } from "lucide-react";
 import { WikiBackLink } from "@/components/wiki/wiki-back-link";
+import { WikiDataTable } from "@/components/wiki/wiki-data-table";
 import { WikiPageHeader } from "@/components/wiki/wiki-page-header";
 import { WikiPageShell } from "@/components/wiki/wiki-page-shell";
 import { WikiSectionHeading } from "@/components/wiki/wiki-section-heading";
 import { WikiToc } from "@/components/wiki/wiki-toc";
-import { requireServerAuth } from "@/lib/require-server-auth";
+import { ARENA_TALENTS } from "@/data/wiki-live-content";
 
 type ArenaRule = {
   icon: LucideIcon;
@@ -58,14 +59,14 @@ const ARENA_TYPES: ArenaType[] = [
 
 function getRuleToneClass(tone: ArenaRule["tone"]) {
   if (tone === "allowed") {
-    return "border-emerald-400/25 bg-emerald-400/10 text-emerald-200";
+    return "text-emerald-200";
   }
 
   if (tone === "blocked") {
-    return "border-rose-400/25 bg-rose-400/10 text-rose-200";
+    return "text-rose-200";
   }
 
-  return "border-[color:var(--wiki-border-soft)] bg-[color:var(--wiki-panel-strong)] text-[color:var(--wiki-muted)]";
+  return "text-[color:var(--wiki-muted)]";
 }
 
 function ArenaRuleRow({
@@ -78,12 +79,12 @@ function ArenaRuleRow({
   const Icon = rule.icon;
 
   return (
-    <li className={`flex min-w-0 gap-3 rounded-md border px-3 py-3 ${getRuleToneClass(rule.tone)}`}>
-      <span className="flex size-9 shrink-0 items-center justify-center rounded-md bg-[color:var(--wiki-accent-soft)] text-[color:var(--wiki-accent)]">
+    <li className={`flex min-w-0 gap-3 border-b border-[color:var(--wiki-border-soft)] px-1 py-4 last:border-b-0 ${getRuleToneClass(rule.tone)}`}>
+      <span className="flex size-8 shrink-0 items-center justify-center text-[color:var(--wiki-accent)]">
         <Icon size={17} strokeWidth={2} />
       </span>
       <span className="min-w-0">
-        <span className="block text-[11px] font-extrabold uppercase tracking-[0.06em] text-[color:var(--wiki-faint)]">
+        <span className="block text-[11px] font-extrabold uppercase text-[color:var(--wiki-faint)]">
           {t(rule.labelKey)}
         </span>
         <span className="mt-1 block whitespace-normal break-words text-[13px] font-semibold leading-5">
@@ -108,7 +109,7 @@ function ArenaTypeCard({
     >
       <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
         <div className="min-w-0">
-          <span className="inline-flex rounded-md bg-[color:var(--wiki-accent-soft)] px-2.5 py-1 text-[11px] font-extrabold uppercase tracking-[0.06em] text-[color:var(--wiki-accent)]">
+          <span className="inline-flex rounded-md bg-[color:var(--wiki-accent-soft)] px-2.5 py-1 text-[11px] font-extrabold uppercase text-[color:var(--wiki-accent)]">
             {t("arenaTypeLabel")}
           </span>
           <h2 className="mt-3 whitespace-normal break-words text-[25px] font-extrabold leading-tight text-[color:var(--wiki-text)]">
@@ -121,7 +122,7 @@ function ArenaTypeCard({
         {t(arena.summaryKey)}
       </p>
 
-      <ul className="mt-5 grid gap-3 lg:grid-cols-2">
+      <ul className="mt-5 grid border-y border-[color:var(--wiki-border)] lg:grid-cols-2 lg:[&>li:nth-child(odd)]:border-r">
         {arena.rules.map((rule) => (
           <ArenaRuleRow key={`${arena.id}-${rule.labelKey}-${rule.bodyKey}`} rule={rule} t={t} />
         ))}
@@ -131,8 +132,6 @@ function ArenaTypeCard({
 }
 
 export default async function ArenaPage() {
-  await requireServerAuth("/arena");
-
   const t = await getTranslations("arenaGuide");
   const wikiT = await getTranslations("wiki");
   const tocItems = [
@@ -141,6 +140,9 @@ export default async function ArenaPage() {
       label: t(arena.titleKey),
       href: `#${arena.id}-arena`,
     })),
+    { label: "Arena of Talents", href: "#arena-of-talents" },
+    { label: "Rewards", href: "#talent-rewards" },
+    { label: "Crafting", href: "#talent-crafting" },
   ];
 
   return (
@@ -162,6 +164,36 @@ export default async function ArenaPage() {
             <ArenaTypeCard key={arena.id} arena={arena} t={t} />
           ))}
         </div>
+      </section>
+
+      <section id="arena-of-talents" className="mt-10 scroll-mt-28">
+        <WikiSectionHeading icon={UsersRound} title="Arena of Talents" />
+        <dl className="mt-4 grid border-y border-[color:var(--wiki-border)] sm:grid-cols-2">
+          {[
+            ["Schedule", ARENA_TALENTS.schedule],
+            ["1v1 minimum", ARENA_TALENTS.minimum1v1],
+            ["Daily 1v1 limit", ARENA_TALENTS.daily1v1Limit],
+            ["Match format", ARENA_TALENTS.format],
+            ["Match bands", ARENA_TALENTS.matchBands],
+            ["Balance rule", ARENA_TALENTS.balanceRule],
+            ["Leaving penalty", ARENA_TALENTS.leavingPenalty],
+            ["Rating tiers", ARENA_TALENTS.ratings.join("; ")],
+          ].map(([label, value]) => <div key={label} className="border-b border-[color:var(--wiki-border-soft)] px-4 py-4 sm:odd:border-r"><dt className="text-[11px] font-bold uppercase text-[color:var(--wiki-faint)]">{label}</dt><dd className="mt-1 text-[13px] leading-5 text-[color:var(--wiki-text)]">{value}</dd></div>)}
+        </dl>
+      </section>
+
+      <section id="talent-rewards" className="mt-10 scroll-mt-28">
+        <WikiSectionHeading icon={Sparkles} title="Arena of Talents rewards" />
+        <div className="mt-4 grid gap-5">
+          <WikiDataTable columns={["Result", "Reward"]} rows={ARENA_TALENTS.rewards.map((row) => [...row])} />
+          <WikiDataTable columns={["Chest", "Contents"]} rows={ARENA_TALENTS.boxes.map((row) => [...row])} />
+        </div>
+      </section>
+
+      <section id="talent-crafting" className="mt-10 scroll-mt-28">
+        <WikiSectionHeading icon={ShieldCheck} title="Arena crafting" />
+        <p className="mt-3 text-[13px] leading-6 text-[color:var(--wiki-muted)]">Craft at Steve Stuff / Arena Accessories (NPC 17186) on map 2006, position X 38 / Y 46.</p>
+        <div className="mt-4"><WikiDataTable columns={["Cost", "Crafted reward"]} rows={ARENA_TALENTS.crafts.map((row) => [...row])} /></div>
       </section>
 
       <WikiBackLink label={t("backLabel")} title={wikiT("title")} />

@@ -17,6 +17,7 @@ import {
   TerminalSquare,
   Ticket,
   Webhook,
+  UsersRound,
   Wrench,
 } from "lucide-react";
 
@@ -37,6 +38,7 @@ export type WikiIconName =
   | "sparkles"
   | "terminal-square"
   | "ticket"
+  | "users"
   | "webhook"
   | "wrench";
 
@@ -57,6 +59,7 @@ export const wikiIcons: Record<WikiIconName, LucideIcon> = {
   sparkles: Sparkles,
   "terminal-square": TerminalSquare,
   ticket: Ticket,
+  users: UsersRound,
   webhook: Webhook,
   wrench: Wrench,
 };

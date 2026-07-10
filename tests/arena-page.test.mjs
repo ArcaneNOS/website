@@ -4,10 +4,10 @@ import { readFile } from "node:fs/promises";
 
 const localeFiles = ["cs", "de", "en", "es", "fr", "it", "pl", "ru"];
 
-test("arena wiki page documents arena rules in the shared protected wiki layout", async () => {
+test("arena wiki page documents arena rules in the shared public wiki layout", async () => {
   const source = await readFile(new URL("../src/app/arena/page.tsx", import.meta.url), "utf8");
 
-  assert.match(source, /requireServerAuth\("\/arena"\)/);
+  assert.doesNotMatch(source, /requireServerAuth/);
   assert.match(source, /getTranslations\("arenaGuide"\)/);
   assert.match(source, /activeItem="arena"/);
   assert.match(source, /<WikiPageShell\b/);
@@ -28,7 +28,7 @@ test("arena wiki page documents arena rules in the shared protected wiki layout"
   assert.doesNotMatch(source, /raw/i);
 });
 
-test("arena guide is linked from the wiki sidebar, protected, and translated", async () => {
+test("arena guide is linked from the public wiki sidebar and translated", async () => {
   const sidebarSectionsSource = await readFile(new URL("../src/lib/wiki-sidebar-sections.ts", import.meta.url), "utf8");
   const middlewareSource = await readFile(new URL("../middleware.ts", import.meta.url), "utf8");
 
@@ -36,8 +36,8 @@ test("arena guide is linked from the wiki sidebar, protected, and translated", a
   assert.match(sidebarSectionsSource, /label: t\("sidebar\.arena"\)/);
   assert.match(sidebarSectionsSource, /href: "\/arena"/);
   assert.match(sidebarSectionsSource, /active: activeItem === "arena"/);
-  assert.match(middlewareSource, /matcher:\s*\[[\s\S]*"\/arena"/);
-  assert.match(middlewareSource, /matcher:\s*\[[\s\S]*"\/arena\/:path\*"/);
+  assert.doesNotMatch(middlewareSource, /"\/arena"/);
+  assert.doesNotMatch(middlewareSource, /"\/arena\/:path\*"/);
 
   for (const locale of localeFiles) {
     const messages = JSON.parse(await readFile(new URL(`../messages/${locale}.json`, import.meta.url), "utf8"));

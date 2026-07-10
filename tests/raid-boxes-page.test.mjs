@@ -138,7 +138,7 @@ test("raid boxes wiki page uses the wiki layout and renders generated rewards", 
 
   assert.match(source, /<WikiPageShell\b/);
   assert.match(source, /<WikiToc\b/);
-  assert.match(source, /requireServerAuth\("\/raid-boxes"\)/);
+  assert.doesNotMatch(source, /requireServerAuth/);
   assert.match(source, /getTranslations\("raidBoxesGuide"\)/);
   assert.match(source, /activeItem="raidBoxes"/);
   assert.match(source, /RAID_BOXES/);
@@ -196,7 +196,7 @@ test("raid boxes wiki page uses the wiki layout and renders generated rewards", 
   assert.doesNotMatch(source, /source/i);
 });
 
-test("raid boxes are linked from the wiki sidebar, protected, and translated", async () => {
+test("raid boxes are linked from the public wiki sidebar and translated", async () => {
   const sidebarSectionsSource = await readFile(new URL("../src/lib/wiki-sidebar-sections.ts", import.meta.url), "utf8");
   const middlewareSource = await readFile(new URL("../middleware.ts", import.meta.url), "utf8");
 
@@ -204,8 +204,8 @@ test("raid boxes are linked from the wiki sidebar, protected, and translated", a
   assert.match(sidebarSectionsSource, /label: t\("sidebar\.raidBoxes"\)/);
   assert.match(sidebarSectionsSource, /href: "\/raid-boxes"/);
   assert.match(sidebarSectionsSource, /active: activeItem === "raidBoxes"/);
-  assert.match(middlewareSource, /matcher:\s*\[[\s\S]*"\/raid-boxes"/);
-  assert.match(middlewareSource, /matcher:\s*\[[\s\S]*"\/raid-boxes\/:path\*"/);
+  assert.doesNotMatch(middlewareSource, /"\/raid-boxes"/);
+  assert.doesNotMatch(middlewareSource, /"\/raid-boxes\/:path\*"/);
 
   for (const locale of localeFiles) {
     const messages = JSON.parse(await readFile(new URL(`../messages/${locale}.json`, import.meta.url), "utf8"));

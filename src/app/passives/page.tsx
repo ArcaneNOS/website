@@ -6,7 +6,6 @@ import { WikiPageHeader } from "@/components/wiki/wiki-page-header";
 import { WikiPageShell } from "@/components/wiki/wiki-page-shell";
 import { WikiSectionHeading } from "@/components/wiki/wiki-section-heading";
 import { WikiToc } from "@/components/wiki/wiki-toc";
-import { requireServerAuth } from "@/lib/require-server-auth";
 
 type PassiveEffect = {
   label: string;
@@ -185,8 +184,6 @@ function PassiveCard({
 }
 
 export default async function PassivesPage() {
-  await requireServerAuth("/passives");
-
   const t = await getTranslations("passivesGuide");
   const wikiT = await getTranslations("wiki");
 

@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "audience": "Existing Arcane players",
+  "primaryJob": "Find an exact item source, changed mechanic, or next quest step",
+  "genre": "modern-minimal",
+  "macrostructures": ["Workbench", "Long Document"],
+  "components": ["N4 command search", "S3 sticky pinned", "S4 inline no-break", "F3 tabular spec sheet", "F4 step sequence", "C3 typographic link"],
+  "risk": ["nested surfaces", "weak search scope", "quest information overload"]
+}

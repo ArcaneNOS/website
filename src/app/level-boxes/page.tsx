@@ -8,7 +8,6 @@ import { WikiSectionHeading } from "@/components/wiki/wiki-section-heading";
 import { WikiToc } from "@/components/wiki/wiki-toc";
 import { WikiShellPopover } from "@/components/wiki/wiki-shell-popover";
 import { getItemIconUrl } from "@/lib/item-icons";
-import { requireServerAuth } from "@/lib/require-server-auth";
 
 type GuideItem = {
   name: string;
@@ -436,8 +435,6 @@ function ScalingSection({
 }
 
 export default async function LevelBoxesPage() {
-  await requireServerAuth("/level-boxes");
-
   const t = await getTranslations("levelBoxesGuide");
   const wikiT = await getTranslations("wiki");
 

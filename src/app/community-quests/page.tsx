@@ -7,7 +7,6 @@ import { WikiPageHeader } from "@/components/wiki/wiki-page-header";
 import { WikiPageShell } from "@/components/wiki/wiki-page-shell";
 import { WikiSectionHeading } from "@/components/wiki/wiki-section-heading";
 import { WikiToc } from "@/components/wiki/wiki-toc";
-import { requireServerAuth } from "@/lib/require-server-auth";
 
 type CommunityQuestGoal = {
   title: string;
@@ -122,8 +121,6 @@ function RuleCard({ rule }: { rule: CommunityQuestRule }) {
 }
 
 export default async function CommunityQuestsPage() {
-  await requireServerAuth("/community-quests");
-
   const t = await getTranslations("communityQuestsGuide");
   const wikiT = await getTranslations("wiki");
 

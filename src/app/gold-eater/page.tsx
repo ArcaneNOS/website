@@ -7,7 +7,6 @@ import { WikiPageHeader } from "@/components/wiki/wiki-page-header";
 import { WikiPageShell } from "@/components/wiki/wiki-page-shell";
 import { WikiSectionHeading } from "@/components/wiki/wiki-section-heading";
 import { WikiToc } from "@/components/wiki/wiki-toc";
-import { requireServerAuth } from "@/lib/require-server-auth";
 
 type GoldEaterRewardTier = "Normal" | "Semi Jackpot" | "Jackpot";
 
@@ -201,8 +200,6 @@ function EffectCard({ effect }: { effect: CrusaderEffect }) {
 }
 
 export default async function GoldEaterPage() {
-  await requireServerAuth("/gold-eater");
-
   const t = await getTranslations("goldEaterGuide");
   const wikiT = await getTranslations("wiki");
   const rewardLabels = {

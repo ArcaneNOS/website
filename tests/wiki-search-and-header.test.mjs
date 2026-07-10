@@ -17,16 +17,22 @@ const rightSidebarPages = [
 ];
 
 test("wiki sidebar search is an interactive client input", async () => {
-  const source = await readFile(new URL("../src/components/wiki/wiki-sidebar.tsx", import.meta.url), "utf8");
+  const source = await readFile(new URL("../src/components/wiki/wiki-global-search.tsx", import.meta.url), "utf8");
+  const index = await readFile(new URL("../src/lib/wiki-search-index.ts", import.meta.url), "utf8");
 
   assert.match(source, /^"use client";/);
   assert.match(source, /<input\b/);
   assert.match(source, /value=\{query\}/);
-  assert.match(source, /onChange=\{\(event\) => setQuery\(event\.target\.value\)\}/);
-  assert.match(source, /filteredSections/);
-  assert.match(source, /window\.addEventListener\("keydown", handleKeyDown\)/);
+  assert.match(source, /\/api\/wiki\/search\?q=/);
+  assert.match(source, /role="combobox"/);
+  assert.match(source, /role="listbox"/);
+  assert.match(source, /ArrowDown/);
+  assert.match(source, /router\.push/);
   assert.match(source, /event\.key\.toLowerCase\(\) === "k"/);
   assert.match(source, /event\.ctrlKey \|\| event\.metaKey/);
+  assert.match(index, /raidBoxData/);
+  assert.match(index, /ALL_LIVE_RECIPE_GROUPS/);
+  assert.match(index, /mainQuestData/);
 });
 
 test("wiki article no longer renders top breadcrumbs", async () => {
@@ -43,7 +49,7 @@ test("wiki sidebar collapses into a compact mobile disclosure", async () => {
   const source = await readFile(new URL("../src/components/wiki/wiki-sidebar.tsx", import.meta.url), "utf8");
 
   assert.match(source, /const \[mobileMenuOpen, setMobileMenuOpen\] = useState\(false\)/);
-  assert.match(source, /const showMobilePanel = mobileMenuOpen \|\| normalizedQuery\.length > 0/);
+  assert.match(source, /const showMobilePanel = mobileMenuOpen/);
   assert.match(source, /type="button"/);
   assert.match(source, /aria-expanded=\{showMobilePanel\}/);
   assert.match(source, /onClick=\{\(\) => setMobileMenuOpen\(\(open\) => !open\)\}/);

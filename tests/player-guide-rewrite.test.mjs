@@ -15,18 +15,18 @@ const routes = [
   ["shops-and-crafting", "SHOPS_AND_CRAFTING_GUIDE"],
 ];
 
-test("rewritten player guides have protected routes and shared rendering", async () => {
+test("rewritten player guides have public routes and shared rendering", async () => {
   const middleware = await readFile(new URL("../middleware.ts", import.meta.url), "utf8");
 
   for (const [slug, definition] of routes) {
     const route = `/${slug}`;
     const page = await readFile(new URL(`../src/app/${slug}/page.tsx`, import.meta.url), "utf8");
 
-    assert.match(page, new RegExp(`requireServerAuth\\(\"${route}\"\\)`));
+    assert.doesNotMatch(page, /requireServerAuth/);
     assert.match(page, /<WikiPlayerGuide\b/);
     assert.match(page, new RegExp(definition));
-    assert.match(middleware, new RegExp(`\"${route}\"`));
-    assert.match(middleware, new RegExp(`\"${route}/:path\\*\"`));
+    assert.doesNotMatch(middleware, new RegExp(`\"${route}\"`));
+    assert.doesNotMatch(middleware, new RegExp(`\"${route}/:path\\*\"`));
   }
 });
 
@@ -49,6 +49,12 @@ test("guide data contains the live progression and activity values", async () =>
   ]) {
     assert.match(source, new RegExp(expected.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")));
   }
+});
+
+test("companion catch-up documentation uses the current 80x cap", async () => {
+  const source = await readFile(new URL("../src/data/player-guide-pages.ts", import.meta.url), "utf8");
+  assert.match(source, /up to 80x/);
+  assert.doesNotMatch(source, /up to 50 times/);
 });
 
 test("raids guide omits removed notable raid change entries", async () => {

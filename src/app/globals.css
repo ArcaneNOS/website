@@ -1,6 +1,7 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
+@import "../../tokens.css";
 
 @custom-variant dark (&:is(.dark *));
 
@@ -9,6 +10,9 @@
   --color-foreground: var(--foreground);
   --font-sans: var(--font-sans);
   --font-open-sans: var(--font-open-sans);
+  --font-wiki-display: var(--font-wiki-display);
+  --font-wiki-body: var(--font-wiki-body);
+  --font-wiki-mono: var(--font-wiki-mono);
   --color-chart-5: var(--chart-5);
   --color-chart-4: var(--chart-4);
   --color-chart-3: var(--chart-3);
@@ -53,18 +57,13 @@
   --arcane-text-secondary: #a4b4cb;
   --arcane-online: #3DEF34;
   --arcane-offline: #EF3435;
-  --wiki-bg: var(--arcane-bg);
-  --wiki-bg-soft: #0a1a3a;
-  --wiki-panel: rgba(9, 18, 45, 0.82);
-  --wiki-panel-strong: rgba(13, 24, 54, 0.94);
-  --wiki-border: rgba(156, 199, 255, 0.24);
-  --wiki-border-soft: rgba(156, 199, 255, 0.14);
-  --wiki-text: #ffffff;
-  --wiki-muted: var(--arcane-text-secondary);
-  --wiki-faint: #8093b8;
-  --wiki-link: var(--arcane-link);
-  --wiki-accent: var(--arcane-accent);
-  --wiki-accent-soft: rgba(107, 188, 243, 0.15);
+  --wiki-bg: var(--wiki-canvas);
+  --wiki-bg-soft: var(--wiki-surface-strong);
+  --wiki-panel: var(--wiki-surface);
+  --wiki-panel-strong: var(--wiki-surface-strong);
+  --wiki-border: var(--wiki-line);
+  --wiki-border-soft: var(--wiki-line-soft);
+  --wiki-link: var(--wiki-accent);
 
   --background: oklch(1 0 0);
   --foreground: oklch(0.141 0.005 285.823);
@@ -119,6 +118,11 @@
 }
 
 @layer base {
+  html,
+  body {
+    overflow-x: clip;
+  }
+
   * {
     @apply border-border outline-ring/50;
   }
@@ -128,6 +132,17 @@
   }
   html {
     @apply font-sans;
+  }
+
+  .wiki-theme {
+    font-family: var(--font-wiki-body), sans-serif;
+  }
+
+  .wiki-theme :is(h1, h2, h3) {
+    font-family: var(--font-wiki-display), sans-serif;
+    letter-spacing: 0;
+    min-width: 0;
+    overflow-wrap: anywhere;
   }
 }
 

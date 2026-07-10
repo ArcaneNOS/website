@@ -10,7 +10,6 @@ import { WikiPageHeader } from "@/components/wiki/wiki-page-header";
 import { WikiPageShell } from "@/components/wiki/wiki-page-shell";
 import { WikiSectionHeading } from "@/components/wiki/wiki-section-heading";
 import { WikiToc } from "@/components/wiki/wiki-toc";
-import { requireServerAuth } from "@/lib/require-server-auth";
 import { resolveSearchQuery, type PageSearchParams } from "@/lib/search-params";
 
 type SealBossGroupView = {
@@ -173,8 +172,6 @@ function SealBossCard({
 }
 
 export default async function SealMechanicsPage({ searchParams }: SealMechanicsPageProps) {
-  await requireServerAuth("/seal-mechanics");
-
   const t = await getTranslations("sealMechanicsGuide");
   const wikiT = await getTranslations("wiki");
   const searchQuery = await resolveSearchQuery(searchParams);

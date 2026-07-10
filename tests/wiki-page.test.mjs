@@ -8,7 +8,7 @@ const shellUrl = new URL("../src/components/wiki/wiki-page-shell.tsx", import.me
 test("wiki route composes the shared wiki page shell", async () => {
   const source = await readFile(pageUrl, "utf8");
 
-  assert.match(source, /requireServerAuth\("\/wiki"\)/);
+  assert.doesNotMatch(source, /requireServerAuth/);
   assert.match(source, /getTranslations\("wiki"\)/);
   assert.match(source, /<WikiPageShell\b/);
   assert.match(source, /activeItem="introduction"/);
@@ -42,11 +42,11 @@ test("wiki page shell provides the shared frame in the home and shop style", asy
 
   assert.match(source, /<Navbar \/>/);
   assert.match(source, /<Footer \/>/);
-  assert.match(source, /imgRectangle/);
-  assert.match(source, /backgroundImage: `url\(\$\{imgRectangle\}\)`/);
+  assert.match(source, /wiki-theme/);
+  assert.match(source, /bg-\[color:var\(--wiki-bg\)\]/);
   assert.match(source, /buildWikiSidebarSections\(t, activeItem\)/);
   assert.match(source, /<WikiSidebar\b/);
-  assert.match(source, /xl:grid-cols-\[260px_minmax\(0,1fr\)_220px\]/);
+  assert.match(source, /xl:grid-cols-\[248px_minmax\(0,1fr\)_216px\]/);
 });
 
 test("wiki sidebar still links to quests without promoting quests in the introduction", async () => {

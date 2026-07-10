@@ -422,7 +422,11 @@
       "landOfDeath": "Land of Death",
       "battlePass": "Battle Pass",
       "raids": "Raid changes",
-      "shopsCrafting": "Shops & crafting"
+      "shopsCrafting": "Shops & crafting",
+      "eclipse": "Eclipse Event",
+      "sunrise": "Sunrise Event",
+      "act61": "Act 6.1",
+      "companions": "Pets & partners"
     },
     "changelog": {
       "title": "Список изменений",
@@ -617,7 +621,7 @@
   "act4ReworkGuide": {
     "eyebrow": "Arcane Wiki",
     "title": "Kraft Akta 4",
-    "subtitle": "Obmeny Angel i Demon s nuzhnymi dushami, NPC dlya krafta i poluchaemymi predmetami.",
+    "subtitle": "Farm Fairy Powder from Act 4 monsters and craft the current rewards at Amelia Glacia.",
     "craftingTitle": "Obmeny krafta",
     "npcLabel": "NPC krafta",
     "mapLabel": "Map",

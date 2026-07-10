@@ -10,7 +10,6 @@ import { WikiPageHeader } from "@/components/wiki/wiki-page-header";
 import { WikiPageShell } from "@/components/wiki/wiki-page-shell";
 import { WikiSectionHeading } from "@/components/wiki/wiki-section-heading";
 import { WikiToc } from "@/components/wiki/wiki-toc";
-import { requireServerAuth } from "@/lib/require-server-auth";
 import { resolveSearchQuery, type PageSearchParams } from "@/lib/search-params";
 import { slugify } from "@/lib/slugify";
 import type { RaidBoxGuide, RaidBoxReward } from "@/types/raid-boxes";
@@ -198,8 +197,6 @@ function RaidBoxCard({
 }
 
 export default async function RaidBoxesPage({ searchParams }: RaidBoxesPageProps) {
-  await requireServerAuth("/raid-boxes");
-
   const t = await getTranslations("raidBoxesGuide");
   const wikiT = await getTranslations("wiki");
   const searchQuery = await resolveSearchQuery(searchParams);

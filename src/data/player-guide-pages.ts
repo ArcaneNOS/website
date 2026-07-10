@@ -37,7 +37,7 @@ export const SERVER_DIFFERENCES_GUIDE: WikiPlayerGuideDefinition = {
           rows: [
             ["Combat EXP", "×5", "Standard rate"],
             ["Job EXP", "×7.2", "Standard rate"],
-            ["Pet and partner EXP", "×7.2 base with catch-up scaling; a large level gap can raise the gain up to 50× the current value", "Normal companion levelling"],
+            ["Pet and partner EXP", "x7.2 base with catch-up scaling; a large level gap can raise the gain up to 80x the current value", "Normal companion levelling"],
             ["Level-granting quests", "Add the exact EXP needed for the level jump written in the quest, even when the character is already above that level", "A fixed quest reward without Arcane's catch-up calculation"],
             ["Raw monster gold", "Gold amount ×2 and eligible drop chance increased from 15% to 51%", "Lower gold amount and frequency"],
             ["Aggro limit", "20 monsters per controlled entity: 20 solo, 40 with a pet, 60 with pet and partner", "Lower practical pull size"],
@@ -196,7 +196,7 @@ export const PROGRESSION_GUIDE: WikiPlayerGuideDefinition = {
       icon: "sparkles",
       bullets: [
         { title: "Small level gap", body: "The companion receives less bonus EXP because it is already close to your level." },
-        { title: "Large level gap", body: "The companion receives progressively more EXP, up to 50 times the current value in the largest catch-up cases." },
+        { title: "Large level gap", body: "The companion receives progressively more EXP, up to 80 times the current value in the largest catch-up cases." },
         { title: "Practical use", body: "Bring underlevelled pets and partners to safe, dense grinding sessions instead of leaving them permanently behind your character." },
       ],
     },

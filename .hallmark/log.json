@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "project": "Arcane Wiki",
+  "decisions": [
+    "Use one global search index for items, quests, recipes, events, guides, and raid boxes",
+    "Show one quest chapter at a time with deep links",
+    "Reserve gold for reward and progression signals"
+  ],
+  "audit": {
+    "critique": { "philosophy": 5, "hierarchy": 5, "execution": 4, "specificity": 5, "restraint": 5, "variety": 4 },
+    "slopTest": "pass",
+    "responsiveWidths": [320, 375, 414, 768, 1440],
+    "horizontalOverflow": false
+  }
+}
