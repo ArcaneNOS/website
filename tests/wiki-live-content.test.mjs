@@ -68,6 +68,10 @@ test("Eclipse and Sunrise use the custom client item icons", async () => {
     await access(new URL(`../public/assets/img/items/${itemId}.webp`, import.meta.url));
   }
 
+  assert.match(data, /cellonEraser: \{ vnum: 9581, name: "Cellon Eraser", iconId: 4738 \}/);
+  assert.doesNotMatch(data, /cellonEraser: \{ vnum: 1429/);
+  await access(new URL("../public/assets/img/items/4738.webp", import.meta.url));
+
   assert.match(table, /<WikiItemLine item=\{ingredient\.item\} amount=\{ingredient\.amount\} \/>/);
   assert.match(table, /Produces x\{entry\.amount\}/);
   assert.doesNotMatch(table, /item \{entry\.output\.vnum\}/);

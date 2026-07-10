@@ -85,7 +85,7 @@ const items = {
   soulGem: { vnum: 1015, name: "Soul Gem", iconId: 1015 },
   completeSoulGem: { vnum: 1016, name: "Complete Soul Gem", iconId: 1016 },
   equipmentProtection: { vnum: 1218, name: "Equipment Protection Scroll", iconId: 1218 },
-  cellonEraser: { vnum: 1429, name: "Cellon Eraser", iconId: 1429 },
+  cellonEraser: { vnum: 9581, name: "Cellon Eraser", iconId: 4738 },
   earthCrystal: { vnum: 2505, name: "Earth Crystal", iconId: 2448 },
   blazingMetal: { vnum: 2506, name: "Blazing Piece of Red Metal", iconId: 2449 },
   hotFabric: { vnum: 2353, name: "Hot Fabric", iconId: 2043 },
