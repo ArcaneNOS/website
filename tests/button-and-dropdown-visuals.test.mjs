@@ -52,7 +52,7 @@ test("footer has a visible top separation from page content", async () => {
   assert.match(source, /shadow-\[0_-4px_14px_rgba\(0,0,0,0\.14\)\]/);
 });
 
-test("footer only keeps Discord and the first Elitepvpers partner link", async () => {
+test("footer keeps partner links and exposes the official social profiles", async () => {
   const source = await readFile(new URL("../src/components/layout/footer.tsx", import.meta.url), "utf8");
 
   assert.match(source, /DISCORD_INVITE_CODE/);
@@ -62,6 +62,11 @@ test("footer only keeps Discord and the first Elitepvpers partner link", async (
   assert.match(source, /imgDiscordIcon/);
   assert.match(source, /imgIcon2/);
   assert.match(source, /ELITEPVPERS/);
+  assert.match(source, /YOUTUBE_URL/);
+  assert.match(source, /INSTAGRAM_URL/);
+  assert.match(source, /icon: Video/);
+  assert.match(source, /icon: Camera/);
+  assert.match(source, /aria-label="Social media"/);
   assert.doesNotMatch(source, /#54775/);
   assert.doesNotMatch(source, /imgRectangle1/);
   assert.doesNotMatch(source, /CHEAT-GAM3/);

@@ -1,12 +1,23 @@
 import Image from "next/image";
 import { getTranslations } from "next-intl/server";
+import { Camera, Video } from "lucide-react";
 import { Separator } from "@/components/ui/separator";
 import {
   imgFooterSection,
   imgDiscordIcon,
   imgIcon2,
 } from "@/lib/assets";
-import { DISCORD_INVITE_CODE, DISCORD_INVITE_URL } from "@/lib/social-links";
+import {
+  DISCORD_INVITE_CODE,
+  DISCORD_INVITE_URL,
+  INSTAGRAM_URL,
+  YOUTUBE_URL,
+} from "@/lib/social-links";
+
+const socialLinks = [
+  { name: "YouTube", href: YOUTUBE_URL, icon: Video },
+  { name: "Instagram", href: INSTAGRAM_URL, icon: Camera },
+];
 
 function getPartners(t: (key: string) => string) {
   return [
@@ -79,7 +90,7 @@ export async function Footer() {
 
         <Separator className="bg-[rgba(255,255,255,0.3)]" />
 
-        <div className="flex items-center justify-center lg:justify-between h-auto py-4 lg:h-[78px] lg:py-0">
+        <div className="flex flex-col items-center justify-center gap-4 py-4 sm:flex-row sm:justify-between lg:h-[78px] lg:py-0">
           <p
             className="font-normal text-[14px] text-center text-white whitespace-nowrap"
               >
@@ -91,6 +102,26 @@ export async function Footer() {
               {t("rights")}
             </span>
           </p>
+
+          <nav aria-label="Social media" className="flex items-center gap-2">
+            {socialLinks.map((social) => {
+              const Icon = social.icon;
+              return (
+                <a
+                  key={social.name}
+                  href={social.href}
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label={social.name}
+                  title={social.name}
+                  className="flex h-10 items-center justify-center gap-2 rounded-md border border-white/20 px-3 text-[13px] font-semibold text-white/75 transition-colors hover:border-white/40 hover:bg-white/10 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                >
+                  <Icon size={20} aria-hidden="true" />
+                  <span>{social.name}</span>
+                </a>
+              );
+            })}
+          </nav>
         </div>
       </div>
     </footer>

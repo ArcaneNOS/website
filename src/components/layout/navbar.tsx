@@ -47,7 +47,7 @@ const navLinkKeys = [
   { key: "wheel" as const, href: "/wheel", protected: true },
   { key: "dailyRewards" as const, href: "/daily-rewards", protected: true },
   { key: "buyCoins" as const, href: "/buy-coins", protected: true },
-  { key: "wiki" as const, href: "/wiki", protected: true },
+  { key: "wiki" as const, href: "/wiki", protected: false },
 ];
 
 function getProtectedHref(href: string, isAuthenticated: boolean) {
