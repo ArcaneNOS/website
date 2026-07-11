@@ -39,12 +39,15 @@ test("home hero keeps its offer readable and gives players a clear next step", a
   const heroSource = await readFile(new URL("../src/components/home/hero-section.tsx", import.meta.url), "utf8");
 
   assert.match(heroSource, /data-hero-copy/);
-  assert.match(heroSource, /absolute inset-0 bg-\[#001030\]\/65/);
+  assert.match(heroSource, /absolute inset-0 bg-\[#001030\]\/50/);
   assert.doesNotMatch(heroSource, /clip-path/);
+  assert.match(heroSource, /ArcaneLinkButton/);
+  assert.match(heroSource, /variant="primary"/);
+  assert.match(heroSource, /variant="accent"/);
   assert.match(heroSource, /ARCANE_INSTALLER_DOWNLOAD_URL/);
   assert.match(heroSource, /href="\/wiki"/);
   assert.match(heroSource, /Download/);
-  assert.doesNotMatch(heroSource, /heroPills/);
+  assert.doesNotMatch(heroSource, /heroPills|heroBenefits|CircleCheck|border-l-2|bg-\[#fecc08\]/);
 });
 
 test("leaderboards use one responsive live-data layout with rank-aware rows", async () => {
