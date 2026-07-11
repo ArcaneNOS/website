@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { getTranslations } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
 import { SectionTitle } from "@/components/shared/section-title";
 import { ArcaneLinkButton } from "@/components/ui/arcane-button";
 import { Card, CardContent, CardFooter, CardHeader } from "@/components/ui/card";
@@ -9,6 +9,7 @@ import {
   imgLayer1,
 } from "@/lib/assets";
 import { buildNewsHref } from "@/lib/news";
+import { formatNewsDate, getNewsPublishedTime } from "@/lib/news-date";
 import { getArticlesWithFallback } from "@/services/news.service";
 import type { Article } from "@/types/api";
 
@@ -50,10 +51,12 @@ function NewsArticle({
   article,
   reversed = false,
   readMoreLabel,
+  locale,
 }: {
   article: Article;
   reversed?: boolean;
   readMoreLabel: string;
+  locale: string;
 }) {
   const previewText = article.summary ?? "";
   const parts = highlightKeywords(previewText, article.tags);
@@ -95,11 +98,12 @@ function NewsArticle({
               </h3>
             </div>
 
-            <p
+            <time
+              dateTime={getNewsPublishedTime(article.publishedAt) ?? article.publishedAt}
               className="font-semibold text-[15px] text-[#a4b4cb] mt-3"
-                  >
-              {article.publishedAt}
-            </p>
+            >
+              {formatNewsDate(article.publishedAt, locale)}
+            </time>
           </CardHeader>
 
           <div className="w-[90px] h-[11px] overflow-hidden">
@@ -149,7 +153,7 @@ function NewsArticle({
 }
 
 export async function NewsSection() {
-  const t = await getTranslations("news");
+  const [t, locale] = await Promise.all([getTranslations("news"), getLocale()]);
 
   const articles: Article[] = await getArticlesWithFallback(2);
 
@@ -166,6 +170,7 @@ export async function NewsSection() {
             article={article}
             reversed={index % 2 !== 0}
             readMoreLabel={t("readMore")}
+            locale={locale}
           />
         ))}
       </div>

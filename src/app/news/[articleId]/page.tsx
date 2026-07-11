@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { CalendarDays, ChevronLeft, PenSquare } from "lucide-react";
-import { getTranslations } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
 import { Navbar } from "@/components/layout/navbar";
 import { Footer } from "@/components/layout/footer";
 import { SectionTitle } from "@/components/shared/section-title";
@@ -14,6 +14,7 @@ import {
 } from "@/lib/assets";
 import { getArticleContentBlocks } from "@/lib/article-content";
 import { buildNewsHref } from "@/lib/news";
+import { formatNewsDate, getNewsPublishedTime } from "@/lib/news-date";
 import {
   DEFAULT_DESCRIPTION,
   SITE_NAME,
@@ -29,22 +30,6 @@ type NewsArticlePageProps = {
     articleId: string;
   }>;
 };
-
-function parsePublishedTime(value: string): string | undefined {
-  const parts = value.match(/(\d{4})\D+(\d{1,2})\D+(\d{1,2})(?:\D+(\d{1,2})\D+(\d{1,2}))?/);
-
-  if (parts) {
-    const [, year, month, day, hour = "0", minute = "0"] = parts;
-    const date = new Date(Date.UTC(Number(year), Number(month) - 1, Number(day), Number(hour), Number(minute)));
-
-    if (!Number.isNaN(date.getTime())) {
-      return date.toISOString();
-    }
-  }
-
-  const timestamp = Date.parse(value);
-  return Number.isNaN(timestamp) ? undefined : new Date(timestamp).toISOString();
-}
 
 export async function generateMetadata({ params }: NewsArticlePageProps) {
   const { articleId } = await params;
@@ -64,7 +49,7 @@ export async function generateMetadata({ params }: NewsArticlePageProps) {
     image: article.image || undefined,
     author: article.author,
     tags: article.tags,
-    publishedTime: parsePublishedTime(article.publishedAt),
+    publishedTime: getNewsPublishedTime(article.publishedAt),
   });
 }
 
@@ -77,9 +62,11 @@ async function getRelatedArticles(currentArticleId: string) {
 function RelatedArticleCard({
   article,
   readMoreLabel,
+  locale,
 }: {
   article: Article;
   readMoreLabel: string;
+  locale: string;
 }) {
   return (
     <article
@@ -107,9 +94,12 @@ function RelatedArticleCard({
       <div className="p-6">
         <div className="flex items-center gap-2 text-[#9cc7ff]">
           <Image src={imgIcon4} alt="" width={12} height={12} unoptimized className="shrink-0" />
-          <span className="text-[13px] font-semibold tracking-[0.08em] uppercase">
-            {article.publishedAt}
-          </span>
+          <time
+            dateTime={getNewsPublishedTime(article.publishedAt) ?? article.publishedAt}
+            className="text-[13px] font-semibold tracking-[0.08em] uppercase"
+          >
+            {formatNewsDate(article.publishedAt, locale)}
+          </time>
         </div>
 
         <h2 className="mt-4 text-[24px] font-bold leading-tight text-white">
@@ -138,7 +128,7 @@ function RelatedArticleCard({
 
 export default async function NewsArticlePage({ params }: NewsArticlePageProps) {
   const { articleId } = await params;
-  const t = await getTranslations("news");
+  const [t, locale] = await Promise.all([getTranslations("news"), getLocale()]);
   const article = await getArticleById(articleId);
 
   if (!article) {
@@ -147,7 +137,7 @@ export default async function NewsArticlePage({ params }: NewsArticlePageProps) 
 
   const relatedArticles = await getRelatedArticles(article.id);
   const contentBlocks = getArticleContentBlocks(article);
-  const publishedTime = parsePublishedTime(article.publishedAt);
+  const publishedTime = getNewsPublishedTime(article.publishedAt);
   const articleUrl = absoluteUrl(buildNewsHref(article.id));
   const articleStructuredData = {
     "@context": "https://schema.org",
@@ -240,7 +230,12 @@ export default async function NewsArticlePage({ params }: NewsArticlePageProps) 
                 </div>
                 <div className="inline-flex items-center gap-3 rounded-full border border-[rgba(123,155,236,0.22)] bg-[rgba(11,25,65,0.32)] px-4 py-3">
                   <CalendarDays className="size-4 text-[#9cc7ff]" />
-                  <span className="text-[14px] font-semibold">{article.publishedAt}</span>
+                  <time
+                    dateTime={publishedTime ?? article.publishedAt}
+                    className="text-[14px] font-semibold"
+                  >
+                    {formatNewsDate(article.publishedAt, locale)}
+                  </time>
                 </div>
               </div>
             </div>
@@ -315,6 +310,7 @@ export default async function NewsArticlePage({ params }: NewsArticlePageProps) 
                   key={relatedArticle.id}
                   article={relatedArticle}
                   readMoreLabel={t("readMore")}
+                  locale={locale}
                 />
               ))}
             </div>

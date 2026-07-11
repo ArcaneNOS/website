@@ -5,7 +5,7 @@ export const metadata = getPageMetadata("/news");
 import Image from "next/image";
 import Link from "next/link";
 import { CalendarDays, ChevronLeft, PenSquare } from "lucide-react";
-import { getTranslations } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
 import { Navbar } from "@/components/layout/navbar";
 import { Footer } from "@/components/layout/footer";
 import { SectionTitle } from "@/components/shared/section-title";
@@ -16,15 +16,18 @@ import {
   imgRectangle4,
 } from "@/lib/assets";
 import { buildNewsHref } from "@/lib/news";
+import { formatNewsDate, getNewsPublishedTime } from "@/lib/news-date";
 import { getArticlesWithFallback } from "@/services/news.service";
 import type { Article } from "@/types/api";
 
 function NewsListCard({
   article,
   readMoreLabel,
+  locale,
 }: {
   article: Article;
   readMoreLabel: string;
+  locale: string;
 }) {
   return (
     <article
@@ -59,9 +62,12 @@ function NewsListCard({
           </div>
           <div className="inline-flex items-center gap-2 text-[rgba(255,255,255,0.72)]">
             <CalendarDays className="size-4 text-[#9cc7ff]" />
-            <span className="text-[13px] font-semibold uppercase tracking-[0.08em]">
-              {article.publishedAt}
-            </span>
+            <time
+              dateTime={getNewsPublishedTime(article.publishedAt) ?? article.publishedAt}
+              className="text-[13px] font-semibold uppercase tracking-[0.08em]"
+            >
+              {formatNewsDate(article.publishedAt, locale)}
+            </time>
           </div>
         </div>
 
@@ -103,7 +109,7 @@ function NewsListCard({
 }
 
 export default async function NewsIndexPage() {
-  const t = await getTranslations("news");
+  const [t, locale] = await Promise.all([getTranslations("news"), getLocale()]);
   const articles = await getArticlesWithFallback(50);
   const featuredArticle = articles[0] ?? null;
   const remainingArticles = featuredArticle
@@ -163,7 +169,12 @@ export default async function NewsIndexPage() {
                   </div>
                   <div className="inline-flex items-center gap-3 rounded-full border border-[rgba(123,155,236,0.22)] bg-[rgba(11,25,65,0.32)] px-4 py-3">
                     <CalendarDays className="size-4 text-[#9cc7ff]" />
-                    <span className="text-[14px] font-semibold">{featuredArticle.publishedAt}</span>
+                    <time
+                      dateTime={getNewsPublishedTime(featuredArticle.publishedAt) ?? featuredArticle.publishedAt}
+                      className="text-[14px] font-semibold"
+                    >
+                      {formatNewsDate(featuredArticle.publishedAt, locale)}
+                    </time>
                   </div>
                 </div>
               ) : null}
@@ -239,6 +250,7 @@ export default async function NewsIndexPage() {
                   key={article.id}
                   article={article}
                   readMoreLabel={t("readMore")}
+                  locale={locale}
                 />
               ))}
             </div>
