@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { BookOpen, Download } from "lucide-react";
+import { Download } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 import { ArcaneLinkButton } from "@/components/ui/arcane-button";
 import { imgHeader, imgMainLogo } from "@/lib/assets";
@@ -20,35 +20,36 @@ export async function HeroSection() {
         className="object-cover object-[62%_center] lg:object-center"
       />
 
-      <div className="absolute inset-0 bg-[#001030]/50" />
+      <div className="absolute inset-0 bg-[#001030]/35" />
 
-      <div className="relative mx-auto flex h-full max-w-[1533px] items-center px-5 pt-[56px] sm:px-8 xl:pt-[75px]">
-        <div data-hero-copy className="w-full max-w-[640px] text-left">
-          <div className="relative h-[104px] w-[270px] sm:h-[116px] sm:w-[305px]">
+      <div className="relative flex h-full items-center justify-center px-5 pt-[56px] sm:px-8 xl:pt-[75px]">
+        <div data-hero-copy className="flex w-full max-w-[760px] flex-col items-center text-center">
+          <h1 className="relative h-[122px] w-[280px] sm:h-[148px] sm:w-[340px] lg:h-[175px] lg:w-[400px]">
+            <span className="sr-only">Arcane NosTale private server</span>
             <Image
               src={imgMainLogo}
               alt="Arcane"
               fill
               unoptimized
-              className="object-contain object-left"
+              className="object-contain"
             />
-          </div>
-
-          <h1
-            className="mt-4 text-[34px] font-extrabold leading-[1.08] text-white sm:text-[44px] lg:text-[52px]"
-            style={{ textShadow: "0 3px 18px rgba(0, 8, 30, 0.72)" }}
-          >
-            A fresh NosTale server.
           </h1>
 
           <p
-            className="mt-4 max-w-[560px] text-[15px] font-semibold leading-[1.65] text-white sm:text-[17px]"
-            style={{ textShadow: "0 2px 12px rgba(0, 8, 30, 0.82)" }}
+            className="mt-4 text-[22px] font-extrabold text-white sm:text-[26px] lg:text-[30px]"
+            style={{ textShadow: "0 3px 16px rgba(0, 8, 30, 0.9)" }}
+          >
+            Fresh NosTale server
+          </p>
+
+          <p
+            className="mt-2 max-w-[560px] text-[14px] font-semibold leading-6 text-white sm:text-[16px]"
+            style={{ textShadow: "0 2px 12px rgba(0, 8, 30, 0.9)" }}
           >
             Faster progression, active raids and PvP, and a fair shop.
           </p>
 
-          <div className="mt-7 flex flex-col gap-3 sm:flex-row">
+          <div className="mt-7">
             <ArcaneLinkButton
               href={ARCANE_INSTALLER_DOWNLOAD_URL}
               download={ARCANE_INSTALLER_FILE_NAME}
@@ -60,18 +61,6 @@ export async function HeroSection() {
               <span className="flex items-center justify-center gap-2">
                 <Download className="size-5" />
                 {t("pcDownload")}
-              </span>
-            </ArcaneLinkButton>
-
-            <ArcaneLinkButton
-              href="/wiki"
-              variant="accent"
-              size="lg"
-              className="w-[240px] h-[58px] lg:w-[278px] lg:h-[68px]"
-            >
-              <span className="flex items-center justify-center gap-2">
-                <BookOpen className="size-5" />
-                Server guide
               </span>
             </ArcaneLinkButton>
           </div>
