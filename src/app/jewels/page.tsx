@@ -1,3 +1,7 @@
+import { getPageMetadata } from "@/lib/seo";
+
+export const metadata = getPageMetadata("/jewels");
+
 import Image from "next/image";
 import { getTranslations } from "next-intl/server";
 import { Gem, MapPin, ShieldCheck, Sparkles, Swords } from "lucide-react";

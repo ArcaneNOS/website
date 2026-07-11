@@ -1,3 +1,7 @@
+import { getPageMetadata } from "@/lib/seo";
+
+export const metadata = getPageMetadata("/wiki");
+
 import Link from "next/link";
 import { getTranslations } from "next-intl/server";
 import { ArrowRight, BookOpenText, Clock3, Gauge, ShieldCheck, Sparkles } from "lucide-react";

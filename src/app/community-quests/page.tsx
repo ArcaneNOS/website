@@ -1,3 +1,7 @@
+import { getPageMetadata } from "@/lib/seo";
+
+export const metadata = getPageMetadata("/community-quests");
+
 import Image from "next/image";
 import { getTranslations } from "next-intl/server";
 import type { LucideIcon } from "lucide-react";

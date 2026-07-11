@@ -1,3 +1,7 @@
+import { getPageMetadata } from "@/lib/seo";
+
+export const metadata = getPageMetadata("/raid-boxes");
+
 import Image from "next/image";
 import Link from "next/link";
 import { getTranslations } from "next-intl/server";

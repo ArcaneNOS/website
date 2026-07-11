@@ -1,3 +1,7 @@
+import { getPageMetadata } from "@/lib/seo";
+
+export const metadata = getPageMetadata("/arena");
+
 import { getTranslations } from "next-intl/server";
 import type { LucideIcon } from "lucide-react";
 import { Clock3, ShieldCheck, Sparkles, UsersRound } from "lucide-react";

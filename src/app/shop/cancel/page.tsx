@@ -1,4 +1,7 @@
 import Link from "next/link";
+import { NO_INDEX_METADATA } from "@/lib/seo";
+
+export const metadata = NO_INDEX_METADATA;
 import { redirect } from "next/navigation";
 import { getTranslations } from "next-intl/server";
 import { Footer } from "@/components/layout/footer";

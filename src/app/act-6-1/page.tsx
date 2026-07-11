@@ -1,3 +1,7 @@
+import { getPageMetadata } from "@/lib/seo";
+
+export const metadata = getPageMetadata("/act-6-1");
+
 import { Hammer, ScrollText, ShieldCheck } from "lucide-react";
 import { WikiDataTable, WikiRecipeTable } from "@/components/wiki/wiki-data-table";
 import { WikiPageHeader } from "@/components/wiki/wiki-page-header";

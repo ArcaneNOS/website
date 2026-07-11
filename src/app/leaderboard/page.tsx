@@ -1,3 +1,7 @@
+import { getPageMetadata } from "@/lib/seo";
+
+export const metadata = getPageMetadata("/leaderboard");
+
 import Link from "next/link";
 import {
   ChevronLeft,

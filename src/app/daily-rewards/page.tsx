@@ -1,6 +1,9 @@
 import { Footer } from "@/components/layout/footer";
 import { Navbar } from "@/components/layout/navbar";
 import { DailyRewardsPageContent } from "@/components/daily-rewards/daily-rewards-page-content";
+import { NO_INDEX_METADATA } from "@/lib/seo";
+
+export const metadata = NO_INDEX_METADATA;
 
 export default function DailyRewardsPage() {
   return (

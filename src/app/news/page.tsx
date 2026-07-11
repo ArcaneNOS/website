@@ -1,3 +1,7 @@
+import { getPageMetadata } from "@/lib/seo";
+
+export const metadata = getPageMetadata("/news");
+
 import Image from "next/image";
 import Link from "next/link";
 import { CalendarDays, ChevronLeft, PenSquare } from "lucide-react";

@@ -1,3 +1,7 @@
+import { getPageMetadata } from "@/lib/seo";
+
+export const metadata = getPageMetadata("/seal-mechanics");
+
 import Image from "next/image";
 import { getTranslations } from "next-intl/server";
 import { MapPin, Package, Skull } from "lucide-react";

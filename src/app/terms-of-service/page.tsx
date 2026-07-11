@@ -1,10 +1,7 @@
-import type { Metadata } from "next";
 import { LegalPage, type LegalSection } from "@/components/legal/legal-page";
+import { getPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Terms of Service | Arcane",
-  description: "Terms of Service for the Arcane website, game services, and digital purchases.",
-};
+export const metadata = getPageMetadata("/terms-of-service");
 
 const sections: LegalSection[] = [
   {

@@ -1,3 +1,7 @@
+import { getPageMetadata } from "@/lib/seo";
+
+export const metadata = getPageMetadata("/act4-rework");
+
 import { Package, ScrollText } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 import { WikiBackLink } from "@/components/wiki/wiki-back-link";

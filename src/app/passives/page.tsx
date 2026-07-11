@@ -1,3 +1,7 @@
+import { getPageMetadata } from "@/lib/seo";
+
+export const metadata = getPageMetadata("/passives");
+
 import Image from "next/image";
 import { getTranslations } from "next-intl/server";
 import { BookOpen, Clock3, Crosshair, Flame, Gauge, MapPin, Moon, Package, Shield, Sparkles, Sun, Sword, Waves } from "lucide-react";

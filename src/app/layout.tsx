@@ -7,6 +7,15 @@ import { cn } from "@/lib/utils";
 import { AuthProvider } from "@/components/providers/auth-provider";
 import { SWRProvider } from "@/components/providers/swr-provider";
 import { getServerUser } from "@/lib/server-auth";
+import { DISCORD_INVITE_URL, INSTAGRAM_URL, YOUTUBE_URL } from "@/lib/social-links";
+import {
+  DEFAULT_DESCRIPTION,
+  DEFAULT_TITLE,
+  SITE_NAME,
+  SITE_URL,
+  SOCIAL_IMAGE,
+  absoluteUrl,
+} from "@/lib/seo";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-sans" });
 
@@ -33,18 +42,57 @@ const wikiMono = IBM_Plex_Mono({
   weight: ["500", "600"],
 });
 
-const siteUrl = "https://arcanegn.com";
-const siteTitle = "Arcane - NosTale Private Server";
-const siteDescription = "Arcane is a fresh NosTale private server with faster early progression, fair shop packs, daily rewards, arena ranks, raids, and live account tools.";
+const structuredData = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": `${SITE_URL}/#organization`,
+      name: SITE_NAME,
+      url: SITE_URL,
+      logo: {
+        "@type": "ImageObject",
+        url: absoluteUrl("/assets/main-logo.webp"),
+      },
+      sameAs: [DISCORD_INVITE_URL, YOUTUBE_URL, INSTAGRAM_URL],
+    },
+    {
+      "@type": "WebSite",
+      "@id": `${SITE_URL}/#website`,
+      name: SITE_NAME,
+      url: SITE_URL,
+      description: DEFAULT_DESCRIPTION,
+      inLanguage: "en",
+      publisher: { "@id": `${SITE_URL}/#organization` },
+    },
+    {
+      "@type": "VideoGame",
+      "@id": `${SITE_URL}/#game`,
+      name: "Arcane",
+      url: SITE_URL,
+      description: DEFAULT_DESCRIPTION,
+      image: absoluteUrl(SOCIAL_IMAGE),
+      genre: ["MMORPG", "Fantasy"],
+      gamePlatform: "PC game",
+      operatingSystem: "Windows",
+      isAccessibleForFree: true,
+      publisher: { "@id": `${SITE_URL}/#organization` },
+    },
+  ],
+};
 
 export const metadata: Metadata = {
-  metadataBase: new URL(siteUrl),
-  applicationName: "Arcane",
+  metadataBase: new URL(SITE_URL),
+  applicationName: SITE_NAME,
   title: {
-    default: siteTitle,
+    default: DEFAULT_TITLE,
     template: "%s | Arcane",
   },
-  description: siteDescription,
+  description: DEFAULT_DESCRIPTION,
+  category: "games",
+  creator: SITE_NAME,
+  publisher: SITE_NAME,
+  authors: [{ name: "Arcane Team", url: SITE_URL }],
   keywords: [
     "NosTale private server",
     "NosTale server",
@@ -58,28 +106,43 @@ export const metadata: Metadata = {
     "NosTale specialist progression",
     "free NosTale server",
   ],
-  alternates: {
-    canonical: "/",
-  },
   openGraph: {
-    title: siteTitle,
-    description: siteDescription,
-    url: siteUrl,
-    siteName: "Arcane",
+    title: DEFAULT_TITLE,
+    description: DEFAULT_DESCRIPTION,
+    url: SITE_URL,
+    siteName: SITE_NAME,
     type: "website",
     locale: "en_US",
+    images: [
+      {
+        url: absoluteUrl(SOCIAL_IMAGE),
+        width: 1920,
+        height: 1080,
+        alt: "Arcane NosTale private server",
+      },
+    ],
   },
   twitter: {
-    card: "summary",
-    title: siteTitle,
-    description: siteDescription,
+    card: "summary_large_image",
+    title: DEFAULT_TITLE,
+    description: DEFAULT_DESCRIPTION,
+    images: [absoluteUrl(SOCIAL_IMAGE)],
   },
   robots: {
     index: true,
     follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
   },
+  manifest: "/manifest.webmanifest",
   icons: {
     icon: "/favicon.ico",
+    shortcut: "/favicon.ico",
   },
 };
 
@@ -94,6 +157,12 @@ export default async function RootLayout({
 
   return (
     <html lang={locale} className={cn("font-sans", inter.variable, openSans.variable, wikiDisplay.variable, wikiBody.variable, wikiMono.variable)}>
+      <head>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replace(/</g, "\\u003c") }}
+        />
+      </head>
       <body
         className="antialiased"
       >

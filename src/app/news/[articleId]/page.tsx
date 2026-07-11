@@ -14,6 +14,13 @@ import {
 } from "@/lib/assets";
 import { getArticleContentBlocks } from "@/lib/article-content";
 import { buildNewsHref } from "@/lib/news";
+import {
+  DEFAULT_DESCRIPTION,
+  SITE_NAME,
+  SITE_URL,
+  absoluteUrl,
+  createArticleMetadata,
+} from "@/lib/seo";
 import { getArticleById, getArticlesWithFallback } from "@/services/news.service";
 import type { Article } from "@/types/api";
 
@@ -22,6 +29,44 @@ type NewsArticlePageProps = {
     articleId: string;
   }>;
 };
+
+function parsePublishedTime(value: string): string | undefined {
+  const parts = value.match(/(\d{4})\D+(\d{1,2})\D+(\d{1,2})(?:\D+(\d{1,2})\D+(\d{1,2}))?/);
+
+  if (parts) {
+    const [, year, month, day, hour = "0", minute = "0"] = parts;
+    const date = new Date(Date.UTC(Number(year), Number(month) - 1, Number(day), Number(hour), Number(minute)));
+
+    if (!Number.isNaN(date.getTime())) {
+      return date.toISOString();
+    }
+  }
+
+  const timestamp = Date.parse(value);
+  return Number.isNaN(timestamp) ? undefined : new Date(timestamp).toISOString();
+}
+
+export async function generateMetadata({ params }: NewsArticlePageProps) {
+  const { articleId } = await params;
+  const article = await getArticleById(articleId);
+
+  if (!article) {
+    return {
+      title: "News article",
+      robots: { index: false, follow: false },
+    };
+  }
+
+  return createArticleMetadata({
+    title: article.title,
+    description: article.summary || DEFAULT_DESCRIPTION,
+    path: buildNewsHref(article.id),
+    image: article.image || undefined,
+    author: article.author,
+    tags: article.tags,
+    publishedTime: parsePublishedTime(article.publishedAt),
+  });
+}
 
 async function getRelatedArticles(currentArticleId: string) {
   const articles = await getArticlesWithFallback(6);
@@ -102,9 +147,41 @@ export default async function NewsArticlePage({ params }: NewsArticlePageProps) 
 
   const relatedArticles = await getRelatedArticles(article.id);
   const contentBlocks = getArticleContentBlocks(article);
+  const publishedTime = parsePublishedTime(article.publishedAt);
+  const articleUrl = absoluteUrl(buildNewsHref(article.id));
+  const articleStructuredData = {
+    "@context": "https://schema.org",
+    "@type": "NewsArticle",
+    headline: article.title,
+    description: article.summary || DEFAULT_DESCRIPTION,
+    mainEntityOfPage: articleUrl,
+    url: articleUrl,
+    image: article.image ? [absoluteUrl(article.image)] : undefined,
+    datePublished: publishedTime,
+    dateModified: publishedTime,
+    keywords: article.tags.join(", "),
+    author: {
+      "@type": "Organization",
+      name: article.author,
+      url: SITE_URL,
+    },
+    publisher: {
+      "@type": "Organization",
+      name: SITE_NAME,
+      url: SITE_URL,
+      logo: {
+        "@type": "ImageObject",
+        url: absoluteUrl("/assets/main-logo.webp"),
+      },
+    },
+  };
 
   return (
     <main className="min-h-screen bg-[#001030]">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(articleStructuredData).replace(/</g, "\\u003c") }}
+      />
       <Navbar />
 
       <section className="relative overflow-hidden pt-[108px] lg:pt-[140px]">

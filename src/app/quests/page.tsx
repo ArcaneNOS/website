@@ -1,3 +1,7 @@
+import { getPageMetadata } from "@/lib/seo";
+
+export const metadata = getPageMetadata("/quests");
+
 import { getTranslations } from "next-intl/server";
 import { QuestWorkbench } from "@/components/quests/quest-workbench";
 import { MAIN_QUEST_CHAPTERS } from "@/lib/quests";

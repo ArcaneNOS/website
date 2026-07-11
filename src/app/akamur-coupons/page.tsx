@@ -1,3 +1,7 @@
+import { getPageMetadata } from "@/lib/seo";
+
+export const metadata = getPageMetadata("/akamur-coupons");
+
 import Image from "next/image";
 import { getTranslations } from "next-intl/server";
 import { ChevronRight, MapPin, Ticket, UserRound } from "lucide-react";
