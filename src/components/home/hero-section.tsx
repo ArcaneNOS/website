@@ -1,66 +1,79 @@
 import Image from "next/image";
-import { getTranslations } from "next-intl/server";
-import { ArcaneLinkButton } from "@/components/ui/arcane-button";
+import Link from "next/link";
+import { BookOpen, CircleCheck, Download } from "lucide-react";
 import { imgHeader, imgMainLogo } from "@/lib/assets";
 import { ARCANE_INSTALLER_DOWNLOAD_URL, ARCANE_INSTALLER_FILE_NAME } from "@/lib/downloads";
 
-const heroPills = ["Fresh start", "Faster SP path", "Fair shop"];
+const heroBenefits = ["Faster progression", "Fair shop", "Active competition"];
 
 export async function HeroSection() {
-  const t = await getTranslations("hero");
-
   return (
-    <section
-      className="relative h-[92svh] w-full overflow-hidden bg-cover bg-center bg-no-repeat"
-      style={{ backgroundImage: `url(${imgHeader})` }}
-    >
-      <link rel="preload" as="image" href={imgHeader} fetchPriority="high" />
+    <section className="relative h-[calc(100svh-24px)] min-h-[540px] max-h-[820px] w-full overflow-hidden bg-[#001030]">
+      <Image
+        src={imgHeader}
+        alt="Arcane's sky harbor and airship"
+        fill
+        priority
+        unoptimized
+        sizes="100vw"
+        className="object-cover object-[64%_center] lg:object-center"
+      />
 
-      <div className="absolute left-1/2 top-[18%] sm:top-[20%] lg:top-[22%] -translate-x-1/2 w-[78vw] sm:w-[58vw] md:w-[48vw] lg:w-[520px] aspect-[651/284]">
-        <Image
-          src={imgMainLogo}
-          alt="Arcane"
-          fill
-          unoptimized
-          className="object-contain"
-        />
-      </div>
+      <div className="absolute inset-0 bg-[#001030]/70 lg:hidden" />
+      <div className="absolute inset-y-0 left-0 hidden w-[68%] bg-[#001030]/95 [clip-path:polygon(0_0,84%_0,100%_50%,84%_100%,0_100%)] lg:block" />
 
-      <div className="absolute left-1/2 top-[48%] w-[min(88vw,820px)] -translate-x-1/2 text-center">
-        <h1
-          className="mx-auto text-[24px] sm:text-[32px] lg:text-[42px] font-bold leading-[1.12] text-white"
-          style={{ textShadow: "0 3px 18px rgba(0, 13, 39, 0.85)" }}
-        >
-          Fresh NosTale progression, without the old walls.
-        </h1>
-        <p
-          className="mx-auto mt-3 max-w-[660px] text-[14px] sm:text-[16px] lg:text-[18px] font-semibold leading-[1.55] text-[#d9ecff]"
-          style={{ textShadow: "0 2px 12px rgba(0, 13, 39, 0.9)" }}
-        >
-          Start faster, build your specialist cards with clear goals, join raids and arena ranks, and keep moving every day.
-        </p>
-        <div className="mt-5 flex flex-wrap items-center justify-center gap-2 sm:gap-3">
-          {heroPills.map((pill) => (
-            <span
-              key={pill}
-              className="border border-[#9cc7ff]/40 bg-[#061636]/65 px-3 py-1 text-[12px] sm:text-[13px] font-bold uppercase text-[#d9ecff] shadow-[0_8px_24px_rgba(0,0,0,0.2)]"
+      <div className="relative mx-auto flex h-full max-w-[1440px] items-center px-5 pt-[56px] sm:px-8 xl:px-14 xl:pt-[75px]">
+        <div data-hero-copy className="w-full max-w-[620px] text-left">
+          <div className="relative h-[92px] w-[242px] sm:h-[110px] sm:w-[290px]">
+            <Image
+              src={imgMainLogo}
+              alt="Arcane"
+              fill
+              unoptimized
+              className="object-contain object-left"
+            />
+          </div>
+
+          <p className="mt-2 text-[13px] font-extrabold uppercase text-[#7dd3fc] sm:text-[14px]">
+            Fresh-start international server
+          </p>
+
+          <h1 className="mt-3 max-w-[580px] text-[34px] font-extrabold leading-[1.08] text-white sm:text-[44px] lg:text-[52px]">
+            A faster, fairer NosTale server.
+          </h1>
+
+          <p className="mt-4 max-w-[560px] text-[15px] font-semibold leading-[1.65] text-[#d7e7fb] sm:text-[17px]">
+            Build specialist cards, push raids, and climb live rankings on progression that respects your time.
+          </p>
+
+          <div className="mt-7 flex flex-col gap-3 sm:flex-row">
+            <a
+              href={ARCANE_INSTALLER_DOWNLOAD_URL}
+              download={ARCANE_INSTALLER_FILE_NAME}
+              className="inline-flex h-[52px] items-center justify-center gap-2 rounded-md bg-[#fecc08] px-6 text-[15px] font-extrabold text-[#17213d] shadow-[0_12px_30px_rgba(254,204,8,0.2)] transition-colors hover:bg-[#ffe05a] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
             >
-              {pill}
-            </span>
-          ))}
-        </div>
-      </div>
+              <Download className="size-5" />
+              Download for Windows
+            </a>
 
-      <div className="absolute left-1/2 bottom-[6%] sm:bottom-[7%] lg:bottom-[8%] -translate-x-1/2">
-        <ArcaneLinkButton
-          href={ARCANE_INSTALLER_DOWNLOAD_URL}
-          download={ARCANE_INSTALLER_FILE_NAME}
-          prefetch={false}
-          variant="primary"
-          size="lg"
-        >
-          {t("pcDownload")}
-        </ArcaneLinkButton>
+            <Link
+              href="/wiki"
+              className="inline-flex h-[52px] items-center justify-center gap-2 rounded-md border border-[rgba(183,215,255,0.48)] bg-[rgba(5,24,57,0.72)] px-6 text-[15px] font-bold text-white transition-colors hover:bg-[rgba(20,54,101,0.88)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+            >
+              <BookOpen className="size-5" />
+              Explore the server
+            </Link>
+          </div>
+
+          <ul className="mt-6 flex flex-wrap gap-x-5 gap-y-2 text-[13px] font-bold text-[#d7e7fb] sm:text-[14px]">
+            {heroBenefits.map((benefit) => (
+              <li key={benefit} className="flex items-center gap-2">
+                <CircleCheck className="size-4 text-[#7dd3fc]" />
+                {benefit}
+              </li>
+            ))}
+          </ul>
+        </div>
       </div>
     </section>
   );

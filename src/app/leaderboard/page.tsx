@@ -1,4 +1,3 @@
-import Image from "next/image";
 import Link from "next/link";
 import {
   ChevronLeft,
@@ -10,23 +9,28 @@ import {
   Trophy,
 } from "lucide-react";
 import { getTranslations } from "next-intl/server";
-import { Navbar } from "@/components/layout/navbar";
 import { Footer } from "@/components/layout/footer";
-import { imgIcon4, imgRectangle, imgRectangle4 } from "@/lib/assets";
+import { Navbar } from "@/components/layout/navbar";
+import { RANK_STYLES, DEFAULT_RANK_STYLE } from "@/components/leaderboard/rank-styles";
+import { imgRectangle } from "@/lib/assets";
 import { getLeaderboardOverview } from "@/services/leaderboard.service";
 import type { LeaderboardEntry, LeaderboardSection } from "@/types/api";
 
-const SECTION_ICONS = new Map([
-  ["level", Trophy],
-  ["reputation", Sparkles],
-  ["act4-pvp", Swords],
-  ["arena", Shield],
-  ["compliments", Medal],
-  ["raid-speed", Clock3],
-]);
-
-function getSectionIcon(sectionId: string) {
-  return SECTION_ICONS.get(sectionId) ?? Trophy;
+function SectionIcon({ sectionId, className }: { sectionId: string; className: string }) {
+  switch (sectionId) {
+    case "reputation":
+      return <Sparkles className={className} />;
+    case "act4-pvp":
+      return <Swords className={className} />;
+    case "arena":
+      return <Shield className={className} />;
+    case "compliments":
+      return <Medal className={className} />;
+    case "raid-speed":
+      return <Clock3 className={className} />;
+    default:
+      return <Trophy className={className} />;
+  }
 }
 
 function LeaderboardRow({
@@ -41,51 +45,57 @@ function LeaderboardRow({
     : entry.secondaryDisplayValue;
 
   return (
-    <li className="grid min-w-0 grid-cols-[42px_minmax(0,1fr)] gap-3 border-b border-[rgba(136,166,236,0.14)] px-3 py-3 last:border-b-0 sm:grid-cols-[52px_minmax(0,1fr)_150px] sm:px-4">
-      <div className="flex size-10 items-center justify-center rounded-md bg-[rgba(254,204,8,0.12)] text-[14px] font-extrabold text-[#fecc08]">
+    <li className="grid min-w-0 grid-cols-[40px_minmax(0,1fr)_minmax(76px,auto)] items-center gap-3 border-b border-[rgba(136,166,236,0.12)] px-4 py-3 last:border-b-0 sm:grid-cols-[44px_minmax(0,1fr)_150px]">
+      <span
+        className={`flex size-9 items-center justify-center rounded-md border text-[13px] font-extrabold ${RANK_STYLES[entry.rank] ?? DEFAULT_RANK_STYLE}`}
+      >
         {entry.rank}
-      </div>
+      </span>
 
       <div className="min-w-0">
         <div className="truncate text-[15px] font-extrabold text-white">{entry.characterName}</div>
-        <div className="mt-1 flex min-w-0 flex-wrap gap-x-3 gap-y-1 text-[12px] font-semibold text-[rgba(219,230,251,0.68)]">
-          {entry.class ? <span>{entry.class}</span> : null}
-          {entry.level > 0 ? <span>Lv. {entry.level}{entry.heroLevel > 0 ? `+${entry.heroLevel}` : ""}</span> : null}
-          {secondary ? <span className="min-w-0 truncate">{secondary}</span> : null}
+        <div className="mt-1 flex min-w-0 gap-2 text-[11px] font-semibold text-[#91a8ca] sm:text-[12px]">
+          {entry.class ? <span className="shrink-0">{entry.class}</span> : null}
+          {secondary ? <span className="truncate">{secondary}</span> : null}
         </div>
         {entry.memberNames.length > 1 ? (
-          <div className="mt-1 truncate text-[11px] font-semibold text-[rgba(219,230,251,0.48)]">
+          <div className="mt-1 truncate text-[11px] font-semibold text-[#7085a7]">
             {entry.memberNames.join(", ")}
           </div>
         ) : null}
       </div>
 
-      <div className="col-span-2 flex items-center justify-between rounded-md border border-[rgba(136,166,236,0.16)] bg-[rgba(255,255,255,0.04)] px-3 py-2 sm:col-span-1 sm:block sm:border-0 sm:bg-transparent sm:px-0 sm:py-0 sm:text-right">
-        <span className="text-[11px] font-bold uppercase tracking-[0.08em] text-[rgba(219,230,251,0.52)] sm:block">
+      <div className="min-w-0 text-right">
+        <span className="block truncate text-[10px] font-bold uppercase text-[#7085a7] sm:text-[11px]">
           {metricLabel}
         </span>
-        <span className="text-[15px] font-extrabold text-[#fecc08] sm:mt-1 sm:block">{entry.displayValue}</span>
+        <span className="mt-1 block truncate text-[13px] font-extrabold text-[#fecc08] sm:text-[15px]">
+          {entry.displayValue}
+        </span>
       </div>
     </li>
   );
 }
 
-function LeaderboardSectionCard({ section }: { section: LeaderboardSection }) {
-  const Icon = getSectionIcon(section.id);
-
+function LeaderboardBoard({ section }: { section: LeaderboardSection }) {
   return (
-    <section className="scroll-mt-28 rounded-md border border-[rgba(132,167,248,0.24)] bg-[rgba(3,15,45,0.86)] shadow-[0_18px_50px_rgba(0,0,0,0.22)]">
-      <div className="flex min-w-0 items-center gap-3 border-b border-[rgba(136,166,236,0.16)] px-4 py-4">
-        <span className="flex size-10 shrink-0 items-center justify-center rounded-md bg-[rgba(156,199,255,0.1)] text-[#9cc7ff]">
-          <Icon className="size-5" />
-        </span>
-        <div className="min-w-0">
-          <h2 className="truncate text-[20px] font-extrabold text-white">{section.title}</h2>
-          <p className="mt-1 text-[12px] font-bold uppercase tracking-[0.12em] text-[#9cc7ff]">
-            {section.metricLabel}
-          </p>
+    <section
+      id={section.id}
+      className="scroll-mt-28 overflow-hidden rounded-md border border-[rgba(132,167,248,0.24)] bg-[rgba(3,15,45,0.94)] shadow-[0_18px_50px_rgba(0,0,0,0.22)]"
+    >
+      <header className="flex min-w-0 items-center justify-between gap-4 border-b border-[rgba(136,166,236,0.16)] px-4 py-4 sm:px-5">
+        <div className="flex min-w-0 items-center gap-3">
+          <span className="flex size-10 shrink-0 items-center justify-center rounded-md bg-[rgba(107,188,243,0.12)] text-[#7dd3fc]">
+            <SectionIcon sectionId={section.id} className="size-5" />
+          </span>
+          <h2 className="truncate text-[18px] font-extrabold text-white sm:text-[20px]">
+            {section.title}
+          </h2>
         </div>
-      </div>
+        <span className="shrink-0 text-[11px] font-bold uppercase text-[#91a8ca]">
+          {section.metricLabel}
+        </span>
+      </header>
 
       {section.entries.length > 0 ? (
         <ol>
@@ -98,7 +108,7 @@ function LeaderboardSectionCard({ section }: { section: LeaderboardSection }) {
           ))}
         </ol>
       ) : (
-        <div className="px-4 py-10 text-center text-[14px] font-semibold text-[rgba(219,230,251,0.62)]">
+        <div className="px-4 py-12 text-center text-[14px] font-semibold text-[#91a8ca]">
           No records yet.
         </div>
       )}
@@ -121,52 +131,66 @@ export default async function LeaderboardPage() {
     <main className="min-h-screen bg-[#001030]">
       <Navbar />
 
-      <section className="relative overflow-hidden pt-[110px] lg:pt-[145px]">
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_0%,rgba(57,94,177,0.36),transparent_44%),linear-gradient(180deg,rgba(5,18,50,0.92)_0%,#001030_100%)]" />
-
-        <div className="relative mx-auto max-w-[1280px] px-4 pb-16 lg:px-8">
+      <section className="border-b border-[rgba(132,167,248,0.18)] bg-[#061636] pt-[92px] lg:pt-[118px]">
+        <div className="mx-auto max-w-[1280px] px-4 pb-12 lg:px-8 lg:pb-16">
           <Link
             href="/"
-            className="inline-flex items-center gap-2 rounded-full border border-[rgba(123,155,236,0.22)] bg-[rgba(224,231,242,0.08)] px-4 py-2 text-[13px] font-semibold text-[#d8e6ff] transition-colors hover:border-[rgba(123,155,236,0.38)] hover:bg-[rgba(224,231,242,0.14)]"
+            className="inline-flex h-10 items-center gap-2 rounded-md border border-[rgba(123,155,236,0.28)] bg-[rgba(224,231,242,0.06)] px-4 text-[13px] font-bold text-[#d8e6ff] transition-colors hover:bg-[rgba(224,231,242,0.12)]"
           >
             <ChevronLeft className="size-4" />
             {t("home")}
           </Link>
 
-          <div className="mt-10 max-w-[760px]">
-            <div className="flex items-center gap-3">
-              <Image src={imgIcon4} alt="" width={14} height={14} unoptimized />
-              <span className="text-[14px] font-semibold uppercase tracking-[0.22em] text-[#9cc7ff]">
+          <div className="mt-8 flex max-w-[860px] items-start gap-4">
+            <span className="mt-1 hidden size-12 shrink-0 items-center justify-center rounded-md bg-[rgba(254,204,8,0.12)] text-[#fecc08] sm:flex">
+              <Trophy className="size-6" />
+            </span>
+            <div>
+              <p className="text-[13px] font-bold uppercase text-[#7dd3fc]">
                 {t("leaderboardEyebrow")}
-              </span>
+              </p>
+              <h1 className="mt-3 text-[38px] font-extrabold leading-[1.06] text-white sm:text-[48px] lg:text-[56px]">
+                {t("leaderboardTitle")}
+              </h1>
+              <p className="mt-4 max-w-[760px] text-[15px] font-semibold leading-7 text-[#b9c9e1] sm:text-[17px]">
+                {t("leaderboardSubtitle")}
+              </p>
             </div>
-
-            <h1 className="mt-6 text-[44px] font-bold leading-[1.02] text-white sm:text-[56px] lg:text-[74px]">
-              {t("leaderboardTitle")}
-            </h1>
-
-            <div className="mt-5 h-[11px] w-[90px] overflow-hidden">
-              <Image src={imgRectangle4} alt="" width={90} height={11} unoptimized />
-            </div>
-
-            <p className="mt-6 max-w-[720px] text-[17px] leading-8 text-[rgba(255,255,255,0.8)] lg:text-[19px]">
-              {t("leaderboardSubtitle")}
-            </p>
           </div>
+
+          {sections.length > 0 ? (
+            <nav
+              aria-label="Leaderboard categories"
+              className="mt-9 flex gap-2 overflow-x-auto border-y border-[rgba(132,167,248,0.16)] py-3"
+            >
+              {sections.map((section) => {
+                return (
+                  <a
+                    key={section.id}
+                    href={`#${section.id}`}
+                    className="inline-flex h-10 shrink-0 items-center gap-2 rounded-md px-3 text-[13px] font-bold text-[#c8d8ef] transition-colors hover:bg-[rgba(107,188,243,0.12)] hover:text-white"
+                  >
+                    <SectionIcon sectionId={section.id} className="size-4 text-[#7dd3fc]" />
+                    {section.title}
+                  </a>
+                );
+              })}
+            </nav>
+          ) : null}
         </div>
       </section>
 
       <section
-        className="relative overflow-hidden bg-cover bg-top bg-no-repeat py-14 lg:py-20"
+        className="relative bg-cover bg-top bg-no-repeat py-12 lg:py-16"
         style={{ backgroundImage: `url(${imgRectangle})` }}
       >
         <div className="mx-auto grid max-w-[1280px] gap-5 px-4 lg:grid-cols-2 lg:px-8">
           {sections.length > 0 ? (
             sections.map((section) => (
-              <LeaderboardSectionCard key={section.id} section={section} />
+              <LeaderboardBoard key={section.id} section={section} />
             ))
           ) : (
-            <div className="rounded-md border border-[rgba(132,167,248,0.24)] bg-[rgba(3,15,45,0.86)] px-5 py-12 text-center text-[15px] font-semibold text-[rgba(219,230,251,0.72)] lg:col-span-2">
+            <div className="rounded-md border border-[rgba(132,167,248,0.24)] bg-[rgba(3,15,45,0.94)] px-5 py-12 text-center text-[15px] font-semibold text-[#91a8ca] lg:col-span-2">
               {t("empty")}
             </div>
           )}

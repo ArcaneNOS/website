@@ -34,3 +34,25 @@ test("home ranking links to the full leaderboard page", async () => {
   assert.match(leaderboardServiceSource, /\/api\/leaderboard/);
   assert.match(leaderboardServiceSource, /cache: "no-store"/);
 });
+
+test("home hero keeps its offer readable and gives players a clear next step", async () => {
+  const heroSource = await readFile(new URL("../src/components/home/hero-section.tsx", import.meta.url), "utf8");
+
+  assert.match(heroSource, /data-hero-copy/);
+  assert.match(heroSource, /bg-\[#001030\]\/9[05]/);
+  assert.match(heroSource, /ARCANE_INSTALLER_DOWNLOAD_URL/);
+  assert.match(heroSource, /href="\/wiki"/);
+  assert.match(heroSource, /Download/);
+  assert.doesNotMatch(heroSource, /heroPills/);
+});
+
+test("leaderboards use one responsive live-data layout with rank-aware rows", async () => {
+  const rankingSource = await readFile(new URL("../src/components/home/ranking-section.tsx", import.meta.url), "utf8");
+  const leaderboardPageSource = await readFile(new URL("../src/app/leaderboard/page.tsx", import.meta.url), "utf8");
+
+  assert.doesNotMatch(rankingSource, /imgRankingBoard/);
+  assert.doesNotMatch(rankingSource, /mobile: boolean/);
+  assert.match(rankingSource, /RANK_STYLES/);
+  assert.match(leaderboardPageSource, /RANK_STYLES/);
+  assert.match(leaderboardPageSource, /href={`#\$\{section\.id\}`}/);
+});

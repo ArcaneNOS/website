@@ -1,60 +1,84 @@
-import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Sparkles, Swords, Trophy } from "lucide-react";
 import { getTranslations } from "next-intl/server";
+import { RANK_STYLES, DEFAULT_RANK_STYLE } from "@/components/leaderboard/rank-styles";
 import { SectionTitle } from "@/components/shared/section-title";
-import { imgRankingBoard } from "@/lib/assets";
 import { getLeaderboardOverview } from "@/services/leaderboard.service";
 import type { LeaderboardEntry, LeaderboardSection } from "@/types/api";
 
-const HOME_SECTION_IDS = new Set(["level", "act4-pvp", "raid-speed"]);
+const HOME_SECTION_IDS = new Set(["level", "reputation", "act4-pvp"]);
 
-function LeaderboardPreviewTable({
-  section,
-  mobile,
-}: {
-  section: LeaderboardSection;
-  mobile: boolean;
-}) {
-  return (
-    <article className="min-w-0 overflow-hidden rounded-md border border-[#263355] bg-[#09122d]">
-      <div className="border-b border-[#263355] px-3 py-2">
-        <h3 className={`${mobile ? "text-[14px]" : "text-[15px]"} truncate font-bold text-white`}>
-          {section.title}
-        </h3>
-        <p className="mt-0.5 truncate text-[11px] font-semibold uppercase tracking-[0.08em] text-[#fecc08]">
-          {section.metricLabel}
-        </p>
-      </div>
+function SectionIcon({ sectionId, className }: { sectionId: string; className: string }) {
+  if (sectionId === "reputation") {
+    return <Sparkles className={className} />;
+  }
 
-      <div className="divide-y divide-[#263355]">
-        {section.entries.slice(0, mobile ? 4 : 5).map((entry) => (
-          <div
-            key={`${section.id}-${entry.rank}-${entry.characterName}`}
-            className={`${mobile ? "grid-cols-[34px_minmax(0,1fr)_74px]" : "grid-cols-[38px_minmax(0,1fr)_92px]"} grid items-center gap-2 px-3 py-2`}
-          >
-            <span className="text-center text-[12px] font-bold text-[#9aa8cc]">{entry.rank}.</span>
-            <span className="min-w-0">
-              <span className="block truncate text-[13px] font-bold text-white">{entry.characterName}</span>
-              {entry.raidType ? (
-                <span className="block truncate text-[11px] font-semibold text-[#9aa8cc]">{entry.raidType}</span>
-              ) : entry.secondaryDisplayValue ? (
-                <span className="block truncate text-[11px] font-semibold text-[#9aa8cc]">{entry.secondaryDisplayValue}</span>
-              ) : null}
-            </span>
-            <span className="truncate text-right text-[12px] font-bold text-[#fecc08]">{entry.displayValue}</span>
-          </div>
-        ))}
-      </div>
-    </article>
-  );
+  if (sectionId === "act4-pvp") {
+    return <Swords className={className} />;
+  }
+
+  return <Trophy className={className} />;
 }
 
-function EmptyLeaderboard({ label }: { label: string }) {
+function getSecondaryValue(entry: LeaderboardEntry) {
+  if (entry.raidType) {
+    return `${entry.raidType}${entry.secondaryDisplayValue ? ` - ${entry.secondaryDisplayValue}` : ""}`;
+  }
+
+  return entry.secondaryDisplayValue;
+}
+
+function LeaderboardPreview({ section }: { section: LeaderboardSection }) {
   return (
-    <div className="flex h-full min-h-[190px] items-center justify-center rounded-md border border-[#263355] bg-[#09122d] px-5 text-center text-[14px] font-semibold text-[#9aa8cc]">
-      {label}
-    </div>
+    <article className="min-w-0 overflow-hidden rounded-md border border-[rgba(132,167,248,0.24)] bg-[#071633] shadow-[0_18px_46px_rgba(0,0,0,0.2)]">
+      <header className="flex items-center justify-between gap-4 border-b border-[rgba(132,167,248,0.16)] px-4 py-4">
+        <div className="flex min-w-0 items-center gap-3">
+          <span className="flex size-9 shrink-0 items-center justify-center rounded-md bg-[rgba(107,188,243,0.12)] text-[#7dd3fc]">
+            <SectionIcon sectionId={section.id} className="size-[18px]" />
+          </span>
+          <h3 className="truncate text-[16px] font-extrabold text-white">{section.title}</h3>
+        </div>
+        <span className="shrink-0 text-[11px] font-bold uppercase text-[#91a8ca]">
+          {section.metricLabel}
+        </span>
+      </header>
+
+      {section.entries.length > 0 ? (
+        <ol className="divide-y divide-[rgba(132,167,248,0.12)]">
+          {section.entries.slice(0, 5).map((entry) => {
+            const secondary = getSecondaryValue(entry);
+
+            return (
+              <li
+                key={`${section.id}-${entry.rank}-${entry.characterName}`}
+                className="grid min-h-[62px] grid-cols-[36px_minmax(0,1fr)_minmax(68px,auto)] items-center gap-3 px-4 py-2.5"
+              >
+                <span
+                  className={`flex size-8 items-center justify-center rounded-md border text-[12px] font-extrabold ${RANK_STYLES[entry.rank] ?? DEFAULT_RANK_STYLE}`}
+                >
+                  {entry.rank}
+                </span>
+                <span className="min-w-0">
+                  <span className="block truncate text-[14px] font-extrabold text-white">
+                    {entry.characterName}
+                  </span>
+                  <span className="mt-0.5 block truncate text-[11px] font-semibold text-[#8fa5c6]">
+                    {[entry.class, secondary].filter(Boolean).join(" - ")}
+                  </span>
+                </span>
+                <span className="truncate text-right text-[13px] font-extrabold text-[#fecc08]">
+                  {entry.displayValue}
+                </span>
+              </li>
+            );
+          })}
+        </ol>
+      ) : (
+        <div className="flex min-h-[310px] items-center justify-center px-5 text-center text-[14px] font-semibold text-[#91a8ca]">
+          No records yet.
+        </div>
+      )}
+    </article>
   );
 }
 
@@ -83,60 +107,35 @@ export async function RankingSection() {
         }]
       : [];
 
-  const sectionGrid = (mobile: boolean) => (
-    <>
-      {visibleSections.length > 0 ? (
-        <div className={`${mobile ? "grid-cols-1" : "grid-cols-3"} grid gap-3`}>
-          {visibleSections.map((section) => (
-            <LeaderboardPreviewTable key={section.id} section={section} mobile={mobile} />
-          ))}
-        </div>
-      ) : (
-        <EmptyLeaderboard label={t("empty")} />
-      )}
-
-      <div className="mt-4 flex justify-center">
-        <Link
-          href="/leaderboard"
-          className="inline-flex h-10 items-center justify-center gap-2 rounded-md border border-[#6684d9] bg-[#244a9d] px-5 text-[13px] font-bold uppercase tracking-[0.08em] text-white transition-colors hover:bg-[#2d58b9]"
-        >
-          {t("seeMore")}
-          <ArrowRight className="size-4" />
-        </Link>
-      </div>
-    </>
-  );
-
   return (
-    <section className="relative">
-      <div className="hidden lg:block relative w-full overflow-hidden">
-        <Image
-          src={imgRankingBoard}
-          alt=""
-          width={1934}
-          height={790}
-          unoptimized
-          className="w-full h-auto"
-        />
+    <section className="relative border-y border-[rgba(132,167,248,0.18)] bg-[#030d25] py-16 lg:py-20">
+      <div className="mx-auto max-w-[1280px] px-4 lg:px-8">
+        <SectionTitle title={t("leaderboardTitle")} />
 
-        <div className="absolute top-[50px] left-1/2 -translate-x-1/2">
-          <SectionTitle title={t("leaderboardTitle")} variant="dark" />
+        <div className="mx-auto mt-5 flex max-w-[760px] flex-col items-center gap-5 text-center sm:flex-row sm:justify-between sm:text-left">
+          <p className="text-[14px] font-semibold leading-6 text-[#a9bddb] sm:text-[15px]">
+            Live competition across progression, reputation, and PvP. Every position comes directly from the game server.
+          </p>
+          <Link
+            href="/leaderboard"
+            className="inline-flex h-11 shrink-0 items-center justify-center gap-2 rounded-md border border-[#6684d9] bg-[#244a9d] px-5 text-[13px] font-bold uppercase text-white transition-colors hover:bg-[#2d58b9] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+          >
+            {t("seeMore")}
+            <ArrowRight className="size-4" />
+          </Link>
         </div>
 
-        <div className="absolute inset-[16%_17%_5%_17%]">
-          <div className="absolute left-[4px] top-[17px] right-[4px] bottom-[64px] overflow-hidden px-4 py-2 shadow-[0px_2px_6px_0px_rgba(13,24,54,0.3)]">
-            {sectionGrid(false)}
+        {visibleSections.length > 0 ? (
+          <div className="mt-10 grid gap-4 lg:grid-cols-3">
+            {visibleSections.map((section) => (
+              <LeaderboardPreview key={section.id} section={section} />
+            ))}
           </div>
-        </div>
-      </div>
-
-      <div className="lg:hidden py-10">
-        <div className="mb-8">
-          <SectionTitle title={t("leaderboardTitle")} variant="dark" />
-        </div>
-        <div className="mx-4 sm:mx-8 rounded-xl bg-[#09122d] p-4">
-          {sectionGrid(true)}
-        </div>
+        ) : (
+          <div className="mt-10 flex min-h-[240px] items-center justify-center rounded-md border border-[rgba(132,167,248,0.24)] bg-[#071633] px-5 text-center text-[14px] font-semibold text-[#91a8ca]">
+            {t("empty")}
+          </div>
+        )}
       </div>
     </section>
   );
