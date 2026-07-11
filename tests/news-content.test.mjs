@@ -17,6 +17,7 @@ test("normalizes backend text as article content", () => {
   });
 
   assert.equal(article.content, "Full article body\n\nSecond body paragraph");
+  assert.equal(article.publishedAt, "2026-06-23T14:30:00Z");
 });
 
 test("article detail content splits Windows newlines and promotes section labels", () => {

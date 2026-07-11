@@ -1,6 +1,6 @@
 import type { Article } from "@/types/api";
 
-type ArticleInput = Partial<Record<keyof Article | "text", unknown>>;
+type ArticleInput = Partial<Record<keyof Article | "text" | "publishAt" | "uploadDate", unknown>>;
 
 function normalizeNullableString(value: unknown): string | null {
   if (value == null) {
@@ -36,7 +36,7 @@ export function normalizeArticle(value: unknown): Article {
     content: normalizeNullableString(article.content ?? article.text),
     image: normalizeNullableString(article.image),
     author: normalizeRequiredString(article.author),
-    publishedAt: normalizeRequiredString(article.publishedAt),
+    publishedAt: normalizeRequiredString(article.publishedAt ?? article.publishAt ?? article.uploadDate),
     tags: normalizeTags(article.tags),
   };
 }
