@@ -39,7 +39,8 @@ test("home hero keeps its offer readable and gives players a clear next step", a
   const heroSource = await readFile(new URL("../src/components/home/hero-section.tsx", import.meta.url), "utf8");
 
   assert.match(heroSource, /data-hero-copy/);
-  assert.match(heroSource, /bg-\[#001030\]\/9[05]/);
+  assert.match(heroSource, /absolute inset-0 bg-\[#001030\]\/65/);
+  assert.doesNotMatch(heroSource, /clip-path/);
   assert.match(heroSource, /ARCANE_INSTALLER_DOWNLOAD_URL/);
   assert.match(heroSource, /href="\/wiki"/);
   assert.match(heroSource, /Download/);

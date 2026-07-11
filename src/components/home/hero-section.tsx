@@ -16,15 +16,17 @@ export async function HeroSection() {
         priority
         unoptimized
         sizes="100vw"
-        className="object-cover object-[64%_center] lg:object-center"
+        className="object-cover object-[62%_center] lg:object-center"
       />
 
-      <div className="absolute inset-0 bg-[#001030]/70 lg:hidden" />
-      <div className="absolute inset-y-0 left-0 hidden w-[68%] bg-[#001030]/95 [clip-path:polygon(0_0,84%_0,100%_50%,84%_100%,0_100%)] lg:block" />
+      <div className="absolute inset-0 bg-[#001030]/65" />
 
-      <div className="relative mx-auto flex h-full max-w-[1440px] items-center px-5 pt-[56px] sm:px-8 xl:px-14 xl:pt-[75px]">
-        <div data-hero-copy className="w-full max-w-[620px] text-left">
-          <div className="relative h-[92px] w-[242px] sm:h-[110px] sm:w-[290px]">
+      <div className="relative mx-auto flex h-full max-w-[1533px] items-center px-5 pt-[56px] sm:px-8 xl:pt-[75px]">
+        <div
+          data-hero-copy
+          className="w-full max-w-[680px] text-left lg:border-l-2 lg:border-[#6bbcf3] lg:pl-8"
+        >
+          <div className="relative h-[92px] w-[242px] sm:h-[106px] sm:w-[280px]">
             <Image
               src={imgMainLogo}
               alt="Arcane"
@@ -38,7 +40,10 @@ export async function HeroSection() {
             Fresh-start international server
           </p>
 
-          <h1 className="mt-3 max-w-[580px] text-[34px] font-extrabold leading-[1.08] text-white sm:text-[44px] lg:text-[52px]">
+          <h1
+            className="mt-3 max-w-[620px] text-[34px] font-extrabold leading-[1.08] text-white sm:text-[44px] lg:text-[54px]"
+            style={{ textShadow: "0 3px 18px rgba(0, 8, 30, 0.52)" }}
+          >
             A faster, fairer NosTale server.
           </h1>
 
@@ -65,7 +70,7 @@ export async function HeroSection() {
             </Link>
           </div>
 
-          <ul className="mt-6 flex flex-wrap gap-x-5 gap-y-2 text-[13px] font-bold text-[#d7e7fb] sm:text-[14px]">
+          <ul className="mt-6 flex max-w-[620px] flex-wrap gap-x-5 gap-y-2 border-t border-[rgba(183,215,255,0.22)] pt-5 text-[13px] font-bold text-[#d7e7fb] sm:text-[14px]">
             {heroBenefits.map((benefit) => (
               <li key={benefit} className="flex items-center gap-2">
                 <CircleCheck className="size-4 text-[#7dd3fc]" />
