@@ -23,12 +23,14 @@ test("ranking section fetches live data without fake player fallback", async () 
   assert.match(rankingServiceSource, /cache: "no-store"/);
 });
 
-test("home ranking links to the full leaderboard page", async () => {
+test("home ranking links the selected category to the full leaderboard page", async () => {
   const rankingSource = await readFile(new URL("../src/components/home/ranking-section.tsx", import.meta.url), "utf8");
   const leaderboardPageSource = await readFile(new URL("../src/app/leaderboard/page.tsx", import.meta.url), "utf8");
+  const explorerSource = await readFile(new URL("../src/components/leaderboard/leaderboard-explorer.tsx", import.meta.url), "utf8");
   const leaderboardServiceSource = await readFile(new URL("../src/services/leaderboard.service.ts", import.meta.url), "utf8");
 
-  assert.match(rankingSource, /href="\/leaderboard"/);
+  assert.match(rankingSource, /LeaderboardPreviewExplorer/);
+  assert.match(explorerSource, /leaderboard\?category=\$\{activeSection\.id\}/);
   assert.match(rankingSource, /getLeaderboardOverview/);
   assert.match(leaderboardPageSource, /getLeaderboardOverview/);
   assert.match(leaderboardServiceSource, /\/api\/leaderboard/);
@@ -49,13 +51,19 @@ test("home hero keeps its offer readable and gives players a clear next step", a
   assert.doesNotMatch(heroSource, /variant="accent"|href="\/wiki"|heroPills|heroBenefits|CircleCheck|border-l-2|bg-\[#fecc08\]/);
 });
 
-test("leaderboards use one responsive live-data layout with rank-aware rows", async () => {
+test("leaderboards use one accessible category at a time with responsive podium and rows", async () => {
   const rankingSource = await readFile(new URL("../src/components/home/ranking-section.tsx", import.meta.url), "utf8");
   const leaderboardPageSource = await readFile(new URL("../src/app/leaderboard/page.tsx", import.meta.url), "utf8");
+  const explorerSource = await readFile(new URL("../src/components/leaderboard/leaderboard-explorer.tsx", import.meta.url), "utf8");
 
-  assert.doesNotMatch(rankingSource, /imgRankingBoard/);
-  assert.doesNotMatch(rankingSource, /mobile: boolean/);
-  assert.match(rankingSource, /RANK_STYLES/);
-  assert.match(leaderboardPageSource, /RANK_STYLES/);
-  assert.match(leaderboardPageSource, /href={`#\$\{section\.id\}`}/);
+  assert.doesNotMatch(rankingSource, /imgRankingBoard|mobile: boolean/);
+  assert.match(rankingSource, /LeaderboardPreviewExplorer/);
+  assert.match(leaderboardPageSource, /LeaderboardExplorer/);
+  assert.match(leaderboardPageSource, /category\?: string \| string\[\]/);
+  assert.match(explorerSource, /role="tablist"/);
+  assert.match(explorerSource, /aria-selected=\{active\}/);
+  assert.match(explorerSource, /data-leaderboard-podium/);
+  assert.match(explorerSource, /data-leaderboard-table/);
+  assert.match(explorerSource, /RANK_STYLES/);
+  assert.match(explorerSource, /grid-cols-2/);
 });
