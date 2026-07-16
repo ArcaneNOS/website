@@ -38,7 +38,7 @@ export async function RankingSection() {
         <SectionTitle title={t("leaderboardTitle")} />
 
         <p className="mx-auto mt-5 max-w-[760px] text-center text-[14px] font-semibold leading-6 text-[#a9bddb] sm:text-[15px]">
-          Pick a competition to see its current leaders. Every position comes directly from the game server.
+          Choose a competition to see the players leading each category.
         </p>
 
         <div className="mt-9">

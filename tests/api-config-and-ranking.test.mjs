@@ -14,7 +14,7 @@ test("production builds use the public API URL", async () => {
   assert.match(workflowSource, /API_URL: https:\/\/api\.arcanegn\.com/);
 });
 
-test("ranking section fetches live data without fake player fallback", async () => {
+test("ranking section fetches current data without fake player fallback", async () => {
   const rankingSource = await readFile(new URL("../src/components/home/ranking-section.tsx", import.meta.url), "utf8");
   const rankingServiceSource = await readFile(new URL("../src/services/ranking.service.ts", import.meta.url), "utf8");
 
@@ -51,7 +51,7 @@ test("home hero keeps its offer readable and gives players a clear next step", a
   assert.doesNotMatch(heroSource, /variant="accent"|href="\/wiki"|heroPills|heroBenefits|CircleCheck|border-l-2|bg-\[#fecc08\]/);
 });
 
-test("leaderboards use one accessible category at a time with responsive podium and rows", async () => {
+test("leaderboards match the approved accessible podium and responsive table design", async () => {
   const rankingSource = await readFile(new URL("../src/components/home/ranking-section.tsx", import.meta.url), "utf8");
   const leaderboardPageSource = await readFile(new URL("../src/app/leaderboard/page.tsx", import.meta.url), "utf8");
   const explorerSource = await readFile(new URL("../src/components/leaderboard/leaderboard-explorer.tsx", import.meta.url), "utf8");
@@ -64,6 +64,11 @@ test("leaderboards use one accessible category at a time with responsive podium 
   assert.match(explorerSource, /aria-selected=\{active\}/);
   assert.match(explorerSource, /data-leaderboard-podium/);
   assert.match(explorerSource, /data-leaderboard-table/);
-  assert.match(explorerSource, /RANK_STYLES/);
+  assert.match(explorerSource, /PODIUM_STYLES/);
+  assert.match(explorerSource, /PodiumEmblem/);
+  assert.match(explorerSource, /secondary: "Experience"/);
   assert.match(explorerSource, /grid-cols-2/);
+  assert.doesNotMatch(explorerSource, /Live data|Live from the game server/i);
+  assert.doesNotMatch(leaderboardPageSource, /Live data|Live from the game server/i);
+  assert.doesNotMatch(rankingSource, /directly from the game server|Live data/i);
 });
