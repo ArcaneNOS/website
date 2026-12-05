@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
-import { authenticatedProxy, plainErrorResponse } from "@/lib/api-proxy";
-import { normalizeDailyRewardsStatus } from "@/lib/daily-rewards";
+import { authenticatedProxy, plainErrorResponse } from "@/lib/http/proxy";
+import { normalizeDailyRewardsStatus } from "@/features/daily-rewards/daily-rewards";
 
 export async function GET(request: Request) {
   try {

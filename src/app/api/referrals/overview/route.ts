@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { authenticatedProxy, plainErrorResponse } from "@/lib/api-proxy";
+import { authenticatedProxy, plainErrorResponse } from "@/lib/http/proxy";
 
 export async function GET() {
   try {

@@ -1,4 +1,4 @@
-import { ReferralsPageContent } from "@/components/referrals/referrals-page-content";
+import { ReferralsPageContent } from "@/features/referrals/components/referrals-page-content";
 
 export default function ReferralsPage() {
   return <ReferralsPageContent />;

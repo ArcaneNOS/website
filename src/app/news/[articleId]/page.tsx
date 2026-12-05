@@ -12,9 +12,9 @@ import {
   imgRectangle,
   imgRectangle4,
 } from "@/lib/assets";
-import { getArticleContentBlocks } from "@/lib/article-content";
-import { buildNewsHref } from "@/lib/news";
-import { formatNewsDate, getNewsPublishedTime } from "@/lib/news-date";
+import { getArticleContentBlocks } from "@/features/news/article-content";
+import { buildNewsHref } from "@/features/news/news";
+import { formatNewsDate, getNewsPublishedTime } from "@/features/news/news-date";
 import {
   DEFAULT_DESCRIPTION,
   SITE_NAME,
@@ -22,8 +22,8 @@ import {
   absoluteUrl,
   createArticleMetadata,
 } from "@/lib/seo";
-import { getArticleById, getArticlesWithFallback } from "@/services/news.service";
-import type { Article } from "@/types/api";
+import { getArticleById, getArticlesWithFallback } from "@/features/news/news-api";
+import type { Article } from "@/features/news/types";
 
 type NewsArticlePageProps = {
   params: Promise<{

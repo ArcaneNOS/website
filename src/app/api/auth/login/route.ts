@@ -4,8 +4,8 @@ import {
   AUTH_COOKIE_NAME,
   AUTH_COOKIE_MAX_AGE,
   AUTH_TIMEOUT_MS,
-} from "@/lib/auth";
-import { API_URL } from "@/lib/api";
+} from "@/features/auth/auth";
+import { getApiBaseUrl } from "@/lib/http/backend";
 
 export async function POST(request: Request) {
   let body: { username?: string; password?: string; captchaToken?: string; rememberMe?: boolean; twoFactorCode?: string };
@@ -19,7 +19,7 @@ export async function POST(request: Request) {
   }
 
   try {
-    const res = await fetch(`${API_URL}/api/auth/login`, {
+    const res = await fetch(`${getApiBaseUrl()}/api/auth/login`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(body),

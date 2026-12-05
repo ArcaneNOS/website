@@ -1,4 +1,4 @@
-import { publicProxyGet } from "@/lib/api-proxy";
+import { publicProxyGet } from "@/lib/http/proxy";
 
 export async function GET(
   request: Request,

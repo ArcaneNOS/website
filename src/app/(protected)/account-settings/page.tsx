@@ -2,11 +2,11 @@
 
 import { useTranslations } from "next-intl";
 import { ProtectedRouteFallback } from "@/components/layout/protected-route-fallback";
-import { useAuthGuard } from "@/hooks/use-auth-guard";
-import { PersonalInfoCard } from "@/components/account-settings/personal-info-card";
-import { ReferralCodeCard } from "@/components/account-settings/referral-code-card";
-import { PasswordCard } from "@/components/account-settings/password-card";
-import { TwoFactorCard } from "@/components/account-settings/two-factor-card";
+import { useAuthGuard } from "@/features/auth/use-auth-guard";
+import { PersonalInfoCard } from "@/features/account/components/personal-info-card";
+import { ReferralCodeCard } from "@/features/account/components/referral-code-card";
+import { PasswordCard } from "@/features/account/components/password-card";
+import { TwoFactorCard } from "@/features/account/components/two-factor-card";
 import { imgSignBg } from "@/lib/assets";
 
 export default function AccountSettingsPage() {

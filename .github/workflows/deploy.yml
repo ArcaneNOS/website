@@ -20,8 +20,6 @@ jobs:
       - uses: actions/checkout@v4
 
       - uses: pnpm/action-setup@v4
-        with:
-          version: 10
 
       - uses: actions/setup-node@v4
         with:
@@ -31,16 +29,13 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
-      - name: Build (Next.js + OpenNext)
-        # Build with webpack: Turbopack's server chunk loading is not compatible
-        # with the Workers runtime (causes ChunkLoadError at request time).
+      - name: Check the website
         run: |
-          pnpm exec next build --webpack
-          pnpm exec opennextjs-cloudflare build --skipBuild
-        env:
-          API_URL: https://api.arcanegn.com
-          # Public site key, inlined into the client bundle.
-          NEXT_PUBLIC_TURNSTILE_SITE_KEY: 0x4AAAAAADnWqYBs3gJvQ_mb
+          pnpm test
+          pnpm lint
+
+      - name: Build (Next.js + OpenNext)
+        run: pnpm run build:cf
 
       - name: Deploy
         run: pnpm exec opennextjs-cloudflare deploy

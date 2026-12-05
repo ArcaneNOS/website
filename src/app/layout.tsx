@@ -4,9 +4,9 @@ import { NextIntlClientProvider } from "next-intl";
 import { getLocale, getMessages } from "next-intl/server";
 import "./globals.css";
 import { cn } from "@/lib/utils";
-import { AuthProvider } from "@/components/providers/auth-provider";
+import { AuthProvider } from "@/features/auth/auth-provider";
 import { SWRProvider } from "@/components/providers/swr-provider";
-import { getServerUser } from "@/lib/server-auth";
+import { getServerUser } from "@/features/auth/server-auth";
 import { DISCORD_INVITE_URL, INSTAGRAM_URL, YOUTUBE_URL } from "@/lib/social-links";
 import {
   DEFAULT_DESCRIPTION,

@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
-import { authenticatedProxy, errorResponse, readJsonBody } from "@/lib/api-proxy";
+import { isValidCheckoutItem } from "@/features/billing/packages";
+import { authenticatedProxy, errorResponse, readJsonBody } from "@/lib/http/proxy";
 
 export async function POST(request: Request) {
   const body = await readJsonBody<{
@@ -11,7 +12,7 @@ export async function POST(request: Request) {
     return errorResponse("Invalid request body", 400);
   }
 
-  const hasLegacyPackage = typeof body.packageId === "number" && body.packageId > 0;
+  const hasLegacyPackage = typeof body.packageId === "number" && Number.isSafeInteger(body.packageId) && body.packageId > 0;
   const hasCartItems = Array.isArray(body.items) && body.items.length > 0;
   const provider = typeof body.provider === "string"
     ? body.provider.trim().toLowerCase()
@@ -25,18 +26,8 @@ export async function POST(request: Request) {
     return errorResponse("At least one package is required", 400);
   }
 
-  if (hasCartItems) {
-    const invalidItem = body.items?.some((item) =>
-      !Number.isInteger(item.packageId) ||
-      !Number.isInteger(item.quantity) ||
-      item.packageId! <= 0 ||
-      item.quantity! <= 0 ||
-      item.quantity! > 99
-    );
-
-    if (invalidItem) {
-      return errorResponse("Invalid cart item", 400);
-    }
+  if (hasCartItems && !body.items?.every(isValidCheckoutItem)) {
+    return errorResponse("Invalid cart item", 400);
   }
 
   try {

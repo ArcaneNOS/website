@@ -1,24 +1,17 @@
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, writeFileSync } from "node:fs";
 import path from "node:path";
-import { fileURLToPath } from "node:url";
+import { clientFilesRoot, repoRoot, readGameText, loadTranslations, translated } from "./lib/game-files.mjs";
 
-const decoder = new TextDecoder("windows-1252");
-const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const clientFilesRoot = process.env.ARCANE_CLIENT_FILES ?? "C:/Users/Erwann/Documents/client-files";
 const datDir = path.join(clientFilesRoot, "dat");
 const langDir = path.join(clientFilesRoot, "lang");
 const itemAssetDir = path.join(repoRoot, "public", "assets", "img", "items");
 const npcAssetDir = path.join(repoRoot, "public", "assets", "img", "npcs");
 const mapAssetDir = path.join(repoRoot, "public", "assets", "img", "maps");
-const outputPath = path.join(repoRoot, "src", "data", "main-quests.json");
+const outputPath = path.join(repoRoot, "src", "features", "wiki", "quests", "data", "main-quests.json");
 const minimumVisibleQuestLevel = 56;
 
-function readText(filePath) {
-  return decoder.decode(readFileSync(filePath));
-}
-
 function linesOf(filePath) {
-  return readText(filePath)
+  return readGameText(filePath)
     .split(/\r\n|\n|\r/)
     .map((line) => line.trim());
 }
@@ -31,29 +24,13 @@ function cleanText(value) {
 }
 
 function parseTranslations(fileName) {
-  const translations = new Map();
-
-  for (const line of linesOf(path.join(langDir, fileName))) {
-    if (!line || line.startsWith("#")) continue;
-
-    const match = line.match(/^(\S+)\s+(.+)$/);
-    if (!match) continue;
-
-    translations.set(match[1], cleanText(match[2]));
-  }
-
-  return translations;
+  return loadTranslations(path.join(langDir, fileName), cleanText, true);
 }
 
 const questText = parseTranslations("_code_uk_quest.txt");
 const itemText = parseTranslations("_code_uk_Item.txt");
 const monsterText = parseTranslations("_code_uk_monster.txt");
 const mapText = parseTranslations("_code_uk_MapIDData.txt");
-
-function translated(translations, key, fallback) {
-  if (!key || key === "-1") return fallback;
-  return translations.get(key) ?? fallback;
-}
 
 function parseItems() {
   const items = new Map();

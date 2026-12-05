@@ -5,11 +5,11 @@ export const metadata = NO_INDEX_METADATA;
 import { getTranslations } from "next-intl/server";
 import { Footer } from "@/components/layout/footer";
 import { Navbar } from "@/components/layout/navbar";
-import { ClearStoredCart } from "@/components/shop/clear-stored-cart";
-import { PendingShopPurchasePrompt } from "@/components/shop/pending-shop-purchase-prompt";
-import { buildLoginHref } from "@/lib/auth-redirect";
+import { ClearStoredCart } from "@/features/shop/components/clear-stored-cart";
+import { PendingShopPurchasePrompt } from "@/features/shop/components/pending-shop-purchase-prompt";
+import { buildLoginHref } from "@/features/auth/auth-redirect";
 import { imgRectangle } from "@/lib/assets";
-import { getServerUser } from "@/lib/server-auth";
+import { getServerUser } from "@/features/auth/server-auth";
 
 export default async function ShopSuccessPage() {
   const user = await getServerUser();

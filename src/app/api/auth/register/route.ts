@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
-import { errorResponse } from "@/lib/api-proxy";
-import { API_URL } from "@/lib/api";
+import { errorResponse } from "@/lib/http/proxy";
+import { getApiBaseUrl } from "@/lib/http/backend";
 
 function getClientIp(request: Request) {
   return request.headers.get("cf-connecting-ip")
@@ -23,7 +23,7 @@ function buildBackendHeaders(request: Request) {
 }
 
 async function postRegistration(body: unknown, headers: Headers) {
-  const res = await fetch(`${API_URL}/api/auth/register`, {
+  const res = await fetch(`${getApiBaseUrl()}/api/auth/register`, {
     method: "POST",
     headers,
     body: JSON.stringify(body),
@@ -46,7 +46,7 @@ export async function POST(request: Request) {
   try {
     const body = await request.json();
     const headers = buildBackendHeaders(request);
-    let { res, data } = await postRegistration(body, headers);
+    const { res, data } = await postRegistration(body, headers);
 
     if (res.status === 429) {
       return errorResponse("Too many registration attempts. Please wait a minute and try again.", 429);

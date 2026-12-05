@@ -1,4 +1,4 @@
-import { publicProxyGet } from "@/lib/api-proxy";
+import { publicProxyGet } from "@/lib/http/proxy";
 
 export async function GET() {
   return publicProxyGet("/api/shop/packages", "Failed to fetch packages", {

@@ -1,7 +1,7 @@
 import { cookies } from "next/headers";
 import { NextResponse } from "next/server";
-import { AUTH_COOKIE_NAME } from "@/lib/auth";
-import { API_URL } from "@/lib/api";
+import { AUTH_COOKIE_NAME } from "@/features/auth/auth";
+import { getApiBaseUrl } from "@/lib/http/backend";
 
 export async function POST() {
   try {
@@ -11,7 +11,7 @@ export async function POST() {
     if (token) {
       // Best-effort backend logout
       try {
-        await fetch(`${API_URL}/api/auth/logout`, {
+        await fetch(`${getApiBaseUrl()}/api/auth/logout`, {
           method: "POST",
           headers: {
             "Content-Type": "application/json",

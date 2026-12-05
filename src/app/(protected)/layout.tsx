@@ -1,7 +1,6 @@
 import { redirect } from "next/navigation";
-import { Navbar } from "@/components/layout/navbar";
-import { Footer } from "@/components/layout/footer";
-import { getServerUser } from "@/lib/server-auth";
+import { AccountShell } from "@/components/layout/account-shell";
+import { getServerUser } from "@/features/auth/server-auth";
 import { NO_INDEX_METADATA } from "@/lib/seo";
 
 export const metadata = NO_INDEX_METADATA;
@@ -18,10 +17,8 @@ export default async function ProtectedLayout({
   }
 
   return (
-    <main className="bg-[#001030] min-h-screen flex flex-col">
-      <Navbar />
+    <AccountShell>
       {children}
-      <Footer />
-    </main>
+    </AccountShell>
   );
 }

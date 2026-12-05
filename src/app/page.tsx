@@ -3,10 +3,10 @@ import { getPageMetadata } from "@/lib/seo";
 export const metadata = getPageMetadata("/");
 
 import { Navbar } from "@/components/layout/navbar";
-import { HeroSection } from "@/components/home/hero-section";
-import { ServerSection } from "@/components/home/server-section";
-import { NewsSection } from "@/components/home/news-section";
-import { RankingSection } from "@/components/home/ranking-section";
+import { HeroSection } from "@/features/home/components/hero-section";
+import { ServerSection } from "@/features/home/components/server-section";
+import { NewsSection } from "@/features/home/components/news-section";
+import { RankingSection } from "@/features/home/components/ranking-section";
 import { Footer } from "@/components/layout/footer";
 import { imgRectangle } from "@/lib/assets";
 

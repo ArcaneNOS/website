@@ -36,8 +36,8 @@ import {
   imgIconCoins,
   imgIconDownloadArrow,
 } from "@/lib/assets";
-import { useAuth } from "@/components/providers/auth-provider";
-import { buildLoginHref } from "@/lib/auth-redirect";
+import { useAuth } from "@/features/auth/auth-provider";
+import { buildLoginHref } from "@/features/auth/auth-redirect";
 import { ARCANE_INSTALLER_DOWNLOAD_URL, ARCANE_INSTALLER_FILE_NAME } from "@/lib/downloads";
 import { DISCORD_INVITE_URL, SUPPORT_URL } from "@/lib/social-links";
 

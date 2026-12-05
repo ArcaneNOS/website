@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { authenticatedProxy, errorResponse } from "@/lib/api-proxy";
+import { authenticatedProxy, errorResponse } from "@/lib/http/proxy";
 
 export async function GET(request: Request) {
   const { searchParams } = new URL(request.url);

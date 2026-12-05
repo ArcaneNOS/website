@@ -18,34 +18,22 @@ if (-not $env:CLOUDFLARE_API_TOKEN -or -not $env:CLOUDFLARE_ACCOUNT_ID) {
     exit 1
 }
 
-$restoreApiUrl = $false
-if (-not $env:API_URL) {
-    $env:API_URL = "https://api.arcanegn.com"
-    $restoreApiUrl = $true
-}
-
 $repoRoot = Split-Path -Parent $PSScriptRoot
 Set-Location $repoRoot
 
+function Invoke-Pnpm {
+    & pnpm @args
+    if ($LASTEXITCODE -ne 0) { throw "pnpm failed with exit code $LASTEXITCODE" }
+}
+
 try {
     Write-Host "==> Switching to hoisted node_modules (Windows symlink workaround)..." -ForegroundColor Cyan
-    pnpm install --config.node-linker=hoisted
-
-    Write-Host "==> Building (next --webpack, then OpenNext bundle)..." -ForegroundColor Cyan
-    # Turbopack server chunks are not compatible with the Workers runtime, so
-    # build with webpack and let OpenNext bundle the existing output.
-    pnpm exec next build --webpack
-    pnpm exec opennextjs-cloudflare build --skipBuild
-
-    Write-Host "==> Deploying to Cloudflare..." -ForegroundColor Cyan
-    pnpm exec opennextjs-cloudflare deploy
+    Invoke-Pnpm install --frozen-lockfile --config.node-linker=hoisted
+    Invoke-Pnpm run deploy
 }
 finally {
     Write-Host "==> Restoring linked node_modules..." -ForegroundColor Cyan
-    pnpm install
-    if ($restoreApiUrl) {
-        Remove-Item Env:API_URL -ErrorAction SilentlyContinue
-    }
+    Invoke-Pnpm install --frozen-lockfile
 }
 
 Write-Host "==> Done." -ForegroundColor Green

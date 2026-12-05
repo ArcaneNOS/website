@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
-import { authenticatedProxy, errorResponse, readJsonBody } from "@/lib/api-proxy";
-import { normalizeDailyRewardsStatus } from "@/lib/daily-rewards";
+import { authenticatedProxy, errorResponse, readJsonBody } from "@/lib/http/proxy";
+import { normalizeDailyRewardsStatus } from "@/features/daily-rewards/daily-rewards";
 
 export async function POST(request: Request) {
   try {

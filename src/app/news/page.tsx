@@ -15,10 +15,10 @@ import {
   imgRectangle,
   imgRectangle4,
 } from "@/lib/assets";
-import { buildNewsHref } from "@/lib/news";
-import { formatNewsDate, getNewsPublishedTime } from "@/lib/news-date";
-import { getArticlesWithFallback } from "@/services/news.service";
-import type { Article } from "@/types/api";
+import { buildNewsHref } from "@/features/news/news";
+import { formatNewsDate, getNewsPublishedTime } from "@/features/news/news-date";
+import { getArticlesWithFallback } from "@/features/news/news-api";
+import type { Article } from "@/features/news/types";
 
 function NewsListCard({
   article,

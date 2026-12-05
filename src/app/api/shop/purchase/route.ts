@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { authenticatedProxy, errorResponse, readJsonBody } from "@/lib/api-proxy";
+import { authenticatedProxy, errorResponse, readJsonBody } from "@/lib/http/proxy";
 
 export async function POST(request: Request) {
   const body = await readJsonBody<{ vnum?: number; characterId?: number; quantity?: number; selectedFairies?: number[] }>(request);

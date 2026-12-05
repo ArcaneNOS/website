@@ -1,21 +1,14 @@
 import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import path from "node:path";
-import { fileURLToPath } from "node:url";
+import { parseRaidBoxes } from "./lib/raid-boxes.mjs";
+import { clientFilesRoot, repoRoot, readGameText, loadTranslations, translated, serverFilesRoot } from "./lib/game-files.mjs";
 
-const windows1252 = new TextDecoder("windows-1252");
-const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const serverFilesRoot = process.env.ARCANE_SERVER_FILES ?? "C:/Users/Erwann/Documents/server-files";
-const clientFilesRoot = process.env.ARCANE_CLIENT_FILES ?? "C:/Users/Erwann/Documents/client-files";
 const raidBoxesPath = path.join(serverFilesRoot, "random_boxes", "raid_boxes", "official_raid_boxes.yaml");
 const raidScriptsDir = path.join(serverFilesRoot, "scripts", "raids");
 const datDir = path.join(clientFilesRoot, "dat");
 const langDir = path.join(clientFilesRoot, "lang");
 const itemAssetDir = path.join(repoRoot, "public", "assets", "img", "items");
-const outputPath = path.join(repoRoot, "src", "data", "raid-boxes.json");
-
-function readWindowsText(filePath) {
-  return windows1252.decode(readFileSync(filePath));
-}
+const outputPath = path.join(repoRoot, "src", "features", "wiki", "data", "raid-boxes.json");
 
 function readUtf8(filePath) {
   return readFileSync(filePath, "utf8");
@@ -30,26 +23,10 @@ function cleanText(value) {
 }
 
 function parseTranslations(fileName) {
-  const translations = new Map();
-
-  for (const line of readWindowsText(path.join(langDir, fileName)).split(/\r\n|\n|\r/)) {
-    if (!line || line.startsWith("#")) continue;
-
-    const match = line.match(/^(\S+)\s+(.+)$/);
-    if (!match) continue;
-
-    translations.set(match[1], cleanText(match[2]));
-  }
-
-  return translations;
+  return loadTranslations(path.join(langDir, fileName), cleanText);
 }
 
 const itemText = parseTranslations("_code_uk_Item.txt");
-
-function translated(translations, key, fallback) {
-  if (!key || key === "-1") return fallback;
-  return translations.get(key) ?? fallback;
-}
 
 function getItemIconUrl(vnum, imageVnum) {
   if (Number.isFinite(imageVnum) && imageVnum >= 0) {
@@ -69,7 +46,7 @@ function parseItems() {
   const items = new Map();
   let item = null;
 
-  for (const rawLine of readWindowsText(path.join(datDir, "Item.dat")).split(/\r\n|\n|\r/)) {
+  for (const rawLine of readGameText(path.join(datDir, "Item.dat")).split(/\r\n|\n|\r/)) {
     const line = rawLine.trim();
     if (!line || line.startsWith("#")) continue;
 
@@ -101,82 +78,6 @@ function parseItems() {
   }
 
   return items;
-}
-
-function parseScalar(rawValue) {
-  const value = rawValue.trim();
-  if (/^-?\d+$/.test(value)) return Number(value);
-  if (value === "true") return true;
-  if (value === "false") return false;
-  return value;
-}
-
-function parseRaidBoxesYaml() {
-  const boxes = [];
-  let currentBox = null;
-  let currentCategory = null;
-  let currentItem = null;
-
-  for (const rawLine of readUtf8(raidBoxesPath).split(/\r\n|\n|\r/)) {
-    const line = rawLine.replace(/\s+#.*$/, "").trimEnd();
-    if (!line.trim() || line.trim() === "random_boxes:" || line.trim() === "categories:" || line.trim() === "items:") {
-      continue;
-    }
-
-    let match = line.match(/^- item_vnum:\s+(\d+)/);
-    if (match) {
-      currentBox = {
-        item_vnum: Number(match[1]),
-        minimum_rewards: null,
-        maximum_rewards: null,
-        minimum_equipment_rarity: null,
-        maximum_equipment_rarity: null,
-        categories: [],
-      };
-      boxes.push(currentBox);
-      currentCategory = null;
-      currentItem = null;
-      continue;
-    }
-
-    match = line.match(/^  ([a-z_]+):\s+(.+)/);
-    if (match && currentBox) {
-      currentBox[match[1]] = parseScalar(match[2]);
-      continue;
-    }
-
-    match = line.match(/^  - chance:\s+(\d+)/);
-    if (match && currentBox) {
-      currentCategory = {
-        chance: Number(match[1]),
-        items: [],
-      };
-      currentBox.categories.push(currentCategory);
-      currentItem = null;
-      continue;
-    }
-
-    match = line.match(/^    - item_vnum:\s+(\d+)/);
-    if (match && currentCategory) {
-      currentItem = {
-        item_vnum: Number(match[1]),
-        quantity: 1,
-        upgrade: 0,
-        random_rarity: false,
-        minimum_random_rarity: null,
-        maximum_random_rarity: null,
-      };
-      currentCategory.items.push(currentItem);
-      continue;
-    }
-
-    match = line.match(/^      ([a-z_]+):\s+(.+)/);
-    if (match && currentItem) {
-      currentItem[match[1]] = parseScalar(match[2]);
-    }
-  }
-
-  return boxes;
 }
 
 function humanizeRaidName(fileName) {
@@ -283,8 +184,8 @@ function buildRewards(box, items) {
         quantity: item.quantity ?? 1,
         upgrade: item.upgrade ?? 0,
         randomRarity: Boolean(item.random_rarity),
-        minimumRandomRarity: item.minimum_random_rarity,
-        maximumRandomRarity: item.maximum_random_rarity,
+        minimumRandomRarity: item.minimum_random_rarity ?? null,
+        maximumRandomRarity: item.maximum_random_rarity ?? null,
         iconUrl: itemInfo?.iconUrl ?? getItemIconUrl(item.item_vnum, null),
         categoryChance,
         categorySize: categoryItems.length,
@@ -309,7 +210,7 @@ function buildRewards(box, items) {
 
 const items = parseItems();
 const raidScriptBoxMap = parseRaidScriptBoxMap();
-const boxes = parseRaidBoxesYaml();
+const boxes = parseRaidBoxes(readUtf8(raidBoxesPath));
 
 const data = boxes
   .map((box) => {
@@ -326,8 +227,8 @@ const data = boxes
       iconUrl: itemInfo?.iconUrl ?? getItemIconUrl(box.item_vnum, null),
       minRewards: box.minimum_rewards ?? 1,
       maxRewards: box.maximum_rewards ?? box.minimum_rewards ?? 1,
-      minimumEquipmentRarity: box.minimum_equipment_rarity,
-      maximumEquipmentRarity: box.maximum_equipment_rarity,
+      minimumEquipmentRarity: box.minimum_equipment_rarity ?? null,
+      maximumEquipmentRarity: box.maximum_equipment_rarity ?? null,
       totalCategoryWeight,
       rewards,
     };

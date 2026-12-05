@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { searchWiki } from "@/lib/wiki-search-index";
+import { searchWiki } from "@/features/wiki/wiki-search-index";
 
 export const runtime = "nodejs";
 

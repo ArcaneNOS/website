@@ -9,6 +9,7 @@
   ],
   // Not served on workers.dev; reachable via the custom domain (arcanegn.com).
   "workers_dev": false,
+  "keep_vars": true,
   "assets": {
     "binding": "ASSETS",
     "directory": ".open-next/assets"
@@ -24,11 +25,5 @@
   // ],
   "observability": {
     "enabled": true
-  },
-  "vars": {
-    "API_URL": "https://api.arcanegn.com",
-    "NEXT_PUBLIC_TURNSTILE_SITE_KEY": "0x4AAAAAADnWqYBs3gJvQ_mb"
   }
-  // Secret-only runtime variables are configured in the Cloudflare dashboard or via
-  // `wrangler secret put`. For local `pnpm preview`, put them in `.dev.vars`.
 }

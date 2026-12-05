@@ -1,8 +1,8 @@
 import { cookies } from "next/headers";
 import { NextResponse } from "next/server";
-import { API_URL } from "@/lib/api";
-import { AUTH_COOKIE_NAME, AUTH_TIMEOUT_MS } from "@/lib/auth";
-import { errorResponse, plainErrorResponse } from "@/lib/api-proxy";
+import { getApiBaseUrl } from "@/lib/http/backend";
+import { AUTH_COOKIE_NAME, AUTH_TIMEOUT_MS } from "@/features/auth/auth";
+import { errorResponse, plainErrorResponse } from "@/lib/http/proxy";
 
 // Binary proxy: streams the PDF rendered by the backend instead of parsing JSON
 export async function GET(
@@ -21,7 +21,7 @@ export async function GET(
   }
 
   try {
-    const res = await fetch(`${API_URL}/api/shop/invoices/${id}/pdf`, {
+    const res = await fetch(`${getApiBaseUrl()}/api/shop/invoices/${id}/pdf`, {
       method: "GET",
       headers: { Authorization: `Bearer ${token}` },
       signal: AbortSignal.timeout(AUTH_TIMEOUT_MS),

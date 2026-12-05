@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
-import { authenticatedProxy, errorResponse, readJsonBody } from "@/lib/api-proxy";
-import { normalizePrize, normalizeWheelSlices } from "@/lib/wheel-utils";
+import { authenticatedProxy, errorResponse, readJsonBody } from "@/lib/http/proxy";
+import { normalizePrize, normalizeWheelSlices } from "@/features/wheel/wheel-utils";
 
 export async function POST(request: Request) {
   const body = await readJsonBody<{ characterId?: number; useFreeSpin?: boolean }>(request);

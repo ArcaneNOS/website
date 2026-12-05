@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
-import { authenticatedProxy, errorResponse, readJsonBody } from "@/lib/api-proxy";
-import type { ShopAnalyticsEvent } from "@/services/shop.service";
+import { authenticatedProxy, errorResponse, readJsonBody } from "@/lib/http/proxy";
+import type { ShopAnalyticsEvent } from "@/features/shop/shop-api";
 
 const allowedEvents = new Set<ShopAnalyticsEvent>([
   "shop_viewed",

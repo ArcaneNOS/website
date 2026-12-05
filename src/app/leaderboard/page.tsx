@@ -1,10 +1,10 @@
 import { getTranslations } from "next-intl/server";
-import { LeaderboardExplorer } from "@/components/leaderboard/leaderboard-explorer";
+import { LeaderboardExplorer } from "@/features/leaderboards/components/leaderboard-explorer";
 import { Footer } from "@/components/layout/footer";
 import { Navbar } from "@/components/layout/navbar";
 import { getPageMetadata } from "@/lib/seo";
-import { getLeaderboardOverview } from "@/services/leaderboard.service";
-import type { LeaderboardSection } from "@/types/api";
+import { getLeaderboardOverview } from "@/features/leaderboards/leaderboard-api";
+import type { LeaderboardSection } from "@/features/leaderboards/types";
 
 export const metadata = getPageMetadata("/leaderboard");
 

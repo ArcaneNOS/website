@@ -3,21 +3,21 @@
 import { useEffect, useState, useCallback, useRef, useMemo } from "react";
 import { useTranslations } from "next-intl";
 import { ProtectedRouteFallback } from "@/components/layout/protected-route-fallback";
-import { useAuth } from "@/components/providers/auth-provider";
-import { useAuthGuard } from "@/hooks/use-auth-guard";
+import { useAuth } from "@/features/auth/auth-provider";
+import { useAuthGuard } from "@/features/auth/use-auth-guard";
 import { LoadingSpinner } from "@/components/ui/loading-spinner";
-import { CharacterSelector } from "@/components/wheel/character-selector";
-import { FortuneWheel } from "@/components/wheel/fortune-wheel";
-import { SpinsProgress } from "@/components/wheel/spins-progress";
-import { RewardsCarousel } from "@/components/wheel/rewards-carousel";
-import { JackpotRewards } from "@/components/wheel/jackpot-rewards";
-import { HowItWorks } from "@/components/wheel/how-it-works";
-import { WheelSectionTitle } from "@/components/wheel/wheel-section-title";
-import { CharacterSelectionWarningDialog } from "@/components/character-selection-warning-dialog";
-import { getPrizeName } from "@/lib/wheel-utils";
-import type { SpinResponse, WheelSlice } from "@/types/api";
+import { CharacterSelector } from "@/features/wheel/components/character-selector";
+import { FortuneWheel } from "@/features/wheel/components/fortune-wheel";
+import { SpinsProgress } from "@/features/wheel/components/spins-progress";
+import { RewardsCarousel } from "@/features/wheel/components/rewards-carousel";
+import { JackpotRewards } from "@/features/wheel/components/jackpot-rewards";
+import { HowItWorks } from "@/features/wheel/components/how-it-works";
+import { WheelSectionTitle } from "@/features/wheel/components/wheel-section-title";
+import { CharacterSelectionWarningDialog } from "@/features/characters/character-selection-warning-dialog";
+import { getPrizeName } from "@/features/wheel/wheel-utils";
+import type { SpinResponse, WheelSlice } from "@/features/wheel/types";
 import { imgWheelBg } from "@/lib/assets";
-import { useWheelConfig, useSpinWheel } from "@/hooks/use-wheel";
+import { useWheelConfig, useSpinWheel } from "@/features/wheel/use-wheel";
 
 export default function WheelPage() {
   const t = useTranslations("wheel");

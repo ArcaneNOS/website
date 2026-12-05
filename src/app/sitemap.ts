@@ -1,7 +1,7 @@
 import type { MetadataRoute } from "next";
-import { buildNewsHref } from "@/lib/news";
+import { buildNewsHref } from "@/features/news/news";
 import { absoluteUrl, SEO_PAGES } from "@/lib/seo";
-import { getArticlesWithFallback } from "@/services/news.service";
+import { getArticlesWithFallback } from "@/features/news/news-api";
 
 export const revalidate = 3600;
 

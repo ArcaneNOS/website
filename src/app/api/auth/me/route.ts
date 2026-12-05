@@ -1,7 +1,7 @@
 import { cookies } from "next/headers";
 import { NextResponse } from "next/server";
-import { AUTH_COOKIE_NAME, AUTH_TIMEOUT_MS } from "@/lib/auth";
-import { API_URL } from "@/lib/api";
+import { AUTH_COOKIE_NAME, AUTH_TIMEOUT_MS } from "@/features/auth/auth";
+import { getApiBaseUrl } from "@/lib/http/backend";
 
 export async function GET() {
   try {
@@ -12,7 +12,7 @@ export async function GET() {
       return NextResponse.json({ user: null });
     }
 
-    const res = await fetch(`${API_URL}/api/auth/me`, {
+    const res = await fetch(`${getApiBaseUrl()}/api/auth/me`, {
       method: "GET",
       headers: {
         "Content-Type": "application/json",

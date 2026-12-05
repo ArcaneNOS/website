@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
-import { authenticatedProxy, plainErrorResponse } from "@/lib/api-proxy";
-import { normalizePrizes } from "@/lib/wheel-utils";
+import { authenticatedProxy, plainErrorResponse } from "@/lib/http/proxy";
+import { normalizePrizes } from "@/features/wheel/wheel-utils";
 
 export async function GET() {
   try {

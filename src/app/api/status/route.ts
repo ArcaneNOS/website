@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
-import { API_URL } from "@/lib/api";
-import type { Server, StatusResponse } from "@/types/api";
+import { getApiBaseUrl } from "@/lib/http/backend";
+import type { Server, StatusResponse } from "@/features/server-status/types";
 
 const STATUS_CACHE_SECONDS = readPositiveInt(
   process.env.STATUS_ROUTE_CACHE_SECONDS,
@@ -67,7 +67,7 @@ function getCacheHeaders() {
 
 export async function GET() {
   try {
-    const res = await fetch(`${API_URL}/api/status`, {
+    const res = await fetch(`${getApiBaseUrl()}/api/status`, {
       method: "GET",
       headers: { "Content-Type": "application/json" },
       signal: AbortSignal.timeout(STATUS_TIMEOUT_MS),
